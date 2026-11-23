@@ -318,7 +318,9 @@ class _Outbound:
         if depth >= MAX_DEPTH:
             return None
         if isinstance(value, Mapping):
-            return {self.text(str(key)): self(item, depth + 1) for key, item in list(value.items())[:MAX_ITEMS]}
+            # Keys that start with an underscore are private scratch entries (for example the shared clinical
+            # assessment on the blackboard, which holds the person's own words) and are never sent.
+            return {self.text(str(key)): self(item, depth + 1) for key, item in list(value.items())[:MAX_ITEMS] if not str(key).startswith('_')}
         if isinstance(value, (list, tuple)):
             return [self(item, depth + 1) for item in value[:MAX_ITEMS]]
         return None

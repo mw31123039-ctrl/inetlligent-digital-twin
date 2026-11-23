@@ -20,7 +20,7 @@ from ..clinical.text import Normalised, normalise_pattern
 from ..clinical.untrusted import clean, screen_untrusted
 from .core import ToolSpec
 from .i18n import t
-from .schemas import URGENCY_ORDER, AgentRunResult, Citation, Consents, Finding, GuardReport, PriorUrgency, UrgencyResult
+from .schemas import URGENCY_ORDER, AgentRunRequest, AgentRunResult, Citation, Consents, Finding, GuardReport, PriorUrgency, UrgencyResult
 
 RESEARCH_CAVEAT = 'Unconfirmed research model output. Not a diagnosis.'
 CLAIM_CODES = ('diagnosis', 'stage_grade', 'dosing', 'probability', 'clinical_validation')
@@ -189,9 +189,29 @@ def unique_citations(citations: Iterable[Citation]) -> list[Citation]:
     return kept
 
 
-def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation]) -> tuple[list[Finding], int, int, list[str]]:
-    """The critic. Returns (kept, dropped_count, claims_blocked, notes); notes are content-free codes."""
+def record_text(request: AgentRunRequest) -> list[str]:
+    """Labels of the saved records the user shared and consented to for this run, exactly as a tool lists them.
+
+    A saved record is the user's own statement ("Metformin 500 mg", "stage II ... (clinician confirmed)").
+    Listing it back as saved is provenance, not a dose or a stage determined by this system, so the label
+    is exempt from the claims check - only inside findings whose basis is `patient_reported`."""
+    if not request.consents.use_memory:
+        return []
+    return [label for label in dict.fromkeys(' '.join(clean(item.label).split()) for item in request.patient_context) if label]
+
+
+def _without(text: str, phrases: Sequence[str]) -> str:
+    for phrase in sorted(phrases, key=len, reverse=True):
+        text = text.replace(phrase, ' … ')
+    return text
+
+
+def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation], reported: Sequence[str] = ()) -> tuple[list[Finding], int, int, list[str]]:
+    """The critic. Returns (kept, dropped_count, claims_blocked, notes); notes are content-free codes.
+
+    `reported` holds the user's own saved-record labels (see `record_text`)."""
     known = {citation.id: citation for citation in citations}
+    reported = [phrase for phrase in reported if phrase]
     kept: list[Finding] = []
     seen: set[str] = set()
     notes: list[str] = []
@@ -213,7 +233,10 @@ def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation]) -
         citation_ids = list(dict.fromkeys(cid for cid in finding.citation_ids if cid in known))[:MAX_CITATION_IDS]
         # Only the sources a finding actually cites are exempt: a quote is provenance, not a free pass.
         exempt = source_text([known[cid] for cid in citation_ids])
-        violations = sorted(set(check_claims(finding.title, exempt)) | set(check_claims(finding.detail, exempt)), key=CLAIM_CODES.index)
+        title, detail = finding.title, finding.detail
+        if reported and finding.basis == 'patient_reported':
+            title, detail = _without(title, reported), _without(detail, reported)
+        violations = sorted(set(check_claims(title, exempt)) | set(check_claims(detail, exempt)), key=CLAIM_CODES.index)
         if violations:
             dropped += 1
             claims_blocked += len(violations)
@@ -280,10 +303,12 @@ def merge_urgency(current: UrgencyResult | None, new: UrgencyResult | None, prio
         if best is None:
             best = candidate
             continue
-        higher, lower = (candidate, best) if urgency_rank(candidate.level) > urgency_rank(best.level) else (best, candidate)
+        gap = urgency_rank(candidate.level) - urgency_rank(best.level)
+        # On a tie the screened result leads: its guidance text comes from the rules that actually ran.
+        higher, lower = (candidate, best) if gap > 0 or (gap == 0 and candidate.screened and not best.screened) else (best, candidate)
         best = UrgencyResult(level=higher.level, action=higher.action, reasons=_union(higher.reasons, lower.reasons, MAX_REASONS),
                              rule_ids=_union(higher.rule_ids, lower.rule_ids, MAX_RULE_IDS), screened=higher.screened or lower.screened,
-                             persisted_from_prior=higher.persisted_from_prior and urgency_rank(higher.level) > urgency_rank(lower.level))
+                             persisted_from_prior=higher.persisted_from_prior and (gap != 0 or lower.persisted_from_prior))
     if best is None:
         best = UrgencyResult(level='not_established', action=t(locale, 'urgency_action_not_established'), screened=False)
     if prior is None:

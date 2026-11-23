@@ -4,7 +4,7 @@ import { translate, type StringKey } from './i18n'
 import { safeSourceUrl } from './state'
 import type { AgentLocale, Citation } from './types'
 
-const props = defineProps<{ citation: Citation; locale: AgentLocale }>()
+const props = defineProps<{ citation: Citation; locale: AgentLocale; number?: number }>()
 const t = (key: StringKey) => translate(props.locale, key)
 const url = computed(() => safeSourceUrl(props.citation.url))
 </script>
@@ -12,7 +12,7 @@ const url = computed(() => safeSourceUrl(props.citation.url))
 <template>
   <article class="ct-source ag-source" :aria-label="citation.title" dir="ltr">
     <header>
-      <span class="ct-cite-id">{{ citation.id }}</span>
+      <span class="ct-cite-id ag-source-number">{{ number ?? citation.id }}</span>
       <strong>{{ citation.title }}</strong>
       <span class="ct-muted">{{ citation.publisher }}</span>
       <span v-if="citation.review_overdue" class="ct-badge warn">{{ t('overdue') }}</span>

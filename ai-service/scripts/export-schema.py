@@ -53,3 +53,9 @@ extract_schema = ExtractResult.model_json_schema()
 extract_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
 (root.parent / 'contracts/clinical/report-extraction.v1.schema.json').write_text(json.dumps(extract_schema, indent=2) + '\n', encoding='utf-8')
 print('Exported report-extraction JSON Schema.')
+from app.agents.schemas import AgentRunResult, AgentRunRequest, AgentCatalog, AgentEvent
+for agent_model, agent_file in ((AgentRunResult, 'agent-run-result'), (AgentRunRequest, 'agent-run-request'), (AgentCatalog, 'agent-catalog'), (AgentEvent, 'agent-event')):
+    agent_schema = agent_model.model_json_schema()
+    agent_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
+    (root.parent / f'contracts/agents/{agent_file}.schema.json').write_text(json.dumps(agent_schema, indent=2) + '\n', encoding='utf-8')
+print('Exported agent system JSON Schemas.')

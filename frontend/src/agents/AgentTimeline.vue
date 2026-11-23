@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
-import { translate, translateId, type StringKey } from './i18n'
+import { translate, translateId, translateStatus, type StringKey } from './i18n'
 import type { TimelineEntry } from './state'
 import type { AgentLocale } from './types'
 
@@ -28,7 +28,7 @@ watch(() => props.timeline.length, async () => { await nextTick(); if (list.valu
     <ol v-if="timeline.length" ref="list" class="ag-timeline" role="log" aria-live="polite" :aria-busy="pending" :aria-label="t('activity_title')">
       <li v-for="entry in timeline" :key="entry.key" :class="entry.kind">
         <span class="ag-seq" aria-hidden="true">{{ entry.seq + 1 }}</span>
-        <span><strong>{{ translateId(locale, 'agent_', entry.agent) }}</strong> {{ describe(entry) }}<template v-if="entry.status"> · {{ translateId(locale, 'st_', entry.status) }}</template></span>
+        <span><strong>{{ translateId(locale, 'agent_', entry.agent) }}</strong> {{ describe(entry) }}<template v-if="entry.status"> · {{ translateStatus(locale, entry.status) }}</template></span>
         <span v-if="entry.ms !== null" class="ag-time">{{ t('ms', { n: Math.round(entry.ms) }) }}</span>
       </li>
     </ol>

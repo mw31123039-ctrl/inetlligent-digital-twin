@@ -23,6 +23,8 @@ const groups = computed(() => groupFindings(props.run))
 const locked = computed(() => props.pending || props.readOnly)
 const guardClean = computed(() => !props.run.guard.claims_blocked && !props.run.guard.findings_dropped && !props.run.guard.injection_flags && !props.run.guard.notes.length)
 const versions = computed(() => Object.entries(props.run.versions ?? {}))
+/** Sources are shown as 1, 2, 3 in the order they are listed; the internal ids stay in the export. */
+const sourceNumber = computed(() => new Map(props.run.citations.map((citation, index) => [citation.id, index + 1])))
 /** One card per scope, even when several tools asked for the same permission. */
 const requests = computed(() => props.run.consent_requests.filter((request, index, all) => all.findIndex(item => item.scope === request.scope) === index))
 const brainLines = computed(() => {
@@ -179,7 +181,7 @@ onMounted(focusUrgent)
           <p v-if="finding.basis === 'research_model_output'" class="ag-research-note">{{ t('research_output_note') }}</p>
           <template v-if="finding.caveats.length"><span class="ct-small"><strong>{{ t('caveats') }}</strong></span><ul class="ct-small"><li v-for="(caveat, index) in finding.caveats" :key="index">{{ caveat }}</li></ul></template>
           <p v-if="finding.citation_ids.length" class="ct-small">
-            <button v-for="id in finding.citation_ids" :key="id" type="button" class="ct-cite" :aria-label="t('show_source', { id })" @click="showSource(id)">{{ id }}</button>
+            <button v-for="id in finding.citation_ids.filter(item => sourceNumber.has(item))" :key="id" type="button" class="ct-cite" :aria-label="t('show_source', { id: sourceNumber.get(id) ?? id })" @click="showSource(id)">{{ sourceNumber.get(id) }}</button>
           </p>
         </article>
       </div>
@@ -189,15 +191,17 @@ onMounted(focusUrgent)
       <h4>{{ t('sources_title') }} <span class="ct-count">{{ run.citations.length }}</span></h4>
       <p class="ct-note">{{ t('sources_note') }}</p>
       <ul class="ag-sources">
-        <li v-for="citation in run.citations" :key="citation.id" :ref="element => setSource(citation.id, element)" tabindex="-1"><AgentSourceCard :citation="citation" :locale="locale" /></li>
+        <li v-for="citation in run.citations" :key="citation.id" :ref="element => setSource(citation.id, element)" tabindex="-1"><AgentSourceCard :citation="citation" :number="sourceNumber.get(citation.id)" :locale="locale" /></li>
       </ul>
     </div>
 
     <div class="ag-brief">
       <h4>{{ t('brief_title') }}</h4>
-      <p v-if="run.brief.headline"><strong>{{ run.brief.headline }}</strong></p>
-      <template v-if="run.brief.summary_points.length"><h4>{{ t('summary') }}</h4><ul><li v-for="(item, index) in run.brief.summary_points" :key="index">{{ item }}</li></ul></template>
-      <template v-if="run.brief.next_steps.length"><h4>{{ t('next_steps') }}</h4><ul><li v-for="(item, index) in run.brief.next_steps" :key="index">{{ item }}</li></ul></template>
+      <p v-if="run.brief.headline" class="ag-brief-headline">{{ run.brief.headline }}</p>
+      <div v-if="run.brief.summary_points.length || run.brief.next_steps.length" class="ag-brief-cols">
+        <div v-if="run.brief.summary_points.length" class="ag-brief-card"><h5>{{ t('summary') }}</h5><ul><li v-for="(item, index) in run.brief.summary_points" :key="index">{{ item }}</li></ul></div>
+        <div v-if="run.brief.next_steps.length" class="ag-brief-card next"><h5>{{ t('next_steps') }}</h5><ol><li v-for="(item, index) in run.brief.next_steps" :key="index">{{ item }}</li></ol></div>
+      </div>
       <div class="ag-undetermined">
         <h4>{{ t('not_determined') }}</h4>
         <ul v-if="run.brief.not_determined.length"><li v-for="(item, index) in run.brief.not_determined" :key="index">{{ item }}</li></ul>

@@ -24,6 +24,7 @@ from .cancer_image_type import ImageTypeRequest, ImageTypeResult, image_type_sta
 from .cancer_knowledge import KnowledgeQuestion, KnowledgeAnswer, knowledge_status, retrieve_knowledge
 from .clinical import api as clinical_api
 from .clinical.language_model import DisabledLanguageModel, OpenAIExtractionModel
+from .agents import api as agents_api
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
@@ -93,9 +94,10 @@ async def private_response(request, call_next):
 @app.get('/health', dependencies=[Depends(authorize)])
 def health():
     return {'available': True, 'provider_configured': configured, 'clinical_review_required': True,
-            'clinical_v2': True, 'clinical_language_model_configured': clinical_lm_configured}
+            'clinical_v2': True, 'clinical_language_model_configured': clinical_lm_configured, 'agents': True}
 
 app.include_router(clinical_api.router, dependencies=[Depends(authorize)])
+app.include_router(agents_api.router, dependencies=[Depends(authorize)])
 
 @app.post('/v1/assess', response_model=Assessment, dependencies=[Depends(authorize)])
 async def assess(request: AssessRequest):

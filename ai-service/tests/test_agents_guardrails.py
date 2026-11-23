@@ -5,8 +5,8 @@ from pydantic import BaseModel
 from app.agents import i18n
 from app.agents.core import ToolOutput, ToolSpec
 from app.agents.guardrails import (RESEARCH_CAVEAT, audit_findings, check_claims, filter_claims, is_urgent, merge_urgency, missing_consents,
-                                   scan_input, unique_citations)
-from app.agents.schemas import URGENCY_ORDER, Citation, Consents, Finding, PriorUrgency, UrgencyResult
+                                   record_text, scan_input, unique_citations)
+from app.agents.schemas import URGENCY_ORDER, AgentRunRequest, Citation, Consents, Finding, PriorUrgency, UrgencyResult
 
 
 def citation(cid='c1', quote='Melanoma is a type of skin cancer that can spread to other areas of the body.', title='Melanoma skin cancer'):
@@ -210,6 +210,35 @@ def test_no_screen_and_no_prior_is_not_established():
     only_prior = merge_urgency(None, None, PriorUrgency(level='same_day'))
     assert only_prior.level == 'same_day' and only_prior.persisted_from_prior and is_urgent(only_prior)
     assert not is_urgent(None) and not is_urgent(urgency('soon'))
+
+
+def test_a_level_held_from_an_earlier_turn_stays_marked_when_the_screen_repeats_it():
+    """The runtime starts from the prior level and the safety tool reports the same level, also as persisted."""
+    prior = PriorUrgency(level='emergency', rule_ids=['rf-earlier'])
+    start = merge_urgency(None, None, prior)
+    tool = UrgencyResult(level='emergency', action='Call now. Do not drive yourself.', rule_ids=['rf-earlier'], screened=True, persisted_from_prior=True)
+    merged = merge_urgency(start, tool, prior)
+    assert merged.level == 'emergency' and merged.persisted_from_prior and merged.screened
+    assert merged.action == tool.action, 'on a tie the guidance of the screen that actually ran is used'
+    fresh = merge_urgency(start, urgency('emergency', 'Call now.', rule_ids=['rf-new']), prior)
+    assert fresh.level == 'emergency' and not fresh.persisted_from_prior, 'a warning sign found again in this run is not merely persisted'
+
+
+def test_saved_record_labels_are_exempt_only_as_the_users_own_records():
+    request = AgentRunRequest(run_id='run-12345678', goal='Review my history', consents={'processing': True, 'use_memory': True}, patient_context=[
+        {'id': 'm1', 'kind': 'medication', 'label': 'Metformin  500 mg twice daily', 'provenance': 'patient_memory'},
+        {'id': 'c1', 'kind': 'condition', 'label': 'Stage 2 breast cancer', 'provenance': 'document_extract'}])
+    labels = record_text(request)
+    assert labels == ['Metformin 500 mg twice daily', 'Stage 2 breast cancer']
+    assert record_text(request.model_copy(update={'consents': Consents(processing=True)})) == [], 'nothing is exempt without memory consent'
+    listed = finding('rec-1', 'Saved records: medications (1)', 'Metformin 500 mg twice daily (active; saved by the patient).', basis='patient_reported', citation_ids=(), kind='record_summary', agent='twin')
+    staged = finding('rec-2', 'Saved records: conditions (1)', 'Stage 2 breast cancer (active; extracted from a document).', basis='patient_reported', citation_ids=(), kind='record_summary', agent='twin')
+    advice = finding('rec-3', 'Saved records', 'Metformin 500 mg twice daily. You should take 2 tablets every morning.', basis='patient_reported', citation_ids=(), kind='record_summary', agent='twin')
+    system = finding('sys-1', 'Summary', 'Metformin 500 mg twice daily is the correct dose.', basis='system', citation_ids=(), kind='limitation', agent='twin')
+    kept, dropped, _blocked, notes = audit_findings([listed, staged, advice, system], [], labels)
+    assert [item.id for item in kept] == ['rec-1', 'rec-2'] and dropped == 2 and 'claim_blocked:dosing' in notes
+    assert kept[0].detail == listed.detail, 'a saved record is never rewritten'
+    assert audit_findings([listed, staged], [])[1] == 2, 'without the labels the same text is judged as a system statement'
 
 
 # ------------------------------------------------------------------------------------------- consent

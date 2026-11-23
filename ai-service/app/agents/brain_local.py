@@ -19,9 +19,9 @@ def _lexicon(english: str, arabic_script: str) -> re.Pattern:
 
 
 SYMPTOM = _lexicon(
-    r'pain|hurt|ach(?:e|es|ing)\b|sore|swell|swollen|fever|cough|rash|itch|bleed|dizz|nause|vomit|headache|numb|tingl|lump|burning|breathless|short(?:ness)? of breath|fatigue|cramp|stiff|blurr|discharge|symptom',
-    r'ألم\b|آلام|وجع|يؤلم|تورم|انتفاخ|حمى|سعال|كحة|طفح|حكة|نزيف|دوخة|غثيان|قيء|صداع|تنميل|كتلة|أعراض'
-    r'|ئازار|ئێش|ژان|ئاوسان|کۆکە|خوران|خوێنبەربوون|سەرئێشە|گێژ|هێڵنج|ڕشانەوە|سڕبوون|نیشانە')
+    r'pain|hurt|ach(?:e|es|ing)\b|sore|swell|swollen|fever|cough|rash|itch|bleed|dizz|nause|vomit|headache|numb|tingl|lump|burning|breathless|short(?:ness)? of breath|fatigue|cramp|stiff|blurr|discharge',
+    r'ألم\b|آلام|وجع|يؤلم|تورم|انتفاخ|حمى|سعال|كحة|طفح|حكة|نزيف|دوخة|غثيان|قيء|صداع|تنميل|كتلة'
+    r'|ئازار|ئێش|ژان|ئاوسان|کۆکە|خوران|خوێنبەربوون|سەرئێشە|گێژ|هێڵنج|ڕشانەوە|سڕبوون')
 QUESTION = _lexicon(
     r'what|why|how|explain|tell me|information|learn about|causes? of|treatment|prevent|risk factors?|meaning of|difference between',
     r'ما\b|ماذا|لماذا|كيف|هل\b|متى|اشرح|معلومات|أسباب|علاج|الوقاية|چی\b|چییە|چۆن|بۆچی|ئایا|کەی\b|ڕوونی بکەرەوە|زانیاری|هۆکار|چارەسەر')
@@ -33,6 +33,9 @@ DENTAL = _lexicon(
     r'tooth|teeth|dental|dentist|gums?\b|braces|orthodont|molar|cavit|caries|enamel',
     r'أسنان|سن\b|ضرس|أضراس|لثة|تقويم الأسنان|ددان|پووک|کاکیلە')
 DENTAL_ANATOMY = ('tooth', 'teeth', 'mouth', 'dental', 'gum')
+# Question ids written by the agent system itself (image-kind confirmation, body-area choice, goal
+# clarification). Every other id belongs to the clinical interview engine.
+NOT_INTERVIEW = ('image_type:', 'agent:', 'clinical_interview:')
 
 # Neutral purposes shown in the plan. They describe the step, never the user's health.
 INTENTS = {
@@ -92,12 +95,15 @@ class LocalBrain:
         request = state.request
         text = Normalised(request.goal).text
         anatomy = request.anatomy.id if request.anatomy is not None else ''
-        interview_running = any(turn.question_id for turn in request.history)
+        # Only an interview question counts: confirming an image kind or choosing a body area starts no interview.
+        interview_running = any(turn.question_id and not turn.question_id.startswith(NOT_INTERVIEW) for turn in request.history)
         has_citations = any(result.output is not None and result.output.citations for result in state.results)
         asks = bool(QUESTION.search(text) or QUESTION_START.search(text))
         names: list[str] = []
         if request.image is not None:
-            names.extend(['image_classify', 'image_localize'] if request.image.confirmed_modality else ['image_type'])
+            # The image-kind check runs on every image run, also after the user confirmed a kind: a picture it
+            # finds unrelated is never routed to a research model, whatever was confirmed.
+            names.extend(['image_type', 'image_classify', 'image_localize'] if request.image.confirmed_modality else ['image_type'])
         if anatomy or interview_running or SYMPTOM.search(text):
             names.append('clinical_interview')
         # Sources are searched for a question, and as a follow-up when an interview produced no citation.

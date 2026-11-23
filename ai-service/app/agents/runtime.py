@@ -21,8 +21,8 @@ from typing import Awaitable, Callable
 from .brain_local import INTENTS, LocalBrain, planned_call
 from .config import AgentSettings
 from .core import Availability, Brain, Decision, RunState, ToolCall, ToolContext, ToolOutput, ToolRegistry, ToolResult, ToolSpec
-from .guardrails import (MAX_NOTES, audit_findings, check_claims, filter_claims, is_urgent, merge_urgency, missing_consents, scan_input,
-                         source_text, unique_citations)
+from .guardrails import (MAX_NOTES, audit_findings, check_claims, filter_claims, is_urgent, merge_urgency, missing_consents, record_text,
+                         scan_input, source_text, unique_citations)
 from .i18n import direction, t
 from .schemas import (AGENTS_VERSION, RUN_SCHEMA_VERSION, TOOL_NAME, AgentCatalog, AgentEvent, AgentRunRequest, AgentRunResult, BrainInfo,
                       BrainReport, Brief, ConsentRequest, GuardReport, Limits, PlanStep, Question, ToolInfo, TraceStep, UrgencyResult, Usage)
@@ -32,7 +32,8 @@ Emit = Callable[[AgentEvent], Awaitable[None]]
 
 SAFETY_TOOL = 'safety_screen'
 EVIDENCE_TOOL = 'evidence_search'
-IMAGE_TOOLS = ('image_type', 'image_classify', 'image_localize')
+IMAGE_KIND_TOOL = 'image_type'
+IMAGE_TOOLS = (IMAGE_KIND_TOOL, 'image_classify', 'image_localize')
 RESEARCH_IMAGE_TOOLS = ('image_classify', 'image_localize')      # need an image kind the user confirmed
 STAGE_GRADE_TOOLS = (*IMAGE_TOOLS, 'cancer_knowledge_search')
 PLAN_STATUS = {'ok': 'done', 'timeout': 'failed', 'failed': 'failed', 'skipped': 'skipped', 'needs_consent': 'needs_consent',
@@ -57,6 +58,7 @@ MESSAGES = {
     'budget': 'The step limit of this run was reached.',
     'no_image': 'No image is attached to this run.',
     'unconfirmed_image': 'You must confirm the image kind before a research model runs.',
+    'unrelated_image': 'The picture was not recognised as a supported image kind, so no research model was run.',
 }
 
 
@@ -67,6 +69,14 @@ def _clip(text: str, limit: int) -> str:
 
 def _count(value) -> int:
     return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else 0
+
+
+def _call_key(call: ToolCall) -> str:
+    """Identity of a call for the 'never run the same call twice' rule."""
+    try:
+        return json.dumps([call.tool, call.arguments], sort_keys=True, default=str)
+    except Exception:
+        return repr((call.tool, call.call_id))
 
 
 def _availability(subject) -> Availability:
@@ -342,10 +352,7 @@ class _Run:
         """Run one planned call unless it repeats an earlier one, urgency paused it or the budget is spent."""
         if not isinstance(call, ToolCall):
             return False
-        try:
-            key = json.dumps([call.tool, call.arguments], sort_keys=True, default=str)
-        except Exception:
-            key = repr((call.tool, call.call_id))
+        key = _call_key(call)
         reason = None
         if key in self.seen:
             reason = 'duplicate'
@@ -381,6 +388,19 @@ class _Run:
             return MESSAGES['unconfirmed_image']      # a suggested image kind is never applied silently
         return None
 
+    async def _image_kind_first(self) -> None:
+        """The image-kind check precedes every research image model, whichever planner asked for the model.
+
+        It is how an unrelated picture is recognised, and each run starts with an empty blackboard, so a
+        confirmation given in an earlier run is not enough on its own. Outside the planner's step budget,
+        like the safety screen."""
+        kind = self.registry.get(IMAGE_KIND_TOOL)
+        if kind is None or self.state.done(IMAGE_KIND_TOOL):
+            return
+        call = planned_call(kind, self.request, 'image-kind-0')
+        self.seen.add(_call_key(call))
+        await self._call(call)
+
     def _record(self, result: ToolResult, label: str | None = None) -> ToolResult:
         spec = self._spec(result.call)
         intent = MESSAGES['unknown']
@@ -409,21 +429,28 @@ class _Run:
         except Exception:      # the validation message would echo the arguments, so it is discarded
             return await self._settle(spec, call, 'blocked', MESSAGES['invalid'])
         refusal = self._policy(spec)
+        if refusal is None and spec.name in RESEARCH_IMAGE_TOOLS:
+            await self._image_kind_first()
+            await self._engage(spec.agent)
+            if (self.state.blackboard.get(IMAGE_KIND_TOOL) or {}).get('unrelated') is True:
+                refusal = MESSAGES['unrelated_image']      # whatever kind was confirmed
         if refusal is not None:
             return await self._settle(spec, call, 'blocked', refusal)
-        missing = missing_consents(spec, self.request.consents)
-        if missing:
-            # Human in the loop: the tool is not run; the user is asked for exactly the missing scopes.
-            for scope in missing:
-                if len(self.consent_requests) < MAX_CONSENT_REQUESTS and not any(r.scope == scope and r.tool == spec.name for r in self.consent_requests):
-                    self.consent_requests.append(ConsentRequest(scope=scope, agent=spec.agent, tool=spec.name, reason=t(self.locale, f'consent_reason_{scope}')))
-                await self._emit('consent_required', spec.agent, spec.name, status=scope)
-            return await self._settle(spec, call, 'needs_consent', MESSAGES['needs_consent'])
+        # Availability is checked before consent, so nobody is asked to permit a step that cannot run here.
         availability = _availability(spec)
         if spec.external and not self.settings.allow_external_ai:
             availability = Availability(False, MESSAGES['external_off'])
         if not availability.available:
             return await self._settle(spec, call, 'unavailable', _clip(availability.reason or MESSAGES['unavailable'], 160))
+        missing = missing_consents(spec, self.request.consents)
+        if missing:
+            # Human in the loop: the tool is not run; the user is asked for exactly the missing scopes. A scope
+            # is asked for once per run (naming the first step that needs it), however many steps wait on it.
+            for scope in missing:
+                if len(self.consent_requests) < MAX_CONSENT_REQUESTS and not any(r.scope == scope for r in self.consent_requests):
+                    self.consent_requests.append(ConsentRequest(scope=scope, agent=spec.agent, tool=spec.name, reason=t(self.locale, f'consent_reason_{scope}')))
+                await self._emit('consent_required', spec.agent, spec.name, status=scope)
+            return await self._settle(spec, call, 'needs_consent', MESSAGES['needs_consent'])
         await self._emit('tool_started', spec.agent, spec.name)
         started = time.perf_counter()
         self.handler_calls += 1
@@ -479,7 +506,7 @@ class _Run:
             kept_candidates = [finding for finding in candidates if getattr(finding, 'kind', None) != 'possible_explanation']
             withheld = len(kept_candidates) < len(candidates)
             candidates = kept_candidates
-        findings, dropped, blocked, audit_notes = audit_findings(candidates, citations)
+        findings, dropped, blocked, audit_notes = audit_findings(candidates, citations, record_text(request))
         claims_blocked += blocked
         tool_steps, blocked = filter_claims((line for output in outputs for line in output.next_steps), exempt)
         claims_blocked += blocked

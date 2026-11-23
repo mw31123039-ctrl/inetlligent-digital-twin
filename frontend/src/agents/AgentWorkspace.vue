@@ -5,6 +5,7 @@ import AppIcon from '../components/AppIcon.vue'
 import type { TwinDocument } from '../twin/model'
 import AgentComposer from './AgentComposer.vue'
 import AgentPermissions from './AgentPermissions.vue'
+import AgentRelay from './AgentRelay.vue'
 import AgentResult from './AgentResult.vue'
 import AgentRoster from './AgentRoster.vue'
 import AgentSavedRuns from './AgentSavedRuns.vue'
@@ -26,6 +27,10 @@ const twinSummary = computed(() => { const context = buildTwinContext(props.twin
 const canExport = computed(() => !!run.value)
 const canSave = computed(() => !!state.envelope?.run && !state.viewing)
 const serviceDown = computed(() => !!state.status && !available.value)
+const capabilities: { key: StringKey; icon: string }[] = [
+  { key: 'empty_safety', icon: 'shield' }, { key: 'empty_intake', icon: 'chat' }, { key: 'empty_evidence', icon: 'book' },
+  { key: 'empty_imaging', icon: 'scan' }, { key: 'empty_twin', icon: 'activity' }, { key: 'empty_critic', icon: 'complete' },
+]
 
 function chooseLocale(value: AgentLocale) { session.setLocale(value) }
 function chooseBrain(value: BrainKind) { session.setBrain(value) }
@@ -81,30 +86,13 @@ onBeforeUnmount(session.dispose)
     </header>
     <p class="ct-emergency" role="note"><AppIcon name="error" :size="18" />{{ t('emergency_notice') }}</p>
 
-    <section class="ct-panel ag-strip" :aria-label="t('status_title')">
-      <div class="ag-strip-row">
-        <span :class="['ag-status', state.status ? (available ? 'up' : 'down') : '']" role="status">
-          <i class="ag-status-dot" aria-hidden="true"></i>{{ !state.status ? t('status_checking') : available ? t('status_available') : t('status_unavailable') }}
-        </span>
-        <span class="ct-badge warn">{{ t('review_required') }}</span>
-      </div>
-      <fieldset class="ag-brains" :disabled="state.pending || readOnly">
-        <legend>{{ t('planner') }}</legend>
-        <label class="ag-brain"><input type="radio" name="ag-brain" value="local" :checked="state.brain === 'local'" @change="chooseBrain('local')" /><span>{{ t('brain_local') }} <small>· {{ t('brain_local_hint') }}</small></span></label>
-        <label v-if="claudeAvailable" class="ag-brain"><input type="radio" name="ag-brain" value="claude" :checked="state.brain === 'claude'" @change="chooseBrain('claude')" /><span>{{ t('brain_claude') }} <small>· {{ t('brain_claude_hint') }}</small></span></label>
-      </fieldset>
-      <div v-if="claudeAvailable && state.brain === 'claude'" class="ag-external">
-        <p>{{ t('external_disclosure') }}</p>
-        <label class="ct-consent"><input type="checkbox" data-scope="external_ai" :checked="state.consents.external_ai" :disabled="state.pending || readOnly" @change="session.setConsent('external_ai', ($event.target as HTMLInputElement).checked)" />{{ t('external_consent') }}</label>
-      </div>
-      <p v-else-if="state.status && !claudeAvailable" class="ct-note">{{ t('brain_local_only') }}</p>
-      <p class="ct-note">{{ t('planner_note') }}</p>
-    </section>
+    <!-- The whole team at a glance: who goes first, who is working now, who is waiting for permission. -->
+    <AgentRelay :roster="roster" :locale="state.locale" :running="state.pending" />
 
     <p v-if="serviceDown" class="ct-warn" role="status">{{ t('service_down') }}</p>
 
     <div class="ag-grid">
-      <div class="ag-stack">
+      <div class="ag-stack ag-main">
         <section v-if="!user" class="ct-panel ct-signin">
           <h3>{{ t('sign_in_title') }}</h3><p>{{ t('sign_in_body') }}</p>
           <button type="button" class="button-primary" @click="emit('sign-in')">{{ t('sign_in') }}</button>
@@ -118,39 +106,63 @@ onBeforeUnmount(session.dispose)
           <p v-if="state.error" class="ct-error" role="alert">{{ state.error }}</p>
           <p v-if="state.notice" class="ct-warn" role="status">{{ state.notice }} <button type="button" class="ct-link" @click="restart">{{ t('new_conversation') }}</button></p>
         </template>
-      </div>
-      <div class="ag-stack">
-        <AgentRoster :roster="roster" :catalog="state.catalog" :locale="state.locale" />
-        <AgentTimeline :timeline="readOnly ? [] : state.timeline" :pending="state.pending" :stage="state.stage" :has-run="!!run" :locale="state.locale" />
-      </div>
-    </div>
 
-    <div ref="resultBox" class="ag-stack">
-      <AgentResult v-if="run && urgency && user" :run="run" :urgency="urgency" :turns="turns" :locale="state.locale" :pending="state.pending" :read-only="readOnly"
-        :has-image="!!state.image" :has-twin="!!twin" :claude-available="claudeAvailable" :reduced-motion="reducedMotion" @answer="answer" @confirm="confirmKind" @grant="grant" />
-      <section v-else class="ct-panel ag-empty">
-        <h3>{{ t('empty_title') }}</h3>
-        <ul>
-          <li v-for="key in (['empty_safety', 'empty_intake', 'empty_evidence', 'empty_imaging', 'empty_twin', 'empty_critic'] as const)" :key="key">{{ t(key) }}</li>
-        </ul>
-        <div class="ag-undetermined"><h4>{{ t('empty_limits_title') }}</h4><p>{{ t('empty_limits') }}</p></div>
-      </section>
+        <!-- The answer appears directly under the question, not below the fold. -->
+        <div ref="resultBox" class="ag-stack ag-result-anchor">
+          <AgentResult v-if="run && urgency && user" :run="run" :urgency="urgency" :turns="turns" :locale="state.locale" :pending="state.pending" :read-only="readOnly"
+            :has-image="!!state.image" :has-twin="!!twin" :claude-available="claudeAvailable" :reduced-motion="reducedMotion" @answer="answer" @confirm="confirmKind" @grant="grant" />
+          <section v-else class="ct-panel ag-empty">
+            <h3>{{ t('empty_title') }}</h3>
+            <ul class="ag-capabilities">
+              <li v-for="item in capabilities" :key="item.key"><span class="ag-capability-icon" aria-hidden="true"><AppIcon :name="item.icon" :size="18" /></span><span>{{ t(item.key) }}</span></li>
+            </ul>
+            <div class="ag-undetermined"><h4>{{ t('empty_limits_title') }}</h4><p>{{ t('empty_limits') }}</p></div>
+          </section>
 
-      <section v-if="user && (canExport || state.envelope)" class="ct-panel ag-actions" :aria-label="t('actions_title')">
-        <h3>{{ t('actions_title') }}</h3>
-        <div class="ag-actions-row">
-          <button type="button" class="button-secondary" :disabled="!canExport || state.pending" @click="exportJson"><AppIcon name="download" :size="16" />{{ t('export_json') }}</button>
-          <button type="button" class="button-secondary" :disabled="state.pending && !state.envelope" @click="restart"><AppIcon name="reset" :size="16" />{{ t('new_conversation') }}</button>
+          <section v-if="user && (canExport || state.envelope)" class="ct-panel ag-actions" :aria-label="t('actions_title')">
+            <h3>{{ t('actions_title') }}</h3>
+            <div class="ag-actions-row">
+              <button type="button" class="button-secondary" :disabled="!canExport || state.pending" @click="exportJson"><AppIcon name="download" :size="16" />{{ t('export_json') }}</button>
+              <button type="button" class="button-secondary" :disabled="state.pending && !state.envelope" @click="restart"><AppIcon name="reset" :size="16" />{{ t('new_conversation') }}</button>
+            </div>
+            <p class="ct-note">{{ t('export_note') }} {{ t('new_conversation_note') }}</p>
+            <template v-if="canSave">
+              <p v-if="state.savedId" class="ct-ok" role="status"><AppIcon name="complete" :size="18" />{{ t('saved') }}</p>
+              <template v-else>
+                <label class="ct-consent"><input v-model="storageConsent" type="checkbox" data-consent="storage" :disabled="state.pending || state.saving" />{{ t('save_consent') }}</label>
+                <button type="button" class="button-primary" :disabled="!storageConsent || state.pending || state.saving" @click="save">{{ state.saving ? t('saving') : t('save') }}</button>
+              </template>
+            </template>
+          </section>
         </div>
-        <p class="ct-note">{{ t('export_note') }} {{ t('new_conversation_note') }}</p>
-        <template v-if="canSave">
-          <p v-if="state.savedId" class="ct-ok" role="status"><AppIcon name="complete" :size="18" />{{ t('saved') }}</p>
-          <template v-else>
-            <label class="ct-consent"><input v-model="storageConsent" type="checkbox" data-consent="storage" :disabled="state.pending || state.saving" />{{ t('save_consent') }}</label>
-            <button type="button" class="button-primary" :disabled="!storageConsent || state.pending || state.saving" @click="save">{{ state.saving ? t('saving') : t('save') }}</button>
-          </template>
-        </template>
-      </section>
+      </div>
+
+      <aside class="ag-stack ag-side">
+        <section class="ct-panel ag-strip" :aria-label="t('status_title')">
+          <div class="ag-strip-row">
+            <span :class="['ag-status', state.status ? (available ? 'up' : 'down') : '']" role="status">
+              <i class="ag-status-dot" aria-hidden="true"></i>{{ !state.status ? t('status_checking') : available ? t('status_available') : t('status_unavailable') }}
+            </span>
+            <span class="ct-badge warn">{{ t('review_required') }}</span>
+          </div>
+          <fieldset class="ag-brains" :disabled="state.pending || readOnly">
+            <legend>{{ t('planner') }}</legend>
+            <label class="ag-brain"><input type="radio" name="ag-brain" value="local" :checked="state.brain === 'local'" @change="chooseBrain('local')" /><span>{{ t('brain_local') }} <small>· {{ t('brain_local_hint') }}</small></span></label>
+            <label v-if="claudeAvailable" class="ag-brain"><input type="radio" name="ag-brain" value="claude" :checked="state.brain === 'claude'" @change="chooseBrain('claude')" /><span>{{ t('brain_claude') }} <small>· {{ t('brain_claude_hint') }}</small></span></label>
+          </fieldset>
+          <div v-if="claudeAvailable && state.brain === 'claude'" class="ag-external">
+            <p>{{ t('external_disclosure') }}</p>
+            <label class="ct-consent"><input type="checkbox" data-scope="external_ai" :checked="state.consents.external_ai" :disabled="state.pending || readOnly" @change="session.setConsent('external_ai', ($event.target as HTMLInputElement).checked)" />{{ t('external_consent') }}</label>
+          </div>
+          <p v-else-if="state.status && !claudeAvailable" class="ct-note">{{ t('brain_local_only') }}</p>
+          <p class="ct-note">{{ t('planner_note') }}</p>
+        </section>
+        <AgentTimeline :timeline="readOnly ? [] : state.timeline" :pending="state.pending" :stage="state.stage" :has-run="!!run" :locale="state.locale" />
+        <details class="ct-panel ag-team-details">
+          <summary><AppIcon name="team" :size="18" />{{ t('team_details') }}</summary>
+          <AgentRoster :roster="roster" :catalog="state.catalog" :locale="state.locale" />
+        </details>
+      </aside>
     </div>
 
     <AgentSavedRuns v-if="user" :runs="state.savedRuns" :loading="state.savedLoading" :error="state.savedError" :active-id="state.viewing?.id ?? ''" :disabled="state.pending" :locale="state.locale"

@@ -52,6 +52,13 @@ export const strings = {
   twin_ready: { en: 'Open research twin: {subject} · {count} readings', ar: 'التوأم البحثي المفتوح: {subject} · {count} قراءة', ckb: 'دووانەی توێژینەوەیی کراوە: {subject} · {count} خوێندنەوە' },
 
   // (3) roster
+  relay_title: { en: 'How the team works on your request', ar: 'كيف يعمل الفريق على طلبك', ckb: 'تیمەکە چۆن کار لەسەر داواکارییەکەت دەکات' },
+  relay_safety: { en: 'Safety first', ar: 'السلامة أولاً', ckb: 'سەلامەتی یەکەم' },
+  relay_plan: { en: 'Plan', ar: 'التخطيط', ckb: 'پلاندانان' },
+  relay_specialists: { en: 'Specialists', ar: 'المختصون', ckb: 'پسپۆڕان' },
+  relay_audit: { en: 'Audit', ar: 'التدقيق', ckb: 'وردبینی' },
+  relay_brief: { en: 'Brief', ar: 'الملخص', ckb: 'پوختە' },
+  team_details: { en: 'Meet the team and its tools', ar: 'تعرّف على الفريق وأدواته', ckb: 'تیمەکە و ئامرازەکانی بناسە' },
   roster_title: { en: 'The team', ar: 'الفريق', ckb: 'تیمەکە' },
   roster_intro: { en: 'Each agent has one job. Cards light up while an agent works.', ar: 'لكل وكيل مهمة واحدة. تضيء البطاقات أثناء عمل الوكيل.', ckb: 'هەر بریکارێک یەک ئەرکی هەیە. کارتەکان ڕووناک دەبنەوە کاتێک بریکارێک کار دەکات.' },
   agent_orchestrator: { en: 'Orchestrator', ar: 'المنسّق', ckb: 'ڕێکخەر' },
@@ -312,6 +319,11 @@ export function translateId(locale: AgentLocale, prefix: string, id: string | nu
   if (!id) return ''
   const key = `${prefix}${id}`
   return Object.hasOwn(strings, key) ? translate(locale, key as StringKey) : id.replace(/_/g, ' ')
+}
+/** Step and event statuses. An urgent event carries an urgency level in its status field. */
+export function translateStatus(locale: AgentLocale, status: string | null | undefined): string {
+  if (!status) return ''
+  return Object.hasOwn(strings, `st_${status}`) ? translate(locale, `st_${status}` as StringKey) : translateId(locale, 'lvl_', status)
 }
 export const direction = (locale: AgentLocale) => (locale === 'en' ? 'ltr' : 'rtl')
 export const dateLocale = (locale: AgentLocale) => (locale === 'en' ? 'en-GB' : locale === 'ar' ? 'ar-IQ' : 'ckb-IQ')

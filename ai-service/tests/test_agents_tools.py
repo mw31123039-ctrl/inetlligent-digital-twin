@@ -288,6 +288,12 @@ def test_transcript_keeps_question_links_and_does_not_repeat_the_goal(settings):
     assert [m['text'] for m in clinical_tools.build_messages(fresh)] == ['no', 'Fever?', 'no'], 'a new answer is kept even when it repeats earlier words'
     orphan = make_context(settings, goal='yes', history=[{'role': 'user', 'text': 'yes', 'question_id': 'sym:fever', 'answer_codes': ['yes']}]).request
     assert [(m['role'], m['question_id']) for m in clinical_tools.build_messages(orphan)] == [('assistant', 'sym:fever'), ('user', 'sym:fever')]
+    # Agent-level questions (image kind, body area) are not interview questions: the engine sees the words only.
+    agent_level = make_context(settings, goal='My eye is red', history=[
+        {'role': 'user', 'text': 'My eye is red', 'question_id': 'image_type:confirm', 'answer_codes': ['dermoscopy']},
+        {'role': 'assistant', 'text': 'Which area?'}, {'role': 'user', 'text': 'Eyes', 'question_id': 'clinical_interview:choose_anatomy', 'answer_codes': ['body.eyes']}]).request
+    messages = clinical_tools.build_messages(agent_level)
+    assert [m['role'] for m in messages] == ['user', 'assistant', 'user', 'user'] and all(m['question_id'] is None and m['answer_codes'] == [] for m in messages)
 
 
 async def test_one_assessment_is_shared_within_a_run(registry, settings, monkeypatch):
@@ -477,11 +483,15 @@ async def test_image_tools_need_an_image_consent_and_an_installed_model(registry
     kind = await call(registry, 'image_type', make_context(settings, consents=IMAGE_CONSENT, image={'image_data_url': IMAGE}))
     assert kind.data['outcome'] == 'unavailable' and kind.findings[0].kind == 'limitation'
     assert {option.code for option in kind.questions[0].options} >= {'dermoscopy', 'oral_photo', 'lung_ct_slice'}, 'the user can still name the image kind'
-    for name, reason in (('image_classify', 'not_installed'), ('image_localize', 'not_installed')):
-        output = await call(registry, name, make_context(settings, consents=IMAGE_CONSENT, image={'image_data_url': IMAGE, 'confirmed_modality': 'dermoscopy'}))
+    import cv2
+    import numpy as np
+    pixels = np.random.default_rng(7).integers(0, 255, (64, 64, 3), dtype=np.uint8)
+    real_jpeg = 'data:image/jpeg;base64,' + base64.b64encode(cv2.imencode('.jpg', pixels)[1].tobytes()).decode()
+    for name, image, reason in (('image_classify', real_jpeg, 'not_installed'), ('image_localize', real_jpeg, 'not_installed'), ('image_classify', IMAGE, 'failed')):
+        output = await call(registry, name, make_context(settings, consents=IMAGE_CONSENT, image={'image_data_url': image, 'confirmed_modality': 'dermoscopy'}))
         assert output.data['reason'] == reason and [item.kind for item in output.findings] == ['limitation']
         assert STAGE_NOT_DETERMINED in output.not_determined and GRADE_NOT_DETERMINED in output.not_determined
-        no_image_leak(output)
+        assert image.split(',', 1)[1] not in json.dumps([item.model_dump() for item in output.findings]) + json.dumps(output.data)
 
 
 async def test_classifier_runs_only_on_a_confirmed_supported_kind(registry, settings, monkeypatch):

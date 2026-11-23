@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
+use Opis\JsonSchema\Validator;
 use Tests\TestCase;
 
 class AgentsTest extends TestCase
@@ -37,6 +38,13 @@ class AgentsTest extends TestCase
 
     private int $runtimeStatus = 200;
 
+    private int $offContract = 0;
+
+    protected function assertPostConditions(): void
+    {
+        $this->assertSame(0, $this->offContract, 'every request forwarded to the runtime matches the shared request contract');
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -51,6 +59,8 @@ class AgentsTest extends TestCase
                 return Http::response([...$this->catalogFixture(), ...$this->catalogChanges]);
             }
             $this->sent[] = $request->data();
+            $contract = json_decode(file_get_contents(base_path('../contracts/agents/agent-run-request.schema.json')));
+            $this->offContract += (new Validator)->validate(json_decode($request->body()), $contract)->isValid() ? 0 : 1;
             if ($this->runtimeStatus !== 200) {
                 return Http::response(['detail' => 'UPSTREAM detail that must not be relayed'], $this->runtimeStatus);
             }

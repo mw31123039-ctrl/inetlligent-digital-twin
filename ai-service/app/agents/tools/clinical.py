@@ -18,6 +18,7 @@ import threading
 
 from pydantic import BaseModel, ConfigDict
 
+from ..brain_local import NOT_INTERVIEW
 from ..core import Availability, ToolContext, ToolOutput
 from ..schemas import AgentRunRequest, Citation, UrgencyResult
 from .common import RANK, citation, clip, coerce, finding, is_urgent, limitation, never_lower, question, question_text
@@ -73,12 +74,15 @@ def build_messages(request: AgentRunRequest) -> list[dict]:
     that link even if the assistant turn before it was stored without the question identifier."""
     messages: list[dict] = []
     for index, turn in enumerate(request.history):
-        if turn.role == 'user' and turn.question_id:
+        # Only interview questions reach the engine. An image-kind confirmation or a body-area choice is an
+        # agent-level question: its text stays in the transcript, its identifier and option codes do not.
+        asked = turn.question_id if turn.question_id and not turn.question_id.startswith(NOT_INTERVIEW) else None
+        if turn.role == 'user' and asked:
             if messages and messages[-1]['role'] == 'assistant':
-                messages[-1]['question_id'] = messages[-1]['question_id'] or turn.question_id
+                messages[-1]['question_id'] = messages[-1]['question_id'] or asked
             else:
-                messages.append({'id': f'q{index}', 'role': 'assistant', 'text': '-', 'question_id': turn.question_id, 'answer_codes': []})
-        messages.append({'id': f't{index}', 'role': turn.role, 'text': turn.text, 'question_id': turn.question_id, 'answer_codes': list(turn.answer_codes)})
+                messages.append({'id': f'q{index}', 'role': 'assistant', 'text': '-', 'question_id': asked, 'answer_codes': []})
+        messages.append({'id': f't{index}', 'role': turn.role, 'text': turn.text, 'question_id': asked, 'answer_codes': list(turn.answer_codes) if asked else []})
     last = messages[-1] if messages else None
     if not (last and last['role'] == 'user' and last['text'].strip() == request.goal.strip()):
         messages.append({'id': 'goal', 'role': 'user', 'text': request.goal, 'question_id': None, 'answer_codes': []})
