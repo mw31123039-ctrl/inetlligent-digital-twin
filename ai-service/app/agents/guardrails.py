@@ -74,7 +74,7 @@ _NOT_DETERMINED = _rx(r"\b(?:not|never|cannot|n't)\s+(?:be\s+|been\s+|yet\s+)*(?
 
 _FILLER = r'(?:(?:a|an|the|some|early|advanced|mild|severe|acute|chronic|skin|breast|lung|bowel|prostate|type|\d)\s+){0,3}'
 _DISEASE = r'(?:cancer\w*|carcinoma|melanoma|sarcoma|lymphoma|leuka?emia|tumou?rs?|malignan\w+|metasta\w+|neoplas\w+|diabetes|pneumonia|tuberculosis|sepsis|stroke|heart attack|infection|\w+(?:itis|osis|oma|emia|pathy))'
-_SUBJECT = r'(?:this|that|it|the (?:lesion|image|photo|photograph|picture|scan|mole|lump|mass|spot|growth|finding|result|sample|slide|area|region))'
+_SUBJECT = r'(?:(?:this|that|the|your) (?:lesion|image|photo|photograph|picture|scan|mole|lump|mass|spot|growth|finding|result|sample|slide|area|region)|this|that|it)'
 _MALIGNANT = r'(?:cancer\w*|malignan\w+|benign|carcinoma|melanoma|sarcoma|lymphoma|leuka?emia|tumou?r|pre-?cancer\w*|metasta\w+)'
 _ADVERB = r'(?:(?:definitely|certainly|clearly|probably|most likely|likely|almost certainly|a|an|the)\s+)*'
 _NOT_A_TOPIC = r'(?!\s+(?:diagnos|research|screen|model|stag|knowledge|information|librar|test|assess|classif))'
@@ -141,8 +141,8 @@ def _mask(text: str, exempt: Iterable[str]) -> str:
     for phrase in phrases:
         body = body.replace(phrase, ' ')
     remainder = body.strip(_TRIM)
-    if len(remainder) >= 12 and any(remainder in phrase for phrase in phrases):
-        return ''      # a shortened verbatim quote
+    if len(remainder) >= 24 and any(phrase.startswith(remainder) for phrase in phrases):
+        return ''      # a verbatim quote that was cut short
     return body
 
 
@@ -191,8 +191,7 @@ def unique_citations(citations: Iterable[Citation]) -> list[Citation]:
 
 def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation]) -> tuple[list[Finding], int, int, list[str]]:
     """The critic. Returns (kept, dropped_count, claims_blocked, notes); notes are content-free codes."""
-    known = {citation.id for citation in citations}
-    exempt = source_text(citations)
+    known = {citation.id: citation for citation in citations}
     kept: list[Finding] = []
     seen: set[str] = set()
     notes: list[str] = []
@@ -211,6 +210,9 @@ def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation]) -
             note('duplicate_finding_merged')
             continue
         seen.add(finding.id)
+        citation_ids = list(dict.fromkeys(cid for cid in finding.citation_ids if cid in known))[:MAX_CITATION_IDS]
+        # Only the sources a finding actually cites are exempt: a quote is provenance, not a free pass.
+        exempt = source_text([known[cid] for cid in citation_ids])
         violations = sorted(set(check_claims(finding.title, exempt)) | set(check_claims(finding.detail, exempt)), key=CLAIM_CODES.index)
         if violations:
             dropped += 1
@@ -218,7 +220,6 @@ def audit_findings(findings: Sequence[Finding], citations: Sequence[Citation]) -
             for code in violations:
                 note(f'claim_blocked:{code}')
             continue
-        citation_ids = list(dict.fromkeys(cid for cid in finding.citation_ids if cid in known))[:MAX_CITATION_IDS]
         if len(citation_ids) < len(set(finding.citation_ids)):
             note('unknown_citation_removed')
         if finding.basis == 'approved_source' and not citation_ids:

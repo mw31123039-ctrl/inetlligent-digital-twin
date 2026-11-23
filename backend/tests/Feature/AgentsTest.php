@@ -250,9 +250,19 @@ class AgentsTest extends TestCase
             ['role' => 'user', 'text' => 'SYNTHETIC my left eye is red', 'question_id' => 'complaint', 'answer_codes' => ['side:left']],
             ['role' => 'assistant', 'text' => self::REPLY, 'question_id' => null, 'answer_codes' => []],
         ], $this->sent[1]['history']);
-        $this->mutate = null;
-        $this->ask($second, 'SYNTHETIC yes', ['question_id' => 'sym:contact_lens', 'answer_codes' => ['yes']])->assertOk();
+        $this->mutate = function (array $result) {
+            $result['status'] = 'needs_input';
+            $result['questions'] = [['id' => 'clinical_interview:choose_anatomy', 'agent' => 'intake', 'kind' => 'choose_anatomy', 'text' => 'SYNTHETIC which area?', 'purpose' => 'SYNTHETIC',
+                'options' => [['code' => 'body.eyes', 'label' => 'Eyes']], 'multi_select' => false, 'free_text' => false]];
+
+            return $result;
+        };
+        $third = $this->ask($second, 'SYNTHETIC yes', ['question_id' => 'sym:contact_lens', 'answer_codes' => ['yes']])->assertOk()->json();
         $this->assertSame('sym:contact_lens', $this->sent[2]['history'][3]['question_id'], 'the interview engine is told which question was asked');
+        $this->mutate = null;
+        $this->ask($third, 'SYNTHETIC eyes', ['question_id' => 'clinical_interview:choose_anatomy', 'answer_codes' => ['body.eyes']])->assertOk();
+        $this->assertSame(['yes'], $this->sent[3]['history'][4]['answer_codes']);
+        $this->assertNull($this->sent[3]['history'][5]['question_id'], 'only interview questions are recorded as asked');
 
         $audit = DB::table('audit_events')->where('action', 'agent.run_completed')->orderBy('id')->first();
         $this->assertSame(['status' => 'completed', 'brain' => 'local', 'agents_used' => 'orchestrator,safety,evidence,critic,reporter', 'tool_calls' => 2], json_decode($audit->meta, true));
@@ -357,6 +367,29 @@ class AgentsTest extends TestCase
 
         $this->mutate = fn (array $result) => [...$result, 'citations' => [[...$result['citations'][0], 'url' => 'https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis']]];
         $this->ask($session, 'SYNTHETIC goal')->assertOk()->assertJsonPath('run.citations.0.url', 'https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis');
+    }
+
+    public function test_every_source_of_the_approved_registries_can_be_cited(): void
+    {
+        $registry = json_decode(file_get_contents(base_path('../contracts/clinical/sources.v1.json')), true);
+        $library = json_decode(file_get_contents(base_path('../contracts/cancer-knowledge.v1.json')), true);
+        $urls = array_column($registry['sources'], 'url');
+        foreach ($library['topics'] as $topic) {
+            array_push($urls, ...array_filter([$topic['source'] ?? null, $topic['symptomSource'] ?? null]));
+        }
+        foreach ($library['faqs'] as $entry) {
+            array_push($urls, ...$entry['sources']);
+        }
+        $urls = array_values(array_unique($urls));
+        $this->assertGreaterThan(60, count($urls));
+
+        $session = $this->begin(User::factory()->create());
+        foreach (array_chunk($urls, 30) as $chunk) {
+            $this->mutate = fn (array $result) => [...$result, 'findings' => [],
+                'citations' => array_map(fn (string $url, int $index) => [...$result['citations'][0], 'id' => "citation-{$index}", 'url' => $url], $chunk, array_keys($chunk))];
+            $session = $this->ask($session, 'SYNTHETIC goal')->assertOk()->json();
+            $this->assertCount(count($chunk), $session['run']['citations']);
+        }
     }
 
     public function test_runtime_failures_return_no_result_and_no_upstream_text(): void

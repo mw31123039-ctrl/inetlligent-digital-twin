@@ -246,9 +246,10 @@ class AgentController extends Controller
     private function complete(array $state, array $turn, array $run): array
     {
         $state['turns'][] = $turn;
-        // The pending question id travels with the assistant turn so the interview engine knows what was asked.
-        $question = collect($run['questions'] ?? [])->firstWhere('kind', 'clinical') ?? ($run['questions'][0] ?? null);
-        $reply = trim($run['reply']) !== '' ? trim($run['reply']) : trim($question['text'] ?? '');
+        // A pending interview question travels with the assistant turn so the interview engine knows what was asked.
+        // Other question kinds (image kind, body area) are not interview questions and are not recorded as such.
+        $question = collect($run['questions'] ?? [])->firstWhere('kind', 'clinical');
+        $reply = trim($run['reply']) !== '' ? trim($run['reply']) : trim($run['questions'][0]['text'] ?? '');
         if ($reply !== '') {
             $state['turns'][] = ['role' => 'assistant', 'text' => mb_substr($reply, 0, 2000), 'question_id' => $question['id'] ?? null, 'answer_codes' => []];
         }
