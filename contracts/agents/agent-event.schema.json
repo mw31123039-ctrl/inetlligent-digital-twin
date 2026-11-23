@@ -1,0 +1,95 @@
+{
+  "additionalProperties": false,
+  "description": "One NDJSON progress line. Identifiers and timings only: no symptoms, findings or free text.",
+  "properties": {
+    "type": {
+      "const": "event",
+      "default": "event",
+      "title": "Type",
+      "type": "string"
+    },
+    "seq": {
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "run_started",
+        "agent_started",
+        "agent_finished",
+        "tool_started",
+        "tool_finished",
+        "handoff",
+        "guard",
+        "consent_required",
+        "urgent",
+        "brain"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "agent": {
+      "enum": [
+        "orchestrator",
+        "safety",
+        "intake",
+        "evidence",
+        "imaging",
+        "dental",
+        "twin",
+        "critic",
+        "reporter"
+      ],
+      "title": "Agent",
+      "type": "string"
+    },
+    "tool": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tool"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "pattern": "^[a-z_]{2,24}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status"
+    },
+    "ms": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Ms"
+    }
+  },
+  "required": [
+    "seq",
+    "kind",
+    "agent"
+  ],
+  "title": "AgentEvent",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

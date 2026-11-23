@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\AgentController;
+use App\Http\Controllers\CancerImageTypeController;
+use App\Http\Controllers\CancerLocalizationController;
 use App\Http\Controllers\CancerReportController;
 use App\Http\Controllers\CancerResearchController;
 use App\Http\Controllers\ClinicalAssessmentController;
@@ -22,13 +25,24 @@ Route::get('/status', fn (AiService $ai) => $ai->status())->middleware('throttle
 Route::get('/eye/status', [EyeAssessmentController::class, 'status'])->middleware('throttle:service-status');
 Route::get('/dental/detector-status', [DentalPhotoController::class, 'status'])->middleware('throttle:service-status');
 Route::get('/cancer/status', [CancerResearchController::class, 'status'])->middleware('throttle:service-status');
+Route::get('/cancer/image-type/status', [CancerImageTypeController::class, 'status'])->middleware('throttle:service-status');
+Route::get('/cancer/localization/status', [CancerLocalizationController::class, 'status'])->middleware('throttle:service-status');
 Route::get('/cancer/knowledge-status', [CancerResearchController::class, 'knowledgeStatus'])->middleware('throttle:service-status');
 Route::post('/register', [SessionController::class, 'register'])->middleware('throttle:auth-register');
 Route::post('/login', [SessionController::class, 'login'])->middleware('throttle:auth-login');
 Route::get('/clinical/status', [ClinicalSessionController::class, 'status'])->middleware('throttle:service-status');
 Route::get('/clinical/catalog', [ClinicalSessionController::class, 'catalog'])->middleware('throttle:service-status');
 Route::get('/clinical/coverage', [ClinicalSessionController::class, 'coverage'])->middleware('throttle:service-status');
+Route::get('/agents/status', [AgentController::class, 'status'])->middleware('throttle:service-status');
+Route::get('/agents/catalog', [AgentController::class, 'catalog'])->middleware('throttle:service-status');
 Route::middleware(['auth:sanctum', 'throttle:private-api'])->group(function () {
+    Route::post('/agents/sessions', [AgentController::class, 'store']);
+    Route::post('/agents/sessions/{id}/runs', [AgentController::class, 'run'])->whereUuid('id')->middleware('throttle:ai-turns');
+    Route::post('/agents/sessions/{id}/save', [AgentController::class, 'save'])->whereUuid('id');
+    Route::delete('/agents/sessions/{id}', [AgentController::class, 'destroy'])->whereUuid('id');
+    Route::get('/agents/runs', [AgentController::class, 'index']);
+    Route::get('/agents/runs/{id}', [AgentController::class, 'show'])->whereUuid('id');
+    Route::delete('/agents/runs/{id}', [AgentController::class, 'destroyRun'])->whereUuid('id');
     Route::post('/clinical/sessions', [ClinicalSessionController::class, 'store'])->middleware('throttle:ai-turns');
     Route::post('/clinical/sessions/{id}/turns', [ClinicalSessionController::class, 'turn'])->whereUuid('id')->middleware('throttle:ai-turns');
     Route::post('/clinical/sessions/{id}/save', [ClinicalSessionController::class, 'save'])->whereUuid('id')->middleware('throttle:ai-turns');
@@ -53,6 +67,8 @@ Route::middleware(['auth:sanctum', 'throttle:private-api'])->group(function () {
     Route::post('/clinical/review/items/{id}/decision', [ClinicalReviewController::class, 'decide'])->whereUuid('id');
     Route::get('/clinical/review/cases', [ClinicalReviewController::class, 'cases']);
     Route::post('/cancer/analyze', [CancerResearchController::class, 'analyze'])->middleware('throttle:ai-turns');
+    Route::post('/cancer/image-type/identify', [CancerImageTypeController::class, 'identify'])->middleware('throttle:ai-turns');
+    Route::post('/cancer/localization/analyze', [CancerLocalizationController::class, 'analyze'])->middleware('throttle:ai-turns');
     Route::post('/cancer/knowledge', [CancerResearchController::class, 'knowledge'])->middleware('throttle:ai-turns');
     Route::get('/cancer/reports', [CancerReportController::class, 'index']);
     Route::post('/cancer/reports', [CancerReportController::class, 'store']);

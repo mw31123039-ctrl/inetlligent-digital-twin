@@ -1,0 +1,384 @@
+{
+  "$defs": {
+    "BinaryMask": {
+      "additionalProperties": false,
+      "description": "Row-major run lengths, starting with background; covers the whole image.",
+      "properties": {
+        "width": {
+          "maximum": 512,
+          "minimum": 1,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 512,
+          "minimum": 1,
+          "title": "Height",
+          "type": "integer"
+        },
+        "encoding": {
+          "const": "rle-background-first",
+          "default": "rle-background-first",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "counts": {
+          "items": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 262145,
+          "minItems": 1,
+          "title": "Counts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "counts"
+      ],
+      "title": "BinaryMask",
+      "type": "object"
+    },
+    "ImageChecks": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "maximum": 2048,
+          "minimum": 32,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 2048,
+          "minimum": 32,
+          "title": "Height",
+          "type": "integer"
+        },
+        "brightness": {
+          "maximum": 255,
+          "minimum": 0,
+          "title": "Brightness",
+          "type": "number"
+        },
+        "contrast": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Contrast",
+          "type": "number"
+        },
+        "sharpness": {
+          "minimum": 0,
+          "title": "Sharpness",
+          "type": "number"
+        },
+        "colored_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Colored Fraction",
+          "type": "number"
+        },
+        "overexposed_fraction": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Overexposed Fraction",
+          "type": "number"
+        },
+        "decision": {
+          "enum": [
+            "accepted",
+            "accepted-with-warnings",
+            "rejected"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "findings": {
+          "items": {
+            "$ref": "#/$defs/InputCheck"
+          },
+          "maxItems": 12,
+          "title": "Findings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "brightness",
+        "contrast",
+        "sharpness",
+        "colored_fraction",
+        "overexposed_fraction",
+        "decision",
+        "findings"
+      ],
+      "title": "ImageChecks",
+      "type": "object"
+    },
+    "InputCheck": {
+      "additionalProperties": false,
+      "description": "One observation about the image. 'limiting' makes the finding inconclusive; 'reject' stops analysis.",
+      "properties": {
+        "code": {
+          "enum": [
+            "blank-image",
+            "low-contrast",
+            "overexposed",
+            "bright-areas",
+            "very-dark",
+            "dark",
+            "severe-blur",
+            "blur",
+            "unexpected-color",
+            "color-content",
+            "unexpected-grayscale",
+            "weak-color",
+            "small-image",
+            "elongated-image",
+            "face-detected",
+            "content-not-verified"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "limiting",
+            "reject"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "message": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "title": "InputCheck",
+      "type": "object"
+    },
+    "MaskEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "validation_images": {
+          "minimum": 1,
+          "title": "Validation Images",
+          "type": "integer"
+        },
+        "test_images": {
+          "minimum": 1,
+          "title": "Test Images",
+          "type": "integer"
+        },
+        "validation_dice": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Validation Dice",
+          "type": "number"
+        },
+        "test_dice": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Test Dice",
+          "type": "number"
+        },
+        "test_iou": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Test Iou",
+          "type": "number"
+        },
+        "patient_disjoint": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Disjoint"
+        },
+        "independent_clinical_validation": {
+          "const": false,
+          "default": false,
+          "title": "Independent Clinical Validation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference",
+        "validation_images",
+        "test_images",
+        "validation_dice",
+        "test_dice",
+        "test_iou",
+        "patient_disjoint"
+      ],
+      "title": "MaskEvaluation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "humantwin-localization-result-v1",
+      "default": "humantwin-localization-result-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "skin_photo",
+        "dermoscopy",
+        "oral_photo",
+        "lung_ct_slice",
+        "breast_ultrasound",
+        "mammogram",
+        "breast_mri_slice",
+        "histology_he"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "model_version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "weights_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Weights Sha256",
+      "type": "string"
+    },
+    "input_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "target": {
+      "enum": [
+        "lesion",
+        "tumour-nuclei"
+      ],
+      "title": "Target",
+      "type": "string"
+    },
+    "source_label": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Source Label",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "regions-proposed",
+        "no-region",
+        "input-rejected",
+        "inconclusive"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "mask": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BinaryMask"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "area_fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Area Fraction",
+      "type": "number"
+    },
+    "image_checks": {
+      "$ref": "#/$defs/ImageChecks"
+    },
+    "evaluation": {
+      "$ref": "#/$defs/MaskEvaluation"
+    },
+    "source_url": {
+      "maxLength": 500,
+      "pattern": "^https://[^\\s]+$",
+      "title": "Source Url",
+      "type": "string"
+    },
+    "license": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "License",
+      "type": "string"
+    },
+    "input_description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "title": "Input Description",
+      "type": "string"
+    },
+    "clinical_validation": {
+      "const": false,
+      "default": false,
+      "title": "Clinical Validation",
+      "type": "boolean"
+    },
+    "cancer_confirmed": {
+      "const": false,
+      "default": false,
+      "title": "Cancer Confirmed",
+      "type": "boolean"
+    },
+    "individual_cell_diagnosis": {
+      "const": false,
+      "default": false,
+      "title": "Individual Cell Diagnosis",
+      "type": "boolean"
+    },
+    "external_requests": {
+      "const": false,
+      "default": false,
+      "title": "External Requests",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "modality",
+    "model_version",
+    "weights_sha256",
+    "input_sha256",
+    "target",
+    "source_label",
+    "outcome",
+    "mask",
+    "area_fraction",
+    "image_checks",
+    "evaluation",
+    "source_url",
+    "license",
+    "input_description"
+  ],
+  "title": "LocalizationResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

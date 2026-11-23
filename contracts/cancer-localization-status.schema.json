@@ -1,0 +1,261 @@
+{
+  "$defs": {
+    "LocalizerStatusItem": {
+      "additionalProperties": false,
+      "properties": {
+        "modality": {
+          "enum": [
+            "skin_photo",
+            "dermoscopy",
+            "oral_photo",
+            "lung_ct_slice",
+            "breast_ultrasound",
+            "mammogram",
+            "breast_mri_slice",
+            "histology_he"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "target": {
+          "enum": [
+            "lesion",
+            "tumour-nuclei"
+          ],
+          "title": "Target",
+          "type": "string"
+        },
+        "configured": {
+          "title": "Configured",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "not-trained",
+            "research-ready",
+            "invalid-artifacts",
+            "service-unavailable"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "model_version": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model Version"
+        },
+        "weights_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Weights Sha256"
+        },
+        "source_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Label"
+        },
+        "input_description": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Description"
+        },
+        "evaluation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaskEvaluation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "pattern": "^https://[^\\s]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Url"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        }
+      },
+      "required": [
+        "modality",
+        "label",
+        "target",
+        "configured",
+        "state"
+      ],
+      "title": "LocalizerStatusItem",
+      "type": "object"
+    },
+    "MaskEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "maxLength": 240,
+          "minLength": 1,
+          "title": "Reference",
+          "type": "string"
+        },
+        "validation_images": {
+          "minimum": 1,
+          "title": "Validation Images",
+          "type": "integer"
+        },
+        "test_images": {
+          "minimum": 1,
+          "title": "Test Images",
+          "type": "integer"
+        },
+        "validation_dice": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Validation Dice",
+          "type": "number"
+        },
+        "test_dice": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Test Dice",
+          "type": "number"
+        },
+        "test_iou": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Test Iou",
+          "type": "number"
+        },
+        "patient_disjoint": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Patient Disjoint"
+        },
+        "independent_clinical_validation": {
+          "const": false,
+          "default": false,
+          "title": "Independent Clinical Validation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "reference",
+        "validation_images",
+        "test_images",
+        "validation_dice",
+        "test_dice",
+        "test_iou",
+        "patient_disjoint"
+      ],
+      "title": "MaskEvaluation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "humantwin-localization-status-v1",
+      "default": "humantwin-localization-status-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "available": {
+      "title": "Available",
+      "type": "boolean"
+    },
+    "clinical_validation": {
+      "const": false,
+      "default": false,
+      "title": "Clinical Validation",
+      "type": "boolean"
+    },
+    "external_requests": {
+      "const": false,
+      "default": false,
+      "title": "External Requests",
+      "type": "boolean"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/LocalizerStatusItem"
+      },
+      "maxItems": 8,
+      "minItems": 8,
+      "title": "Models",
+      "type": "array"
+    }
+  },
+  "required": [
+    "available",
+    "models"
+  ],
+  "title": "LocalizationStatus",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

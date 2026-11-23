@@ -1,0 +1,877 @@
+{
+  "$defs": {
+    "BrainReport": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "claude"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        },
+        "external_requests": {
+          "title": "External Requests",
+          "type": "boolean"
+        },
+        "fell_back_to_local": {
+          "default": false,
+          "title": "Fell Back To Local",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "required": [
+        "kind",
+        "external_requests"
+      ],
+      "title": "BrainReport",
+      "type": "object"
+    },
+    "Brief": {
+      "additionalProperties": false,
+      "properties": {
+        "headline": {
+          "maxLength": 240,
+          "title": "Headline",
+          "type": "string"
+        },
+        "summary_points": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Summary Points",
+          "type": "array"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Next Steps",
+          "type": "array"
+        },
+        "not_determined": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Not Determined",
+          "type": "array"
+        },
+        "disclaimers": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Disclaimers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "headline"
+      ],
+      "title": "Brief",
+      "type": "object"
+    },
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 300,
+          "title": "Title",
+          "type": "string"
+        },
+        "publisher": {
+          "maxLength": 160,
+          "title": "Publisher",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 600,
+          "pattern": "^https://",
+          "title": "Url",
+          "type": "string"
+        },
+        "quote": {
+          "maxLength": 2000,
+          "title": "Quote",
+          "type": "string"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "review_overdue": {
+          "default": false,
+          "title": "Review Overdue",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "url",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "ConsentRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "processing",
+            "image_processing",
+            "research_use",
+            "use_memory",
+            "use_twin",
+            "external_ai"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "tool": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Tool",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 300,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "agent",
+        "tool",
+        "reason"
+      ],
+      "title": "ConsentRequest",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 96,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{1,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "kind": {
+          "enum": [
+            "urgency",
+            "possible_explanation",
+            "evidence",
+            "image_type",
+            "image_classification",
+            "image_outline",
+            "record_summary",
+            "twin_trend",
+            "dental_reference",
+            "limitation"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "maxLength": 1500,
+          "title": "Detail",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "approved_source",
+            "research_model_output",
+            "patient_reported",
+            "rule",
+            "system"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "citation_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Citation Ids",
+          "type": "array"
+        },
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Caveats",
+          "type": "array"
+        },
+        "data": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Data",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "agent",
+        "kind",
+        "title",
+        "detail",
+        "basis"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "GuardReport": {
+      "additionalProperties": false,
+      "properties": {
+        "claims_blocked": {
+          "minimum": 0,
+          "title": "Claims Blocked",
+          "type": "integer"
+        },
+        "findings_dropped": {
+          "minimum": 0,
+          "title": "Findings Dropped",
+          "type": "integer"
+        },
+        "injection_flags": {
+          "minimum": 0,
+          "title": "Injection Flags",
+          "type": "integer"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "claims_blocked",
+        "findings_dropped",
+        "injection_flags"
+      ],
+      "title": "GuardReport",
+      "type": "object"
+    },
+    "Option": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "label"
+      ],
+      "title": "Option",
+      "type": "object"
+    },
+    "PlanStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{1,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "intent": {
+          "maxLength": 200,
+          "title": "Intent",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "done",
+            "skipped",
+            "needs_consent",
+            "unavailable",
+            "failed",
+            "blocked"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "agent",
+        "intent",
+        "status"
+      ],
+      "title": "PlanStep",
+      "type": "object"
+    },
+    "Question": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "clinical",
+            "confirm_image_type",
+            "choose_anatomy",
+            "clarify_goal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 600,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/Option"
+          },
+          "maxItems": 24,
+          "title": "Options",
+          "type": "array"
+        },
+        "multi_select": {
+          "default": false,
+          "title": "Multi Select",
+          "type": "boolean"
+        },
+        "free_text": {
+          "default": true,
+          "title": "Free Text",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "agent",
+        "kind",
+        "text",
+        "purpose"
+      ],
+      "title": "Question",
+      "type": "object"
+    },
+    "TraceStep": {
+      "additionalProperties": false,
+      "properties": {
+        "seq": {
+          "minimum": 0,
+          "title": "Seq",
+          "type": "integer"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "plan",
+            "tool",
+            "handoff",
+            "guard",
+            "decision",
+            "report"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "tool": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_]{1,47}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "skipped",
+            "needs_consent",
+            "unavailable",
+            "failed",
+            "blocked",
+            "timeout"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "title": "Label",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "seq",
+        "agent",
+        "kind",
+        "status",
+        "label",
+        "duration_ms"
+      ],
+      "title": "TraceStep",
+      "type": "object"
+    },
+    "UrgencyResult": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "not_established",
+            "routine",
+            "soon",
+            "same_day",
+            "emergency"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "action": {
+          "maxLength": 600,
+          "title": "Action",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Reasons",
+          "type": "array"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Rule Ids",
+          "type": "array"
+        },
+        "screened": {
+          "title": "Screened",
+          "type": "boolean"
+        },
+        "persisted_from_prior": {
+          "default": false,
+          "title": "Persisted From Prior",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "level",
+        "action",
+        "screened"
+      ],
+      "title": "UrgencyResult",
+      "type": "object"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "tool_calls": {
+          "minimum": 0,
+          "title": "Tool Calls",
+          "type": "integer"
+        },
+        "model_calls": {
+          "minimum": 0,
+          "title": "Model Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "tool_calls",
+        "model_calls",
+        "input_tokens",
+        "output_tokens",
+        "duration_ms"
+      ],
+      "title": "Usage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "humantwin-agent-run-v1",
+      "default": "humantwin-agent-run-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "run_id": {
+      "maxLength": 64,
+      "minLength": 8,
+      "pattern": "^[A-Za-z0-9\\-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "locale": {
+      "enum": [
+        "en",
+        "ar",
+        "ckb"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "ltr",
+        "rtl"
+      ],
+      "title": "Direction",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "needs_input",
+        "urgent",
+        "blocked",
+        "failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "reply": {
+      "maxLength": 1500,
+      "title": "Reply",
+      "type": "string"
+    },
+    "urgency": {
+      "$ref": "#/$defs/UrgencyResult"
+    },
+    "plan": {
+      "items": {
+        "$ref": "#/$defs/PlanStep"
+      },
+      "maxItems": 24,
+      "title": "Plan",
+      "type": "array"
+    },
+    "trace": {
+      "items": {
+        "$ref": "#/$defs/TraceStep"
+      },
+      "maxItems": 96,
+      "title": "Trace",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "maxItems": 24,
+      "title": "Findings",
+      "type": "array"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "maxItems": 30,
+      "title": "Citations",
+      "type": "array"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/Question"
+      },
+      "maxItems": 4,
+      "title": "Questions",
+      "type": "array"
+    },
+    "consent_requests": {
+      "items": {
+        "$ref": "#/$defs/ConsentRequest"
+      },
+      "maxItems": 6,
+      "title": "Consent Requests",
+      "type": "array"
+    },
+    "brief": {
+      "$ref": "#/$defs/Brief"
+    },
+    "guard": {
+      "$ref": "#/$defs/GuardReport"
+    },
+    "brain": {
+      "$ref": "#/$defs/BrainReport"
+    },
+    "usage": {
+      "$ref": "#/$defs/Usage"
+    },
+    "agents_used": {
+      "items": {
+        "enum": [
+          "orchestrator",
+          "safety",
+          "intake",
+          "evidence",
+          "imaging",
+          "dental",
+          "twin",
+          "critic",
+          "reporter"
+        ],
+        "type": "string"
+      },
+      "maxItems": 9,
+      "title": "Agents Used",
+      "type": "array"
+    },
+    "versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Versions",
+      "type": "object"
+    },
+    "clinical_review_required": {
+      "const": true,
+      "default": true,
+      "title": "Clinical Review Required",
+      "type": "boolean"
+    },
+    "disclaimer": {
+      "maxLength": 600,
+      "title": "Disclaimer",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "locale",
+    "direction",
+    "status",
+    "reply",
+    "urgency",
+    "brief",
+    "guard",
+    "brain",
+    "usage",
+    "disclaimer"
+  ],
+  "title": "AgentRunResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

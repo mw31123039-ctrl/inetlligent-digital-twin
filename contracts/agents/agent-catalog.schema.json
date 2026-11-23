@@ -1,0 +1,329 @@
+{
+  "$defs": {
+    "AgentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 80,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 160,
+          "title": "Role",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 600,
+          "title": "Description",
+          "type": "string"
+        },
+        "tools": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tools",
+          "type": "array"
+        },
+        "always_on": {
+          "title": "Always On",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "description",
+        "tools",
+        "always_on"
+      ],
+      "title": "AgentInfo",
+      "type": "object"
+    },
+    "BrainInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "local",
+            "claude"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "title": "Label",
+          "type": "string"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "external": {
+          "title": "External",
+          "type": "boolean"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Model"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "available",
+        "external"
+      ],
+      "title": "BrainInfo",
+      "type": "object"
+    },
+    "ConsentInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "scope": {
+          "enum": [
+            "processing",
+            "image_processing",
+            "research_use",
+            "use_memory",
+            "use_twin",
+            "external_ai"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 160,
+          "title": "Label",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 400,
+          "title": "Description",
+          "type": "string"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "scope",
+        "label",
+        "description",
+        "required"
+      ],
+      "title": "ConsentInfo",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "max_steps": {
+          "minimum": 1,
+          "title": "Max Steps",
+          "type": "integer"
+        },
+        "max_tool_calls": {
+          "minimum": 1,
+          "title": "Max Tool Calls",
+          "type": "integer"
+        },
+        "run_timeout_seconds": {
+          "exclusiveMinimum": 0,
+          "title": "Run Timeout Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "max_steps",
+        "max_tool_calls",
+        "run_timeout_seconds"
+      ],
+      "title": "Limits",
+      "type": "object"
+    },
+    "ToolInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{1,47}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "agent": {
+          "enum": [
+            "orchestrator",
+            "safety",
+            "intake",
+            "evidence",
+            "imaging",
+            "dental",
+            "twin",
+            "critic",
+            "reporter"
+          ],
+          "title": "Agent",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 120,
+          "title": "Title",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 600,
+          "title": "Description",
+          "type": "string"
+        },
+        "consents": {
+          "items": {
+            "enum": [
+              "processing",
+              "image_processing",
+              "research_use",
+              "use_memory",
+              "use_twin",
+              "external_ai"
+            ],
+            "type": "string"
+          },
+          "title": "Consents",
+          "type": "array"
+        },
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "unavailable_reason": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unavailable Reason"
+        },
+        "external": {
+          "title": "External",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "agent",
+        "title",
+        "description",
+        "consents",
+        "available",
+        "external"
+      ],
+      "title": "ToolInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "humantwin-agent-catalog-v1",
+      "default": "humantwin-agent-catalog-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "version": {
+      "title": "Version",
+      "type": "string"
+    },
+    "agents": {
+      "items": {
+        "$ref": "#/$defs/AgentInfo"
+      },
+      "title": "Agents",
+      "type": "array"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolInfo"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "brains": {
+      "items": {
+        "$ref": "#/$defs/BrainInfo"
+      },
+      "title": "Brains",
+      "type": "array"
+    },
+    "consents": {
+      "items": {
+        "$ref": "#/$defs/ConsentInfo"
+      },
+      "title": "Consents",
+      "type": "array"
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "clinical_review_required": {
+      "const": true,
+      "default": true,
+      "title": "Clinical Review Required",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "version",
+    "agents",
+    "tools",
+    "brains",
+    "consents",
+    "limits"
+  ],
+  "title": "AgentCatalog",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

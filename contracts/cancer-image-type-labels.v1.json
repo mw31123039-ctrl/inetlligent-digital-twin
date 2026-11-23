@@ -1,0 +1,86 @@
+{
+  "dermoscopy": {
+    "modality": "dermoscopy",
+    "label": "Skin dermoscopy"
+  },
+  "skin_photo": {
+    "modality": "skin_photo",
+    "label": "Ordinary skin photograph"
+  },
+  "oral_photo": {
+    "modality": "oral_photo",
+    "label": "Oral photograph"
+  },
+  "lung_ct_slice": {
+    "modality": "lung_ct_slice",
+    "label": "Chest CT slice"
+  },
+  "breast_ultrasound": {
+    "modality": "breast_ultrasound",
+    "label": "Breast ultrasound"
+  },
+  "mammogram": {
+    "modality": "mammogram",
+    "label": "Mammogram"
+  },
+  "breast_mri_slice": {
+    "modality": "breast_mri_slice",
+    "label": "Breast MRI slice"
+  },
+  "histology_he": {
+    "modality": "histology_he",
+    "label": "H&E tissue microscopy"
+  },
+  "dental_xray": {
+    "modality": null,
+    "label": "Dental X-ray (unsupported)"
+  },
+  "other_xray": {
+    "modality": null,
+    "label": "Other X-ray (unsupported)"
+  },
+  "other_mri": {
+    "modality": null,
+    "label": "Other MRI (unsupported)"
+  },
+  "other_ultrasound": {
+    "modality": null,
+    "label": "Other ultrasound (unsupported)"
+  },
+  "other_ct": {
+    "modality": null,
+    "label": "Other CT (unsupported)"
+  },
+  "other_microscopy": {
+    "modality": null,
+    "label": "Other microscopy (unsupported)"
+  },
+  "eye_photo": {
+    "modality": null,
+    "label": "Eye photograph (unsupported)"
+  },
+  "portrait": {
+    "modality": null,
+    "label": "Portrait or body photograph"
+  },
+  "animal": {
+    "modality": null,
+    "label": "Animal photograph"
+  },
+  "landscape": {
+    "modality": null,
+    "label": "Landscape or building"
+  },
+  "document": {
+    "modality": null,
+    "label": "Document or screenshot"
+  },
+  "illustration": {
+    "modality": null,
+    "label": "Illustration or synthetic image"
+  },
+  "object": {
+    "modality": null,
+    "label": "Everyday object"
+  }
+}

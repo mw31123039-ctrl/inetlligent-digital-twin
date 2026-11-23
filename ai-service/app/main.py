@@ -19,6 +19,8 @@ from .dental_learning import LearningConflict, LocalDentalLearning, TrainRequest
 from .dental_screening import ScreeningRecord
 from .dental_screening_store import list_screening_cases, save_screening_case, read_screening_case, remove_screening_case
 from .cancer import CancerRequest, CancerResult, cancer_status, infer_cancer
+from .cancer_localization import LocalizationRequest, LocalizationResult, localization_status, infer_localization
+from .cancer_image_type import ImageTypeRequest, ImageTypeResult, image_type_status, identify_image_type
 from .cancer_knowledge import KnowledgeQuestion, KnowledgeAnswer, knowledge_status, retrieve_knowledge
 from .clinical import api as clinical_api
 from .clinical.language_model import DisabledLanguageModel, OpenAIExtractionModel
@@ -36,6 +38,8 @@ class Settings(BaseSettings):
     dental_public_model_dir: str = 'models/dental-public'
     dental_learning_dir: str = 'training-data/app'
     cancer_model_dir: str = 'models/cancer'
+    cancer_localization_model_dir: str = 'models/cancer-localization'
+    cancer_image_type_model_dir: str = 'models/cancer-image-type'
     cancer_knowledge_model_dir: str = 'models/cancer-knowledge'
     cancer_calibration_path: str = 'calibration/cancer-calibration.json'
     # Clinical v2 runs fully locally by default. An external model is only used for closed-vocabulary
@@ -102,6 +106,32 @@ async def assess(request: AssessRequest):
 def cancer_model_status():
     current = Settings()
     return cancer_status(Path(current.cancer_model_dir), Path(current.cancer_calibration_path))
+
+
+@app.get('/v1/cancer/localization/status', dependencies=[Depends(authorize)])
+def cancer_localization_status():
+    return localization_status(Path(Settings().cancer_localization_model_dir))
+
+
+@app.get('/v1/cancer/image-type/status', dependencies=[Depends(authorize)])
+def cancer_image_type_status():
+    return image_type_status(Path(Settings().cancer_image_type_model_dir))
+
+
+@app.post('/v1/cancer/image-type/identify', response_model=ImageTypeResult, dependencies=[Depends(authorize)])
+def cancer_identify_image(request: ImageTypeRequest):
+    try:
+        return identify_image_type(Path(Settings().cancer_image_type_model_dir), request)
+    except Exception:
+        return JSONResponse(status_code=503, content={'detail': 'Image type could not be suggested. No cancer assessment was made.'})
+
+
+@app.post('/v1/cancer/localization/analyze', response_model=LocalizationResult, dependencies=[Depends(authorize)])
+def cancer_localization_analyze(request: LocalizationRequest):
+    try:
+        return infer_localization(Path(Settings().cancer_localization_model_dir), request)
+    except Exception:
+        return JSONResponse(status_code=503, content={'detail': 'No lesion or cell mask was generated. A trained, matching supervised localizer is required.'})
 
 
 @app.post('/v1/cancer/analyze', response_model=CancerResult, dependencies=[Depends(authorize)])

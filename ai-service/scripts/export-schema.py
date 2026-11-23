@@ -25,6 +25,19 @@ cancer_schema = CancerResult.model_json_schema()
 cancer_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
 (root.parent / 'contracts/cancer-result.schema.json').write_text(json.dumps(cancer_schema, indent=2) + '\n', encoding='utf-8')
 print('Exported cancer research result JSON Schema.')
+from app.cancer_localization import LocalizationResult, LocalizationStatus
+localization_schema = LocalizationResult.model_json_schema()
+localization_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
+(root.parent / 'contracts/cancer-localization-result.schema.json').write_text(json.dumps(localization_schema, indent=2) + '\n', encoding='utf-8')
+print('Exported supervised localization result JSON Schema.')
+from app.cancer_image_type import ImageTypeResult, PROMPTS
+image_type_schema = ImageTypeResult.model_json_schema()
+image_type_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
+(root.parent / 'contracts/cancer-image-type-result.schema.json').write_text(json.dumps(image_type_schema, indent=2) + '\n', encoding='utf-8')
+(root.parent / 'contracts/cancer-image-type-labels.v1.json').write_text(json.dumps({kind: {'modality': entry[0], 'label': entry[1]} for kind, entry in PROMPTS.items()}, indent=2) + '\n', encoding='utf-8')
+localization_status_schema = LocalizationStatus.model_json_schema()
+localization_status_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'
+(root.parent / 'contracts/cancer-localization-status.schema.json').write_text(json.dumps(localization_status_schema, indent=2) + '\n', encoding='utf-8')
 from app.cancer_knowledge import KnowledgeAnswer
 knowledge_schema = KnowledgeAnswer.model_json_schema()
 knowledge_schema['$schema'] = 'https://json-schema.org/draft/2020-12/schema'

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { acceptResult, blankHistory, emptyStatus, parseStatus, pathways, preferredModality, researchRecord, validateResult } from '../../src/cancer/model'
 import type { CancerResult, ModelStatus, ResearchImage } from '../../src/cancer/model'
-import { classMeaning, guideFor, heatColor, reportHtml, sampleGrid, summarize } from '../../src/cancer/report'
+import { classMeaning, clinicalReview, guideFor, heatColor, reportHtml, sampleGrid, summarize } from '../../src/cancer/report'
 
 const image: ResearchImage = { dataUrl: 'private-image-bytes', sha256: 'a'.repeat(64), width: 64, height: 48 }
 const model: ModelStatus = { modality: 'skin_photo', configured: true, state: 'configured-unvalidated', model_version: 'software-test-v1', target: 'Synthetic software fixture', weights_sha256: 'b'.repeat(64) }
@@ -120,5 +120,15 @@ describe('result report', () => {
     expect(html).toContain('Not a medical diagnosis')
     expect(html).not.toContain('<script>alert(1)</script>'); expect(html).toContain('&lt;script&gt;')
     expect(html).toContain('Grad-CAM')
+    expect(html).toContain('Cancer stage: not determined')
+    expect(html).toContain('Tumour grade: not determined')
+  })
+  it('never converts model confidence or a heatmap into cancer stage grade or location', () => {
+    const result = { ...fixture(), confidence: confidence('melanoma', .99, 'high'), heatmap }
+    const review = clinicalReview(result)
+    expect(review.stage.value).toBeNull(); expect(review.grade.value).toBeNull()
+    expect(review.location.status).toBe('not-established'); expect(review.cancer_type.confirmed).toBe(false)
+    expect(review.confidence_is_stage_or_grade).toBe(false)
+    expect(clinicalReview(rejected()).cancer_type.model_category).toBeNull()
   })
 })

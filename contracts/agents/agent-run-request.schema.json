@@ -1,0 +1,427 @@
+{
+  "$defs": {
+    "AnatomySelection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 3,
+          "pattern": "^[a-z0-9.\\-]+$",
+          "title": "Id",
+          "type": "string"
+        },
+        "side": {
+          "default": "unknown",
+          "enum": [
+            "left",
+            "right",
+            "both",
+            "midline",
+            "unknown"
+          ],
+          "title": "Side",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "AnatomySelection",
+      "type": "object"
+    },
+    "Consents": {
+      "additionalProperties": false,
+      "properties": {
+        "processing": {
+          "const": true,
+          "title": "Processing",
+          "type": "boolean"
+        },
+        "image_processing": {
+          "default": false,
+          "title": "Image Processing",
+          "type": "boolean"
+        },
+        "research_use": {
+          "default": false,
+          "title": "Research Use",
+          "type": "boolean"
+        },
+        "use_memory": {
+          "default": false,
+          "title": "Use Memory",
+          "type": "boolean"
+        },
+        "use_twin": {
+          "default": false,
+          "title": "Use Twin",
+          "type": "boolean"
+        },
+        "external_ai": {
+          "default": false,
+          "title": "External Ai",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "processing"
+      ],
+      "title": "Consents",
+      "type": "object"
+    },
+    "ImageAttachment": {
+      "additionalProperties": false,
+      "description": "One JPEG held in memory for this run only. It is never stored, logged or sent to an external model.",
+      "properties": {
+        "image_data_url": {
+          "maxLength": 1500000,
+          "pattern": "^data:image/jpeg;base64,[A-Za-z0-9+/=]+$",
+          "title": "Image Data Url",
+          "type": "string"
+        },
+        "confirmed_modality": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "minLength": 2,
+              "pattern": "^[a-z0-9_\\-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmed Modality"
+        }
+      },
+      "required": [
+        "image_data_url"
+      ],
+      "title": "ImageAttachment",
+      "type": "object"
+    },
+    "PatientContextItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "condition",
+            "medication",
+            "allergy",
+            "procedure",
+            "risk_factor"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "status": {
+          "default": "active",
+          "enum": [
+            "active",
+            "resolved",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "provenance": {
+          "enum": [
+            "patient_memory",
+            "document_extract",
+            "clinician_confirmed"
+          ],
+          "title": "Provenance",
+          "type": "string"
+        },
+        "recorded_at": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Recorded At"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "provenance"
+      ],
+      "title": "PatientContextItem",
+      "type": "object"
+    },
+    "PriorUrgency": {
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "enum": [
+            "not_established",
+            "routine",
+            "soon",
+            "same_day",
+            "emergency"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "rule_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 40,
+          "title": "Rule Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "level"
+      ],
+      "title": "PriorUrgency",
+      "type": "object"
+    },
+    "Turn": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "question_id": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question Id"
+        },
+        "answer_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Answer Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role",
+        "text"
+      ],
+      "title": "Turn",
+      "type": "object"
+    },
+    "TwinContext": {
+      "additionalProperties": false,
+      "description": "A summary of the on-screen research twin, supplied by the browser. Synthetic research inputs only.",
+      "properties": {
+        "subject_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.\\-]+$",
+          "title": "Subject Id",
+          "type": "string"
+        },
+        "synthetic": {
+          "default": true,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "observations": {
+          "items": {
+            "$ref": "#/$defs/TwinObservation"
+          },
+          "maxItems": 120,
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "subject_id"
+      ],
+      "title": "TwinContext",
+      "type": "object"
+    },
+    "TwinObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[a-z0-9_.\\-]+$",
+          "title": "Metric",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "default": "",
+          "maxLength": 24,
+          "title": "Unit",
+          "type": "string"
+        },
+        "observed_at": {
+          "maxLength": 40,
+          "minLength": 4,
+          "title": "Observed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric",
+        "label",
+        "value",
+        "observed_at"
+      ],
+      "title": "TwinObservation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "maxLength": 64,
+      "minLength": 8,
+      "pattern": "^[A-Za-z0-9\\-]+$",
+      "title": "Run Id",
+      "type": "string"
+    },
+    "locale": {
+      "default": "en",
+      "enum": [
+        "en",
+        "ar",
+        "ckb"
+      ],
+      "title": "Locale",
+      "type": "string"
+    },
+    "goal": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Goal",
+      "type": "string"
+    },
+    "history": {
+      "items": {
+        "$ref": "#/$defs/Turn"
+      },
+      "maxItems": 40,
+      "title": "History",
+      "type": "array"
+    },
+    "anatomy": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/AnatomySelection"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "image": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ImageAttachment"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "consents": {
+      "$ref": "#/$defs/Consents"
+    },
+    "patient_context": {
+      "items": {
+        "$ref": "#/$defs/PatientContextItem"
+      },
+      "maxItems": 60,
+      "title": "Patient Context",
+      "type": "array"
+    },
+    "twin_context": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TwinContext"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "prior_urgency": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PriorUrgency"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "brain": {
+      "default": "local",
+      "enum": [
+        "local",
+        "claude"
+      ],
+      "title": "Brain",
+      "type": "string"
+    }
+  },
+  "required": [
+    "run_id",
+    "goal",
+    "consents"
+  ],
+  "title": "AgentRunRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

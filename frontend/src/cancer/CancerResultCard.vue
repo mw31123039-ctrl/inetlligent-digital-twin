@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
 import HeatmapImage from './HeatmapImage.vue'
-import { classMeaning, confidenceText, guideFor, reasonText, specialists, summarize } from './report'
+import RegionImage from './RegionImage.vue'
+import { classMeaning, clinicalReview, confidenceText, guideFor, reasonText, specialists, summarize } from './report'
 import { modalities, pathways } from './model'
 import type { CancerResult } from './model'
+import type { LocalizationResult } from './localization'
 
 const props = defineProps<{
   result: CancerResult
@@ -16,10 +18,12 @@ const props = defineProps<{
   saved?: boolean
   exporting?: boolean
   uid?: string
+  localization?: LocalizationResult | null
 }>()
 const emit = defineEmits<{ guide: [topicId: string]; save: [note: string]; pdf: []; json: []; remove: [] }>()
 const storageConsent = ref(false), note = ref('')
 const summary = computed(() => summarize(props.result))
+const review = computed(() => clinicalReview(props.result, props.localization))
 const area = computed(() => pathways.find(item => item.id === props.result.track)!)
 const guide = computed(() => guideFor(props.result.track))
 const ranked = computed(() => [...props.result.scores].sort((a, b) => b.value - a.value))
@@ -42,7 +46,8 @@ const severityLabel: Record<string, string> = { reject: 'Not accepted', limiting
     </header>
 
     <div class="cw-result-grid">
-      <HeatmapImage :src="imageSrc" :heatmap="result.heatmap" :track="result.track" :alt="'Image analysed by the ' + area.label.toLowerCase() + ' model'"/>
+      <RegionImage v-if="localization?.mask && review.location.status === 'proposed-lesion-region'" :src="imageSrc" :localization="localization"/>
+      <HeatmapImage v-else :src="imageSrc" :heatmap="result.heatmap" :track="result.track" :alt="'Image analysed by the ' + area.label.toLowerCase() + ' model'"/>
       <div class="cw-result-body">
         <section v-if="confidence" class="cw-result-section" :aria-labelledby="(uid ?? 'cw') + '-confidence-title'">
           <h4 :id="(uid ?? 'cw') + '-confidence-title'">Model confidence</h4>
@@ -69,6 +74,14 @@ const severityLabel: Record<string, string> = { reject: 'Not accepted', limiting
       </div>
     </div>
 
+    <section class="cw-clinical-review" aria-label="Cancer type location stage and grade">
+      <div><h4>Cancer type</h4><p>{{ review.cancer_type.description }}</p></div>
+      <div><h4>Where is it?</h4><p>{{ review.location.description }}</p></div>
+      <div><h4>Cancer stage: not determined</h4><p>{{ review.stage.description }} <a :href="review.stage.source" target="_blank" rel="noopener noreferrer">How staging works (NCI)</a></p></div>
+      <div><h4>Tumour grade: not determined</h4><p>{{ review.grade.description }} <a :href="review.grade.source" target="_blank" rel="noopener noreferrer">How grading works (NCI)</a></p></div>
+      <p class="cw-help">Model confidence and the size of a coloured region are not a cancer stage or grade.</p>
+    </section>
+    <details v-if="localization?.mask && result.heatmap" class="cw-details"><summary>Classifier attention (separate from the lesion outline)</summary><HeatmapImage :src="imageSrc" :heatmap="result.heatmap" :track="result.track" alt="Classifier attention overlay, not a cancer location"/></details>
     <details v-if="ranked.length" class="cw-details">
       <summary>All categories the model considered<AppIcon name="chevronDown" :size="18"/></summary>
       <ul class="cw-scores">
@@ -96,6 +109,7 @@ const severityLabel: Record<string, string> = { reject: 'Not accepted', limiting
       <template v-if="mode === 'live' && result.outcome !== 'input-rejected'">
         <div v-if="saved" class="cw-saved" role="status"><AppIcon name="complete" :size="18"/>Saved to History</div>
         <form v-else-if="signedIn" class="cw-save" @submit.prevent="storageConsent && emit('save', note)">
+          <p v-if="localization" class="cw-help">History stores the classifier report. Export the current PDF or JSON to include this separate lesion proposal.</p>
           <label class="cw-check"><input v-model="storageConsent" type="checkbox"/>Save this report to my account history (encrypted). I can delete it at any time.</label>
           <label v-if="storageConsent" class="cw-note">Note for yourself (optional)<input v-model="note" maxlength="500" placeholder="For example: mole on left forearm" autocomplete="off"/></label>
           <button class="cw-button primary" type="submit" :disabled="!storageConsent || saving"><AppIcon name="clipboard" :size="18"/>{{ saving ? 'Saving…' : 'Save to history' }}</button>
@@ -110,3 +124,7 @@ const severityLabel: Record<string, string> = { reject: 'Not accepted', limiting
     </footer>
   </article>
 </template>
+
+<style scoped>
+.cw-clinical-review{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.25rem 0}.cw-clinical-review>div{border:1px solid var(--ht-line);padding:1rem;border-radius:var(--ht-radius)}.cw-clinical-review h4{margin-bottom:.5rem!important}.cw-clinical-review p{line-height:1.6}.cw-clinical-review>.cw-help{grid-column:1/-1}@media(max-width:700px){.cw-clinical-review{grid-template-columns:1fr}}
+</style>

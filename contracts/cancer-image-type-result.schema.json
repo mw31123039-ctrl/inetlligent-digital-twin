@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "ImageTypeCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Kind",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "modality": {
+          "anyOf": [
+            {
+              "enum": [
+                "skin_photo",
+                "dermoscopy",
+                "oral_photo",
+                "lung_ct_slice",
+                "breast_ultrasound",
+                "mammogram",
+                "breast_mri_slice",
+                "histology_he"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Modality"
+        },
+        "similarity": {
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Similarity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "modality",
+        "similarity"
+      ],
+      "title": "ImageTypeCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "humantwin-image-type-result-v1",
+      "default": "humantwin-image-type-result-v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "model_version": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$",
+      "title": "Model Version",
+      "type": "string"
+    },
+    "weights_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Weights Sha256",
+      "type": "string"
+    },
+    "input_sha256": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Input Sha256",
+      "type": "string"
+    },
+    "outcome": {
+      "enum": [
+        "suggestion",
+        "uncertain",
+        "unsupported",
+        "unusable-image"
+      ],
+      "title": "Outcome",
+      "type": "string"
+    },
+    "suggested_modality": {
+      "anyOf": [
+        {
+          "enum": [
+            "skin_photo",
+            "dermoscopy",
+            "oral_photo",
+            "lung_ct_slice",
+            "breast_ultrasound",
+            "mammogram",
+            "breast_mri_slice",
+            "histology_he"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Suggested Modality"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/ImageTypeCandidate"
+      },
+      "maxItems": 3,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "method": {
+      "const": "clip-image-text-similarity",
+      "default": "clip-image-text-similarity",
+      "title": "Method",
+      "type": "string"
+    },
+    "interpretation": {
+      "const": "image-kind-only-not-cancer-risk",
+      "default": "image-kind-only-not-cancer-risk",
+      "title": "Interpretation",
+      "type": "string"
+    },
+    "user_confirmation_required": {
+      "const": true,
+      "default": true,
+      "title": "User Confirmation Required",
+      "type": "boolean"
+    },
+    "cancer_diagnosis": {
+      "default": null,
+      "title": "Cancer Diagnosis",
+      "type": "null"
+    },
+    "stage": {
+      "default": null,
+      "title": "Stage",
+      "type": "null"
+    },
+    "grade": {
+      "default": null,
+      "title": "Grade",
+      "type": "null"
+    },
+    "clinical_validation": {
+      "const": false,
+      "default": false,
+      "title": "Clinical Validation",
+      "type": "boolean"
+    },
+    "image_saved": {
+      "const": false,
+      "default": false,
+      "title": "Image Saved",
+      "type": "boolean"
+    },
+    "external_requests": {
+      "const": false,
+      "default": false,
+      "title": "External Requests",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "model_version",
+    "weights_sha256",
+    "input_sha256",
+    "outcome",
+    "suggested_modality",
+    "candidates"
+  ],
+  "title": "ImageTypeResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

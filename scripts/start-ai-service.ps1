@@ -1,12 +1,15 @@
 # Restart the local HumanTwin AI service on 127.0.0.1:8001 after code or model changes.
-# The copied virtual-environment python.exe is blocked by Application Control on this machine,
-# so the uv-managed interpreter is used with the service's site-packages on PYTHONPATH.
+# Windows Smart App Control blocks unsigned interpreters on this machine: the copied virtual-environment
+# python.exe and the uv-managed build's own DLLs (_sqlite3, _ctypes, python3.dll) fail to load. The
+# code-signed python.org Python 3.12 (winget install Python.Python.3.12 --scope user) is therefore
+# preferred, with the service's site-packages on PYTHONPATH. The uv-managed interpreter is the fallback.
 # Usage (from the project root):  powershell -ExecutionPolicy Bypass -File scripts/start-ai-service.ps1
 param([int]$Port = 8001)
 
 $ErrorActionPreference = 'Stop'
 $service = Join-Path $PSScriptRoot '..\ai-service' | Resolve-Path
-$python = Join-Path $env:APPDATA 'uv\python\cpython-3.12-windows-x86_64-none\python.exe'
+$python = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python312\python.exe'
+if (-not (Test-Path $python)) { $python = Join-Path $env:APPDATA 'uv\python\cpython-3.12-windows-x86_64-none\python.exe' }
 if (-not (Test-Path $python)) { $python = (& uv python find 3.12).Trim() }
 
 # Stop an existing service on this port (an older process keeps serving old code until it is restarted).

@@ -21,6 +21,7 @@ dependencies = [
 dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2"]
 dental-training = ["ultralytics==8.3.235", "ultralytics-thop==2.0.18", "torch==2.7.1", "torchvision==0.22.1", "onnx==1.19.1", "onnxruntime==1.23.2", "numpy>=2,<2.3", "opencv-python>=4.12,<5", "polars>=1,<2"]
 cancer-models = ["transformers==4.57.3", "safetensors>=0.6,<1", "torch==2.7.1", "torchvision==0.22.1", "onnx==1.19.1"]
+agents-claude = ["anthropic>=1.0"]
 
 [[tool.uv.index]]
 name = "pytorch-cu128"

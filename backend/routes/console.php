@@ -16,6 +16,7 @@ Schedule::command('conversations:prune')->hourly();
 
 Artisan::command('clinical:prune', function () {
     DB::table('clinical_sessions')->where('expires_at', '<', now())->delete();
+    DB::table('agent_sessions')->where('expires_at', '<', now())->delete();
     $expired = PatientFact::whereNotNull('expires_at')->where('expires_at', '<', now())->delete();
     if ($expired > 0) {
         app(AuditLog::class)->record('memory.retention_expired', null, null, 'patient_memory', null, ['items_deleted' => $expired]);

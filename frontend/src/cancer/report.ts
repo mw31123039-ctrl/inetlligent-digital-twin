@@ -1,6 +1,43 @@
 import { cancerTopics } from './knowledge'
 import { modalities, pathways } from './model'
 import type { CancerResult, CancerTrack, Heatmap, OutcomeReason } from './model'
+import type { LocalizationResult } from './localization'
+import { paintLocalization } from './localization'
+
+export const stagingSource = 'https://www.cancer.gov/about-cancer/diagnosis-staging/staging'
+export const gradingSource = 'https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-grade'
+
+/** Confidence, mask size and class names cannot establish cancer stage or grade. */
+export function clinicalReview(result: CancerResult, localization?: LocalizationResult | null) {
+  if (localization && (localization.input_sha256 !== result.input_sha256 || localization.modality !== result.modality)) {
+    throw new Error('The proposed location does not belong to this image and input type.')
+  }
+  const proposed = result.outcome !== 'input-rejected' && localization?.outcome === 'regions-proposed' && !!localization.mask
+  return {
+    cancer_type: { confirmed: false, model_category: result.outcome === 'finding' ? result.finding_label : null,
+      description: result.outcome === 'finding' ? 'An unconfirmed image-model category. This does not establish a cancer diagnosis or its histological subtype.' : 'Cancer type is not established. The model result is rejected or inconclusive.' },
+    location: { confirmed: false, status: proposed ? 'proposed-lesion-region' : 'not-established',
+      coordinate_space: proposed ? 'image-pixels' : null, area_fraction: proposed ? localization!.area_fraction : null,
+      description: proposed ? 'A separate supervised model proposes the green lesion region. It may include benign tissue or miss the lesion; this is not a confirmed cancer location.' : 'No supervised lesion location is available for this result. A classifier heatmap is not a tumour boundary.' },
+    stage: { status: 'not-determined', value: null, source: stagingSource,
+      description: 'Cancer stage is not determined. Staging needs cancer-specific clinical evidence about tumour extent, lymph nodes and spread; this image model does not assess it.' },
+    grade: { status: 'not-determined', value: null, source: gradingSource,
+      description: 'Tumour grade is not determined. It requires assessment of tumour tissue, usually from a biopsy, by a pathologist. No grading model is installed.' },
+    confidence_is_stage_or_grade: false,
+  }
+}
+
+export async function compositeLocalization(src: string, localization: LocalizationResult): Promise<string | null> {
+  if (!localization.mask || localization.outcome !== 'regions-proposed') return null
+  const image = new Image(); image.src = src; await image.decode()
+  const canvas = document.createElement('canvas'), factor = Math.min(1, 1024 / image.naturalWidth)
+  canvas.width = Math.round(image.naturalWidth * factor); canvas.height = Math.round(image.naturalHeight * factor)
+  const context = canvas.getContext('2d')!
+  context.drawImage(image, 0, 0, canvas.width, canvas.height)
+  const overlay = document.createElement('canvas'); paintLocalization(overlay, localization.mask, .9, true)
+  context.drawImage(overlay, 0, 0, canvas.width, canvas.height)
+  return canvas.toDataURL('image/jpeg', .9)
+}
 
 /** Plain-language meaning of every class the installed models can return. Educational, not diagnostic. */
 export interface ClassMeaning { name: string; kind: 'cancer' | 'precancer' | 'benign' | 'no-finding'; meaning: string }
@@ -155,10 +192,11 @@ export async function compositeImage(dataUrl: string, heatmap: Heatmap | null, l
 
 const escapeHtml = (value: unknown) => String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!)
 
-export interface PrintableReport { result: CancerResult; imageDataUrl: string | null; heatmapDataUrl: string | null; createdAt: string; note?: string | null }
+export interface PrintableReport { result: CancerResult; imageDataUrl: string | null; heatmapDataUrl: string | null; createdAt: string; note?: string | null; localization?: LocalizationResult | null; localizationImageDataUrl?: string | null }
 
-export function reportHtml({ result, imageDataUrl, heatmapDataUrl, createdAt, note }: PrintableReport): string {
+export function reportHtml({ result, imageDataUrl, heatmapDataUrl, createdAt, note, localization, localizationImageDataUrl }: PrintableReport): string {
   const summary = summarize(result)
+  const review = clinicalReview(result, localization)
   const area = pathways.find(item => item.id === result.track)!
   const guide = guideFor(result.track)
   const ranked = [...result.scores].sort((a, b) => b.value - a.value)
@@ -178,8 +216,12 @@ export function reportHtml({ result, imageDataUrl, heatmapDataUrl, createdAt, no
   <div class="muted" style="text-align:right">${escapeHtml(date)}<br>Area: ${escapeHtml(area.label)}<br>Input: ${escapeHtml(modalities[result.modality].label)}</div></div>
   <p class="notice">Not a medical diagnosis. This is an experimental research model applied to one image. It cannot confirm or rule out cancer.</p>
   <div class="grid">${imageDataUrl ? `<figure><img src="${imageDataUrl}" alt="Analysed image"><figcaption>Analysed image (prepared copy).</figcaption></figure>` : ''}
+  ${localizationImageDataUrl && review.location.status === 'proposed-lesion-region' ? `<figure><img src="${localizationImageDataUrl}" alt="Proposed lesion outline"><figcaption>Supervised lesion proposal. Not a confirmed cancer location.</figcaption></figure>` : ''}
   ${heatmapDataUrl && result.heatmap ? `<figure><img src="${heatmapDataUrl}" alt="Heatmap overlay"><figcaption>${escapeHtml(heatmapCaption(result.heatmap, result.track))} Not a tumour boundary.</figcaption></figure>` : ''}</div>
   <h2>What this means</h2><p>${escapeHtml(summary.meaning)}</p>
+  <h2>Type, location and level</h2><p>${escapeHtml(review.cancer_type.description)}</p><p>${escapeHtml(review.location.description)}</p>
+  <p><strong>Cancer stage: not determined.</strong> ${escapeHtml(review.stage.description)} <a href="${stagingSource}">NCI staging</a>.</p>
+  <p><strong>Tumour grade: not determined.</strong> ${escapeHtml(review.grade.description)} <a href="${gradingSource}">NCI tumour grade</a>.</p>
   ${confidence ? `<h2>Model confidence</h2><p>${escapeHtml(confidenceText(result))} Minimum for a finding: ${Math.round(confidence.decision_threshold * 100)}%.</p><div class="bar"><i style="width:${(confidence.probability * 100).toFixed(1)}%"></i></div><p class="muted">Confidence describes how strongly the model prefers its top category. It is not your personal probability of having cancer.</p>` : ''}
   <h2>Suggested next step</h2><p>${escapeHtml(summary.nextStep)}</p><p class="muted">Learn more: ${escapeHtml(guide.name)} guide (${escapeHtml(guide.source)}).</p>
   ${ranked.length ? `<h2>All categories</h2><table><tr><th>Category</th><th>Score</th></tr>${ranked.map(score => `<tr><td>${escapeHtml(classMeaning(score.label, result.track).name)}</td><td>${(score.value * 100).toFixed(1)}%</td></tr>`).join('')}</table>` : ''}

@@ -8,8 +8,13 @@ import CancerBodyMap from './CancerBodyMap.vue'
 import CancerKnowledge from './CancerKnowledge.vue'
 import CancerCarePlan from './CancerCarePlan.vue'
 import CancerResultCard from './CancerResultCard.vue'
+import CancerLocalization from './CancerLocalization.vue'
+import CancerImageType from './CancerImageType.vue'
+import type { ImageTypeResult } from './imageType'
+import { acceptLocalization, emptyLocalizationStatus, parseLocalizationStatus } from './localization'
+import type { LocalizationModality, LocalizationResult } from './localization'
 import { blankConcerns, cancerTopics, hasEmergency, knowledgeVersion, reviewPlan } from './knowledge'
-import { compositeImage, printReport, reportHtml } from './report'
+import { clinicalReview, compositeImage, compositeLocalization, printReport, reportHtml } from './report'
 import { reportsApi } from './reportsApi'
 import './cancer-care.css'
 
@@ -17,11 +22,14 @@ const props = defineProps<{ user: { id: number } | null; twinSubject?: string }>
 const emit = defineEmits<{ signIn: []; openTwin: []; saved: [] }>()
 const selected = ref<CancerTrack>('skin'), modality = ref<CancerModality>('dermoscopy')
 const subject = ref(props.twinSubject || 'CASE-' + crypto.randomUUID().slice(0, 8).toUpperCase()), history = ref(blankHistory())
-const activeTab = ref<'analysis' | 'knowledge' | 'plan'>('analysis'), planTopic = ref('skin'), knowledgeTopic = ref<string | undefined>()
+const activeTab = ref<'analysis' | 'localization' | 'knowledge' | 'plan'>('analysis'), planTopic = ref('skin'), knowledgeTopic = ref<string | undefined>()
 const concerns = ref(blankConcerns()), emergencySeen = ref(false), exampleSource = ref('')
 const currentPlan = computed(() => reviewPlan(planTopic.value, concerns.value, emergencySeen.value))
 const registry = ref(emptyStatus()), checking = ref(false), preparing = ref(false), pending = ref(false)
 const image = ref<ResearchImage | null>(null), result = ref<CancerResult | null>(null)
+const localizers = ref(emptyLocalizationStatus()), localization = ref<LocalizationResult | null>(null)
+const identifying = ref(false), automaticInputBlocked = ref(false), imageKind = ref<ImageTypeResult | null>(null)
+let applyingImageSuggestion = false
 const error = ref(''), notice = ref(''), consent = ref(false), confirmed = ref(false), acknowledged = ref(false)
 const dragActive = ref(false), elapsed = ref(0), saving = ref(false), savedId = ref(''), exporting = ref(false)
 const path = computed(() => pathways.find(item => item.id === selected.value)!)
@@ -32,10 +40,12 @@ const readyByTrack = computed(() => Object.fromEntries(registry.value.pathways.m
 const linked = computed(() => !!props.twinSubject && subject.value === props.twinSubject)
 const subjectValid = computed(() => /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(subject.value))
 const permissions = computed(() => consent.value && confirmed.value && acknowledged.value)
-const canRun = computed(() => !!props.user && subjectValid.value && !!image.value && registry.value.available && model.value.configured && permissions.value && !emergencySeen.value && !pending.value && !preparing.value && !checking.value)
+const canRun = computed(() => !!props.user && subjectValid.value && !!image.value && registry.value.available && model.value.configured && permissions.value && !emergencySeen.value && !pending.value && !preparing.value && !checking.value && !identifying.value && !automaticInputBlocked.value)
 const step = computed(() => result.value ? 3 : image.value ? 2 : 1)
-const stageText = computed(() => elapsed.value < 2 ? 'Checking the image…' : elapsed.value < 5 ? 'Running the ' + path.value.label.toLowerCase() + ' model…' : 'Building the heatmap and report…')
+const stageText = computed(() => result.value ? 'Checking the separate lesion outline model…' : elapsed.value < 2 ? 'Checking the image…' : elapsed.value < 5 ? 'Running the ' + path.value.label.toLowerCase() + ' model…' : 'Building the heatmap and report…')
 const runHint = computed(() => emergencySeen.value ? 'Image analysis is paused because an urgent symptom was reported.'
+  : identifying.value ? 'The image-type encoder is running.'
+  : automaticInputBlocked.value ? 'The image type is uncertain or has no compatible cancer classifier. No cancer assessment was selected automatically.'
   : !model.value.configured ? (checking.value ? 'Checking the local models…' : 'No model is installed for this input type.')
   : !props.user ? 'Sign in to run the model. Your image is only processed after you confirm below.'
   : !image.value ? 'Add an image to continue.'
@@ -44,12 +54,12 @@ let generation = 0, request: AbortController | null = null, statusRequest: Abort
 
 function invalidate() {
   generation++; request?.abort(); request = null; clearInterval(timer)
-  result.value = null; pending.value = false; preparing.value = false; error.value = ''; savedId.value = ''
+  result.value = null; localization.value = null; pending.value = false; preparing.value = false; error.value = ''; savedId.value = ''
 }
-function clearImage() { invalidate(); image.value = null; consent.value = false; confirmed.value = false; acknowledged.value = false; exampleSource.value = '' }
+function clearImage() { invalidate(); image.value = null; consent.value = false; confirmed.value = false; acknowledged.value = false; exampleSource.value = ''; imageKind.value = null; automaticInputBlocked.value = false; identifying.value = false }
 function clearCase() { clearImage(); history.value = blankHistory(); concerns.value = blankConcerns(); emergencySeen.value = false; notice.value = '' }
-watch(selected, () => { clearImage(); modality.value = preferredModality(registry.value, selected.value); planTopic.value = selected.value })
-watch(modality, clearImage)
+watch(selected, () => { if (applyingImageSuggestion) return; clearImage(); modality.value = preferredModality(registry.value, selected.value); planTopic.value = selected.value })
+watch(modality, () => { if (!applyingImageSuggestion) clearImage() })
 watch(subject, () => { invalidate() })
 watch(() => props.twinSubject, (value, previous) => { if (!subject.value || subject.value === previous) subject.value = value || '' })
 watch([consent, confirmed, acknowledged], values => { if (pending.value && values.some(value => !value)) invalidate() })
@@ -60,11 +70,34 @@ function openPlan(topic = selected.value as string) { planTopic.value = topic; a
 async function openGuide(topicId: string) { knowledgeTopic.value = undefined; activeTab.value = 'knowledge'; await nextTick(); knowledgeTopic.value = topicId }
 async function editCase() { activeTab.value = 'analysis'; await nextTick(); const details = document.getElementById('cw-case-details') as HTMLDetailsElement | null; if (details) { details.open = true; details.scrollIntoView({ behavior: 'smooth', block: 'center' }) } }
 async function moveSection(direction: number) {
-  const tabs = ['analysis', 'knowledge', 'plan'] as const
+  const tabs = ['analysis', 'localization', 'knowledge', 'plan'] as const
   activeTab.value = tabs[(tabs.indexOf(activeTab.value) + direction + tabs.length) % tabs.length]!
   await nextTick(); document.getElementById('care-' + activeTab.value + '-tab')?.focus()
 }
 function chooseFile() { document.getElementById('cw-file-input')?.click() }
+
+async function applyImageType(suggestion: ImageTypeResult) {
+  if (!image.value || suggestion.input_sha256 !== image.value.sha256) return
+  invalidate(); imageKind.value = suggestion; confirmed.value = false
+  if (suggestion.outcome !== 'suggestion' || !suggestion.suggested_modality) { automaticInputBlocked.value = true; return }
+  await chooseImageType(suggestion.suggested_modality, false)
+}
+async function confirmImageTypeChoice(suggested: LocalizationModality) {
+  if (!image.value || imageKind.value?.input_sha256 !== image.value.sha256 || imageKind.value.outcome !== 'uncertain'
+    || !imageKind.value.candidates.some(item => item.modality === suggested)) return
+  await chooseImageType(suggested, true)
+}
+async function chooseImageType(suggested: LocalizationModality, userConfirmed: boolean) {
+  const nextPath = pathways.find(item => item.modalities.some(id => id === suggested))
+  if (!nextPath) { automaticInputBlocked.value = true; notice.value = 'The image resembles tissue microscopy, but no matching cancer-cell classifier is installed. Cancer type, location, stage and grade remain undetermined.'; return }
+  applyingImageSuggestion = true
+  try {
+    selected.value = nextPath.id; modality.value = suggested as CancerModality; planTopic.value = nextPath.id
+    automaticInputBlocked.value = false
+    confirmed.value = userConfirmed
+    await nextTick()
+  } finally { applyingImageSuggestion = false }
+}
 
 async function loadExample(kind: 'benign' | 'malignant') {
   selected.value = 'oral'; activeTab.value = 'analysis'; await nextTick()
@@ -84,9 +117,14 @@ async function checkModels() {
   const active = statusRequest
   checking.value = true
   try {
-    const value = await aiApi.get<unknown>('/cancer/status', active.signal)
+    const [classificationStatus, localizationStatus] = await Promise.allSettled([
+      aiApi.get<unknown>('/cancer/status', active.signal), aiApi.get<unknown>('/cancer/localization/status', active.signal),
+    ])
     if (!active.signal.aborted) {
-      registry.value = parseStatus(value)
+      if (classificationStatus.status === 'rejected') throw classificationStatus.reason
+      registry.value = parseStatus(classificationStatus.value)
+      try { localizers.value = localizationStatus.status === 'fulfilled' ? parseLocalizationStatus(localizationStatus.value) : emptyLocalizationStatus() }
+      catch { localizers.value = emptyLocalizationStatus() }
       if (!image.value) modality.value = preferredModality(registry.value, selected.value, modality.value)
     }
   } catch {
@@ -117,6 +155,7 @@ async function analyze() {
   timer = setInterval(() => { elapsed.value++ }, 1000)
   const active = request, revision = generation, currentImage = image.value
   const track = selected.value, inputModality = modality.value, expectedModel = { ...model.value }
+  const expectedLocalizer = localizers.value.models.find(item => item.modality === inputModality)
   try {
     const value = await aiApi.post<unknown>('/cancer/analyze', {
       track, modality: inputModality, image_data_url: currentImage.dataUrl,
@@ -124,6 +163,14 @@ async function analyze() {
     }, active.signal, 120_000)
     if (revision === generation && !active.signal.aborted) {
       result.value = acceptResult(value, track, inputModality, currentImage.sha256, expectedModel)
+      if (expectedLocalizer?.configured && result.value.outcome !== 'input-rejected') {
+        try {
+          const outline = await aiApi.post<unknown>('/cancer/localization/analyze', { modality: inputModality, image_data_url: currentImage.dataUrl,
+            consent_local: true, modality_confirmed: true, research_only_acknowledged: true }, active.signal, 50_000)
+          if (revision === generation && !active.signal.aborted) localization.value = acceptLocalization(outline, currentImage, expectedLocalizer)
+        } catch { if (revision === generation && !active.signal.aborted) notice.value = 'The image-model report is available, but no lesion outline could be accepted. Its classifier heatmap does not locate cancer.' }
+      }
+      if (revision !== generation || active.signal.aborted) return
       await nextTick(); document.getElementById('cw-step-result')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       document.getElementById('cw-result-title')?.focus({ preventScroll: true })
     }
@@ -145,9 +192,10 @@ async function saveReport(note: string) {
 async function exportPdf() {
   if (!result.value || !image.value || exporting.value) return
   exporting.value = true
+  const reportResult = result.value, reportImage = image.value, reportLocalization = localization.value
   try {
-    const [plain, overlay] = await Promise.all([compositeImage(image.value.dataUrl, null), result.value.heatmap ? compositeImage(image.value.dataUrl, result.value.heatmap) : Promise.resolve(null)])
-    printReport(reportHtml({ result: result.value, imageDataUrl: plain, heatmapDataUrl: overlay, createdAt: new Date().toISOString() }))
+    const [plain, overlay, region] = await Promise.all([compositeImage(reportImage.dataUrl, null), reportResult.heatmap ? compositeImage(reportImage.dataUrl, reportResult.heatmap) : Promise.resolve(null), reportLocalization ? compositeLocalization(reportImage.dataUrl, reportLocalization) : Promise.resolve(null)])
+    printReport(reportHtml({ result: reportResult, imageDataUrl: plain, heatmapDataUrl: overlay, localization: reportLocalization, localizationImageDataUrl: region, createdAt: new Date().toISOString() }))
   } catch { error.value = 'The PDF report could not be prepared in this browser.' }
   finally { exporting.value = false }
 }
@@ -157,6 +205,8 @@ function downloadJson() {
       knowledge_version: knowledgeVersion, review_guide: currentPlan.value,
       reported_concerns: { ...concerns.value, absence_not_established_for_unchecked_items: true, emergency_report_retained: emergencySeen.value },
       public_example_attribution: exampleSource.value || null }
+    Object.assign(record, { image_type_suggestion: imageKind.value, localization: localization.value,
+      clinical_review: result.value ? clinicalReview(result.value, localization.value) : null })
     const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/json' }))
     const link = document.createElement('a'); link.href = url; link.download = 'humantwin-cancer-' + selected.value + '-' + subject.value + '.json'; link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -184,6 +234,7 @@ function acceptedFor(track: CancerTrack) {
 
     <div class="care-section-nav" role="tablist" aria-label="Cancer workspace sections" @keydown.right.prevent="moveSection(1)" @keydown.left.prevent="moveSection(-1)">
       <button id="care-analysis-tab" role="tab" :aria-selected="activeTab === 'analysis'" :tabindex="activeTab === 'analysis' ? 0 : -1" aria-controls="care-analysis" :class="{ active: activeTab === 'analysis' }" @click="activeTab = 'analysis'"><AppIcon name="scan" :size="20"/>Analyze an image</button>
+      <button id="care-localization-tab" role="tab" :aria-selected="activeTab === 'localization'" :tabindex="activeTab === 'localization' ? 0 : -1" aria-controls="care-localization" :class="{ active: activeTab === 'localization' }" @click="activeTab = 'localization'"><AppIcon name="scan" :size="20"/>Locate lesions &amp; cells</button>
       <button id="care-knowledge-tab" role="tab" :aria-selected="activeTab === 'knowledge'" :tabindex="activeTab === 'knowledge' ? 0 : -1" aria-controls="care-knowledge" :class="{ active: activeTab === 'knowledge' }" @click="activeTab = 'knowledge'"><AppIcon name="book" :size="20"/>Cancer knowledge</button>
       <button id="care-plan-tab" role="tab" :aria-selected="activeTab === 'plan'" :tabindex="activeTab === 'plan' ? 0 : -1" aria-controls="care-plan" :class="{ active: activeTab === 'plan' }" @click="openPlan()"><AppIcon name="clipboard" :size="20"/>Care &amp; next steps</button>
     </div>
@@ -242,8 +293,10 @@ function acceptedFor(track: CancerTrack) {
             <legend>Before analysing</legend>
             <label class="cw-check"><input v-model="confirmed" type="checkbox"/>This is a {{ modalities[modality].label.toLowerCase() }}, the type this model expects.</label>
             <label class="cw-check"><input v-model="acknowledged" type="checkbox"/>I understand this is a research tool and cannot diagnose cancer.</label>
-            <label class="cw-check"><input v-model="consent" type="checkbox"/>I allow the local research model to process this image (it is not stored).</label>
+            <label class="cw-check"><input v-model="consent" type="checkbox"/>I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored).</label>
           </fieldset>
+          <CancerImageType v-if="image" :image="image" :user-id="props.user?.id ?? null" :consent="consent" :acknowledged="acknowledged" :disabled="pending || preparing || checking || emergencySeen" @suggestion="applyImageType" @choose="confirmImageTypeChoice" @busy="identifying = $event" @sign-in="emit('signIn')"/>
+          <button v-if="automaticInputBlocked && imageKind?.outcome === 'uncertain'" class="cw-link-button" type="button" @click="automaticInputBlocked = false; confirmed = false">Use my manually selected input type instead</button>
 
           <div v-if="pending" class="cw-progress" role="status" aria-live="polite">
             <div class="cw-progress-bar" aria-hidden="true"><i></i></div>
@@ -251,7 +304,7 @@ function acceptedFor(track: CancerTrack) {
             <button type="button" class="cw-link-button" @click="cancelAnalysis">Cancel</button>
           </div>
           <div v-else class="cw-run">
-            <button type="button" class="cw-button primary large" :disabled="!!props.user && !canRun" @click="analyze"><AppIcon name="scan" :size="20"/>{{ !props.user ? 'Sign in to analyse' : result ? 'Analyse again' : 'Analyse image' }}</button>
+            <button type="button" class="cw-button primary large" :disabled="identifying || (!!props.user && !canRun)" @click="analyze"><AppIcon name="scan" :size="20"/>{{ !props.user ? 'Sign in to analyse' : result ? 'Analyse again' : 'Analyse image' }}</button>
             <p class="cw-help" aria-live="polite">{{ runHint }}</p>
           </div>
           <p class="cw-example">No image at hand? <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('benign')">Try a public oral example</button> or <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('malignant')">a second one</button>.</p>
@@ -260,7 +313,8 @@ function acceptedFor(track: CancerTrack) {
 
       <section id="cw-step-result" class="cw-step-result" aria-labelledby="cw-step-result-title" aria-live="polite">
         <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">3</span><h2 id="cw-step-result-title">Review the result</h2></header>
-        <CancerResultCard v-if="result && image" :result="result" :image-src="image.dataUrl" mode="live" :signed-in="!!props.user" :saving="saving" :saved="!!savedId" :exporting="exporting"
+        <p class="cw-help">The classifier heatmap does not locate cancer. <button type="button" class="cw-link-button" @click="activeTab = 'localization'">Open trained region localization</button> to check whether an outline model is available for your image type.</p>
+        <CancerResultCard v-if="result && image" :result="result" :localization="localization" :image-src="image.dataUrl" mode="live" :signed-in="!!props.user" :saving="saving" :saved="!!savedId" :exporting="exporting"
                           @guide="openGuide" @save="saveReport" @pdf="exportPdf" @json="downloadJson"/>
         <div v-else class="cw-empty">
           <span class="cw-empty-icon" aria-hidden="true"><AppIcon :name="pending ? 'activity' : 'clipboard'" :size="28"/></span>
@@ -291,6 +345,7 @@ function acceptedFor(track: CancerTrack) {
       </details>
     </section>
 
+    <section id="care-localization" v-if="activeTab === 'localization'" role="tabpanel" aria-labelledby="care-localization-tab"><CancerLocalization :user-id="props.user?.id ?? null" :paused="emergencySeen" @sign-in="emit('signIn')"/></section>
     <section id="care-knowledge" v-if="activeTab === 'knowledge'" role="tabpanel" aria-labelledby="care-knowledge-tab"><CancerKnowledge :signed-in="!!props.user" :topic="knowledgeTopic" @analyze="selectTrack" @plan="openPlan" @sign-in="emit('signIn')"/></section>
     <section id="care-plan" v-if="activeTab === 'plan'" role="tabpanel" aria-labelledby="care-plan-tab"><CancerCarePlan :topic-id="planTopic" :concerns="concerns" :prior-emergency="emergencySeen" :history="history" :result="result" :subject="subject" @edit="editCase"/></section>
 
