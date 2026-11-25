@@ -5,6 +5,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildHumanRig } from '../three/buildHumanRig'
+import { enhanceHumanMaterials } from '../three/humanRealism'
 import { buildSurfaceRig } from '../three/buildSurfaceRig'
 import { loadAnatomyOverview } from '../three/anatomyOverview'
 import { disposeScene } from '../three/disposeScene'
@@ -248,7 +249,7 @@ onMounted(async () => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75))
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.05
+    renderer.toneMappingExposure = 1
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
     host.value.appendChild(renderer.domElement)
@@ -256,24 +257,28 @@ onMounted(async () => {
     scene = new THREE.Scene()
     camera = new THREE.PerspectiveCamera(30, 1, .03, 30)
     camera.position.set(0, target.y, distance)
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x8c9ca8, 1.5))
-    const key = new THREE.DirectionalLight(0xfff4e9, 2.5)
-    key.position.set(-1.5, 7, 3)
+    // Photographic three-point studio lighting: warm key, cool fill, and a rim light that separates the person from the background.
+    scene.add(new THREE.HemisphereLight(0xfffaf5, 0x9a8f86, 1.1))
+    const key = new THREE.DirectionalLight(0xfff1e2, 2.8)
+    key.position.set(-1.8, 6.5, 3.4)
     key.castShadow = true
-    key.shadow.mapSize.set(1024, 1024)
+    key.shadow.mapSize.set(2048, 2048)
     Object.assign(key.shadow.camera, { left: -1.6, right: 1.6, top: 2, bottom: -1.5, near: .1, far: 12 })
     key.shadow.normalBias = .015
     key.shadow.bias = -.0002
     key.shadow.radius = 4
     scene.add(key)
-    const fill = new THREE.DirectionalLight(0xdceeff, 1)
-    fill.position.set(3, 2, -2)
+    const fill = new THREE.DirectionalLight(0xdceeff, .9)
+    fill.position.set(3, 2, 2.5)
     scene.add(fill)
+    const rim = new THREE.DirectionalLight(0xfff8f0, 1.6)
+    rim.position.set(1.2, 3.5, -4)
+    scene.add(rim)
     const pmrem = new THREE.PMREMGenerator(renderer)
     const room = new RoomEnvironment()
     environment = pmrem.fromScene(room, .04)
     scene.environment = environment.texture
-    scene.environmentIntensity = .35
+    scene.environmentIntensity = .55
     room.dispose()
     pmrem.dispose()
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.ShadowMaterial({ opacity: .065, depthWrite: false }))
@@ -324,6 +329,7 @@ onMounted(async () => {
     if (disposed || failed) { disposeScene(gltf.scene); return }
     // Add before validation so partially configured replacement models are cleaned on failure.
     scene.add(gltf.scene)
+    if (!props.modelConfig.kind || props.modelConfig.kind === 'reference') enhanceHumanMaterials(gltf.scene, renderer.capabilities.getMaxAnisotropy())
     rig = props.modelConfig.kind && props.modelConfig.kind !== 'reference' ? buildSurfaceRig(gltf.scene, props.modelConfig.kind === 'anatomy', props.modelConfig.facingRotation) : buildHumanRig(gltf.scene, gltf.animations, props.modelConfig)
     if (rig.idle) { mixer = new THREE.AnimationMixer(gltf.scene); mixer.clipAction(rig.idle).play(); mixer.update(0) }
     resize()
