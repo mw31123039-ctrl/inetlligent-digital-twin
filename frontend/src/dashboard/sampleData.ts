@@ -7,7 +7,7 @@
  */
 
 export type RangeId = 'daily' | 'weekly' | 'monthly'
-export type MetricId = 'heartRate' | 'spo2' | 'bpSystolic' | 'bpDiastolic' | 'respiratoryRate' | 'sleep' | 'steps'
+export type MetricId = 'heartRate' | 'spo2' | 'bpSystolic' | 'bpDiastolic' | 'respiratoryRate' | 'sleep' | 'steps' | 'temperature' | 'glucose'
 
 export interface SamplePoint {
   /** Short axis label, e.g. "08:00", "Mon", "D12". */
@@ -47,6 +47,8 @@ export const METRICS: Record<MetricId, MetricSpec> = {
   respiratoryRate: { min: 12, max: 18, decimals: 0, unit: 'breaths/min', typical: [12, 20] },
   sleep: { min: 0, max: 9, decimals: 1, unit: 'h', goal: 8 },
   steps: { min: 0, max: 13000, decimals: 0, unit: 'steps', goal: 8000 },
+  temperature: { min: 36.2, max: 37.2, decimals: 1, unit: '°C', typical: [36.1, 37.2] },
+  glucose: { min: 78, max: 138, decimals: 0, unit: 'mg/dL', typical: [70, 140] },
 }
 
 export const DEFAULT_SEED = 0x48545749 // "HTWI"
@@ -118,6 +120,16 @@ function rawValue(metric: MetricId, range: RangeId, i: number, noise: number, ct
         return ctx.stepsSoFar
       }
       return 8000 + wave * 1200 + noise * 2300
+    }
+    case 'temperature':
+      // Body temperature is a little lower in the early morning and higher in the late afternoon.
+      return daily ? 36.7 + Math.sin(((i - 10) / 24) * Math.PI * 2) * 0.3 + noise * 0.1 : 36.7 + wave * 0.1 + noise * 0.15
+    case 'glucose': {
+      // Sample glucose rises for about two hours after meals at 08:00, 13:00 and 19:00.
+      if (!daily) return 96 + wave * 4 + noise * 6
+      const meal = [8, 13, 19].map(m => i - m).filter(d => d >= 0 && d <= 2)
+      const rise = meal.length ? [26, 18, 6][meal[0]] : 0
+      return (isNight(i) ? 88 : 94) + rise + noise * 4
     }
   }
 }

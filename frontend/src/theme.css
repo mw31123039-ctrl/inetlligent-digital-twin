@@ -10,13 +10,13 @@
   color-scheme: light;
   /* Light: professional medical. Contrast: ink 13.2:1, muted 5.5:1 on the page background,
      white on primary 4.6:1, primary text 5.0:1 on the secondary background, input borders 3.3:1. */
-  --ht-bg: #f4f8fc; --ht-surface: #ffffff; --ht-surface-2: #e8f2fc; --ht-ink: #142d46; --ht-muted: #52677d;
+  --ht-bg: #f5f7fa; --ht-surface: #ffffff; --ht-surface-2: #e8f2fc; --ht-ink: #142d46; --ht-muted: #52677d;
   --ht-line: #dce6f0; --ht-line-strong: #7a8fa6; --ht-shadow: rgba(20, 45, 70, .08);
   --ht-card-shadow: 0 1px 2px rgba(20, 45, 70, .05), 0 4px 14px rgba(20, 45, 70, .06);
   --ht-accent: #1677d2; --ht-accent-strong: #1268b8; --ht-accent-hover: #0f5ba3; --ht-accent-text: #1268b8; --ht-accent-soft: #e8f2fc; --ht-on-accent: #ffffff;
   --ht-focus: #1677d2;
   /* Cyan: AI, Digital Twin and data. Green: positive health and success only. */
-  --ht-ai: #1aa6c7; --ht-ai-text: #0b7c99; --ht-ai-soft: #e3f6fb;
+  --ht-ai: #1aa6c7; --ht-ai-text: #0a6c86; --ht-ai-soft: #e3f6fb;
   --ht-success: #159b83; --ht-success-text: #0f7a67; --ht-success-soft: #e3f5f0;
   --ht-warn-text: #7a4a0c; --ht-warn-bg: #fdf1dc; --ht-warn-line: #d39a3a;
   --ht-danger-text: #9b2c1f; --ht-danger-bg: #fdecea; --ht-danger-line: #d0705f;
@@ -123,13 +123,13 @@
 :root[data-theme="dark"] .app-shell:not(.light-content) .segmented { background: var(--ht-surface-2); border-color: var(--ht-line) }
 :root[data-theme="dark"] .app-shell:not(.light-content) .ai-mode-bar { color: var(--ht-muted) }
 /* Light-only modules: keep a light canvas inside the dark shell. */
-:root[data-theme="dark"] .app-shell.light-content .main-content { color-scheme: light; background: #f4f8fc; color: #142d46; border-radius: var(--ht-radius) 0 0 0 }
+:root[data-theme="dark"] .app-shell.light-content .main-content { color-scheme: light; background: #f5f7fa; color: #142d46; border-radius: var(--ht-radius) 0 0 0 }
 :root[data-theme="dark"] .app-shell.light-content .main-content .page-heading h1 { color: #142d46 }
 :root[data-theme="dark"] .app-shell.light-content .main-content :is(.breadcrumb, .breadcrumb span, .page-heading p, .page-footer, .page-footer span) { color: #52677d }
 :root[data-theme="dark"] .app-shell.light-content .main-content .button-secondary { background: #fff; color: #142d46; border-color: #dce6f0 }
 :root[data-theme="dark"] .app-shell.light-content .main-content .button-primary { background: #1677d2; border-color: #1677d2; color: #fff }
 :root[data-theme="dark"] .app-shell.light-content .main-content .icon-button { background: #fff; color: #52677d; border-color: #dce6f0 }
-:root[data-theme="dark"] .app-shell.light-content .main-content { --ht-bg: #f4f8fc; --ht-surface: #fff; --ht-surface-2: #e8f2fc; --ht-ink: #142d46; --ht-muted: #52677d; --ht-line: #dce6f0; --ht-line-strong: #7a8fa6; --ht-shadow: rgba(20, 45, 70, .08); --ht-card-shadow: 0 1px 2px rgba(20, 45, 70, .05), 0 4px 14px rgba(20, 45, 70, .06); --ht-accent: #1677d2; --ht-accent-strong: #1268b8; --ht-accent-hover: #0f5ba3; --ht-accent-text: #1268b8; --ht-accent-soft: #e8f2fc; --ht-on-accent: #fff; --ht-focus: #1677d2; --ht-ai: #1aa6c7; --ht-ai-text: #0b7c99; --ht-ai-soft: #e3f6fb; --ht-success: #159b83; --ht-success-text: #0f7a67; --ht-success-soft: #e3f5f0; --ht-warn-text: #7a4a0c; --ht-warn-bg: #fdf1dc; --ht-warn-line: #d39a3a; --ht-danger-text: #9b2c1f; --ht-danger-bg: #fdecea; --ht-danger-line: #d0705f; --ht-figure-a: #cfe0f0; --ht-figure-b: #eef4fa; --ht-figure-line: #8fa9c3; --ht-figure-organ: #b7cde3 }
+:root[data-theme="dark"] .app-shell.light-content .main-content { --ht-bg: #f5f7fa; --ht-surface: #fff; --ht-surface-2: #e8f2fc; --ht-ink: #142d46; --ht-muted: #52677d; --ht-line: #dce6f0; --ht-line-strong: #7a8fa6; --ht-shadow: rgba(20, 45, 70, .08); --ht-card-shadow: 0 1px 2px rgba(20, 45, 70, .05), 0 4px 14px rgba(20, 45, 70, .06); --ht-accent: #1677d2; --ht-accent-strong: #1268b8; --ht-accent-hover: #0f5ba3; --ht-accent-text: #1268b8; --ht-accent-soft: #e8f2fc; --ht-on-accent: #fff; --ht-focus: #1677d2; --ht-ai: #1aa6c7; --ht-ai-text: #0a6c86; --ht-ai-soft: #e3f6fb; --ht-success: #159b83; --ht-success-text: #0f7a67; --ht-success-soft: #e3f5f0; --ht-warn-text: #7a4a0c; --ht-warn-bg: #fdf1dc; --ht-warn-line: #d39a3a; --ht-danger-text: #9b2c1f; --ht-danger-bg: #fdecea; --ht-danger-line: #d0705f; --ht-figure-a: #cfe0f0; --ht-figure-b: #eef4fa; --ht-figure-line: #8fa9c3; --ht-figure-organ: #b7cde3 }
 
 /* "A+" text size: scale the shared type tokens (the cancer page and History use them). */
 .app-shell.large-text { --ht-fs-xs: 15px; --ht-fs-sm: 17px; --ht-fs-md: 20px; --ht-fs-lg: 23px; --ht-fs-xl: 28px; --ht-fs-2xl: 36px }
@@ -171,3 +171,41 @@ body { background: var(--ht-bg) }
 .ag-status.up .ag-status-dot { background: var(--ht-success) }
 .demo-card { background: var(--ht-surface-2); border-color: var(--ht-line) }
 :root[data-theme="dark"] .demo-badge { background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+
+/* ---- Apple-inspired refinement: system typography, frosted header, soft borderless cards, calm controls ---- */
+:root { --ht-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI Variable Display', 'Segoe UI', Inter, Roboto, 'Helvetica Neue', Arial, sans-serif; --ht-radius-card: 20px }
+body, .app-shell, button, input, select, textarea { font-family: var(--ht-font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale }
+.page-heading h1 { font-weight: 700; letter-spacing: -.028em; line-height: 1.12 }
+.app-shell :is(h2, h3) { letter-spacing: -.018em }
+.page-heading p { line-height: 1.5 }
+
+/* Frosted, translucent header and sidebar like visionOS / macOS. */
+.topbar { background: color-mix(in srgb, var(--ht-surface) 78%, transparent) !important; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid color-mix(in srgb, var(--ht-line) 70%, transparent) }
+.sidebar { background: color-mix(in srgb, var(--ht-surface) 86%, transparent); border-right-color: color-mix(in srgb, var(--ht-line) 70%, transparent) }
+.nav-link { border-radius: 12px }
+
+/* Cards: larger radius, hairline edge, soft layered shadow (dark mode keeps a visible border). */
+.app-shell .panel { border-radius: var(--ht-radius-card); border-color: rgba(20, 45, 70, .06); box-shadow: 0 1px 2px rgba(20, 45, 70, .04), 0 8px 24px rgba(20, 45, 70, .05) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .panel { border-color: var(--ht-line); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .25) }
+.notice-banner { border-radius: 16px }
+
+/* Controls: Apple-style segmented control (grey track, raised white thumb) and rounded buttons. */
+.segmented { border-radius: 12px; padding: 3px; background: var(--ht-surface-2) !important; border-color: transparent !important }
+.segmented button { border-radius: 9px }
+.segmented .chosen { background: var(--ht-surface) !important; color: var(--ht-ink) !important; box-shadow: 0 1px 3px rgba(20, 45, 70, .12), 0 1px 1px rgba(20, 45, 70, .06) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .segmented { background: #0f2236 !important }
+:root[data-theme="dark"] .app-shell:not(.light-content) .segmented .chosen { background: var(--ht-surface-2) !important; color: var(--ht-ink) !important }
+.button-primary, .button-secondary { border-radius: 12px }
+
+/* Overview hero: the live 3D digital twin is the centrepiece. */
+.overview-hero { min-height: 420px; padding-block: 28px }
+.overview-twin { position: relative; flex: none; width: min(420px, 44%); height: 400px; border-radius: 24px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--ht-ai) 14%, var(--ht-surface)) 0%, transparent 70%) }
+.overview-twin .human-body-viewer { position: absolute; inset: 0; width: 100%; height: 100% }
+.overview-twin .overview-illustration { position: absolute; inset: 0; margin: auto }
+.overview-twin-status { position: absolute; inset: auto 0 46%; text-align: center; color: var(--ht-muted); font-size: var(--ht-fs-sm) }
+.overview-twin-hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; white-space: nowrap; font-size: 13px; font-weight: 600; color: var(--ht-muted); background: color-mix(in srgb, var(--ht-surface) 80%, transparent); backdrop-filter: blur(10px); pointer-events: none }
+@media (max-width: 760px) { .overview-hero { flex-direction: column; align-items: stretch } .overview-twin { width: 100%; height: 340px; margin-top: 16px } }
+.overview-twin .human-body-viewer { background: transparent }
+:root[data-theme="dark"] .topbar { background: var(--ht-surface) !important; backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom-color: var(--ht-line) }
+:root[data-theme="dark"] .sidebar { background: var(--ht-surface) }
+.segmented button:not(.chosen) { color: var(--ht-muted) }

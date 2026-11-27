@@ -1,0 +1,180 @@
+/* Dental studio: design-system layer (tokens only, so light and dark themes both work).
+   Loaded after dental.css, caseStudio.css, photoSimulator.css and screening.css. 3D materials, tooth
+   glyphs, bracket swatches, photo overlays and the radiograph stage keep their own colours. */
+.dental-workspace { color: var(--ht-ink) }
+.dental-workspace :focus-visible, .dental-workspace .dental-file-button:focus-within { outline: 3px solid var(--ht-focus); outline-offset: 3px }
+.dental-workspace :is(h2, h3, h4, h5) { color: var(--ht-ink) }
+.dental-workspace :is(p, li) { color: var(--ht-muted) }
+.dental-workspace a { color: var(--ht-accent-text) }
+.dental-workspace a:hover { color: var(--ht-accent-hover) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace a:hover { color: var(--ht-ink) }
+.dental-workspace .dental-eyebrow { color: var(--ht-muted); font-weight: 700 }
+.dental-workspace .dental-small { color: var(--ht-muted) !important }
+
+/* Cards: 20px radius, hairline border, shared soft shadow. */
+.app-shell .dental-workspace .panel, .app-shell .dental-workspace .ortho-studio .panel { background: var(--ht-surface); border: 1px solid var(--ht-line); border-radius: var(--ht-radius-card); box-shadow: var(--ht-card-shadow) }
+.dental-workspace .dental-advice, .dental-workspace .dental-case-launch, .dental-workspace .ortho-hero, .dental-workspace .ortho-library-grid > article, .dental-workspace .dental-dataset-card, .dental-workspace .care-option-detail, .dental-workspace .screening-demo article { border-radius: var(--ht-radius-card) }
+.dental-workspace :is(.dental-learning details, .dental-observation-stats > div, .dental-observation-chart, .dental-empty, .dental-scan-stage, .ortho-photo-empty, .ortho-notebook details, .ortho-soft-note, .screening-photo-grid article, .screening-result-card, .screening-location, .screening-four-states, .screening-evidence, .screening-metrics-table, .photo-auth, .photo-vertex-editor, .care-shared-risks, .learning-auth, .learning-progress, .learning-result, .learning-message, .screening-normal, .screening-message, .screening-empty, .screening-important, .screening-auth, .photo-sim-notice, .photo-review-note, .ortho-notice, .dental-error, .dental-import-status, .dental-measurement-output) { border-radius: var(--ht-radius) }
+.dental-workspace .dental-radiograph-stage, .dental-workspace .ortho-photo-stage { border-radius: var(--ht-radius) }
+
+/* Workspace bar: Apple-style segmented control, matching the site's .segmented. */
+.dental-workspace .dental-mode-tabs { background: var(--ht-surface-2); padding: 3px; gap: 2px; border-radius: var(--ht-radius) }
+.dental-workspace .dental-mode-tabs button { color: var(--ht-muted); border-radius: 9px; font-weight: 600 }
+.dental-workspace .dental-mode-tabs button:hover:not([aria-pressed=true]) { color: var(--ht-ink) }
+.dental-workspace .dental-mode-tabs button[aria-pressed=true] { background: var(--ht-surface); color: var(--ht-ink); box-shadow: 0 1px 3px rgba(20, 45, 70, .12), 0 1px 1px rgba(20, 45, 70, .06) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace .dental-mode-tabs { background: #0f2236 }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace .dental-mode-tabs button[aria-pressed=true] { background: var(--ht-surface-2); box-shadow: 0 1px 3px rgba(0, 0, 0, .35) }
+.dental-workspace .dental-mode-tabs button[aria-pressed=true] svg { color: var(--ht-accent-text) }
+
+/* Text links styled as buttons. */
+.dental-workspace .dental-text-button { color: var(--ht-accent-text); border-radius: 8px }
+.dental-workspace .dental-text-button:hover:not(:disabled) { color: var(--ht-accent-hover); text-decoration: underline; text-underline-offset: 3px }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace .dental-text-button:hover:not(:disabled) { color: var(--ht-ink) }
+.dental-workspace .button-secondary:hover:not(:disabled) { background: var(--ht-surface-2); border-color: var(--ht-line-strong) }
+
+/* Pill chips and tab rows: one style for views, layers, filters, care options and sub-navigation. */
+.dental-workspace :is(.dental-views, .dental-layer-options, .ortho-filter-row, .care-option-tabs, .screening-mode-switch) > button,
+.dental-workspace .screening-view-coverage span, .dental-workspace .photo-possible-topics > span:not(:first-child) {
+  border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); border-radius: 999px; padding: 8px 14px; font-weight: 600 }
+.dental-workspace :is(.dental-views, .dental-layer-options, .ortho-filter-row, .care-option-tabs, .screening-mode-switch) > button:hover:not([aria-pressed=true]):not(:disabled) { border-color: var(--ht-line-strong); color: var(--ht-ink) }
+.dental-workspace :is(.dental-views, .dental-layer-options, .ortho-filter-row, .care-option-tabs, .screening-mode-switch) > button[aria-pressed=true] { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.dental-workspace .screening-view-coverage .available { background: var(--ht-success-soft); border-color: var(--ht-success); color: var(--ht-success-text) }
+.dental-workspace :is(.dental-research-tabs, .ortho-navigation > div) button { border-radius: 999px; color: var(--ht-muted); font-weight: 600 }
+.dental-workspace :is(.dental-research-tabs, .ortho-navigation > div) button:hover:not([aria-pressed=true]) { background: var(--ht-surface-2); color: var(--ht-ink) }
+.dental-workspace :is(.dental-research-tabs, .ortho-navigation > div) button[aria-pressed=true] { background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.dental-workspace .ortho-navigation button > small { background: var(--ht-surface-2); color: var(--ht-muted); border-radius: 999px; padding: 1px 7px }
+.dental-workspace .dental-research-tabs { background: var(--ht-surface) }
+.dental-workspace .dental-segmented { background: var(--ht-surface-2); border-radius: var(--ht-radius); padding: 3px }
+.dental-workspace .dental-segmented button { border-radius: 9px; color: var(--ht-muted); font-weight: 600 }
+.dental-workspace .dental-segmented button[aria-pressed=true] { background: var(--ht-surface); color: var(--ht-ink); box-shadow: 0 1px 3px rgba(20, 45, 70, .12) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace .dental-segmented { background: #0f2236 }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace .dental-segmented button[aria-pressed=true] { background: var(--ht-surface-2) }
+
+/* Small tags and badges. */
+.dental-workspace :is(.dental-reference-tag, .ortho-reference-pill, .photo-sim-badge, .dental-license, .ortho-external summary > span, .screening-state-counts span, .learning-counts > span) { border-radius: 999px; background: var(--ht-surface-2); border-color: transparent; color: var(--ht-muted) }
+.dental-workspace .dental-reference-tag { color: var(--ht-ai-text); background: var(--ht-ai-soft) }
+.dental-workspace :is(.dental-reference-tag i, .dental-tooth-facts i, .ortho-hero-tags i, .ortho-case-status i) { background: var(--ht-ai) }
+.dental-workspace .dental-intro-icon { background: var(--ht-accent-soft); color: var(--ht-accent-text); border-radius: 16px }
+.dental-workspace .ortho-ai-state { border-radius: 999px; padding: 6px 10px }
+
+/* Icon buttons (zoom, reset, stage toolbar). */
+.dental-workspace .dental-atlas-footer button { width: 36px; height: 36px; border-radius: 10px; border-color: var(--ht-line); background: var(--ht-surface); color: var(--ht-muted) }
+.dental-workspace .dental-atlas-footer button:hover { border-color: var(--ht-line-strong); color: var(--ht-ink); background: var(--ht-surface-2) }
+.dental-workspace .dental-stage-toolbar button { border-radius: 999px; background: color-mix(in srgb, var(--ht-surface) 88%, transparent); border-color: var(--ht-line); color: var(--ht-ink); backdrop-filter: blur(8px) }
+
+/* 3D stages: a quiet token-based backdrop (the WebGL canvas is transparent). */
+.dental-workspace :is(.dental-model-stage, .ortho-model-stage) { background: radial-gradient(ellipse at 50% 40%, var(--ht-surface) 10%, var(--ht-bg) 85%); border-color: var(--ht-line) }
+.dental-workspace .dental-scan-stage, .dental-workspace .ortho-exam-body > div:first-child { background: radial-gradient(ellipse at 50% 40%, var(--ht-surface) 10%, var(--ht-bg) 85%) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .dental-workspace :is(.dental-model-stage, .ortho-model-stage, .dental-scan-stage, .ortho-exam-body > div:first-child) { background: radial-gradient(ellipse at 50% 38%, #1d3a5a 0%, #12253b 55%, #0d1c2e 100%) }
+.dental-workspace :is(.dental-canvas-badge, .dental-canvas-badge span, .dental-stage-label, .ortho-model-caption > span, .ortho-model-caption small, .ortho-exam-model > span) { color: var(--ht-muted) }
+.dental-workspace .dental-stage-label strong { color: var(--ht-ink) }
+.dental-workspace .dental-canvas-error { background: color-mix(in srgb, var(--ht-surface) 94%, transparent) }
+
+/* Tooth charts. */
+.dental-workspace .dental-chart-row button { border-color: var(--ht-line); background: var(--ht-surface); color: var(--ht-line-strong); border-radius: 10px }
+.dental-workspace .dental-chart-row button > span { color: var(--ht-muted); font-weight: 600 }
+.dental-workspace .dental-chart-row button:hover { border-color: var(--ht-accent); background: var(--ht-surface-2) }
+.dental-workspace .dental-chart-row .is-selected { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.dental-workspace .dental-chart-row .is-selected > span { color: var(--ht-accent-text) }
+.dental-workspace .dental-chart-row .has-pain i { background: var(--ht-danger-line) }
+.dental-workspace .ortho-tooth-chart button { border-radius: 8px; border-color: var(--ht-line); background: var(--ht-surface); color: var(--ht-muted) }
+.dental-workspace .ortho-tooth-chart button:hover:not([aria-pressed=true]) { border-color: var(--ht-line-strong); color: var(--ht-ink) }
+.dental-workspace .ortho-tooth-chart button[aria-pressed=true] { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.dental-workspace .dental-fdi { background: var(--ht-accent-soft); border-color: transparent; color: var(--ht-accent-text); border-radius: 14px; font-weight: 600 }
+
+/* Form fields: 12px radius, 3:1 borders, ink text. */
+.dental-workspace :is(.dental-field select, .dental-field input:not([type=range]), .ortho-studio input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .ortho-studio select, .ortho-studio textarea, .local-learning-fields input, .local-learning-fields select, .learning-auth input:not([type=checkbox]), .screening-studio input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), .screening-studio select, .screening-studio textarea, .dental-point-fields input) {
+  background: var(--ht-surface); border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); color: var(--ht-ink); min-height: 44px }
+.dental-workspace .dental-point-fields input { min-height: 36px }
+.dental-workspace :is(select, input, textarea):hover:not(:disabled):not([type=range]):not([type=checkbox]):not([type=radio]) { border-color: var(--ht-accent) }
+.dental-workspace :is(.dental-field, .dental-pain-scale > span:first-child, .dental-field-label, .dental-check, .ortho-studio label, .screening-studio label) { color: var(--ht-ink) }
+.dental-workspace .dental-pain-scale strong { color: var(--ht-accent-text) }
+.dental-workspace .dental-scale-labels, .dental-workspace .dental-pain-scale strong small { color: var(--ht-muted) }
+.dental-workspace .dental-review-check { color: var(--ht-ink) }
+.dental-workspace input[type=range]::-webkit-slider-runnable-track { background: var(--ht-line) }
+.dental-workspace input[type=range]::-moz-range-track { background: var(--ht-line) }
+.dental-workspace input[type=range]::-webkit-slider-thumb { background: var(--ht-accent); border-color: var(--ht-surface); box-shadow: 0 0 0 1px var(--ht-accent), 0 1px 3px rgba(0, 0, 0, .2) }
+.dental-workspace input[type=range]::-moz-range-thumb { background: var(--ht-accent); border-color: var(--ht-surface) }
+.dental-workspace input[type=checkbox], .dental-workspace input[type=radio] { accent-color: var(--ht-accent) }
+
+/* Choice cards (appliances, crowns, exam answers, label list). */
+.dental-workspace :is(.dental-appliance-options > button, .photo-crown-list > button, .screening-label-list button, .ortho-exam-question fieldset label) { border-color: var(--ht-line); background: var(--ht-surface); color: var(--ht-ink); border-radius: 14px }
+.dental-workspace :is(.dental-appliance-options > button, .photo-crown-list > button, .screening-label-list button, .ortho-exam-question fieldset label):hover { border-color: var(--ht-line-strong) }
+.dental-workspace :is(.dental-appliance-options > button[aria-pressed=true], .photo-crown-list > button[aria-pressed=true], .screening-label-list button[aria-pressed=true], .ortho-exam-question fieldset .chosen, .ortho-photo-answers label:has(input:checked)) { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.dental-workspace .dental-appliance-options > button[aria-pressed=true] > svg { color: var(--ht-accent-text) }
+.dental-workspace .ortho-exam-question fieldset .is-correct { background: var(--ht-success-soft); border-color: var(--ht-success); color: var(--ht-success-text) }
+.dental-workspace .ortho-exam-question fieldset .is-incorrect { background: var(--ht-danger-bg); border-color: var(--ht-danger-line); color: var(--ht-danger-text) }
+.dental-workspace .ortho-exam-question fieldset label > span { border-color: var(--ht-line-strong); color: var(--ht-muted); border-radius: 8px }
+.dental-workspace .dental-elastics button { border-color: var(--ht-surface); box-shadow: 0 0 0 1px var(--ht-line-strong) }
+.dental-workspace .dental-elastics button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--ht-accent) }
+.dental-workspace .dental-layer-options > button[aria-pressed=true] { color: var(--ht-accent-text) }
+.dental-workspace .ortho-photo-strip button { border-radius: 12px; background: var(--ht-bg) }
+.dental-workspace .ortho-photo-strip button[aria-pressed=true] { border-color: var(--ht-accent); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+
+/* Guidance and status cards. */
+.dental-workspace .dental-advice { background: var(--ht-accent-soft); border-color: color-mix(in srgb, var(--ht-accent) 35%, transparent) }
+.dental-workspace .dental-advice :is(h3, strong) { color: var(--ht-accent-text) }
+.dental-workspace .dental-advice :is(p, li) { color: var(--ht-ink) }
+.dental-workspace .dental-advice.incomplete { background: var(--ht-surface-2); border-color: var(--ht-line) }
+.dental-workspace .dental-advice.incomplete h3 { color: var(--ht-ink) }
+.dental-workspace .dental-advice.urgent { background: var(--ht-warn-bg); border-color: var(--ht-warn-line) }
+.dental-workspace .dental-advice.urgent :is(h3, strong, p, li, .dental-eyebrow) { color: var(--ht-warn-text) }
+.dental-workspace .dental-advice.emergency { background: var(--ht-danger-bg); border-color: var(--ht-danger-line) }
+.dental-workspace .dental-advice.emergency :is(h3, strong, p, li, .dental-eyebrow, svg) { color: var(--ht-danger-text) }
+.dental-workspace .dental-guidance-sources a { opacity: 1 }
+.dental-workspace .dental-case-launch { background: linear-gradient(120deg, var(--ht-accent-soft), var(--ht-surface)); border: 1px solid var(--ht-line); box-shadow: var(--ht-card-shadow); color: var(--ht-ink) }
+.dental-workspace .dental-research-invitation { background: var(--ht-surface); border: 1px solid var(--ht-line); border-radius: var(--ht-radius-card); padding: 16px 20px; box-shadow: var(--ht-card-shadow); color: var(--ht-ai-text) }
+.dental-workspace .dental-research-invitation strong { color: var(--ht-ink) }
+.dental-workspace .dental-brace-guide > svg, .dental-workspace .dental-card-heading > svg { color: var(--ht-accent-text) }
+.dental-workspace .dental-session-footer > div:first-child { color: var(--ht-muted) }
+.dental-workspace :is(.dental-error, .photo-auth > p, .ortho-auth p) { color: var(--ht-danger-text) }
+.dental-workspace .dental-notice { color: var(--ht-success-text) }
+
+/* Heroes and empty states. */
+.dental-workspace .ortho-hero { background: linear-gradient(120deg, var(--ht-accent-soft) 0%, var(--ht-surface) 70%); border-color: var(--ht-line); box-shadow: var(--ht-card-shadow) }
+.dental-workspace .ortho-hero h2, .dental-workspace .ortho-hero-stat > strong { color: var(--ht-ink) }
+.dental-workspace .ortho-hero-stat > p { color: var(--ht-muted) !important }
+.dental-workspace .screening-heading { background: linear-gradient(120deg, var(--ht-accent-soft) 0%, var(--ht-surface) 70%) }
+.dental-workspace .dental-care-options { background: linear-gradient(var(--ht-surface-2), var(--ht-surface) 140px) }
+.dental-workspace .screening-demo { background: linear-gradient(120deg, var(--ht-warn-bg), var(--ht-surface) 60%) }
+.dental-workspace :is(.dental-empty, .ortho-photo-empty) { background: var(--ht-bg); border-color: var(--ht-line-strong); color: var(--ht-muted) }
+.dental-workspace .ortho-photo-icon { background: var(--ht-accent-soft); border-color: transparent; color: var(--ht-accent-text) }
+.dental-workspace .ortho-photo-icon > span { background: var(--ht-accent); border-color: var(--ht-surface); color: var(--ht-on-accent) }
+.dental-workspace .ortho-library-visual { background: color-mix(in srgb, var(--ht-warn-bg) 60%, var(--ht-surface)) }
+.dental-workspace .ortho-library-visual.vertical { background: color-mix(in srgb, var(--ht-accent-soft) 70%, var(--ht-surface)) }
+.dental-workspace .ortho-library-visual.sagittal { background: color-mix(in srgb, var(--ht-success-soft) 70%, var(--ht-surface)) }
+.dental-workspace .ortho-library-visual.transverse { background: color-mix(in srgb, var(--ht-ai-soft) 70%, var(--ht-surface)) }
+.dental-workspace .ortho-library-visual.eruption { background: color-mix(in srgb, var(--ht-danger-bg) 60%, var(--ht-surface)) }
+.dental-workspace .ortho-library-visual.combined { background: var(--ht-surface-2) }
+.dental-workspace .ortho-exam-progress { background: var(--ht-line); border-radius: 999px; overflow: hidden }
+.dental-workspace .ortho-exam-progress > i { background: var(--ht-accent) }
+
+/* Research data: tables, charts, stats. */
+.dental-workspace th { background: var(--ht-surface-2); color: var(--ht-ink) }
+.dental-workspace td { color: var(--ht-ink) }
+.dental-workspace :is(td, th) { border-bottom-color: var(--ht-line) }
+.dental-workspace .dental-observation-stats strong { color: var(--ht-accent-text) }
+.dental-workspace .dental-observation-chart text { fill: var(--ht-muted) }
+.dental-workspace .dental-observation-chart path[stroke="#cbdcda"] { stroke: var(--ht-line-strong) }
+.dental-workspace .dental-observation-chart path[stroke="#e8efed"] { stroke: var(--ht-line) }
+.dental-workspace .dental-observation-chart [stroke="#18867c"] { stroke: var(--ht-ai) }
+.dental-workspace .dental-observation-chart [fill="#18867c"] { fill: var(--ht-ai) }
+.dental-workspace :is(.photo-local-learning pre, .screening-performance pre) { background: var(--ht-bg); color: var(--ht-ink); border-radius: var(--ht-radius) }
+.dental-workspace .learning-progress[aria-busy=true] { border-left-color: var(--ht-ai) }
+.dental-workspace .dental-area-buttons button { border-radius: 999px; border-color: var(--ht-line); background: var(--ht-surface); color: var(--ht-accent-text) }
+.dental-workspace .dental-area-buttons button:hover { border-color: var(--ht-accent); background: var(--ht-accent-soft) }
+.dental-workspace .dental-learning details { background: var(--ht-surface); border-color: var(--ht-line) }
+.dental-workspace .dental-learning details:hover { border-color: var(--ht-line-strong) }
+.dental-workspace .dental-learning summary { color: var(--ht-ink); font-weight: 600 }
+
+/* Inset surfaces inside cards (a lifted tint in both themes). */
+.dental-workspace { --dental-inset: color-mix(in srgb, var(--ht-surface-2) 55%, var(--ht-surface)) }
+.dental-workspace :is(.dental-empty, .ortho-photo-empty, .ortho-photo-strip button) { background: var(--dental-inset) }
+.dental-workspace .dental-care-options { border: 1px solid var(--ht-line); border-radius: var(--ht-radius-card); box-shadow: var(--ht-card-shadow) }
+.dental-workspace .care-option-detail { background: var(--ht-surface); border-color: var(--ht-line) }
+.dental-workspace .care-pros-cons h5 { color: var(--ht-success-text) }
+.dental-workspace .care-pros-cons h5 > span { background: var(--ht-success-soft); color: var(--ht-success-text) }
+.dental-workspace .care-pros-cons > div:last-child h5 { color: var(--ht-warn-text) }
+.dental-workspace .care-pros-cons > div:last-child h5 > span { background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+.app-shell .dental-workspace label.button-primary, .app-shell .dental-workspace .ortho-studio label.button-primary { color: var(--ht-on-accent) }
+.dental-workspace > .dental-advice.emergency { margin-bottom: 18px }

@@ -2,12 +2,17 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { organIds, organInfo, type OrganId } from '../three/anatomyOrgans'
 import { regionLabels } from '../three/humanViewerConfig'
+import { organMetrics, sparkPath } from './organMetrics'
 import type { RegionId } from '../types'
 
 const props = defineProps<{ organ: OrganId | null; reducedMotion?: boolean }>()
 const emit = defineEmits<{ select: [id: OrganId | null]; region: [id: RegionId] }>()
 const root = ref<HTMLElement>()
 const info = computed(() => props.organ ? organInfo[props.organ] : null)
+const lead = computed(() => info.value ? info.value.summary.split(/(?<=\.)\s/)[0] : '')
+const more = computed(() => info.value ? info.value.summary.slice(lead.value.length).trim() : '')
+const metrics = computed(() => props.organ ? organMetrics[props.organ] : [])
+const fmt = (v: number, d: number) => v.toFixed(d)
 const announcement = ref('')
 watch(() => props.organ, (id, previous) => {
   announcement.value = id ? `${organInfo[id].name} selected. Information panel open.` : previous ? `${organInfo[previous].name} information closed.` : ''
@@ -37,7 +42,16 @@ function escape(event: KeyboardEvent) {
         <div><h3 :id="`organ-title-${organ}`">{{ info.name }}</h3><span>{{ regionLabels[info.region] }} · reference anatomy</span></div>
         <button type="button" class="organ-close" :aria-label="`Close ${info.name} information`" @click="close">×</button>
       </header>
-      <p class="organ-summary">{{ info.summary }}</p>
+      <p class="organ-summary">{{ lead }}</p>
+      <div v-if="metrics.length" class="organ-metrics" aria-label="Demonstration measurements">
+        <div class="organ-metrics-head"><span>Health measurements</span><span class="organ-demo">Demonstration data</span></div>
+        <div v-for="m in metrics" :key="m.label" class="organ-metric">
+          <div class="organ-metric-top"><span class="organ-metric-label">{{ m.label }}</span><span class="organ-metric-value">{{ fmt(m.values[m.values.length - 1], m.decimals) }}<small> {{ m.unit }}</small></span></div>
+          <svg class="organ-spark" viewBox="0 0 120 34" preserveAspectRatio="none" role="img" :aria-label="m.period + ': ' + m.values.map(v => fmt(v, m.decimals)).join(', ') + ' ' + m.unit"><path :d="sparkPath(m.values)" /></svg>
+          <div class="organ-metric-foot"><span>{{ m.period }}</span><span>{{ m.typical }}</span></div>
+        </div>
+      </div>
+      <details v-if="more" class="organ-more"><summary>Read more</summary><p>{{ more }}</p></details>
       <ul class="organ-facts" aria-label="Quick facts"><li v-for="fact in info.facts" :key="fact">{{ fact }}</li></ul>
       <button type="button" class="organ-region" @click="emit('region', info.region)">Explore the {{ regionLabels[info.region].toLowerCase() }} area and symptoms</button>
       <p class="organ-note">Educational reference anatomy, not your scan.</p>
@@ -53,7 +67,7 @@ function escape(event: KeyboardEvent) {
 .organ-chips button:hover { border-color: var(--ht-ai); color: var(--ht-ai-text) }
 .organ-chips button[aria-pressed="true"] { border-color: var(--ht-ai); background: var(--ht-ai-soft); color: var(--ht-ai-text) }
 .organ-explorer button:focus-visible, .organ-panel:focus-visible { outline: 3px solid var(--ht-accent); outline-offset: 2px }
-.organ-panel { pointer-events: auto; position: absolute; top: 104px; right: 10px; width: min(250px, 44%); max-height: calc(100% - 116px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink); box-shadow: var(--ht-card-shadow); animation: organ-panel-in .24s ease-out }
+.organ-panel { pointer-events: auto; position: absolute; top: 104px; right: 10px; width: min(280px, 46%); max-height: calc(100% - 116px); overflow-y: auto; overscroll-behavior: contain; padding: 14px 16px; border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink); box-shadow: var(--ht-card-shadow); animation: organ-panel-in .24s ease-out }
 .organ-panel header { display: flex; align-items: flex-start; gap: 10px }
 .organ-panel header > div { flex: 1; min-width: 0 }
 .organ-panel h3 { margin: 0; font-size: var(--ht-fs-lg); font-weight: 650; line-height: 1.25 }
@@ -67,6 +81,24 @@ function escape(event: KeyboardEvent) {
 .organ-facts li::before { content: ""; position: absolute; left: 10px; top: calc(.75em + 4px); width: 6px; height: 6px; border-radius: 50%; background: var(--ht-ai) }
 .organ-region { margin-top: 12px; width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--ht-accent); border-radius: 8px; background: var(--ht-accent-soft); color: var(--ht-accent-text); font-size: var(--ht-fs-xs); font-weight: 600; cursor: pointer; touch-action: manipulation }
 .organ-region:hover { background: var(--ht-surface-2) }
+.organ-metrics { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--ht-surface-2) }
+.organ-metrics-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; font-size: var(--ht-fs-xs); font-weight: 650; color: var(--ht-ink) }
+.organ-demo { padding: 2px 8px; border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); font-size: 12px; font-weight: 600; white-space: nowrap }
+.organ-metric { padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--ht-line) }
+.organ-metric:first-of-type { border-top: 0; margin-top: 4px; padding-top: 4px }
+.organ-metric-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.organ-metric-label { font-size: var(--ht-fs-xs); color: var(--ht-muted) }
+.organ-metric-value { font-size: var(--ht-fs-lg); font-weight: 650; letter-spacing: -.01em; color: var(--ht-ink); font-variant-numeric: tabular-nums; white-space: nowrap }
+.organ-metric-value small { font-size: var(--ht-fs-xs); font-weight: 500; color: var(--ht-muted) }
+.organ-spark { display: block; width: 100%; height: 34px; margin-top: 4px; overflow: visible }
+.organ-spark path { fill: none; stroke: var(--ht-ai); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 400; stroke-dashoffset: 0; animation: organ-spark-draw .7s ease-out }
+.organ-metric-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--ht-muted) }
+@keyframes organ-spark-draw { from { stroke-dashoffset: 400 } }
+@media (prefers-reduced-motion: reduce) { .organ-spark path { animation: none } }
+.organ-panel.no-motion .organ-spark path { animation: none }
+.organ-more { margin-top: 10px; font-size: var(--ht-fs-xs); color: var(--ht-ink) }
+.organ-more summary { cursor: pointer; font-weight: 600; color: var(--ht-accent-text) }
+.organ-more p { margin: 6px 0 0; line-height: 1.6 }
 .organ-note { margin: 10px 0 0; font-size: var(--ht-fs-xs); color: var(--ht-muted) }
 @keyframes organ-panel-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .organ-panel { animation: none } }

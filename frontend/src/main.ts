@@ -9,6 +9,7 @@ import './twin/twin.css'
 import './readability.css'
 import './theme.css'
 import './motion.css'
+import './explorer-theme.css'
 import { installMotion } from './motion'
 
 try {

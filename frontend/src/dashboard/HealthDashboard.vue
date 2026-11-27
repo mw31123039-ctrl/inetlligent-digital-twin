@@ -6,7 +6,7 @@ import HealthScan from './HealthScan.vue'
 import ProgressRing from './ProgressRing.vue'
 import TrendChart from './TrendChart.vue'
 import { usePageVisible, useReducedMotion } from './motion'
-import { METRICS, RANGES, TICKABLE, generateDashboard, hashSeed, mulberry32, sampleStatus, tickValue } from './sampleData'
+import { METRICS, RANGES, TICKABLE, average, generateDashboard, generateSeries, hashSeed, mulberry32, sampleStatus, tickValue } from './sampleData'
 import type { MetricId, RangeId, SamplePoint, SampleStatus } from './sampleData'
 
 const props = defineProps<{ reducedMotion: boolean }>()
@@ -77,8 +77,20 @@ const seriesFor = computed(() => {
   return {
     heartRate: [d.heartRate], spo2: [d.spo2], bp: [d.bpSystolic, d.bpDiastolic],
     respiratoryRate: [d.respiratoryRate], sleep: [d.sleep], steps: [d.steps],
+    temperature: [d.temperature], glucose: [d.glucose],
   }
 })
+
+// Sample health history: weekly averages over the four sample weeks of the monthly series.
+const history = (() => {
+  const month = { hr: generateSeries('heartRate', 'monthly'), sys: generateSeries('bpSystolic', 'monthly'), dia: generateSeries('bpDiastolic', 'monthly'), glucose: generateSeries('glucose', 'monthly'), temp: generateSeries('temperature', 'monthly') }
+  const week = (points: SamplePoint[], w: number) => average(points.slice(w * 7, w * 7 + 7))
+  return [3, 2, 1, 0].map(w => ({
+    label: w === 3 ? 'This sample week' : 3 - w === 1 ? '1 sample week ago' : `${3 - w} sample weeks ago`,
+    heartRate: Math.round(week(month.hr, w)), bp: `${Math.round(week(month.sys, w))}/${Math.round(week(month.dia, w))}`,
+    glucose: Math.round(week(month.glucose, w)), temperature: week(month.temp, w).toFixed(1),
+  }))
+})()
 
 const cards = computed<Card[]>(() => {
   const s = seriesFor.value
@@ -100,6 +112,8 @@ const cards = computed<Card[]>(() => {
     single('spo2', 'Oxygen saturation (SpO2)', 3, { ring: { value: current('spo2') / 100, label: `Sample SpO2 ${current('spo2')}%`, tone: 'ai' } }),
     { id: 'bp', title: 'Blood pressure', unit: 'mmHg', decimals: 0, values: [{ metric: 'bpSystolic', value: sys }, { metric: 'bpDiastolic', value: dia }],
       series: s.bp, names: ['Systolic', 'Diastolic'], minSpan: 20, status: bpStatus, statusText: STATUS_TEXT[bpStatus], ticks: true, latestLabel: when },
+    single('temperature', 'Body temperature', 1),
+    single('glucose', 'Blood glucose', 30),
     single('respiratoryRate', 'Respiratory rate', 4),
     single('sleep', 'Sleep', 2, {
       latestLabel: range.value === 'daily' ? 'Last night (sample), by hour' : when.replace('day', 'night'),
@@ -159,6 +173,15 @@ const statusClass = (s: SampleStatus) => (s === 'within' || s === 'meets-goal' ?
         </div>
       </article>
     </div>
+
+    <section class="panel hd-history" aria-labelledby="hd-history-title">
+      <header class="hd-history-head"><h2 id="hd-history-title">Health history</h2><span class="hd-badge hd-badge--sample">Sample</span></header>
+      <p class="hd-history-note">Weekly averages of the sample data above. Demonstration data, not your records.</p>
+      <div class="hd-history-scroll"><table class="hd-history-table">
+        <thead><tr><th scope="col">Week</th><th scope="col">Heart rate</th><th scope="col">Blood pressure</th><th scope="col">Glucose</th><th scope="col">Temperature</th></tr></thead>
+        <tbody><tr v-for="row in history" :key="row.label"><th scope="row">{{ row.label }}</th><td>{{ row.heartRate }} <span>bpm</span></td><td>{{ row.bp }} <span>mmHg</span></td><td>{{ row.glucose }} <span>mg/dL</span></td><td>{{ row.temperature }} <span>°C</span></td></tr></tbody>
+      </table></div>
+    </section>
 
     <p class="hd-footnote">Range chips describe the sample numbers only, using commonly cited adult reference ranges. They are illustrative, not a medical assessment. Talk to a clinician about your own health.</p>
 

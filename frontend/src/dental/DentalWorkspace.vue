@@ -7,6 +7,7 @@ import catalog from '../../../contracts/dental/sources.v1.json'
 import { chartRows, dentalAdvice, newPainRecord, safetySigns, toothById, toothLabel, type Appliance, type DentalMode, type DentalView, type PainRecord } from './model'
 import './dental.css'
 import './caseStudio.css'
+import './dental-theme.css'
 const DentalCaseStudio=defineAsyncComponent(()=>import('./DentalCaseStudio.vue'))
 const props=withDefaults(defineProps<{initialMode:DentalMode;reducedMotion:boolean;user?:{id:number;email:string}|null;authPending?:boolean;authError?:string}>(),{user:null,authPending:false,authError:''})
 const emit=defineEmits<{mode:[value:DentalMode];close:[];authenticate:[email:string,password:string,register:boolean]}>()

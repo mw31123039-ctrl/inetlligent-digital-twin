@@ -1,0 +1,369 @@
+/* Body explorer: design-system restyle with full light/dark support.
+   Everything here uses the tokens from theme.css, so the same rules serve both themes.
+   Covers the viewer panel, 2D body, part detail, symptom assistants, summaries, the eye
+   chat and the detailed eye explorer. Loaded after theme.css (main.ts). */
+
+/* ---------- Shared control language (scoped to Body explorer containers) ---------- */
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary, .ai-summary, .eye-workspace, .eye-inline-assistant) :is(.icon-button, .reset-button) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 10px;
+  border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink);
+  font-size: var(--ht-fs-xs); font-weight: 600; transition: background-color .15s, border-color .15s, color .15s, transform .1s
+}
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary) .icon-button { padding: 0; width: 36px }
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary) :is(.icon-button, .reset-button):hover:not(:disabled) { border-color: var(--ht-accent); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary, .eye-workspace, .eye-inline-assistant) button:active:not(:disabled) { transform: scale(.98) }
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary, .ai-summary, .eye-workspace, .eye-inline-assistant) button:disabled { opacity: .5; cursor: not-allowed }
+.app-shell :is(.assistant-panel, .assessment-summary, .ai-summary, .eye-workspace) .button-secondary { border-radius: var(--ht-radius); background: var(--ht-surface); border: 1px solid var(--ht-line-strong); color: var(--ht-ink); font-weight: 600 }
+.app-shell :is(.assistant-panel, .assessment-summary, .ai-summary, .eye-workspace) .button-secondary:hover:not(:disabled) { border-color: var(--ht-accent); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+
+/* Cards: 20px radius and the token shadow. */
+.app-shell :is(.viewer-panel, .assistant-panel, .assessment-summary, .ai-summary, .eye-inline-assistant) { border-radius: var(--ht-radius-card); background: var(--ht-surface); color: var(--ht-ink); border-color: var(--ht-line); box-shadow: var(--ht-card-shadow) }
+
+/* ---------- Viewer panel ---------- */
+.app-shell .viewer-panel { background: var(--ht-surface) }
+.viewer-panel > .viewer-topbar { padding: 16px 22px 12px }
+.viewer-panel .segmented { background: var(--ht-surface-2) !important; border: 1px solid transparent !important; border-radius: var(--ht-radius); padding: 3px }
+.viewer-panel .segmented button { min-height: 32px; padding: 4px 12px; border-radius: 9px; color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600; transition: background-color .15s, color .15s }
+.viewer-panel .segmented button:hover:not(.chosen):not([aria-pressed="true"]) { color: var(--ht-ink) }
+.viewer-panel .segmented :is(.chosen, button[aria-pressed="true"]) { background: var(--ht-surface) !important; color: var(--ht-ink) !important; box-shadow: 0 1px 3px var(--ht-shadow), 0 1px 1px var(--ht-shadow) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .viewer-panel .segmented { background: var(--ht-bg) !important; border-color: var(--ht-line) !important }
+:root[data-theme="dark"] .app-shell:not(.light-content) .viewer-panel .segmented :is(.chosen, button[aria-pressed="true"]) { background: var(--ht-surface-2) !important }
+.mode-toggle { width: auto; height: auto }
+.mode-toggle button { height: 32px; min-width: 56px }
+.mode-toggle button.chosen { background: var(--ht-surface) !important; color: var(--ht-ink) !important }
+.viewer-live { gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .08em }
+.viewer-live i { width: 6px; height: 6px; background: var(--ht-ai) }
+
+/* "Your body view" controls. */
+.app-shell .body-display-controls { background: var(--ht-surface); color: var(--ht-ink); border-top: 1px solid var(--ht-line); border-bottom: 1px solid var(--ht-line) }
+.body-display-heading > span { color: var(--ht-muted) }
+.body-display-options button { min-height: 40px; padding: 8px 16px; border: 1px solid var(--ht-line); border-radius: 999px; background: var(--ht-surface); color: var(--ht-ink); transition: background-color .15s, border-color .15s, color .15s }
+.body-display-options button:hover:not([aria-pressed="true"]) { border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.app-shell .body-display-options button[aria-pressed="true"] { background: var(--ht-accent); border-color: var(--ht-accent); color: var(--ht-on-accent) }
+.body-display-options button:focus-visible, .personal-body-file:focus-within { outline: 3px solid var(--ht-focus); outline-offset: 3px }
+.app-shell .personal-body-input p, .personal-body-input small { color: var(--ht-muted) !important }
+.personal-body-permission input { accent-color: var(--ht-accent) }
+.app-shell .personal-body-file { background: var(--ht-accent); color: var(--ht-on-accent) !important; border-radius: var(--ht-radius) }
+.personal-body-attached button { color: var(--ht-accent-text) }
+.app-shell .personal-body-input .personal-body-error { color: var(--ht-danger-text) !important }
+.personal-body-empty { color: var(--ht-muted); background: radial-gradient(ellipse, var(--ht-surface-2), transparent) }
+.personal-body-empty strong { color: var(--ht-ink) }
+.app-shell .body-representation-note { background: var(--ht-surface); color: var(--ht-muted); border-top: 1px solid var(--ht-line); font-size: var(--ht-fs-xs) }
+
+/* Stage: subtle token gradient (white in light, surface to page background in dark). */
+.app-shell .viewer-panel :is(.human-body-viewer, .body-stage) { background: radial-gradient(ellipse at 50% 52%, color-mix(in srgb, var(--ht-surface-2) 45%, var(--ht-surface)) 0%, var(--ht-surface) 45%, var(--ht-bg) 100%) }
+.app-shell .viewer-panel .body-stage .human-body-viewer { background: transparent }
+:root[data-theme="dark"] .app-shell:not(.light-content) .viewer-panel .body-stage { background: radial-gradient(ellipse at 50% 48%, var(--ht-surface-2) 0%, var(--ht-surface) 48%, var(--ht-bg) 100%) }
+.app-shell .detail-surface { background: transparent }
+.orientation-label, .app-shell .orientation-label { left: 22px; bottom: 12px; color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .1em }
+.motion-toggle { right: 16px; bottom: 10px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--ht-line); border-radius: 999px; background: color-mix(in srgb, var(--ht-surface) 88%, transparent); color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px) }
+.motion-toggle:hover:not(:disabled) { border-color: var(--ht-accent); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.app-shell .viewer-state { background: color-mix(in srgb, var(--ht-surface) 92%, transparent); color: var(--ht-muted) }
+.app-shell .viewer-state strong { color: var(--ht-ink) }
+.app-shell .viewer-error > svg { color: var(--ht-danger-text) }
+.app-shell .part-loading { background: color-mix(in srgb, var(--ht-surface) 92%, transparent) }
+.viewer-panel .spinner { border-color: var(--ht-accent-soft); border-top-color: var(--ht-accent) }
+.human-load-progress { accent-color: var(--ht-accent) }
+.human-load-progress::-webkit-progress-bar { background: var(--ht-surface-2) }
+.human-load-progress::-webkit-progress-value { background: var(--ht-accent) }
+
+/* Zoom / orientation bar. */
+.viewer-controls { padding: 12px 22px; border-top: 1px solid var(--ht-line); background: var(--ht-surface) }
+.app-shell .detail-stage + .viewer-controls { margin: 0; padding: 12px 22px; border-top: 1px solid var(--ht-line) }
+.zoom-controls { display: flex; align-items: center; gap: 6px }
+.viewer-panel .reset-button { margin-left: 2px }
+.viewer-hint, .app-shell .viewer-hint { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.detail-controls-note { color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600 }
+
+/* Area chips. */
+.region-selector { padding: 16px 22px 18px; background: var(--ht-surface); border-top: 1px solid var(--ht-line) }
+.region-selector > span { margin-bottom: 12px; color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .1em }
+.region-selector > div { gap: 8px; justify-content: flex-start }
+.region-selector button, .app-shell .region-selector button { flex: 1 1 auto; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--ht-line); border-radius: 999px; background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-sm); font-weight: 600; transition: background-color .15s, border-color .15s, color .15s }
+.region-selector button svg { color: var(--ht-muted) }
+.region-selector button:hover:not(.selected) { border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.region-selector button:hover svg, .region-selector button.selected svg { color: currentColor }
+.region-selector button.selected { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+@media (max-width: 1190px) { .app-shell .region-selector button { font-size: var(--ht-fs-xs); padding: 6px 10px } }
+@media (max-width: 410px) { .region-selector { padding: 14px 12px } .app-shell .region-selector button { padding: 6px 8px } }
+
+/* 2D body: figure colours from tokens. */
+.body-svg #skin stop { stop-color: var(--ht-figure-a) }
+.body-svg #skin stop:nth-child(2) { stop-color: var(--ht-figure-b) }
+.body-svg #selected stop { stop-color: color-mix(in srgb, var(--ht-ai) 70%, var(--ht-surface)) }
+.body-svg #selected stop:nth-child(2) { stop-color: color-mix(in srgb, var(--ht-ai) 32%, var(--ht-surface)) }
+.body-svg > g { stroke: var(--ht-figure-line) }
+.body-region:hover { stroke: var(--ht-accent) }
+.body-region.selected { stroke: var(--ht-ai) }
+.anatomy-line { stroke: var(--ht-figure-line) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .anatomy-line { opacity: .8 }
+
+/* ---------- Part detail (anatomy explorer) ---------- */
+.back-to-body { gap: 6px; min-height: 36px; padding: 4px 12px 4px 8px; margin-bottom: 10px; border: 1px solid var(--ht-line); border-radius: 999px; background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600 }
+.back-to-body:hover { border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.anatomy-eyebrow { color: var(--ht-ai-text); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .1em }
+.part-heading h2 { color: var(--ht-ink); font-weight: 700; letter-spacing: -.02em }
+.part-heading p { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.patient-side-selector > span, .patient-side-selector small { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.part-interaction-hint, .app-shell .part-interaction-hint { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.auto-rotate { color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600 }
+.auto-rotate input { accent-color: var(--ht-accent); width: 16px; height: 16px }
+.anatomy-legend > span { color: var(--ht-ink); font-size: var(--ht-fs-xs) }
+.anatomy-legend i { width: 8px; height: 8px }
+.anatomy-caption, .app-shell .anatomy-caption { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.anatomy-caption a { color: var(--ht-accent-text) }
+.illustration-missing { color: var(--ht-muted) }
+
+/* ---------- Open detailed eye explorer link ---------- */
+.eye-launch { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: 14px; padding: 8px 16px; border: 1px solid var(--ht-ai); border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); font-size: var(--ht-fs-sm); font-weight: 600; transition: background-color .15s, color .15s }
+.eye-launch:hover { background: var(--ht-ai); color: var(--ht-bg) }
+
+/* ---------- Scripted symptom assistant ---------- */
+.assistant-heading-icon { color: var(--ht-accent-text) }
+.assistant-header h2 { color: var(--ht-ink); letter-spacing: -.02em }
+.step-count { color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600 }
+.step-dots i { background: var(--ht-line) }
+.step-dots i.filled { background: var(--ht-accent) }
+.region-pill { gap: 8px; min-height: 36px; padding: 4px 6px 4px 12px; border: 1px solid var(--ht-accent); border-radius: 999px; background: var(--ht-accent-soft); color: var(--ht-accent-text); font-size: var(--ht-fs-sm) }
+.region-pill:not(:has(button)) { padding-right: 14px }
+.region-pill button { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; color: var(--ht-accent-text) }
+.region-pill button:hover { background: var(--ht-surface); color: var(--ht-ink) }
+.scripted-label { gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ht-surface-2); color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .08em }
+.scripted-label > span { width: 6px; height: 6px; background: var(--ht-muted) }
+.conversation { scrollbar-color: var(--ht-line) transparent }
+.message-avatar { background: var(--ht-surface-2); color: var(--ht-accent-text) }
+.user .message-avatar { background: var(--ht-surface-2); color: var(--ht-muted) }
+.message-bubble { background: var(--ht-surface-2); color: var(--ht-ink); border-radius: 6px 16px 16px 16px; font-size: var(--ht-fs-sm); line-height: 1.6 }
+.user .message-bubble { background: var(--ht-accent); color: var(--ht-on-accent); border-radius: 16px 6px 16px 16px }
+.typing i { background: var(--ht-muted) }
+.answer-options { gap: 8px }
+.answer-options button, .app-shell .answer-options button { flex: 0 1 auto; min-height: 38px; padding: 6px 16px; border: 1px solid var(--ht-line-strong); border-radius: 999px; background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-sm); font-weight: 600; white-space: normal; transition: background-color .15s, border-color .15s, color .15s }
+.answer-options button:hover:not(:disabled) { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.completion-note { color: var(--ht-success-text); font-size: var(--ht-fs-sm); font-weight: 600 }
+.app-shell .conversation-error { background: var(--ht-danger-bg); border: 1px solid var(--ht-danger-line); color: var(--ht-danger-text); border-radius: var(--ht-radius) }
+.conversation-error button { margin-top: 6px; min-height: 34px; padding: 4px 12px; border: 1px solid var(--ht-danger-line); border-radius: var(--ht-radius); color: var(--ht-danger-text); font-weight: 600 }
+.conversation-empty > span { color: var(--ht-ai-text); background: var(--ht-ai-soft) }
+.conversation-empty h3 { color: var(--ht-ink) }
+.conversation-empty p { color: var(--ht-muted); font-size: var(--ht-fs-sm) }
+.pain-section { border-top: 1px solid var(--ht-line) }
+.pain-heading label { color: var(--ht-ink) }
+.info-tip { color: var(--ht-muted) }
+.pain-heading > span, .pain-slider-row > span, .pain-labels { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.slider-container output, .slider-container output::after { background: var(--ht-accent); color: var(--ht-on-accent) }
+.pain-section input[type=range]::-webkit-slider-thumb { background: var(--ht-surface); border-color: var(--ht-accent) }
+.symptom-form input, .app-shell .symptom-form input { border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-sm) }
+.symptom-form input::placeholder { color: var(--ht-muted) }
+.symptom-form input:disabled { background: var(--ht-surface-2); border-color: var(--ht-line) }
+.symptom-form .button-primary { border-radius: var(--ht-radius) }
+.assistant-footnote { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+
+/* ---------- AI symptom assistant ---------- */
+.ai-status { padding: 4px 10px; border-radius: 999px; background: var(--ht-warn-bg); color: var(--ht-warn-text); font-size: var(--ht-fs-xs); font-weight: 600 }
+.ai-status.online { background: var(--ht-success-soft); color: var(--ht-success-text) }
+.ai-disclaimer, .ai-account, .ai-side, .ai-notice, .ai-review-note { color: var(--ht-muted) }
+.app-shell .ai-service-notice { background: var(--ht-warn-bg); border: 1px solid var(--ht-warn-line); color: var(--ht-warn-text); border-radius: var(--ht-radius) }
+.ai-side select { min-height: 36px; border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink) }
+.assistant-panel .ai-auth { border-radius: var(--ht-radius); background: var(--ht-surface-2); border-color: var(--ht-line) }
+.assistant-panel .ai-auth input { border-radius: var(--ht-radius); border-color: var(--ht-line-strong); background: var(--ht-surface); color: var(--ht-ink) }
+.ai-auth > span { color: var(--ht-muted) }
+.ai-text-button, .ai-edit-answer { color: var(--ht-accent-text) }
+.user .message-bubble .ai-edit-answer { color: var(--ht-on-accent) }
+.ai-consent { color: var(--ht-ink) }
+.ai-consent input { accent-color: var(--ht-accent) }
+.ai-emergency-note { color: var(--ht-warn-text); border-top-color: var(--ht-line) }
+.app-shell .ai-urgency { background: var(--ht-danger-bg); border-color: var(--ht-danger-line); color: var(--ht-danger-text); border-radius: var(--ht-radius) }
+.ai-correction { background: var(--ht-accent-soft); color: var(--ht-accent-text); border-radius: var(--ht-radius) }
+.ai-correction button { color: var(--ht-accent-text) }
+.ai-chat-controls { display: flex; align-items: center; gap: 12px; margin-top: 12px }
+.ai-chat-controls .button-secondary { min-height: 38px; padding: 0 16px }
+
+/* ---------- Summaries ---------- */
+.summary-title > span { border-radius: var(--ht-radius); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.summary-title h2 { color: var(--ht-ink) }
+.summary-cell { border-left-color: var(--ht-line) }
+.summary-label { color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600 }
+.summary-area { color: var(--ht-accent-text); font-size: var(--ht-fs-sm) }
+.summary-detail, .app-shell .summary-detail { color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 500 }
+.summary-symptom { color: var(--ht-ink); font-size: var(--ht-fs-sm) }
+.status-badge { padding: 4px 10px; border-radius: 999px; background: var(--ht-warn-bg); color: var(--ht-warn-text); font-size: var(--ht-fs-xs); font-weight: 600 }
+.status-badge.complete { background: var(--ht-success-soft); color: var(--ht-success-text) }
+.summary-actions .button-primary { min-height: 36px; padding: 0 14px; border-radius: var(--ht-radius) }
+.demo-save-consent { color: var(--ht-ink) }
+.app-shell .ai-summary { color: var(--ht-muted) }
+.app-shell .ai-summary :is(h2, h3) { color: var(--ht-ink) }
+.ai-summary dl > div, .ai-summary details, .ai-save { border-color: var(--ht-line) }
+.ai-summary dt, .ai-sources span, .ai-source-ids { color: var(--ht-muted) }
+.ai-summary dd { color: var(--ht-ink) }
+.ai-summary summary { color: var(--ht-accent-text) }
+.ai-urgency-chip { padding: 4px 10px; border-radius: 999px; background: var(--ht-surface-2); color: var(--ht-muted); font-weight: 600 }
+.ai-urgency-chip.emergency, .ai-urgency-chip.same_day { background: var(--ht-danger-bg); color: var(--ht-danger-text) }
+.ai-sources article { border-radius: var(--ht-radius); background: var(--ht-surface-2); border-color: var(--ht-line) }
+.ai-sources a { color: var(--ht-accent-text) }
+.ai-sources blockquote { color: var(--ht-muted) }
+.ai-clinician-summary { border-radius: var(--ht-radius); background: var(--ht-surface-2); color: var(--ht-ink) }
+.ai-limitations { border-radius: var(--ht-radius); background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+
+/* ---------- Eye module (inline chat card and detailed explorer) ---------- */
+.eye-workspace, .eye-inline-assistant { --eye-ink: var(--ht-ink); --eye-teal: var(--ht-ai-text); --eye-border: var(--ht-line) }
+.app-shell .eye-workspace { background: var(--ht-surface); color: var(--ht-ink); border: 1px solid var(--ht-line); border-radius: var(--ht-radius-card); box-shadow: var(--ht-card-shadow) }
+:is(.eye-workspace, .eye-inline-assistant) :is(input:not([type=checkbox]):not([type=range]), select) { border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink) }
+:is(.eye-workspace, .eye-inline-assistant) input::placeholder { color: var(--ht-muted) }
+:is(.eye-workspace, .eye-inline-assistant) input[type=checkbox] { accent-color: var(--ht-accent) }
+:is(.eye-workspace, .eye-inline-assistant) :is(button, [tabindex]):focus-visible { outline: 3px solid var(--ht-focus) }
+:is(.eye-workspace, .eye-inline-assistant) :is(h2, h3, h4, .eye-condition-title) { font-family: var(--ht-font-sans) !important; color: var(--ht-ink) }
+:is(.eye-workspace, .eye-inline-assistant) :is(.eye-interview-heading h3, .eye-library-heading h3, .eye-summary h3, .eye-records h3, .eye-structure-info h3) { font-weight: 700; letter-spacing: -.02em }
+.eye-hero h2 { font-weight: 700; letter-spacing: -.03em }
+.eye-kicker { color: var(--ht-ai-text); font-size: var(--ht-fs-xs); font-weight: 650; letter-spacing: .1em }
+.eye-back { display: inline-flex; align-items: center; min-height: 38px; padding: 4px 14px; border: 1px solid var(--ht-line); border-radius: 999px; color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-back:hover { border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.eye-language { color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-hero-dot { color: var(--ht-ai) }
+.eye-hero p { color: var(--ht-muted); font-size: var(--ht-fs-md) }
+.eye-hero-stat { border-inline-start-color: var(--ht-line) }
+.eye-hero-stat strong { font-family: var(--ht-font-sans); font-weight: 700; color: var(--ht-ai-text) }
+.eye-hero-stat span, .eye-hero-stat small { color: var(--ht-muted) }
+.eye-review-banner { background: var(--ht-warn-bg); border-color: var(--ht-warn-line); color: var(--ht-warn-text); border-radius: var(--ht-radius) }
+.eye-main-tabs { padding: 3px; gap: 2px; border-radius: var(--ht-radius); background: var(--ht-surface-2) }
+.eye-main-tabs button { min-height: 36px; border-radius: 9px; color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.eye-main-tabs button span { color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-main-tabs button[aria-pressed=true] { background: var(--ht-surface); color: var(--ht-accent-text); box-shadow: 0 1px 3px var(--ht-shadow) }
+.eye-main-tabs button[aria-pressed=true] span { color: var(--ht-ink) }
+:is(.eye-side-selector, .eye-view-tabs) { border-radius: var(--ht-radius) }
+.eye-side-selector { background: var(--ht-surface-2) }
+.eye-side-selector button, .eye-view-tabs button { min-height: 34px; border-radius: 9px; color: var(--ht-muted); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-side-selector button[aria-pressed=true], .eye-view-tabs button[aria-pressed=true] { background: var(--ht-surface); color: var(--ht-ink); box-shadow: 0 1px 3px var(--ht-shadow); border-radius: 9px }
+.eye-view-tabs { border-bottom-color: var(--ht-line); border-radius: 0 }
+.eye-view-tabs button:hover:not([aria-pressed=true]), .eye-side-selector button:hover:not([aria-pressed=true]) { color: var(--ht-ink) }
+.eye-atlas { border-color: var(--ht-line); border-radius: var(--ht-radius-card) }
+.eye-model-panel { background: var(--ht-surface-2) }
+.eye-model-stage { background: radial-gradient(ellipse at 50% 48%, var(--ht-surface) 0%, var(--ht-surface-2) 78%) }
+:root[data-theme="dark"] .app-shell:not(.light-content) .eye-model-stage { background: radial-gradient(ellipse at 50% 48%, var(--ht-surface-2) 0%, var(--ht-bg) 85%) }
+.eye-model-stage::before { border-color: color-mix(in srgb, var(--ht-line-strong) 30%, transparent) }
+.eye-model-watermark, .eye-patient-mark { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.eye-hover-label { background: var(--ht-ink); color: var(--ht-surface); border-radius: var(--ht-radius) }
+.eye-model-tools { border-top-color: var(--ht-line) }
+.eye-model-tools button { min-height: 34px; border-radius: 9px; color: var(--ht-ink); font-weight: 600 }
+.eye-model-tools button:hover { background: var(--ht-surface); border-radius: 9px }
+.eye-model-tools label, .eye-layers { color: var(--ht-ink) }
+.eye-model-note { color: var(--ht-muted) }
+.eye-layers { border-top-color: var(--ht-line) }
+.eye-structure-panel { background: var(--ht-surface); border-color: var(--ht-line) !important }
+.eye-structure-info { border-bottom-color: var(--ht-line) }
+.eye-structure-info p, .eye-structure-info details { color: var(--ht-muted) }
+.app-shell .eye-subtle { color: var(--ht-muted) !important }
+.eye-link-button { color: var(--ht-accent-text); font-weight: 600 }
+.eye-search { color: var(--ht-muted) }
+.eye-anatomy-list button { border-radius: 9px; color: var(--ht-ink) }
+.eye-anatomy-list button:hover { background: var(--ht-surface-2) }
+.eye-anatomy-list button[aria-pressed=true] { background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.eye-anatomy-list small { color: var(--ht-muted) }
+.eye-reference-links { border-top-color: var(--ht-line); color: var(--ht-muted) }
+.eye-reference-links a { color: var(--ht-accent-text) }
+.eye-svg-structure.selected > *:not(title) { stroke: var(--ht-ai) }
+.eye-svg-structure:focus-visible > *:not(title) { stroke: var(--ht-focus) }
+
+/* Interview panel and chat. */
+:is(.eye-interview-panel, .eye-summary, .eye-location-guide, .eye-records) { background: var(--ht-surface); border-color: var(--ht-line); border-radius: var(--ht-radius-card); color: var(--ht-ink) }
+.eye-interview-heading button { min-height: 36px; padding: 4px 14px; border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-interview-heading button:hover { border-color: var(--ht-accent); background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.app-shell :is(.eye-ack, .eye-inline-assistant .eye-ack) { background: var(--ht-surface-2); color: var(--ht-ink); border: 1px solid var(--ht-line); border-radius: var(--ht-radius) }
+.eye-safety-shortcuts { gap: 8px; border-bottom-color: var(--ht-line) }
+.eye-safety-shortcuts > span { color: var(--ht-danger-text); font-size: var(--ht-fs-xs); font-weight: 650 }
+.eye-safety-shortcuts button { min-height: 36px; padding: 4px 14px; border: 1px solid var(--ht-danger-line); border-radius: 999px; background: var(--ht-danger-bg); color: var(--ht-danger-text); font-size: var(--ht-fs-xs); font-weight: 600; transition: background-color .15s, color .15s }
+.eye-safety-shortcuts button:hover:not(:disabled) { background: var(--ht-danger-text); color: var(--ht-surface) }
+.eye-chat-log { scrollbar-color: var(--ht-line) transparent }
+.eye-chat-message { background: var(--ht-surface-2); color: var(--ht-ink); border-radius: 6px 16px 16px 16px; font-size: var(--ht-fs-sm); line-height: 1.6 }
+.app-shell :is(.eye-chat-message.user, .eye-inline-assistant .eye-chat-message.user) { background: var(--ht-accent); color: var(--ht-on-accent); border-radius: 16px 6px 16px 16px }
+.eye-chat-message span { opacity: .8 }
+.eye-chat-source { color: var(--ht-accent-text) }
+.eye-learning-label { color: var(--ht-ai-text) }
+.eye-quick-answers { gap: 8px }
+.eye-quick-answers button { min-height: 38px; padding: 6px 14px; border: 1px solid var(--ht-line-strong); border-radius: 999px; background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-xs); font-weight: 600; transition: background-color .15s, border-color .15s, color .15s }
+.eye-quick-answers button:hover:enabled { background: var(--ht-accent-soft); border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.eye-question label { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.eye-answer-input button { min-height: 42px; padding: 0 16px; border-radius: var(--ht-radius); background: var(--ht-accent); color: var(--ht-on-accent); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-answer-input button:hover:not(:disabled) { background: var(--ht-accent-hover) }
+.eye-skip { color: var(--ht-accent-text); font-size: var(--ht-fs-xs) }
+.eye-inline-context { background: var(--ht-surface-2); border-bottom-color: var(--ht-line); color: var(--ht-muted); font-size: var(--ht-fs-xs); border-radius: var(--ht-radius-card) var(--ht-radius-card) 0 0 }
+.eye-inline-context button { min-height: 34px; padding: 4px 12px; border: 1px solid var(--ht-ai); border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-inline-context button:hover { background: var(--ht-ai); color: var(--ht-bg) }
+.app-shell .eye-interview-compact .eye-interview-heading h3 { color: var(--ht-ink) }
+.eye-chat-knowledge { border-top-color: var(--ht-line); color: var(--ht-accent-text) }
+.eye-chat-knowledge > p { color: var(--ht-muted) }
+.app-shell .eye-urgency { background: var(--ht-warn-bg); border-color: var(--ht-warn-line); color: var(--ht-warn-text); border-radius: var(--ht-radius) }
+.app-shell .eye-urgency.emergency { background: var(--ht-danger-bg); border-color: var(--ht-danger-line); color: var(--ht-danger-text) }
+.eye-urgency h3 { color: inherit !important }
+.eye-first-aid { background: var(--ht-notice-bg); border-color: var(--ht-warn-line); color: var(--ht-notice-text); border-radius: var(--ht-radius) }
+.eye-location-guide p, .eye-location-guide small { color: var(--ht-muted) }
+
+/* Pain check-in. */
+.eye-pain-assessment { border-top-color: var(--ht-line) }
+.eye-pain-heading h4 { color: var(--ht-ink) !important }
+.eye-pain-heading output { color: var(--ht-accent-text) }
+.eye-pain-heading output small, .eye-pain-anchors { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.eye-pain-assessment > p, .eye-pain-suggestion > p { color: var(--ht-muted) }
+.app-shell .eye-pain-disclaimer { color: var(--ht-muted) !important }
+.eye-pain-numbers button { border: 1px solid var(--ht-line); border-radius: 10px; background: var(--ht-surface-2); color: var(--ht-ink) }
+.eye-pain-numbers button:nth-child(n+5) { background: var(--ht-warn-bg); color: var(--ht-warn-text); border-color: color-mix(in srgb, var(--ht-warn-line) 45%, transparent) }
+.eye-pain-numbers button:nth-child(n+8) { background: var(--ht-danger-bg); color: var(--ht-danger-text); border-color: color-mix(in srgb, var(--ht-danger-line) 45%, transparent) }
+.eye-pain-numbers button[aria-pressed=true] { background: var(--ht-accent); color: var(--ht-on-accent); border-color: var(--ht-accent); box-shadow: 0 3px 10px var(--ht-shadow) }
+.eye-pain-assessment[data-band=severe] output { color: var(--ht-danger-text) }
+.app-shell .eye-pain-conflict { background: var(--ht-warn-bg); color: var(--ht-warn-text) !important; border-radius: var(--ht-radius) }
+.app-shell .eye-summary-pain { border-inline-start-color: var(--ht-ai); background: var(--ht-ai-soft); color: var(--ht-ink) !important }
+.eye-estimate-start { min-height: 40px; padding: 8px 16px; border: 1px solid var(--ht-accent); border-radius: var(--ht-radius); background: var(--ht-accent-soft); color: var(--ht-accent-text); font-weight: 600 }
+.eye-estimate-start[aria-pressed=true], .eye-estimate-accept { background: var(--ht-accent); color: var(--ht-on-accent); border-color: var(--ht-accent) }
+.eye-estimate-accept { border-radius: var(--ht-radius); font-weight: 600 }
+.eye-pain-suggestion { background: var(--ht-surface-2); border-color: var(--ht-line); border-radius: var(--ht-radius-card) }
+.eye-pain-suggestion strong { color: var(--ht-ink) }
+.eye-pain-suggested-number { color: var(--ht-accent-text) }
+.eye-pain-suggested-number small { color: var(--ht-muted) }
+.eye-estimate-skip, .eye-pain-manual-toggle { color: var(--ht-accent-text); font-size: var(--ht-fs-xs); font-weight: 600 }
+.eye-pain-suggestion[data-estimate-status=needs_clarification] { background: var(--ht-warn-bg); border-color: var(--ht-warn-line) }
+.eye-pain-suggestion[data-estimate-status=needs_clarification] > p { color: var(--ht-warn-text) }
+
+/* Care advice. */
+.eye-care-advice { background: var(--ht-ai-soft); border-color: color-mix(in srgb, var(--ht-ai) 40%, transparent); color: var(--ht-ink); border-radius: var(--ht-radius-card) }
+.eye-care-advice.emergency { background: var(--ht-danger-bg); border-color: var(--ht-danger-line) }
+.eye-care-advice.urgent { background: var(--ht-warn-bg); border-color: var(--ht-warn-line) }
+.app-shell .eye-care-advice > h3 { color: var(--ht-ink) }
+.eye-doctor-route { background: color-mix(in srgb, var(--ht-surface) 80%, transparent); border-inline-start-color: var(--ht-ai) }
+.emergency .eye-doctor-route { border-color: var(--ht-danger-line) }
+.eye-doctor-route > span, .eye-doctor-route p, .eye-care-limit, .eye-care-sources { color: var(--ht-muted) }
+.eye-doctor-route strong { color: var(--ht-ink) }
+.eye-care-steps li[data-care-step=chemical-rinse] { background: var(--ht-notice-bg); color: var(--ht-notice-text) }
+.eye-doctor-summary { border-top-color: var(--ht-line) }
+.eye-doctor-summary > summary { color: var(--ht-accent-text) }
+.eye-doctor-summary pre { background: var(--ht-surface); border-color: var(--ht-line); color: var(--ht-ink); border-radius: var(--ht-radius) }
+.eye-care-buttons button { min-height: 40px; border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink); font-weight: 600 }
+.eye-care-buttons button:hover { border-color: var(--ht-accent); color: var(--ht-accent-text) }
+.eye-doctor-summary > p[role=status] { background: var(--ht-success-soft); color: var(--ht-success-text) }
+.eye-care-sources a { color: var(--ht-accent-text) }
+
+/* Eye summary, notices, catalogue, records, auth and footer. */
+.eye-summary dt { color: var(--ht-muted) }
+.eye-summary dd { color: var(--ht-ink) }
+.eye-summary details { border-top-color: var(--ht-line) }
+.eye-summary summary { color: var(--ht-accent-text); font-weight: 600 }
+.eye-summary > p, .eye-summary details p { color: var(--ht-muted) }
+.eye-answer-list > div { border-bottom-color: var(--ht-line) }
+.eye-anatomy-chips :is(span, button) { border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); padding: 4px 10px }
+.app-shell .eye-notice { background: var(--ht-accent-soft); color: var(--ht-accent-text); border-inline-start: 3px solid var(--ht-accent); border-radius: var(--ht-radius) }
+.app-shell .eye-error { background: var(--ht-danger-bg); color: var(--ht-danger-text); border-radius: var(--ht-radius) }
+.eye-auth { border-color: var(--ht-line); border-radius: var(--ht-radius-card); background: var(--ht-surface-2) }
+.eye-auth label { color: var(--ht-ink) }
+.eye-auth p { color: var(--ht-danger-text) }
+.eye-workspace-footer { border-top-color: var(--ht-line); color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.eye-library-heading p, .eye-condition-card > p, .eye-condition-detail dd, .eye-empty { color: var(--ht-muted) }
+.eye-count { border-color: var(--ht-line); background: var(--ht-surface-2); color: var(--ht-ink) }
+.eye-catalogue-filters > label { color: var(--ht-muted) }
+.eye-condition-card { border-color: var(--ht-line); border-radius: var(--ht-radius-card); background: var(--ht-surface) }
+.eye-condition-title span { font-family: var(--ht-font-sans); color: var(--ht-muted) }
+.eye-draft-pill { border-color: var(--ht-warn-line); background: var(--ht-warn-bg); color: var(--ht-warn-text); border-radius: 999px }
+.eye-condition-detail { border-top-color: var(--ht-line) }
+.eye-condition-detail dt { color: var(--ht-ink) }
+.eye-condition-detail a { color: var(--ht-accent-text) }
+.eye-records article { border-bottom-color: var(--ht-line) }
+.eye-records article button { min-height: 34px; padding: 4px 12px; border: 1px solid var(--ht-line-strong); border-radius: var(--ht-radius); color: var(--ht-accent-text); font-weight: 600 }
+.eye-save-bar label { color: var(--ht-ink) }
+@media (max-width: 700px) { .eye-structure-panel { border-top-color: var(--ht-line) } }
+.eye-atlas-compact .eye-structure-panel { border-top-color: var(--ht-line) }

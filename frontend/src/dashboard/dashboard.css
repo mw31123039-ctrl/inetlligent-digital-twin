@@ -149,3 +149,17 @@
   .hd-segmented { width: 100% }
   .hd-segmented button { flex: 1 }
 }
+
+/* Health history: a calm, readable table of weekly sample averages. */
+.hd-history { margin-top: var(--ht-space-3); padding: var(--ht-space-3) }
+.hd-history-head { display: flex; align-items: center; gap: var(--ht-space-1) }
+.hd-history-head h2 { margin: 0; font-size: var(--ht-fs-lg); font-weight: 650 }
+.hd-history-note { margin: 6px 0 var(--ht-space-2); color: var(--ht-muted); font-size: var(--ht-fs-sm) }
+.hd-history-scroll { overflow-x: auto }
+.hd-history-table { width: 100%; border-collapse: collapse; font-size: var(--ht-fs-sm); min-width: 520px }
+.hd-history-table th, .hd-history-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--ht-line); white-space: nowrap }
+.hd-history-table thead th { color: var(--ht-muted); font-weight: 600; font-size: var(--ht-fs-xs) }
+.hd-history-table tbody th { font-weight: 600; color: var(--ht-ink) }
+.hd-history-table td { color: var(--ht-ink); font-variant-numeric: tabular-nums }
+.hd-history-table td span { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.hd-history-table tbody tr:last-child :is(th, td) { border-bottom: 0 }
