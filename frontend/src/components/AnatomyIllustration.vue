@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { bodyParts, partLabel, type PatientSide, type AnatomyView } from '../data/bodyParts'
 import type { RegionId } from '../types'
+import { t } from '../i18n'
 const props = defineProps<{ part: RegionId; side: PatientSide; view: AnatomyView }>()
 const emit = defineEmits<{ ready: []; error: [message: string] }>()
 const scale = ref(1), pan = ref({ x: 0, y: 0 })
@@ -38,8 +39,8 @@ watch(source, reset)
 defineExpose({ reset, zoom, getSnapshot: () => ({ scale: scale.value, pan: pan.value, view: props.view, dragged }) })
 </script>
 <template>
-  <div class="anatomy-illustration" tabindex="0" role="application" :aria-label="`2D ${partLabel(part, side)} illustration. Drag or use arrow keys to pan; pinch, scroll, plus or minus to zoom; R resets.`" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @lostpointercapture="up" @wheel.prevent="zoom($event.deltaY < 0 ? 1 : -1)" @keydown="key">
-    <img v-if="source" :key="source" :src="source" :alt="`${partLabel(part, side)}, ${view === 'section' ? 'cross-section' : view} anatomical illustration`" draggable="false" :style="{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})` }" @load="emit('ready')" @error="emit('error', 'This illustration could not load. Retry or choose another anatomical view.')" />
-    <p v-else class="illustration-missing">This view needs a licensed anatomical illustration.</p>
+  <div class="anatomy-illustration" tabindex="0" role="application" :aria-label="t('2D {part} illustration. Drag or use arrow keys to pan; pinch, scroll, plus or minus to zoom; R resets.', { part: t(partLabel(part, side)) })" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="up" @lostpointercapture="up" @wheel.prevent="zoom($event.deltaY < 0 ? 1 : -1)" @keydown="key">
+    <img v-if="source" :key="source" :src="source" :alt="t(view === 'section' ? '{part}, cross-section anatomical illustration' : view === 'side' ? '{part}, side anatomical illustration' : '{part}, front anatomical illustration', { part: t(partLabel(part, side)) })" draggable="false" :style="{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${scale})` }" @load="emit('ready')" @error="emit('error', 'This illustration could not load. Retry or choose another anatomical view.')" />
+    <p v-else class="illustration-missing">{{ t('This view needs a licensed anatomical illustration.') }}</p>
   </div>
 </template>

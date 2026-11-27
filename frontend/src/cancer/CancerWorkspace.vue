@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import AppIcon from '../components/AppIcon.vue'
+import { t } from '../i18n'
 import { aiApi } from '../services/aiApi'
 import { ACCEPTED_TYPES, MAX_FILE_BYTES, acceptResult, blankHistory, emptyStatus, makeThumbnail, modalities, parseStatus, pathways, preferredModality, readResearchImage, researchRecord } from './model'
 import type { CancerModality, CancerResult, CancerTrack, ResearchImage } from './model'
@@ -42,14 +43,19 @@ const subjectValid = computed(() => /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(subj
 const permissions = computed(() => consent.value && confirmed.value && acknowledged.value)
 const canRun = computed(() => !!props.user && subjectValid.value && !!image.value && registry.value.available && model.value.configured && permissions.value && !emergencySeen.value && !pending.value && !preparing.value && !checking.value && !identifying.value && !automaticInputBlocked.value)
 const step = computed(() => result.value ? 3 : image.value ? 2 : 1)
-const stageText = computed(() => result.value ? 'Checking the separate lesion outline model…' : elapsed.value < 2 ? 'Checking the image…' : elapsed.value < 5 ? 'Running the ' + path.value.label.toLowerCase() + ' model…' : 'Building the heatmap and report…')
-const runHint = computed(() => emergencySeen.value ? 'Image analysis is paused because an urgent symptom was reported.'
+const stageText = computed(() => result.value ? t('Checking the separate lesion outline model…') : elapsed.value < 2 ? t('Checking the image…') : elapsed.value < 5 ? t('Running the {area} model…', { area: t(path.value.label).toLowerCase() }) : t('Building the heatmap and report…'))
+const runHint = computed(() => t(emergencySeen.value ? 'Image analysis is paused because an urgent symptom was reported.'
   : identifying.value ? 'The image-type encoder is running.'
   : automaticInputBlocked.value ? 'The image type is uncertain or has no compatible cancer classifier. No cancer assessment was selected automatically.'
   : !model.value.configured ? (checking.value ? 'Checking the local models…' : 'No model is installed for this input type.')
   : !props.user ? 'Sign in to run the model. Your image is only processed after you confirm below.'
   : !image.value ? 'Add an image to continue.'
-  : !permissions.value ? 'Tick the three confirmations to continue.' : 'Ready. The image is analysed locally and is not stored.')
+  : !permissions.value ? 'Tick the three confirmations to continue.' : 'Ready. The image is analysed locally and is not stored.'))
+// The attribution stays English in the JSON export; it is translated for display only.
+const exampleText = computed(() => {
+  const kind = exampleSource.value.match(/source-labelled (w+) lesion/)?.[1]
+  return kind ? t('Public oral reference image (source-labelled {kind} lesion): Chandrashekar et al., Mendeley Oral Images Dataset v2, CC BY 4.0.', { kind: t(kind) }) : t(exampleSource.value)
+})
 let generation = 0, request: AbortController | null = null, statusRequest: AbortController | null = null, timer: ReturnType<typeof setInterval> | undefined
 
 function invalidate() {
@@ -213,135 +219,135 @@ function downloadJson() {
     notice.value = 'Research data downloaded (notes, fingerprints and model output; no image pixels).'
   } catch (cause) { error.value = cause instanceof Error ? cause.message : 'The record could not be exported.' }
 }
-function statusLabel(track: CancerTrack) { return checking.value ? 'Checking…' : readyByTrack.value[track] ? 'Model ready' : registry.value.available ? 'No model installed' : 'Service offline' }
+function statusLabel(track: CancerTrack) { return t(checking.value ? 'Checking…' : readyByTrack.value[track] ? 'Model ready' : registry.value.available ? 'No model installed' : 'Service offline') }
 function acceptedFor(track: CancerTrack) {
   const models = registry.value.pathways.find(item => item.track === track)?.models ?? []
   const ready = models.find(item => item.configured)
-  return modalities[ready?.modality ?? pathways.find(item => item.id === track)!.modalities[0]!].accepts
+  return t(modalities[ready?.modality ?? pathways.find(item => item.id === track)!.modalities[0]!].accepts)
 }
 </script>
 
 <template>
-  <section class="cancer-workspace" aria-label="Cancer research workspace">
+  <section class="cancer-workspace" :aria-label="$t('Cancer research workspace')">
     <div class="cw-intro">
-      <p class="cw-lead">A clearer picture, <em>a better next step.</em></p>
-      <ul class="cw-facts" aria-label="About this workspace">
-        <li><AppIcon name="scan" :size="16"/>{{ installedCount }} local image models</li>
-        <li><AppIcon name="book" :size="16"/>{{ cancerTopics.length }} cancer guides</li>
-        <li><AppIcon name="shield" :size="16"/>Permission before processing</li>
+      <p class="cw-lead">{{ $t('A clearer picture,') }} <em>{{ $t('a better next step.') }}</em></p>
+      <ul class="cw-facts" :aria-label="$t('About this workspace')">
+        <li><AppIcon name="scan" :size="16"/>{{ $t('{count} local image models', { count: installedCount }) }}</li>
+        <li><AppIcon name="book" :size="16"/>{{ $t('{count} cancer guides', { count: cancerTopics.length }) }}</li>
+        <li><AppIcon name="shield" :size="16"/>{{ $t('Permission before processing') }}</li>
       </ul>
     </div>
 
-    <div class="care-section-nav" role="tablist" aria-label="Cancer workspace sections" @keydown.right.prevent="moveSection(1)" @keydown.left.prevent="moveSection(-1)">
-      <button id="care-analysis-tab" role="tab" :aria-selected="activeTab === 'analysis'" :tabindex="activeTab === 'analysis' ? 0 : -1" aria-controls="care-analysis" :class="{ active: activeTab === 'analysis' }" @click="activeTab = 'analysis'"><AppIcon name="scan" :size="20"/>Analyze an image</button>
-      <button id="care-localization-tab" role="tab" :aria-selected="activeTab === 'localization'" :tabindex="activeTab === 'localization' ? 0 : -1" aria-controls="care-localization" :class="{ active: activeTab === 'localization' }" @click="activeTab = 'localization'"><AppIcon name="scan" :size="20"/>Locate lesions &amp; cells</button>
-      <button id="care-knowledge-tab" role="tab" :aria-selected="activeTab === 'knowledge'" :tabindex="activeTab === 'knowledge' ? 0 : -1" aria-controls="care-knowledge" :class="{ active: activeTab === 'knowledge' }" @click="activeTab = 'knowledge'"><AppIcon name="book" :size="20"/>Cancer knowledge</button>
-      <button id="care-plan-tab" role="tab" :aria-selected="activeTab === 'plan'" :tabindex="activeTab === 'plan' ? 0 : -1" aria-controls="care-plan" :class="{ active: activeTab === 'plan' }" @click="openPlan()"><AppIcon name="clipboard" :size="20"/>Care &amp; next steps</button>
+    <div class="care-section-nav" role="tablist" :aria-label="$t('Cancer workspace sections')" @keydown.right.prevent="moveSection($locale.value === 'en' ? 1 : -1)" @keydown.left.prevent="moveSection($locale.value === 'en' ? -1 : 1)">
+      <button id="care-analysis-tab" role="tab" :aria-selected="activeTab === 'analysis'" :tabindex="activeTab === 'analysis' ? 0 : -1" aria-controls="care-analysis" :class="{ active: activeTab === 'analysis' }" @click="activeTab = 'analysis'"><AppIcon name="scan" :size="20"/>{{ $t('Analyze an image') }}</button>
+      <button id="care-localization-tab" role="tab" :aria-selected="activeTab === 'localization'" :tabindex="activeTab === 'localization' ? 0 : -1" aria-controls="care-localization" :class="{ active: activeTab === 'localization' }" @click="activeTab = 'localization'"><AppIcon name="scan" :size="20"/>{{ $t('Locate lesions & cells') }}</button>
+      <button id="care-knowledge-tab" role="tab" :aria-selected="activeTab === 'knowledge'" :tabindex="activeTab === 'knowledge' ? 0 : -1" aria-controls="care-knowledge" :class="{ active: activeTab === 'knowledge' }" @click="activeTab = 'knowledge'"><AppIcon name="book" :size="20"/>{{ $t('Cancer knowledge') }}</button>
+      <button id="care-plan-tab" role="tab" :aria-selected="activeTab === 'plan'" :tabindex="activeTab === 'plan' ? 0 : -1" aria-controls="care-plan" :class="{ active: activeTab === 'plan' }" @click="openPlan()"><AppIcon name="clipboard" :size="20"/>{{ $t('Care & next steps') }}</button>
     </div>
 
-    <div v-if="emergencySeen" class="care-emergency" role="alert"><AppIcon name="error" :size="24"/><div><h3>Seek emergency care now</h3><p>You reported an urgent warning sign. Do not wait for an image result. Contact your local emergency service or go to the nearest emergency department.</p><small>This guidance stays visible until you clear this case.</small><button class="cw-link-button" @click="openPlan()">View the review guidance<AppIcon name="arrowRight" :size="16"/></button></div></div>
-    <div v-if="error" class="cancer-error" role="alert"><AppIcon name="error" :size="20"/><span>{{ error }}</span><button class="cw-link-button" @click="error = ''">Dismiss</button></div>
-    <p v-if="notice" class="cancer-notice" role="status"><span>{{ notice }}</span><button v-if="!registry.available" class="cw-link-button" :disabled="checking" @click="notice = ''; checkModels()">Check again</button></p>
+    <div v-if="emergencySeen" class="care-emergency" role="alert"><AppIcon name="error" :size="24"/><div><h3>{{ $t('Seek emergency care now') }}</h3><p>{{ $t('You reported an urgent warning sign. Do not wait for an image result. Contact your local emergency service or go to the nearest emergency department.') }}</p><small>{{ $t('This guidance stays visible until you clear this case.') }}</small><button class="cw-link-button" @click="openPlan()">{{ $t('View the review guidance') }}<AppIcon name="arrowRight" :size="16"/></button></div></div>
+    <div v-if="error" class="cancer-error" role="alert"><AppIcon name="error" :size="20"/><span>{{ $t(error) }}</span><button class="cw-link-button" @click="error = ''">{{ $t('Dismiss') }}</button></div>
+    <p v-if="notice" class="cancer-notice" role="status"><span>{{ $t(notice) }}</span><button v-if="!registry.available" class="cw-link-button" :disabled="checking" @click="notice = ''; checkModels()">{{ $t('Check again') }}</button></p>
 
     <section id="care-analysis" v-show="activeTab === 'analysis'" role="tabpanel" aria-labelledby="care-analysis-tab">
-      <ol class="cw-stepper" aria-label="Progress">
-        <li :class="{ current: step === 1, done: step > 1 }" :aria-current="step === 1 ? 'step' : undefined"><span>1</span>Choose area</li>
-        <li :class="{ current: step === 2, done: step > 2 }" :aria-current="step === 2 ? 'step' : undefined"><span>2</span>Upload image</li>
-        <li :class="{ current: step === 3 }" :aria-current="step === 3 ? 'step' : undefined"><span>3</span>Review result</li>
+      <ol class="cw-stepper" :aria-label="$t('Progress')">
+        <li :class="{ current: step === 1, done: step > 1 }" :aria-current="step === 1 ? 'step' : undefined"><span>1</span>{{ $t('Choose area') }}</li>
+        <li :class="{ current: step === 2, done: step > 2 }" :aria-current="step === 2 ? 'step' : undefined"><span>2</span>{{ $t('Upload image') }}</li>
+        <li :class="{ current: step === 3 }" :aria-current="step === 3 ? 'step' : undefined"><span>3</span>{{ $t('Review result') }}</li>
       </ol>
 
       <div class="cw-flow">
         <section class="cw-card cw-step-area" aria-labelledby="cw-area-title">
-          <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">1</span><h2 id="cw-area-title">Choose the body area</h2></header>
+          <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">1</span><h2 id="cw-area-title">{{ $t('Choose the body area') }}</h2></header>
           <div class="cw-area-layout">
             <CancerBodyMap :selected="selected" :ready="readyByTrack" @select="selectTrack"/>
             <div class="cw-area-cards" role="radiogroup" aria-labelledby="cw-area-title">
               <button v-for="item in pathways" :key="item.id" type="button" role="radio" :aria-checked="selected === item.id" :tabindex="selected === item.id ? 0 : -1" class="cancer-pathway cw-area-card" :class="{ selected: selected === item.id }" @click="selectTrack(item.id)"
                       @keydown.down.prevent="selectTrack(pathways[(pathways.indexOf(item) + 1) % 4]!.id)" @keydown.up.prevent="selectTrack(pathways[(pathways.indexOf(item) + 3) % 4]!.id)">
                 <span class="cw-area-icon" aria-hidden="true"><AppIcon :name="item.icon" :size="22"/></span>
-                <span class="cw-area-text"><span class="cw-area-title"><strong>{{ item.label }}</strong><span class="cw-status" :class="{ ready: readyByTrack[item.id] }"><i aria-hidden="true"></i>{{ statusLabel(item.id) }}</span></span><span>{{ acceptedFor(item.id) }}</span><small>{{ item.modelName }}</small></span>
+                <span class="cw-area-text"><span class="cw-area-title"><strong>{{ $t(item.label) }}</strong><span class="cw-status" :class="{ ready: readyByTrack[item.id] }"><i aria-hidden="true"></i>{{ statusLabel(item.id) }}</span></span><span>{{ acceptedFor(item.id) }}</span><small><bdi>{{ $t(item.modelName) }}</bdi></small></span>
               </button>
             </div>
           </div>
         </section>
 
         <section class="cw-card cw-step-upload" aria-labelledby="cw-upload-title" @paste="pasteFile">
-          <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">2</span><h2 id="cw-upload-title">Upload {{ path.id === 'oral' ? 'an' : 'a' }} {{ path.label.toLowerCase() }} image</h2></header>
-          <label v-if="selectedModels.filter(item => item.configured).length > 1" class="cw-field">Image type
-            <select v-model="modality"><option v-for="id in path.modalities" :key="id" :value="id" :disabled="!selectedModels.find(m => m.modality === id)?.configured">{{ modalities[id].label }}{{ selectedModels.find(m => m.modality === id)?.configured ? '' : ' (no model installed)' }}</option></select>
+          <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">2</span><h2 id="cw-upload-title">{{ $t(path.id === 'oral' ? 'Upload an {area} image' : 'Upload a {area} image', { area: $t(path.label).toLowerCase() }) }}</h2></header>
+          <label v-if="selectedModels.filter(item => item.configured).length > 1" class="cw-field">{{ $t('Image type') }}
+            <select v-model="modality"><option v-for="id in path.modalities" :key="id" :value="id" :disabled="!selectedModels.find(m => m.modality === id)?.configured">{{ $t(modalities[id].label) }}{{ selectedModels.find(m => m.modality === id)?.configured ? '' : ' ' + $t('(no model installed)') }}</option></select>
           </label>
           <div v-if="!image" class="cw-dropzone" :class="{ dragging: dragActive, busy: preparing }" @dragover.prevent="dragActive = true" @dragleave.prevent="dragActive = false" @drop.prevent="dropFile">
             <span class="cw-drop-icon" aria-hidden="true"><AppIcon name="arrowDown" :size="28"/></span>
-            <p class="cw-drop-title">{{ preparing ? 'Preparing your image…' : 'Drag and drop an image here' }}</p>
-            <p class="cw-drop-accepts">Accepted: <strong>{{ modalities[modality].accepts }}</strong></p>
-            <button type="button" class="cw-button primary" :disabled="preparing" @click="chooseFile"><AppIcon name="plus" :size="18"/>Choose a file</button>
-            <input id="cw-file-input" class="sr-only" type="file" :accept="ACCEPTED_TYPES.join(',')" aria-label="Choose an image file" tabindex="-1" @change="attach"/>
-            <p class="cw-help">JPEG or PNG, up to {{ MAX_FILE_BYTES / 1024 / 1024 }} MB. You can also paste an image. Remove names and other identifying details first.</p>
+            <p class="cw-drop-title">{{ preparing ? $t('Preparing your image…') : $t('Drag and drop an image here') }}</p>
+            <p class="cw-drop-accepts">{{ $t('Accepted:') }} <strong>{{ $t(modalities[modality].accepts) }}</strong></p>
+            <button type="button" class="cw-button primary" :disabled="preparing" @click="chooseFile"><AppIcon name="plus" :size="18"/>{{ $t('Choose a file') }}</button>
+            <input id="cw-file-input" class="sr-only" type="file" :accept="ACCEPTED_TYPES.join(',')" :aria-label="$t('Choose an image file')" tabindex="-1" @change="attach"/>
+            <p class="cw-help">{{ $t('JPEG or PNG, up to {size} MB. You can also paste an image. Remove names and other identifying details first.', { size: MAX_FILE_BYTES / 1024 / 1024 }) }}</p>
           </div>
           <div v-else class="cw-preview">
-            <img :src="image.dataUrl" :alt="'Preview of the image to analyse for the ' + path.label.toLowerCase() + ' model'"/>
+            <img :src="image.dataUrl" :alt="$t('Preview of the image to analyse for the {area} model', { area: $t(path.label).toLowerCase() })"/>
             <div class="cw-preview-info">
-              <strong>{{ image.name || 'Prepared image' }}</strong>
-              <span>{{ image.width }} × {{ image.height }} px{{ image.resized ? ' (resized from ' + image.originalWidth + ' × ' + image.originalHeight + ')' : '' }}</span>
-              <div class="cw-preview-actions"><button type="button" class="cw-link-button" :disabled="pending" @click="chooseFile">Replace</button><button type="button" class="cw-link-button" :disabled="pending" @click="clearImage">Remove</button></div>
-              <input id="cw-file-input" class="sr-only" type="file" :accept="ACCEPTED_TYPES.join(',')" aria-label="Choose an image file" tabindex="-1" @change="attach"/>
+              <strong><bdi>{{ image.name || $t('Prepared image') }}</bdi></strong>
+              <span dir="ltr">{{ image.width }} × {{ image.height }} px<template v-if="image.resized"> <bdi :dir="$locale.value === 'en' ? 'ltr' : 'rtl'">{{ $t('(resized from {width} × {height})', { width: image.originalWidth ?? '', height: image.originalHeight ?? '' }) }}</bdi></template></span>
+              <div class="cw-preview-actions"><button type="button" class="cw-link-button" :disabled="pending" @click="chooseFile">{{ $t('Replace') }}</button><button type="button" class="cw-link-button" :disabled="pending" @click="clearImage">{{ $t('Remove') }}</button></div>
+              <input id="cw-file-input" class="sr-only" type="file" :accept="ACCEPTED_TYPES.join(',')" :aria-label="$t('Choose an image file')" tabindex="-1" @change="attach"/>
             </div>
           </div>
-          <p v-if="exampleSource" class="cw-attribution">{{ exampleSource }} <a href="https://data.mendeley.com/datasets/mhjyrn35p4/2" target="_blank" rel="noopener noreferrer">Source<span class="sr-only"> (opens in a new tab)</span></a></p>
+          <p v-if="exampleSource" class="cw-attribution">{{ exampleText }} <a href="https://data.mendeley.com/datasets/mhjyrn35p4/2" target="_blank" rel="noopener noreferrer">{{ $t('Source') }}<span class="sr-only"> {{ $t('(opens in a new tab)') }}</span></a></p>
 
           <fieldset class="cw-confirm" :disabled="pending">
-            <legend>Before analysing</legend>
-            <label class="cw-check"><input v-model="confirmed" type="checkbox"/>This is a {{ modalities[modality].label.toLowerCase() }}, the type this model expects.</label>
-            <label class="cw-check"><input v-model="acknowledged" type="checkbox"/>I understand this is a research tool and cannot diagnose cancer.</label>
-            <label class="cw-check"><input v-model="consent" type="checkbox"/>I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored).</label>
+            <legend>{{ $t('Before analysing') }}</legend>
+            <label class="cw-check"><input v-model="confirmed" type="checkbox"/>{{ $t('This is a {input}, the type this model expects.', { input: $t(modalities[modality].label).toLowerCase() }) }}</label>
+            <label class="cw-check"><input v-model="acknowledged" type="checkbox"/>{{ $t('I understand this is a research tool and cannot diagnose cancer.') }}</label>
+            <label class="cw-check"><input v-model="consent" type="checkbox"/>{{ $t('I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored).') }}</label>
           </fieldset>
           <CancerImageType v-if="image" :image="image" :user-id="props.user?.id ?? null" :consent="consent" :acknowledged="acknowledged" :disabled="pending || preparing || checking || emergencySeen" @suggestion="applyImageType" @choose="confirmImageTypeChoice" @busy="identifying = $event" @sign-in="emit('signIn')"/>
-          <button v-if="automaticInputBlocked && imageKind?.outcome === 'uncertain'" class="cw-link-button" type="button" @click="automaticInputBlocked = false; confirmed = false">Use my manually selected input type instead</button>
+          <button v-if="automaticInputBlocked && imageKind?.outcome === 'uncertain'" class="cw-link-button" type="button" @click="automaticInputBlocked = false; confirmed = false">{{ $t('Use my manually selected input type instead') }}</button>
 
           <div v-if="pending" class="cw-progress" role="status" aria-live="polite">
             <div class="cw-progress-bar" aria-hidden="true"><i></i></div>
-            <p><strong>{{ stageText }}</strong> {{ elapsed }} s</p>
-            <button type="button" class="cw-link-button" @click="cancelAnalysis">Cancel</button>
+            <p><strong>{{ stageText }}</strong> {{ $t('{seconds} s', { seconds: elapsed }) }}</p>
+            <button type="button" class="cw-link-button" @click="cancelAnalysis">{{ $t('Cancel') }}</button>
           </div>
           <div v-else class="cw-run">
-            <button type="button" class="cw-button primary large" :disabled="identifying || (!!props.user && !canRun)" @click="analyze"><AppIcon name="scan" :size="20"/>{{ !props.user ? 'Sign in to analyse' : result ? 'Analyse again' : 'Analyse image' }}</button>
+            <button type="button" class="cw-button primary large" :disabled="identifying || (!!props.user && !canRun)" @click="analyze"><AppIcon name="scan" :size="20"/>{{ !props.user ? $t('Sign in to analyse') : result ? $t('Analyse again') : $t('Analyse image') }}</button>
             <p class="cw-help" aria-live="polite">{{ runHint }}</p>
           </div>
-          <p class="cw-example">No image at hand? <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('benign')">Try a public oral example</button> or <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('malignant')">a second one</button>.</p>
+          <p class="cw-example">{{ $t('No image at hand?') }} <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('benign')">{{ $t('Try a public oral example') }}</button> {{ $t('or') }} <button type="button" class="cw-link-button" :disabled="preparing || pending" @click="loadExample('malignant')">{{ $t('a second one') }}</button>.</p>
         </section>
       </div>
 
       <section id="cw-step-result" class="cw-step-result" aria-labelledby="cw-step-result-title" aria-live="polite">
-        <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">3</span><h2 id="cw-step-result-title">Review the result</h2></header>
-        <p class="cw-help">The classifier heatmap does not locate cancer. <button type="button" class="cw-link-button" @click="activeTab = 'localization'">Open trained region localization</button> to check whether an outline model is available for your image type.</p>
+        <header class="cw-card-head"><span class="cw-step-number" aria-hidden="true">3</span><h2 id="cw-step-result-title">{{ $t('Review the result') }}</h2></header>
+        <p class="cw-help">{{ $t('The classifier heatmap does not locate cancer.') }} <button type="button" class="cw-link-button" @click="activeTab = 'localization'">{{ $t('Open trained region localization') }}</button> {{ $t('to check whether an outline model is available for your image type.') }}</p>
         <CancerResultCard v-if="result && image" :result="result" :localization="localization" :image-src="image.dataUrl" mode="live" :signed-in="!!props.user" :saving="saving" :saved="!!savedId" :exporting="exporting"
                           @guide="openGuide" @save="saveReport" @pdf="exportPdf" @json="downloadJson"/>
         <div v-else class="cw-empty">
           <span class="cw-empty-icon" aria-hidden="true"><AppIcon :name="pending ? 'activity' : 'clipboard'" :size="28"/></span>
-          <div><p><strong>{{ pending ? 'Your result is being prepared.' : 'Your report will appear here.' }}</strong></p>
-          <p class="cw-help">You will see the finding, the model’s confidence, a heatmap, what it means in plain language and a suggested next step. A model result alone cannot diagnose or rule out cancer.</p></div>
+          <div><p><strong>{{ pending ? $t('Your result is being prepared.') : $t('Your report will appear here.') }}</strong></p>
+          <p class="cw-help">{{ $t('You will see the finding, the model’s confidence, a heatmap, what it means in plain language and a suggested next step. A model result alone cannot diagnose or rule out cancer.') }}</p></div>
         </div>
       </section>
 
       <details id="cw-case-details" class="cw-card cw-case">
-        <summary><span><strong>Research case details (optional)</strong><small>Case code, symptoms for a reviewer and urgent warning signs</small></span><AppIcon name="chevronDown" :size="20"/></summary>
+        <summary><span><strong>{{ $t('Research case details (optional)') }}</strong><small>{{ $t('Case code, symptoms for a reviewer and urgent warning signs') }}</small></span><AppIcon name="chevronDown" :size="20"/></summary>
         <div class="cw-case-grid">
-          <label class="cw-field">Coded study subject ID<input v-model="subject" maxlength="64" autocomplete="off" spellcheck="false"/><small>A generated case code; no name is needed.</small></label>
-          <div class="cancer-twin-link"><span><AppIcon name="activity" :size="18"/>{{ linked ? 'Linked by code to the open twin: ' + props.twinSubject : props.twinSubject ? 'Open twin: ' + props.twinSubject + '. Use the same code to link this case.' : 'You can link this case to a patient twin with the same code.' }}</span><button type="button" class="cw-link-button" @click="emit('openTwin')">Patient twin<AppIcon name="arrowRight" :size="16"/></button></div>
-          <label class="cw-field">Symptoms or changes<textarea v-model="history.symptoms" rows="3" maxlength="2000" placeholder="What changed, and where? Leave out names and contact details."></textarea></label>
-          <label class="cw-field">When first noticed<input v-model="history.duration" maxlength="120" placeholder="For example: three weeks ago"/></label>
-          <label class="cw-field">Family history of cancer<select v-model="history.family_history"><option value="unknown">Not recorded</option><option value="yes">Yes, reported</option><option value="no">No, reported</option></select></label>
-          <label class="cw-field">Tobacco use<select v-model="history.tobacco_exposure"><option value="unknown">Not recorded</option><option value="yes">Yes, reported</option><option value="no">No, reported</option></select></label>
+          <label class="cw-field">{{ $t('Coded study subject ID') }}<input v-model="subject" maxlength="64" autocomplete="off" spellcheck="false" dir="ltr"/><small>{{ $t('A generated case code; no name is needed.') }}</small></label>
+          <div class="cancer-twin-link"><span><AppIcon name="activity" :size="18"/>{{ linked ? $t('Linked by code to the open twin: {subject}', { subject: props.twinSubject ?? '' }) : props.twinSubject ? $t('Open twin: {subject}. Use the same code to link this case.', { subject: props.twinSubject }) : $t('You can link this case to a patient twin with the same code.') }}</span><button type="button" class="cw-link-button" @click="emit('openTwin')">{{ $t('Patient twin') }}<AppIcon name="arrowRight" :size="16"/></button></div>
+          <label class="cw-field">{{ $t('Symptoms or changes') }}<textarea v-model="history.symptoms" rows="3" maxlength="2000" :placeholder="$t('What changed, and where? Leave out names and contact details.')"></textarea></label>
+          <label class="cw-field">{{ $t('When first noticed') }}<input v-model="history.duration" maxlength="120" :placeholder="$t('For example: three weeks ago')"/></label>
+          <label class="cw-field">{{ $t('Family history of cancer') }}<select v-model="history.family_history"><option value="unknown">{{ $t('Not recorded') }}</option><option value="yes">{{ $t('Yes, reported') }}</option><option value="no">{{ $t('No, reported') }}</option></select></label>
+          <label class="cw-field">{{ $t('Tobacco use') }}<select v-model="history.tobacco_exposure"><option value="unknown">{{ $t('Not recorded') }}</option><option value="yes">{{ $t('Yes, reported') }}</option><option value="no">{{ $t('No, reported') }}</option></select></label>
         </div>
         <fieldset class="cw-urgent">
-          <legend>Any urgent symptoms right now?</legend>
-          <label class="cw-check"><input v-model="concerns.severe_breathing" type="checkbox"/>Severe difficulty breathing</label>
-          <label class="cw-check"><input v-model="concerns.uncontrolled_bleeding" type="checkbox"/>Heavy bleeding that is not stopping</label>
-          <label class="cw-check"><input v-model="concerns.persistent_change" type="checkbox"/>A new, persistent or unexplained change</label>
-          <label class="cw-field">Coughing up blood<select v-model="concerns.coughing_blood"><option value="not-recorded">Not recorded</option><option value="small-amount">A few spots or streaks</option><option value="more-than-streaks">More than a few spots or streaks</option></select></label>
-          <p class="cw-help">The image model does not read these notes. If someone seems seriously ill, get medical help instead of waiting for AI.</p>
+          <legend>{{ $t('Any urgent symptoms right now?') }}</legend>
+          <label class="cw-check"><input v-model="concerns.severe_breathing" type="checkbox"/>{{ $t('Severe difficulty breathing') }}</label>
+          <label class="cw-check"><input v-model="concerns.uncontrolled_bleeding" type="checkbox"/>{{ $t('Heavy bleeding that is not stopping') }}</label>
+          <label class="cw-check"><input v-model="concerns.persistent_change" type="checkbox"/>{{ $t('A new, persistent or unexplained change') }}</label>
+          <label class="cw-field">{{ $t('Coughing up blood') }}<select v-model="concerns.coughing_blood"><option value="not-recorded">{{ $t('Not recorded') }}</option><option value="small-amount">{{ $t('A few spots or streaks') }}</option><option value="more-than-streaks">{{ $t('More than a few spots or streaks') }}</option></select></label>
+          <p class="cw-help">{{ $t('The image model does not read these notes. If someone seems seriously ill, get medical help instead of waiting for AI.') }}</p>
         </fieldset>
-        <div class="cw-case-actions"><button type="button" class="cw-button ghost" :disabled="!subjectValid" @click="downloadJson"><AppIcon name="download" :size="18"/>Download research data (JSON)</button><button type="button" class="cw-link-button" @click="clearCase"><AppIcon name="reset" :size="16"/>Clear case</button></div>
+        <div class="cw-case-actions"><button type="button" class="cw-button ghost" :disabled="!subjectValid" @click="downloadJson"><AppIcon name="download" :size="18"/>{{ $t('Download research data (JSON)') }}</button><button type="button" class="cw-link-button" @click="clearCase"><AppIcon name="reset" :size="16"/>{{ $t('Clear case') }}</button></div>
       </details>
     </section>
 
@@ -349,6 +355,6 @@ function acceptedFor(track: CancerTrack) {
     <section id="care-knowledge" v-if="activeTab === 'knowledge'" role="tabpanel" aria-labelledby="care-knowledge-tab"><CancerKnowledge :signed-in="!!props.user" :topic="knowledgeTopic" @analyze="selectTrack" @plan="openPlan" @sign-in="emit('signIn')"/></section>
     <section id="care-plan" v-if="activeTab === 'plan'" role="tabpanel" aria-labelledby="care-plan-tab"><CancerCarePlan :topic-id="planTopic" :concerns="concerns" :prior-emergency="emergencySeen" :history="history" :result="result" :subject="subject" @edit="editCase"/></section>
 
-    <p class="care-footnote"><AppIcon name="info" :size="18"/><span>HumanTwin combines experimental image models with a curated reference library. It does not replace an examination, pathology, a confirmed diagnosis or a treatment decision. <a href="https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis" target="_blank" rel="noopener noreferrer">How cancer is diagnosed (NCI)<span class="sr-only"> (opens in a new tab)</span></a></span></p>
+    <p class="care-footnote"><AppIcon name="info" :size="18"/><span>{{ $t('HumanTwin combines experimental image models with a curated reference library. It does not replace an examination, pathology, a confirmed diagnosis or a treatment decision.') }} <a href="https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis" target="_blank" rel="noopener noreferrer">{{ $t('How cancer is diagnosed (NCI)') }}<span class="sr-only"> {{ $t('(opens in a new tab)') }}</span></a></span></p>
   </section>
 </template>

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { aiApi } from '../services/aiApi'
 import AppIcon from '../components/AppIcon.vue'
+import { t } from '../i18n'
 import type { ResearchImage } from './model'
 import { acceptImageType, parseImageTypeStatus } from './imageType'
 import type { ImageTypeResult, ImageTypeStatus } from './imageType'
@@ -42,14 +43,14 @@ async function identify() {
 </script>
 
 <template>
-  <section class="cw-image-type" aria-label="Automatic image type suggestion">
-    <div class="cw-image-type-action"><button class="cw-button" type="button" :disabled="pending || checking || disabled || !status.configured || (!!userId && !allowed)" @click="identify"><AppIcon name="scan" :size="18"/>{{ pending ? 'Recognizing image type…' : 'AI: recognize image type' }}</button><button v-if="!status.configured && !checking" class="cw-link-button" type="button" @click="checkStatus">Check availability</button></div>
-    <p class="cw-help">Allow local processing and acknowledge research use above, then let the AI suggest an image type. Confirm its suggestion before analysis. It recognizes image kinds, not cancer or its stage.</p>
-    <p v-if="error" class="cancer-error" role="alert">{{ error }}</p>
-    <p v-if="result?.outcome === 'suggestion'" class="cw-image-kind-result" role="status"><strong>Suggested image type: {{ result.candidates[0]?.label }}</strong><br>Check that this is correct and confirm the input type above. A matching cancer model may still be unavailable.</p>
-    <p v-else-if="result?.outcome === 'unsupported'" class="cw-image-kind-result" role="status"><strong>This appears to be {{ result.candidates[0]?.label.toLowerCase() }}.</strong><br>No supported cancer analysis was selected. This does not indicate whether cancer is present.</p>
-    <p v-else-if="result" class="cw-image-kind-result" role="status"><strong>Image type could not be established.</strong><br>{{ result.outcome === 'unusable-image' ? 'The image has too little visible detail.' : 'The image encoder was uncertain. Check the original scan or photograph type.' }} No cancer type or stage was inferred.</p>
-    <div v-if="choices.length" class="cw-image-type-action"><p class="cw-help">Possible input types, for you to confirm:</p><button v-for="choice in choices" :key="choice.kind" class="cw-button" type="button" :disabled="disabled" @click="emit('choose', choice.modality!)">Confirm {{ choice.label.toLowerCase() }}</button></div>
+  <section class="cw-image-type" :aria-label="$t('Automatic image type suggestion')">
+    <div class="cw-image-type-action"><button class="cw-button" type="button" :disabled="pending || checking || disabled || !status.configured || (!!userId && !allowed)" @click="identify"><AppIcon name="scan" :size="18"/>{{ pending ? $t('Recognizing image type…') : $t('AI: recognize image type') }}</button><button v-if="!status.configured && !checking" class="cw-link-button" type="button" @click="checkStatus">{{ $t('Check availability') }}</button></div>
+    <p class="cw-help">{{ $t('Allow local processing and acknowledge research use above, then let the AI suggest an image type. Confirm its suggestion before analysis. It recognizes image kinds, not cancer or its stage.') }}</p>
+    <p v-if="error" class="cancer-error" role="alert">{{ $t(error) }}</p>
+    <p v-if="result?.outcome === 'suggestion'" class="cw-image-kind-result" role="status"><strong>{{ $t('Suggested image type: {type}', { type: t(result.candidates[0]?.label ?? '') }) }}</strong><br>{{ $t('Check that this is correct and confirm the input type above. A matching cancer model may still be unavailable.') }}</p>
+    <p v-else-if="result?.outcome === 'unsupported'" class="cw-image-kind-result" role="status"><strong>{{ $t('This appears to be {type}.', { type: t(result.candidates[0]?.label ?? '').toLowerCase() }) }}</strong><br>{{ $t('No supported cancer analysis was selected. This does not indicate whether cancer is present.') }}</p>
+    <p v-else-if="result" class="cw-image-kind-result" role="status"><strong>{{ $t('Image type could not be established.') }}</strong><br>{{ result.outcome === 'unusable-image' ? $t('The image has too little visible detail.') : $t('The image encoder was uncertain. Check the original scan or photograph type.') }} {{ $t('No cancer type or stage was inferred.') }}</p>
+    <div v-if="choices.length" class="cw-image-type-action"><p class="cw-help">{{ $t('Possible input types, for you to confirm:') }}</p><button v-for="choice in choices" :key="choice.kind" class="cw-button" type="button" :disabled="disabled" @click="emit('choose', choice.modality!)">{{ $t('Confirm {type}', { type: t(choice.label).toLowerCase() }) }}</button></div>
   </section>
 </template>
 

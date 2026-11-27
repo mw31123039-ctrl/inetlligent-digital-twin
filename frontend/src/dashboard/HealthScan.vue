@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { t } from '../i18n'
 import { usePageVisible } from './motion'
 import { average, generateDashboard, sampleStatus } from './sampleData'
 
@@ -26,7 +27,8 @@ const rawProgress = computed(() => Math.min(100, (elapsed.value / total.value) *
 const stageIndex = computed(() => Math.min(STAGES.length - 1, Math.floor(rawProgress.value / (100 / STAGES.length))))
 // With reduced motion the bar steps from stage to stage instead of filling continuously.
 const progress = computed(() => Math.round(props.reduce ? (phase.value === 'done' ? 100 : stageIndex.value * 25) : rawProgress.value))
-const stage = computed(() => (phase.value === 'done' ? 'Complete' : STAGES[stageIndex.value]))
+// Stage names stay English as keys and are translated for display.
+const stage = computed(() => t(phase.value === 'done' ? 'Complete' : STAGES[stageIndex.value]))
 
 function frame(now: number) {
   // Cap the step so a stalled frame (or a hidden tab) never jumps the scan ahead.
@@ -41,7 +43,7 @@ function stopLoop() { cancelAnimationFrame(raf); raf = 0 }
 async function start() {
   elapsed.value = 0
   phase.value = 'running'
-  announcement.value = 'Simulated scan started.'
+  announcement.value = t('Simulated scan started.')
   startLoop()
   await nextTick()
   cancelBtn.value?.focus()
@@ -50,7 +52,7 @@ async function cancel() {
   stopLoop()
   phase.value = 'idle'
   elapsed.value = 0
-  announcement.value = 'Simulated scan cancelled.'
+  announcement.value = t('Simulated scan cancelled.')
   await nextTick()
   startBtn.value?.focus()
 }
@@ -58,7 +60,7 @@ async function finish() {
   stopLoop()
   elapsed.value = total.value
   phase.value = 'done'
-  announcement.value = `Simulated scan complete. ${results.value.length} sample results shown. This is not a medical analysis or diagnosis.`
+  announcement.value = t('Simulated scan complete. {count} sample results shown. This is not a medical analysis or diagnosis.', { count: results.value.length })
   await nextTick()
   resultsHeading.value?.focus()
 }
@@ -76,20 +78,20 @@ const results = computed(() => {
   const rr = Math.round(average(d.respiratoryRate))
   const sleep = Math.round(average(d.sleep) * 10) / 10
   const steps = Math.round(average(d.steps) / 10) * 10
-  const range = (ok: boolean) => (ok ? 'within typical range · illustrative' : 'outside typical range · illustrative')
+  const range = (ok: boolean) => (ok ? t('within typical range · illustrative') : t('outside typical range · illustrative'))
   const cardioOk = [sampleStatus('heartRate', hr), sampleStatus('bpSystolic', sys), sampleStatus('bpDiastolic', dia)].every(s => s === 'within')
   const respOk = [sampleStatus('spo2', spo2), sampleStatus('respiratoryRate', rr)].every(s => s === 'within')
   const sleepOk = sampleStatus('sleep', sleep) === 'meets-goal'
   const stepsOk = sampleStatus('steps', steps) === 'meets-goal'
   return [
-    { id: 'cardio', title: 'Cardiovascular sample values', status: range(cardioOk), ok: cardioOk,
-      text: `Sample weekly averages: heart rate ${hr} bpm, blood pressure ${sys}/${dia} mmHg. Compared with commonly cited adult reference ranges for illustration.` },
-    { id: 'resp', title: 'Respiratory sample values', status: range(respOk), ok: respOk,
-      text: `Sample weekly averages: oxygen saturation ${spo2}%, breathing rate ${rr} breaths/min.` },
-    { id: 'sleep', title: 'Sleep sample pattern', status: sleepOk ? 'meets the 7 h sample guide · illustrative' : 'below the 7 h sample guide · illustrative', ok: sleepOk,
-      text: `Sample average of ${sleep} h per night. Many adults are advised to aim for 7 to 9 hours; this is general education only.` },
-    { id: 'activity', title: 'Activity sample pattern', status: stepsOk ? 'meets the 8,000 step sample goal · illustrative' : 'below the 8,000 step sample goal · illustrative', ok: stepsOk,
-      text: `Sample average of ${steps.toLocaleString('en-US')} steps per day.` },
+    { id: 'cardio', title: t('Cardiovascular sample values'), status: range(cardioOk), ok: cardioOk,
+      text: t('Sample weekly averages: heart rate {hr} bpm, blood pressure {sys}/{dia} mmHg. Compared with commonly cited adult reference ranges for illustration.', { hr, sys, dia }) },
+    { id: 'resp', title: t('Respiratory sample values'), status: range(respOk), ok: respOk,
+      text: t('Sample weekly averages: oxygen saturation {spo2}%, breathing rate {rr} breaths/min.', { spo2, rr }) },
+    { id: 'sleep', title: t('Sleep sample pattern'), status: sleepOk ? t('meets the 7 h sample guide · illustrative') : t('below the 7 h sample guide · illustrative'), ok: sleepOk,
+      text: t('Sample average of {sleep} h per night. Many adults are advised to aim for 7 to 9 hours; this is general education only.', { sleep }) },
+    { id: 'activity', title: t('Activity sample pattern'), status: stepsOk ? t('meets the 8,000 step sample goal · illustrative') : t('below the 8,000 step sample goal · illustrative'), ok: stepsOk,
+      text: t('Sample average of {steps} steps per day.', { steps: steps.toLocaleString('en-US') }) },
   ]
 })
 
@@ -103,9 +105,9 @@ const particles = [
   <section class="hd-scan panel" aria-labelledby="hd-scan-title">
     <header class="hd-section-head">
       <div>
-        <span class="eyebrow">SIMULATION</span>
-        <h2 id="hd-scan-title">AI health scan <span class="hd-badge hd-badge--sample">Simulated</span></h2>
-        <p>A demonstration of how a twin scan could look. It reads only the sample values above. No camera, sensor or real health data is used.</p>
+        <span class="eyebrow">{{ $t('SIMULATION') }}</span>
+        <h2 id="hd-scan-title">{{ $t('AI health scan') }} <span class="hd-badge hd-badge--sample">{{ $t('Simulated') }}</span></h2>
+        <p>{{ $t('A demonstration of how a twin scan could look. It reads only the sample values above. No camera, sensor or real health data is used.') }}</p>
       </div>
     </header>
 
@@ -128,38 +130,38 @@ const particles = [
 
       <div class="hd-scan-panel">
         <div v-if="phase === 'idle'" class="hd-scan-intro">
-          <p>The simulated scan steps through calibration, body mapping and a summary of the sample vitals. It takes about {{ reduce ? 4 : 6 }} seconds.</p>
-          <button type="button" ref="startBtn" class="button-primary hd-btn" @click="start">Start simulated scan</button>
+          <p>{{ $t('The simulated scan steps through calibration, body mapping and a summary of the sample vitals. It takes about {seconds} seconds.', { seconds: reduce ? 4 : 6 }) }}</p>
+          <button type="button" ref="startBtn" class="button-primary hd-btn" @click="start">{{ $t('Start simulated scan') }}</button>
         </div>
 
         <div v-else-if="phase === 'running'" class="hd-scan-progress">
           <div class="hd-progress-label"><span>{{ stage }}…</span><span>{{ progress }}%</span></div>
-          <div class="hd-progress" role="progressbar" aria-label="Simulated scan progress" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress" :aria-valuetext="`${progress}%, ${stage}`">
+          <div class="hd-progress" role="progressbar" :aria-label="$t('Simulated scan progress')" aria-valuemin="0" aria-valuemax="100" :aria-valuenow="progress" :aria-valuetext="`${progress}%, ${stage}`">
             <span class="hd-progress-fill" :style="{ transform: `scaleX(${progress / 100})` }" />
           </div>
           <ol class="hd-stages">
-            <li v-for="(s, i) in STAGES" :key="s" :class="{ done: i < stageIndex, current: i === stageIndex }" :aria-current="i === stageIndex ? 'step' : undefined">{{ s }}</li>
+            <li v-for="(s, i) in STAGES" :key="s" :class="{ done: i < stageIndex, current: i === stageIndex }" :aria-current="i === stageIndex ? 'step' : undefined">{{ $t(s) }}</li>
           </ol>
-          <button type="button" ref="cancelBtn" class="button-secondary hd-btn" @click="cancel">Cancel</button>
+          <button type="button" ref="cancelBtn" class="button-secondary hd-btn" @click="cancel">{{ $t('Cancel') }}</button>
         </div>
 
         <div v-else class="hd-results">
-          <h3 ref="resultsHeading" tabindex="-1">Sample results <span class="hd-badge hd-badge--sample">Simulated · educational</span></h3>
+          <h3 ref="resultsHeading" tabindex="-1">{{ $t('Sample results') }} <span class="hd-badge hd-badge--sample">{{ $t('Simulated · educational') }}</span></h3>
           <ul>
             <li v-for="(r, i) in results" :key="r.id" class="hd-result" :style="{ animationDelay: `${i * 110}ms` }">
               <div class="hd-result-head">
-                <strong>{{ r.title }}:</strong>
+                <strong>{{ $t('{title}:', { title: r.title }) }}</strong>
                 <span class="hd-chip" :class="r.ok ? 'hd-chip--ok' : 'hd-chip--neutral'">{{ r.status }}</span>
               </div>
               <p>{{ r.text }}</p>
-              <small>Simulated and educational. Not a measurement of you.</small>
+              <small>{{ $t('Simulated and educational. Not a measurement of you.') }}</small>
             </li>
           </ul>
           <div class="hd-disclaimer" role="note">
-            <strong>Simulated demonstration. Not a medical analysis or diagnosis.</strong>
-            <span>Talk to a clinician about your health.</span>
+            <strong>{{ $t('Simulated demonstration. Not a medical analysis or diagnosis.') }}</strong>
+            <span>{{ $t('Talk to a clinician about your health.') }}</span>
           </div>
-          <button type="button" class="button-secondary hd-btn" @click="start">Run again</button>
+          <button type="button" class="button-secondary hd-btn" @click="start">{{ $t('Run again') }}</button>
         </div>
         <p class="hd-sr" aria-live="polite">{{ announcement }}</p>
       </div>

@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { disposeScene } from '../three/disposeScene'
 import { buildEyeModel } from './model'
 import type { EyeView } from './types'
+import { t } from '../i18n'
 const props=defineProps<{side:'left'|'right';view:EyeView;selected:string;hidden:string[];isolated:boolean;reducedMotion:boolean}>()
 const emit=defineEmits<{select:[id:string];hover:[id:string];error:[]}>()
 const host=ref<HTMLDivElement>()
@@ -47,4 +48,4 @@ watch(()=>[props.selected,props.hidden,props.isolated],highlight,{deep:true})
 onBeforeUnmount(()=>{disposed=true;cancelAnimationFrame(frame);observer?.disconnect();controls?.dispose();if(scene){disposeScene(scene);scene.clear()}environment?.dispose();renderer?.domElement.removeEventListener('webglcontextlost',lost);renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove()})
 defineExpose({reset,zoom,rotate,getSnapshot:()=>({side:props.side,view:props.view,structures:model?.children.map(o=>o.name),selected:props.selected,irisTextureReady:irisTextureReady(),visible:model?.children.filter(o=>o.visible).map(o=>o.name)})})
 </script>
-<template><div ref="host" class="eye-canvas" tabindex="0" role="group" aria-label="Interactive schematic eye. Arrow keys rotate, plus and minus zoom, Home resets. Use the anatomy list to select every structure by keyboard." @keydown="key" @pointerdown="down={x:$event.clientX,y:$event.clientY}" @pointermove="move" @pointerup="up" @pointerleave="emit('hover','')"/></template>
+<template><div ref="host" class="eye-canvas" tabindex="0" role="group" :aria-label="t('Interactive schematic eye. Arrow keys rotate, plus and minus zoom, Home resets. Use the anatomy list to select every structure by keyboard.')" @keydown="key" @pointerdown="down={x:$event.clientX,y:$event.clientY}" @pointermove="move" @pointerup="up" @pointerleave="emit('hover','')"/></template>

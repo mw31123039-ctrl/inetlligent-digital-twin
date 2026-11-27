@@ -1,3 +1,4 @@
+import { locale, t } from '../i18n'
 import { cancerTopics } from './knowledge'
 import { modalities, pathways } from './model'
 import type { CancerResult, CancerTrack, Heatmap, OutcomeReason } from './model'
@@ -65,11 +66,11 @@ export function classMeaning(label: string, track?: CancerTrack): ClassMeaning {
   return classMeanings[key] ?? { name: label.replace(/[_.]/g, ' '), kind: 'benign', meaning: 'This is one of the categories the model was trained on.' }
 }
 
-export const specialists: Record<CancerTrack, { who: string; short: string }> = {
-  skin: { who: 'your GP or a dermatologist (skin specialist)', short: 'Discuss with a dermatologist' },
-  oral: { who: 'your dentist or doctor, who can refer you to an oral and maxillofacial specialist', short: 'Discuss with a dentist or doctor' },
-  lung: { who: 'your GP or a respiratory (lung) specialist, together with the radiology report of the full scan', short: 'Discuss with a lung specialist' },
-  breast: { who: 'your GP or a breast clinic', short: 'Discuss with a breast clinic' },
+export const specialists: Record<CancerTrack, { who: string; short: string; see: string }> = {
+  skin: { who: 'your GP or a dermatologist (skin specialist)', short: 'Discuss with a dermatologist', see: 'see a dermatologist' },
+  oral: { who: 'your dentist or doctor, who can refer you to an oral and maxillofacial specialist', short: 'Discuss with a dentist or doctor', see: 'see a dentist or doctor' },
+  lung: { who: 'your GP or a respiratory (lung) specialist, together with the radiology report of the full scan', short: 'Discuss with a lung specialist', see: 'see a lung specialist' },
+  breast: { who: 'your GP or a breast clinic', short: 'Discuss with a breast clinic', see: 'see a breast clinic' },
 }
 
 export function guideFor(track: CancerTrack) {
@@ -91,44 +92,45 @@ export interface ReportSummary {
   nextStep: string
 }
 
-/** The plain-language reading of a result: what was found, what it means and what to do next. */
+/** The plain-language reading of a result: what was found, what it means and what to do next. In the current UI language. */
 export function summarize(result: CancerResult): ReportSummary {
   const area = pathways.find(item => item.id === result.track)!
   const specialist = specialists[result.track]
   if (result.outcome === 'input-rejected') {
-    const accepts = modalities[result.modality].accepts
-    return { tone: 'blocked', badge: 'Image not accepted', headline: 'This image does not fit the ' + area.label.toLowerCase() + ' model',
-      meaning: (result.image_checks.findings.find(item => item.severity === 'reject')?.message ?? 'The image did not pass the input checks.') + ' No model result was produced.',
-      nextStep: `Choose a matching image — ${accepts.charAt(0).toLowerCase() + accepts.slice(1)} — or select the body area that fits your image, then analyse again.` }
+    const accepts = t(modalities[result.modality].accepts)
+    const reject = result.image_checks.findings.find(item => item.severity === 'reject')?.message
+    return { tone: 'blocked', badge: t('Image not accepted'), headline: t('This image does not fit the {area} model', { area: t(area.label).toLowerCase() }),
+      meaning: (reject ? t(reject) : t('The image did not pass the input checks.')) + ' ' + t('No model result was produced.'),
+      nextStep: t('Choose a matching image — {accepts} — or select the body area that fits your image, then analyse again.', { accepts: accepts.charAt(0).toLowerCase() + accepts.slice(1) }) }
   }
   const top = result.confidence!.top_label
   const meaning = classMeaning(top, result.track)
   if (result.outcome === 'inconclusive') {
-    return { tone: 'neutral', badge: 'Inconclusive', headline: 'No reliable answer from this image',
-      meaning: `The model could not give a reliable answer for this image. Its closest category was “${meaning.name}”, but that should not be read as a finding.`,
-      nextStep: `Try a sharper, well-lit image that shows only the area of concern. If you are worried about a change, ${specialist.short.toLowerCase().replace('discuss with', 'see')} rather than relying on this tool.` }
+    return { tone: 'neutral', badge: t('Inconclusive'), headline: t('No reliable answer from this image'),
+      meaning: t('The model could not give a reliable answer for this image. Its closest category was “{name}”, but that should not be read as a finding.', { name: t(meaning.name) }),
+      nextStep: t('Try a sharper, well-lit image that shows only the area of concern. If you are worried about a change, {see} rather than relying on this tool.', { see: t(specialist.see) }) }
   }
   const attention = meaning.kind === 'cancer' || meaning.kind === 'precancer'
   return {
-    tone: attention ? 'attention' : 'reassuring', badge: attention ? 'Needs a clinician’s review' : 'Model finding', headline: meaning.name, meaning: meaning.meaning,
+    tone: attention ? 'attention' : 'reassuring', badge: attention ? t('Needs a clinician’s review') : t('Model finding'), headline: t(meaning.name), meaning: t(meaning.meaning),
     nextStep: attention
-      ? `Book an appointment with ${specialist.who} soon and bring this report. The model cannot confirm cancer; an examination and possibly a biopsy can.`
-      : `No cancer pattern was the top match, but this cannot rule cancer out. If the area is new, changing, bleeding or painful, see ${specialist.who}.`,
+      ? t('Book an appointment with {who} soon and bring this report. The model cannot confirm cancer; an examination and possibly a biopsy can.', { who: t(specialist.who) })
+      : t('No cancer pattern was the top match, but this cannot rule cancer out. If the area is new, changing, bleeding or painful, see {who}.', { who: t(specialist.who) }),
   }
 }
 
 export const confidenceText = (result: CancerResult) => {
   const confidence = result.confidence
   if (!confidence) return ''
-  const level = { high: 'High', moderate: 'Moderate', low: 'Low' }[confidence.level]
-  return `${level} model confidence (${Math.round(confidence.probability * 100)}%)` + (confidence.calibration === 'temperature-scaled' ? ', calibrated on held-out images.' : ', not calibrated.')
+  const level = { high: 'High model confidence ({percent}%)', moderate: 'Moderate model confidence ({percent}%)', low: 'Low model confidence ({percent}%)' }[confidence.level]
+  return t(level, { percent: Math.round(confidence.probability * 100) }) + t(confidence.calibration === 'temperature-scaled' ? ', calibrated on held-out images.' : ', not calibrated.')
 }
 
 export function heatmapCaption(heatmap: Heatmap, track: CancerTrack) {
-  const name = classMeaning(heatmap.target_label, track).name
-  if (heatmap.method === 'grad-cam') return `Grad-CAM: warmer areas raised the model’s score for “${name}”.`
-  if (heatmap.method === 'attention-rollout') return 'Attention rollout: warmer areas are where the model looked most. It is not specific to one category.'
-  return `Occlusion: warmer areas lowered the score for “${name}” most when hidden.`
+  const name = t(classMeaning(heatmap.target_label, track).name)
+  if (heatmap.method === 'grad-cam') return t('Grad-CAM: warmer areas raised the model’s score for “{name}”.', { name })
+  if (heatmap.method === 'attention-rollout') return t('Attention rollout: warmer areas are where the model looked most. It is not specific to one category.')
+  return t('Occlusion: warmer areas lowered the score for “{name}” most when hidden.', { name })
 }
 
 // ------------------------------------------------------------------- heatmap rendering
@@ -201,34 +203,36 @@ export function reportHtml({ result, imageDataUrl, heatmapDataUrl, createdAt, no
   const guide = guideFor(result.track)
   const ranked = [...result.scores].sort((a, b) => b.value - a.value)
   const confidence = result.confidence
-  const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(createdAt))
+  const lang = locale.value, rtl = lang !== 'en'
+  const date = new Intl.DateTimeFormat(lang === 'en' ? 'en' : lang + '-u-nu-latn', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(createdAt))
   const checks = result.image_checks.findings.filter(item => item.severity !== 'info')
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>HumanTwin research report – ${escapeHtml(area.label)}</title><style>
+  const e = (english: string, values?: Record<string, string | number>) => escapeHtml(t(english, values))
+  return `<!doctype html><html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${e('HumanTwin research report – {area}', { area: t(area.label) })}</title><style>
   @page{size:A4;margin:16mm}*{box-sizing:border-box}body{font-family:"Segoe UI",Arial,sans-serif;color:#17312f;font-size:11pt;line-height:1.5;margin:0}
   h1{font-size:20pt;margin:0 0 4pt}h2{font-size:12.5pt;margin:16pt 0 6pt;color:#1f5f4c}p{margin:0 0 6pt}.muted{color:#4a5f58}
   .notice{border:1.5pt solid #b4572f;background:#fff4ec;color:#7a3416;padding:8pt 10pt;border-radius:8pt;font-weight:600;margin:10pt 0}
   .header{display:flex;justify-content:space-between;gap:12pt;border-bottom:1pt solid #cfdcd5;padding-bottom:8pt}.badge{display:inline-block;padding:2pt 8pt;border-radius:8pt;background:#e3efe7;font-weight:600}
   .grid{display:flex;gap:14pt;margin-top:10pt}.grid figure{margin:0;flex:1}.grid img{width:100%;border-radius:8pt;border:1pt solid #cfdcd5}figcaption{font-size:9pt;color:#4a5f58;margin-top:3pt}
   .bar{height:9pt;background:#e5ece8;border-radius:8pt;position:relative;margin:4pt 0}.bar i{position:absolute;left:0;top:0;bottom:0;background:#287b62;border-radius:8pt}
-  table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border-bottom:.6pt solid #d8e2dc;padding:3pt 4pt;text-align:left}footer{margin-top:16pt;font-size:8.5pt;color:#4a5f58;border-top:1pt solid #cfdcd5;padding-top:6pt}
+  table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border-bottom:.6pt solid #d8e2dc;padding:3pt 4pt;text-align:start}[dir=rtl] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}[dir=rtl] .bar i{left:auto;right:0}.ltr{direction:ltr;unicode-bidi:isolate}footer{margin-top:16pt;font-size:8.5pt;color:#4a5f58;border-top:1pt solid #cfdcd5;padding-top:6pt}
   </style></head><body>
-  <div class="header"><div><p class="muted">HumanTwin · Cancer research module</p><h1>${escapeHtml(summary.headline)}</h1><span class="badge">${escapeHtml(summary.badge)}</span></div>
-  <div class="muted" style="text-align:right">${escapeHtml(date)}<br>Area: ${escapeHtml(area.label)}<br>Input: ${escapeHtml(modalities[result.modality].label)}</div></div>
-  <p class="notice">Not a medical diagnosis. This is an experimental research model applied to one image. It cannot confirm or rule out cancer.</p>
-  <div class="grid">${imageDataUrl ? `<figure><img src="${imageDataUrl}" alt="Analysed image"><figcaption>Analysed image (prepared copy).</figcaption></figure>` : ''}
-  ${localizationImageDataUrl && review.location.status === 'proposed-lesion-region' ? `<figure><img src="${localizationImageDataUrl}" alt="Proposed lesion outline"><figcaption>Supervised lesion proposal. Not a confirmed cancer location.</figcaption></figure>` : ''}
-  ${heatmapDataUrl && result.heatmap ? `<figure><img src="${heatmapDataUrl}" alt="Heatmap overlay"><figcaption>${escapeHtml(heatmapCaption(result.heatmap, result.track))} Not a tumour boundary.</figcaption></figure>` : ''}</div>
-  <h2>What this means</h2><p>${escapeHtml(summary.meaning)}</p>
-  <h2>Type, location and level</h2><p>${escapeHtml(review.cancer_type.description)}</p><p>${escapeHtml(review.location.description)}</p>
-  <p><strong>Cancer stage: not determined.</strong> ${escapeHtml(review.stage.description)} <a href="${stagingSource}">NCI staging</a>.</p>
-  <p><strong>Tumour grade: not determined.</strong> ${escapeHtml(review.grade.description)} <a href="${gradingSource}">NCI tumour grade</a>.</p>
-  ${confidence ? `<h2>Model confidence</h2><p>${escapeHtml(confidenceText(result))} Minimum for a finding: ${Math.round(confidence.decision_threshold * 100)}%.</p><div class="bar"><i style="width:${(confidence.probability * 100).toFixed(1)}%"></i></div><p class="muted">Confidence describes how strongly the model prefers its top category. It is not your personal probability of having cancer.</p>` : ''}
-  <h2>Suggested next step</h2><p>${escapeHtml(summary.nextStep)}</p><p class="muted">Learn more: ${escapeHtml(guide.name)} guide (${escapeHtml(guide.source)}).</p>
-  ${ranked.length ? `<h2>All categories</h2><table><tr><th>Category</th><th>Score</th></tr>${ranked.map(score => `<tr><td>${escapeHtml(classMeaning(score.label, result.track).name)}</td><td>${(score.value * 100).toFixed(1)}%</td></tr>`).join('')}</table>` : ''}
-  ${checks.length ? `<h2>Image checks</h2><ul>${checks.map(item => `<li>${escapeHtml(item.message)}</li>`).join('')}</ul>` : ''}
-  ${note ? `<h2>Your note</h2><p>${escapeHtml(note)}</p>` : ''}
-  <h2>About the model</h2><p class="muted">${escapeHtml(result.model_version)} · ${escapeHtml(result.target)}. Runtime ${escapeHtml(result.runtime ?? 'not reported')}. ${result.model_info ? 'Licence: ' + escapeHtml(result.model_info.license) + '. Evaluation: ' + escapeHtml(result.model_info.evaluation_reference) : ''}</p>
-  <footer>Image fingerprint (SHA-256): ${escapeHtml(result.input_sha256)}<br>Generated by HumanTwin, a university research and education project. Bring this report to a qualified clinician; do not use it to make treatment decisions.</footer>
+  <div class="header"><div><p class="muted">${e('HumanTwin · Cancer research module')}</p><h1>${escapeHtml(summary.headline)}</h1><span class="badge">${escapeHtml(summary.badge)}</span></div>
+  <div class="muted" style="text-align:end">${escapeHtml(date)}<br>${e('Area: {area}', { area: t(area.label) })}<br>${e('Input: {input}', { input: t(modalities[result.modality].label) })}</div></div>
+  <p class="notice">${e('Not a medical diagnosis. This is an experimental research model applied to one image. It cannot confirm or rule out cancer.')}</p>
+  <div class="grid">${imageDataUrl ? `<figure><img src="${imageDataUrl}" alt="${e('Analysed image')}"><figcaption>${e('Analysed image (prepared copy).')}</figcaption></figure>` : ''}
+  ${localizationImageDataUrl && review.location.status === 'proposed-lesion-region' ? `<figure><img src="${localizationImageDataUrl}" alt="${e('Proposed lesion outline')}"><figcaption>${e('Supervised lesion proposal. Not a confirmed cancer location.')}</figcaption></figure>` : ''}
+  ${heatmapDataUrl && result.heatmap ? `<figure><img src="${heatmapDataUrl}" alt="${e('Heatmap overlay')}"><figcaption>${escapeHtml(heatmapCaption(result.heatmap, result.track))} ${e('Not a tumour boundary.')}</figcaption></figure>` : ''}</div>
+  <h2>${e('What this means')}</h2><p>${escapeHtml(summary.meaning)}</p>
+  <h2>${e('Type, location and level')}</h2><p>${e(review.cancer_type.description)}</p><p>${e(review.location.description)}</p>
+  <p><strong>${e('Cancer stage: not determined.')}</strong> ${e(review.stage.description)} <a href="${stagingSource}">${e('NCI staging')}</a>.</p>
+  <p><strong>${e('Tumour grade: not determined.')}</strong> ${e(review.grade.description)} <a href="${gradingSource}">${e('NCI tumour grade')}</a>.</p>
+  ${confidence ? `<h2>${e('Model confidence')}</h2><p>${escapeHtml(confidenceText(result))} ${e('Minimum for a finding: {percent}%.', { percent: Math.round(confidence.decision_threshold * 100) })}</p><div class="bar"><i style="width:${(confidence.probability * 100).toFixed(1)}%"></i></div><p class="muted">${e('Confidence describes how strongly the model prefers its top category. It is not your personal probability of having cancer.')}</p>` : ''}
+  <h2>${e('Suggested next step')}</h2><p>${escapeHtml(summary.nextStep)}</p><p class="muted">${e('Learn more: {guide} guide', { guide: t(guide.name) })} (<span class="ltr">${escapeHtml(guide.source)}</span>).</p>
+  ${ranked.length ? `<h2>${e('All categories')}</h2><table><tr><th>${e('Category')}</th><th>${e('Score')}</th></tr>${ranked.map(score => `<tr><td>${e(classMeaning(score.label, result.track).name)}</td><td>${(score.value * 100).toFixed(1)}%</td></tr>`).join('')}</table>` : ''}
+  ${checks.length ? `<h2>${e('Image checks')}</h2><ul>${checks.map(item => `<li>${e(item.message)}</li>`).join('')}</ul>` : ''}
+  ${note ? `<h2>${e('Your note')}</h2><p>${escapeHtml(note)}</p>` : ''}
+  <h2>${e('About the model')}</h2><p class="muted"><span class="ltr">${escapeHtml(result.model_version)} · ${escapeHtml(result.target)}</span>. ${e('Runtime {runtime}.', { runtime: result.runtime ?? t('not reported') })} ${result.model_info ? e('Licence: {license}.', { license: result.model_info.license }) + ' ' + e('Evaluation: {reference}', { reference: result.model_info.evaluation_reference }) : ''}</p>
+  <footer>${e('Image fingerprint (SHA-256):')} <span class="ltr">${escapeHtml(result.input_sha256)}</span><br>${e('Generated by HumanTwin, a university research and education project. Bring this report to a qualified clinician; do not use it to make treatment decisions.')}</footer>
   </body></html>`
 }
 

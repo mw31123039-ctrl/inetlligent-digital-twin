@@ -11,6 +11,7 @@ import AgentRoster from './AgentRoster.vue'
 import AgentSavedRuns from './AgentSavedRuns.vue'
 import AgentTimeline from './AgentTimeline.vue'
 import { direction, locales, translate, type StringKey } from './i18n'
+import { locale as globalLocale, setLocale as setGlobalLocale } from '../i18n'
 import { buildTwinContext, exportFileName, exportRun } from './state'
 import type { AgentLocale, BrainKind, ConsentScope, Option, Question } from './types'
 import { useAgentSession } from './useAgentSession'
@@ -32,7 +33,10 @@ const capabilities: { key: StringKey; icon: string }[] = [
   { key: 'empty_imaging', icon: 'scan' }, { key: 'empty_twin', icon: 'activity' }, { key: 'empty_critic', icon: 'complete' },
 ]
 
-function chooseLocale(value: AgentLocale) { session.setLocale(value) }
+// The section follows the site-wide language; its own selector also changes the site language.
+session.setLocale(globalLocale.value)
+watch(globalLocale, value => { if (state.locale !== value) session.setLocale(value) })
+function chooseLocale(value: AgentLocale) { session.setLocale(value); setGlobalLocale(value) }
 function chooseBrain(value: BrainKind) { session.setBrain(value) }
 async function reveal() {
   await nextTick()

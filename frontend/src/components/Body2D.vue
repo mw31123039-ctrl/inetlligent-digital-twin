@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import type { RegionId } from '../types'
 import type { PatientSide } from '../data/bodyParts'
+import { t } from '../i18n'
 defineProps<{ selected: RegionId | null; back: boolean; zoom: number }>()
 const emit = defineEmits<{ select: [id: RegionId, side?: PatientSide]; zoom: [delta: number] }>()
 const pan = ref({ x: 0, y: 0 })
@@ -23,7 +24,7 @@ function reset() { pan.value = { x: 0, y: 0 } }
 defineExpose({ reset })
 </script>
 <template>
-  <svg class="body-svg" viewBox="0 0 400 650" role="img" aria-label="Interactive 2D body. Choose a body area using the region buttons below." @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="start = null" @wheel.prevent="$emit('zoom', $event.deltaY < 0 ? 0.1 : -0.1)">
+  <svg class="body-svg" viewBox="0 0 400 650" role="img" :aria-label="t('Interactive 2D body. Choose a body area using the region buttons below.')" @pointerdown="down" @pointermove="move" @pointerup="up" @pointercancel="start = null" @wheel.prevent="$emit('zoom', $event.deltaY < 0 ? 0.1 : -0.1)">
     <defs><linearGradient id="skin" x1="0" x2="1"><stop stop-color="#b7c4c9"/><stop offset=".42" stop-color="#f1f5f5"/><stop offset="1" stop-color="#b9c7cc"/></linearGradient><linearGradient id="selected" x1="0" x2="1"><stop stop-color="#58c6cb"/><stop offset=".5" stop-color="#b4eeed"/><stop offset="1" stop-color="#46bcc4"/></linearGradient><radialGradient id="ground"><stop stop-color="#183743" stop-opacity=".14"/><stop offset="1" stop-color="#183743" stop-opacity="0"/></radialGradient></defs>
     <ellipse cx="200" cy="618" rx="100" ry="16" fill="url(#ground)"/>
     <g :transform="`translate(${200 + pan.x},${320 + pan.y}) scale(${zoom}) translate(-200,-320)`" stroke="#a6b9bf" stroke-width="1.25" stroke-linejoin="round">

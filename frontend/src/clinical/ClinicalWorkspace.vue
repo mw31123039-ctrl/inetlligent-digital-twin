@@ -8,6 +8,7 @@ import AnatomyTwin3D, { type TwinMarker } from './AnatomyTwin3D.vue'
 import AssessmentPanel from './AssessmentPanel.vue'
 import ClinicianSummary from './ClinicianSummary.vue'
 import { direction, locales, translate, type StringKey } from './i18n'
+import { locale as globalLocale, setLocale as setGlobalLocale } from '../i18n'
 import InterviewPanel from './InterviewPanel.vue'
 import MemoryPanel from './MemoryPanel.vue'
 import TimelinePanel from './TimelinePanel.vue'
@@ -42,7 +43,10 @@ const focusFacts = computed(() => (assessment.value?.patient_facts ?? []).filter
 const focusExplanations = computed(() => (assessment.value?.possible_explanations ?? []).filter(item => focusRef.value?.explanation_ids.includes(item.id)))
 const coverage = computed(() => state.catalog?.coverage)
 
-function chooseLocale(value: ClinicalLocale) { session.setLocale(value) }
+// The section follows the site-wide language; its own selector also changes the site language.
+session.setLocale(globalLocale.value)
+watch(globalLocale, value => { if (state.locale !== value) session.setLocale(value) })
+function chooseLocale(value: ClinicalLocale) { session.setLocale(value); setGlobalLocale(value) }
 function selectAnatomy(id: string) { if (!started.value) session.selectAnatomy(id); focusId.value = id }
 async function start() {
   remembered.value = false; storageConsent.value = false

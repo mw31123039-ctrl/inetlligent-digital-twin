@@ -367,3 +367,26 @@
 .eye-save-bar label { color: var(--ht-ink) }
 @media (max-width: 700px) { .eye-structure-panel { border-top-color: var(--ht-line) } }
 .eye-atlas-compact .eye-structure-panel { border-top-color: var(--ht-line) }
+
+/* ---------- Right-to-left (Sorani Kurdish, Arabic): mirror Body explorer details. The 3D canvas stays LTR (rtl.css). ---------- */
+:root[dir="rtl"] .message-bubble { border-radius: 16px 6px 16px 16px }
+:root[dir="rtl"] .user .message-bubble { border-radius: 6px 16px 16px 16px }
+:root[dir="rtl"] .eye-chat-message { border-radius: 16px 6px 16px 16px }
+:root[dir="rtl"] .app-shell :is(.eye-chat-message.user, .eye-inline-assistant .eye-chat-message.user) { border-radius: 6px 16px 16px 16px }
+:root[dir="rtl"] .scripted-label { margin-left: 0; margin-right: auto; letter-spacing: 0 }
+:root[dir="rtl"] .region-pill button { margin-left: 0; margin-right: 2px }
+:root[dir="rtl"] .region-pill:not(:has(button)) { padding-right: 13px; padding-left: 14px }
+:root[dir="rtl"] .summary-title { padding-right: 0; padding-left: 28px }
+:root[dir="rtl"] .summary-cell { border-left: 0; border-right: 1px solid var(--ht-line) }
+:root[dir="rtl"] .viewer-panel .reset-button { margin-left: 0; margin-right: 2px }
+:root[dir="rtl"] :is(.orientation-label, .app-shell .orientation-label) { left: auto; right: 22px; letter-spacing: 0 }
+:root[dir="rtl"] .motion-toggle { right: auto; left: 16px }
+/* Uppercase labels: Arabic script has no case and reads poorly with tracking. */
+:root[dir="rtl"] :is(.viewer-live, .region-selector > span, .anatomy-eyebrow, .eye-kicker, .eye-model-watermark) { letter-spacing: 0 }
+/* The 1-10 pain scale stays a left-to-right number line so the slider, its value bubble and end labels line up. */
+:root[dir="rtl"] :is(.pain-slider-row, .pain-labels) { direction: ltr }
+/* Chips and answer options wrap from the reading edge; long translations wrap instead of overflowing. */
+:root[dir="rtl"] :is(.answer-options, .region-selector > div, .body-display-options, .eye-quick-answers, .eye-safety-shortcuts) { justify-content: flex-start }
+:root[dir="rtl"] :is(.answer-options button, .region-selector button, .body-display-options button, .eye-quick-answers button) { white-space: normal; text-align: center }
+:root[dir="rtl"] .viewer-hint { white-space: normal }
+:root[dir="rtl"] :is(.body-part-viewer, .viewer-panel, .assistant-panel, .assessment-summary) { min-width: 0; overflow-wrap: break-word }

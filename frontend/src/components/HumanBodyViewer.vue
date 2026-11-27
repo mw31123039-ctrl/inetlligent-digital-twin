@@ -9,6 +9,7 @@ import { enhanceHumanMaterials } from '../three/humanRealism'
 import { buildSurfaceRig } from '../three/buildSurfaceRig'
 import { loadAnatomyOverview } from '../three/anatomyOverview'
 import { disposeScene } from '../three/disposeScene'
+import { t } from '../i18n'
 import { createOrganHighlighter, organIds, type OrganHighlighter, type OrganId } from '../three/anatomyOrgans'
 import { humanModelConfig, regionLabels, viewAngles, viewFromAngle, type HumanModelConfig, type HumanView } from '../three/humanViewerConfig'
 import type { RegionId } from '../types'
@@ -426,8 +427,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="host" class="body-canvas human-body-viewer" tabindex="0" role="application"
-    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="`${modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body'}${selected ? `. Selected: ${regionLabels[selected]}` : ''}. Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom. ${organs && modelConfig.kind === 'anatomy' ? 'Click or tap an organ to learn about it, or use the organ buttons. ' : ''}Use the region buttons for keyboard selection.`"
+    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="[t(modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body'), selected ? t('Selected: {area}', { area: t(regionLabels[selected]) }) : '', t('Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom.'), organs && modelConfig.kind === 'anatomy' ? t('Click or tap an organ to learn about it, or use the organ buttons.') : '', t('Use the region buttons for keyboard selection.')].filter(Boolean).join(' ')"
     @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerCancel" @pointerleave="pointerLeave" @keydown="handleKey">
-    <div v-if="ready && selected" ref="label" class="human-region-label" aria-hidden="true"><span></span>{{ regionLabels[selected] }}</div>
+    <div v-if="ready && selected" ref="label" class="human-region-label" aria-hidden="true"><span></span>{{ t(regionLabels[selected]) }}</div>
   </div>
 </template>

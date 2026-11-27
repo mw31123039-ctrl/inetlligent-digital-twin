@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { t } from '../i18n'
 import { easeInOutCubic } from './motion'
+import { pointDetail, pointLabel } from './labels'
 import { resample } from './sampleData'
 import type { SamplePoint } from './sampleData'
 
@@ -82,7 +84,7 @@ const xTicks = computed(() => {
   const n = count.value
   if (!n) return []
   const idx = n > 12 ? [0, Math.round((n - 1) / 3), Math.round(((n - 1) * 2) / 3), n - 1] : n > 4 ? [0, Math.floor((n - 1) / 2), n - 1] : [...Array(n).keys()]
-  return [...new Set(idx)].map(i => ({ left: xPct(i), text: props.series[0][i].label, i }))
+  return [...new Set(idx)].map(i => ({ left: xPct(i), text: pointLabel(props.series[0][i].label), i }))
 })
 
 // Interaction: hover with a pointer, or focus and use arrow keys.
@@ -116,7 +118,7 @@ const activeInfo = computed(() => {
   if (i === null || !props.series[0]?.[i]) return null
   const rows = props.series.map((s, k) => ({ name: props.names[k] ?? props.title, value: fmt(s[i].value) }))
   const ys = (drawn.value.map(l => l[i]).filter(v => v !== undefined))
-  return { i, detail: props.series[0][i].detail, rows, left: xPct(i), tops: ys.map(yPct) }
+  return { i, detail: pointDetail(props.series[0][i].detail), rows, left: xPct(i), tops: ys.map(yPct) }
 })
 const liveText = computed(() => {
   const a = activeInfo.value
@@ -126,7 +128,7 @@ const liveText = computed(() => {
 const summary = computed(() => {
   const vals = props.series[0]?.map(p => p.value) ?? []
   if (!vals.length) return ''
-  return `${props.title} sample trend, ${props.rangeLabel}. Range ${fmt(Math.min(...vals))} to ${fmt(Math.max(...vals))} ${props.unit}. Use the arrow keys to read each sample point.`
+  return t('{title} sample trend, {range}. Range {min} to {max} {unit}. Use the arrow keys to read each sample point.', { title: props.title, range: props.rangeLabel, min: fmt(Math.min(...vals)), max: fmt(Math.max(...vals)), unit: props.unit })
 })
 </script>
 
@@ -139,7 +141,8 @@ const summary = computed(() => {
          @pointermove="onPointer" @pointerdown="onPointer" @pointerleave="onLeave" @focus="onFocus" @blur="onBlur" @keydown="onKey">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <line v-for="t in yTicks" :key="t.top" class="hd-gridline" x1="0" x2="100" :y1="t.top" :y2="t.top" vector-effect="non-scaling-stroke" />
-        <path class="hd-area" :d="area" />
+        <defs><linearGradient :id="`${uid}-fill`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hd-fill-top" /><stop offset="1" class="hd-fill-bottom" /></linearGradient></defs>
+        <path class="hd-area" :d="area" :style="{ fill: 'url(#' + uid + '-fill)' }" />
         <path v-for="(d, k) in paths" :key="k" class="hd-line" :class="`hd-line--${k}`" :d="d" vector-effect="non-scaling-stroke" />
         <line v-if="activeInfo" class="hd-cursor" :x1="activeInfo.left" :x2="activeInfo.left" y1="0" y2="100" vector-effect="non-scaling-stroke" />
       </svg>

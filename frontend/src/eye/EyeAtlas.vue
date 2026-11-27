@@ -3,6 +3,7 @@ import { computed,defineAsyncComponent,ref,watch } from 'vue'
 import { anatomy,structures,structureById,text,ui,viewLabels } from './content'
 import { eyeColors,nasalDirection,viewShows } from './model'
 import type { EyeLocale,EyeView,EyeStructure } from './types'
+import { t } from '../i18n'
 const EyeCanvas=defineAsyncComponent(()=>import('./EyeCanvas.vue'))
 const props=defineProps<{side:'left'|'right';locale:EyeLocale;reducedMotion:boolean;selected:string;compact?:boolean;display?:'2d'|'3d'}>()
 const emit=defineEmits<{select:[id:string];report:[]}>()
@@ -32,11 +33,11 @@ defineExpose({select,reset,zoom,getSnapshot:()=>canvas.value?.getSnapshot()||{si
 <template>
  <div class="eye-atlas" :class="{'eye-atlas-compact':compact}">
   <div class="eye-model-panel">
-   <div class="eye-view-tabs" role="group" aria-label="Anatomy view"><button v-for="(label,id) in viewLabels" :key="id" :aria-pressed="view===id" @click="changeView(id as EyeView)">{{text(label,locale)}}</button></div>
+   <div class="eye-view-tabs" role="group" :aria-label="t('Anatomy view')"><button v-for="(label,id) in viewLabels" :key="id" :aria-pressed="view===id" @click="changeView(id as EyeView)">{{text(label,locale)}}</button></div>
    <div class="eye-model-stage" :data-view="view" :data-patient-side="side">
-    <div class="eye-model-watermark">{{view.includes('detail')?'MAGNIFIED · NOT TO SCALE':view==='external'?'REFERENCE EYE · SURFACE VIEW':'SCHEMATIC ANATOMY'}}</div>
+    <div class="eye-model-watermark">{{t(view.includes('detail')?'MAGNIFIED · NOT TO SCALE':view==='external'?'REFERENCE EYE · SURFACE VIEW':'SCHEMATIC ANATOMY')}}</div>
     <EyeCanvas v-if="!fallback" ref="canvas" :side="side" :view="view" :selected="selected" :hidden="hidden" :isolated="isolated" :reduced-motion="reducedMotion" @select="select" @hover="hovered=$event" @error="fallback=true"/>
-    <svg v-else viewBox="0 0 420 400" class="eye-svg" role="group" :aria-label="`${side} eye accessible schematic; ${view}`">
+    <svg v-else viewBox="0 0 420 400" class="eye-svg" role="group" :aria-label="t(side==='left'?'Left eye accessible schematic; {view}':'Right eye accessible schematic; {view}',{view:text(viewLabels[view]!,locale)})">
      <g :transform="`translate(210 200) scale(${scale}) rotate(${angle}) translate(-210 -200)`">
       <ellipse v-if="!view.includes('detail')" cx="210" cy="200" rx="92" ry="92" fill="#efe6d5" fill-opacity=".12" stroke="#aac4c5"/>
       <g v-for="s in visible" :key="s.id" role="button" tabindex="0" :aria-label="text(s.label,locale)" :aria-pressed="selected===s.id" :data-anatomy-id="s.id" class="eye-svg-structure" :class="{selected:selected===s.id}" @click="select(s.id)" @keydown.enter.prevent="select(s.id)" @keydown.space.prevent="select(s.id)" @pointerenter="hovered=s.id" @pointerleave="hovered=''">
@@ -47,18 +48,18 @@ defineExpose({select,reset,zoom,getSnapshot:()=>canvas.value?.getSnapshot()||{si
       </g>
      </g>
     </svg>
-    <span class="eye-patient-mark">{{text(side==='left'?ui.left:ui.right,locale)}} · {{locale==='en'?'fixed anatomical side':'L / R = patient'}}</span>
+    <span class="eye-patient-mark">{{text(side==='left'?ui.left:ui.right,locale)}} · {{t('fixed anatomical side')}}</span>
     <span v-if="hovered" class="eye-hover-label" role="status">{{structureById.get(hovered)?.label[locale]}}</span>
    </div>
-   <div class="eye-model-tools"><button @click="canvas?.rotate(-.3);angle-=10" aria-label="Rotate left">↶</button><button @click="canvas?.rotate(.3);angle+=10" aria-label="Rotate right">↷</button><button @click="zoom(1)" aria-label="Zoom in">＋</button><button @click="zoom(-1)" aria-label="Zoom out">−</button><button @click="reset">{{locale==='en'?'Reset view':locale==='ar-IQ'?'إعادة العرض':'نوێکردنەوەی دیمەن'}}</button><button :aria-pressed="fallback" @click="fallback=!fallback">{{fallback?'Try 3D':'2D atlas'}}</button><label><input v-model="isolated" type="checkbox"/>{{locale==='en'?'Isolate selection':locale==='ar-IQ'?'اعزل الاختيار':'تەنها هەڵبژاردە'}}</label></div>
+   <div class="eye-model-tools"><button @click="canvas?.rotate(-.3);angle-=10" :aria-label="t('Rotate left')">↶</button><button @click="canvas?.rotate(.3);angle+=10" :aria-label="t('Rotate right')">↷</button><button @click="zoom(1)" :aria-label="t('Zoom in')">＋</button><button @click="zoom(-1)" :aria-label="t('Zoom out')">−</button><button @click="reset">{{locale==='en'?'Reset view':locale==='ar-IQ'?'إعادة العرض':'نوێکردنەوەی دیمەن'}}</button><button :aria-pressed="fallback" @click="fallback=!fallback">{{t(fallback?'Try 3D':'2D atlas')}}</button><label><input v-model="isolated" type="checkbox"/>{{locale==='en'?'Isolate selection':locale==='ar-IQ'?'اعزل الاختيار':'تەنها هەڵبژاردە'}}</label></div>
    <p class="eye-model-note">{{locale==='en'?'Drag to rotate · pinch or scroll to zoom · use the list for precise and keyboard selection. Layers and distances are schematic.':locale==='ar-IQ'?'اسحب للتدوير وكبّر بإصبعين. استخدم القائمة للاختيار الدقيق. الطبقات والمسافات تخطيطية.':'بۆ سووڕاندن ڕایبکێشە و بە دوو پەنجە گەورەی بکە. لیستەکە بۆ هەڵبژاردنی ورد بەکاربهێنە. پێکهاتەکان هێڵکاریین.'}}</p>
    <details class="eye-layers"><summary>{{locale==='en'?'Layer visibility':locale==='ar-IQ'?'إظهار الطبقات':'پیشاندانی چینەکان'}}</summary><div><label v-for="group in anatomy.groups" :key="group.id"><input type="checkbox" :checked="!hidden.includes(group.id)" @change="toggleGroup(group.id)"/><i :style="{background:eyeColors[group.id]}"/>{{text(group.label,locale)}}</label></div></details>
   </div>
   <aside class="eye-structure-panel">
    <div class="eye-structure-info"><span class="eye-kicker">{{current?.id}}</span><h3>{{current?.label[locale]}}</h3><p>{{current?.function[locale]}}</p><details v-if="locale!=='en'"><summary>{{text(ui.original,locale)}}</summary><p lang="en" dir="ltr">{{current?.function.en}}</p></details><p class="eye-subtle">{{text(ui.notDiagnosis,locale)}}</p><button class="eye-link-button" @click="emit('report')">{{text(ui.report,locale)}} →</button></div>
    <label class="eye-search">{{text(ui.search,locale)}}<input v-model="query" type="search" :placeholder="locale==='en'?'e.g. retina, lens, tear…':locale==='ar-IQ'?'مثلاً القرنية أو الدمع':'بۆ نموونە قەرنیە یان فرمێسک'"/></label>
-   <div class="eye-anatomy-list" role="group" aria-label="Selectable eye anatomy"><button v-for="s in filtered" :key="s.id" :aria-pressed="selected===s.id" :data-structure-id="s.id" @click="select(s.id)"><i :style="{background:eyeColors[s.group]}"/><span>{{s.label[locale]}}<small v-if="locale!=='en'" lang="en" dir="ltr">{{s.label.en}}</small></span><small v-if="s.shape==='micro'">×</small></button><p v-if="!filtered.length">{{locale==='en'?'No matching structures.':locale==='ar-IQ'?'ماكو نتائج.':'ئەنجام نییە.'}}</p></div>
-   <div class="eye-reference-links"><a href="https://www.msdmanuals.com/professional/eye-disorders/approach-to-the-ophthalmologic-patient/ophthalmic-anatomy" target="_blank" rel="noopener noreferrer">MSD · anatomy ↗</a><a href="https://www.aao.org/eye-health/anatomy/human-eye" target="_blank" rel="noopener noreferrer">AAO · eye anatomy ↗</a></div>
+   <div class="eye-anatomy-list" role="group" :aria-label="t('Selectable eye anatomy')"><button v-for="s in filtered" :key="s.id" :aria-pressed="selected===s.id" :data-structure-id="s.id" @click="select(s.id)"><i :style="{background:eyeColors[s.group]}"/><span>{{s.label[locale]}}<small v-if="locale!=='en'" lang="en" dir="ltr">{{s.label.en}}</small></span><small v-if="s.shape==='micro'">×</small></button><p v-if="!filtered.length">{{locale==='en'?'No matching structures.':locale==='ar-IQ'?'ماكو نتائج.':'ئەنجام نییە.'}}</p></div>
+   <div class="eye-reference-links"><a href="https://www.msdmanuals.com/professional/eye-disorders/approach-to-the-ophthalmologic-patient/ophthalmic-anatomy" target="_blank" rel="noopener noreferrer">MSD · {{t('anatomy')}} ↗</a><a href="https://www.aao.org/eye-health/anatomy/human-eye" target="_blank" rel="noopener noreferrer">AAO · {{t('eye anatomy')}} ↗</a></div>
   </aside>
  </div>
 </template>

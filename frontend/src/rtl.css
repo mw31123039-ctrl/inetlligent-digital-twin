@@ -1,0 +1,44 @@
+/* Right-to-left layout for Sorani Kurdish and Arabic (document dir="rtl", set by src/i18n). Loaded last. */
+/* Bundled Noto Sans Arabic (OFL, src/main.ts) covers every Sorani letter (ڕ ڵ ێ ۆ ە ڤ) and Arabic; Latin text keeps the system UI font. */
+:root[dir="rtl"] body, :root[dir="rtl"] .app-shell, :root[dir="rtl"] :is(button, input, select, textarea, option) {
+  font-family: 'Noto Sans Arabic Variable', 'Noto Sans Arabic', -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+  font-feature-settings: 'kern' 1;
+}
+:root[dir="rtl"] .app-shell :is(h1, h2, h3) { font-weight: 700 }
+/* Language names in the switcher always use the Arabic-script font, in every language. */
+.language-switcher select, .language-switcher option { font-family: 'Noto Sans Arabic Variable', -apple-system, 'Segoe UI', Arial, sans-serif }
+/* Arabic script reads better without negative tracking and with a little more line height. */
+:root[dir="rtl"] .app-shell :is(h1, h2, h3, .eyebrow, .sidebar-eyebrow, .breadcrumb) { letter-spacing: 0 !important }
+:root[dir="rtl"] .app-shell p { line-height: 1.75 }
+
+/* Shell: sidebar on the right, content margin mirrored, header actions to the left. */
+:root[dir="rtl"] .sidebar { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--ht-line) }
+:root[dir="rtl"] .main-content { margin-left: 0; margin-right: var(--nav-width) }
+:root[dir="rtl"] .header-actions { margin-left: 0; margin-right: auto }
+:root[dir="rtl"] .nav-link { text-align: right }
+:root[dir="rtl"] .nav-link.active::before { left: auto; right: -12px; border-radius: 3px 0 0 3px }
+:root[dir="rtl"] .nav-dot { margin-left: 0; margin-right: auto }
+:root[dir="rtl"] .profile-dropdown { right: auto; left: 0 }
+:root[dir="rtl"] .profile-dropdown button { text-align: right }
+:root[dir="rtl"] .toast-message { left: calc(50% - 70px) }
+:root[dir="rtl"] .header-divider { margin-left: 0; margin-right: -3px }
+@media (max-width: 760px) { :root[dir="rtl"] .main-content { margin-right: 0 } }
+
+/* Directional icons (arrows/chevrons) point the reading direction. */
+:root[dir="rtl"] .app-shell :is(.lucide-arrow-right, .lucide-arrow-left, .lucide-chevron-right, .lucide-chevron-left) { transform: scaleX(-1) }
+
+/* 3D scenes, charts, numbers and code keep left-to-right geometry. */
+:root[dir="rtl"] :is(canvas, .human-body-viewer, .hd-chart, .hd-chart-plot, .organ-spark, svg text, code, pre, .ltr) { direction: ltr }
+
+/* Navigation rail (761–980px) and mobile drawer (≤760px): mirror the active marker and slide the drawer in from the right. */
+@media (max-width: 980px) { :root[dir="rtl"] .nav-link.active::before { left: auto; right: -9px } }
+@media (max-width: 760px) {
+  :root[dir="rtl"] .sidebar { transform: translateX(100%); box-shadow: -12px 0 30px #1d354f12 }
+  :root[dir="rtl"] .sidebar.is-open { transform: translateX(0) }
+  :root[dir="rtl"] .sidebar-eyebrow { margin-left: 0; margin-right: 17px }
+  :root[dir="rtl"] .mobile-menu { margin-right: 0; margin-left: 6px }
+}
+@media (max-width: 1200px) { :root[dir="rtl"] .brand-section { margin-right: 0; margin-left: 7px } }
+@media (max-width: 760px) { :root[dir="rtl"] .demo-badge { margin-left: 0; margin-right: 2px } }
+/* Guard: the document root never takes component spacing (a scoped `:global([dir="rtl"]) .x` rule compiles to a bare [dir="rtl"] selector). */
+:root[dir="rtl"] { margin: 0 !important; padding: 0 !important }

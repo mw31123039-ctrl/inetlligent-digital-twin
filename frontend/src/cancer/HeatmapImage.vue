@@ -28,20 +28,20 @@ onMounted(draw)
 <template>
   <figure class="cw-heatmap">
     <div class="cw-heatmap-toolbar" v-if="heatmap">
-      <div class="cw-segmented" role="group" aria-label="Image view">
-        <button type="button" :aria-pressed="!showHeatmap" :class="{ active: !showHeatmap }" @click="showHeatmap = false">Image</button>
-        <button type="button" :aria-pressed="showHeatmap" :class="{ active: showHeatmap }" @click="showHeatmap = true">Heatmap</button>
+      <div class="cw-segmented" role="group" :aria-label="$t('Image view')">
+        <button type="button" :aria-pressed="!showHeatmap" :class="{ active: !showHeatmap }" @click="showHeatmap = false">{{ $t('Image') }}</button>
+        <button type="button" :aria-pressed="showHeatmap" :class="{ active: showHeatmap }" @click="showHeatmap = true">{{ $t('Heatmap') }}</button>
       </div>
-      <label class="cw-opacity" :class="{ disabled: !showHeatmap }">Overlay<input v-model.number="opacity" type="range" min="0.2" max="1" step="0.05" :disabled="!showHeatmap" aria-label="Heatmap overlay strength"/></label>
+      <label class="cw-opacity" :class="{ disabled: !showHeatmap }">{{ $t('Overlay') }}<input v-model.number="opacity" type="range" min="0.2" max="1" step="0.05" :disabled="!showHeatmap" :aria-label="$t('Heatmap overlay strength')"/></label>
     </div>
     <div class="cw-heatmap-frame" :style="{ aspectRatio: String(aspect) }">
       <img :src="src" :alt="alt" @load="loaded"/>
       <canvas v-show="visible" ref="canvas" aria-hidden="true"></canvas>
     </div>
     <figcaption v-if="heatmap">
-      <span class="cw-legend" aria-hidden="true">Low<i></i>High</span>
-      <span>{{ caption }} It shows model behaviour, not a tumour boundary.</span>
+      <span class="cw-legend" aria-hidden="true">{{ $t('Low') }}<i></i>{{ $t('High') }}</span>
+      <span>{{ caption }} {{ $t('It shows model behaviour, not a tumour boundary.') }}</span>
     </figcaption>
-    <figcaption v-else>No heatmap was produced for this result.</figcaption>
+    <figcaption v-else>{{ $t('No heatmap was produced for this result.') }}</figcaption>
   </figure>
 </template>

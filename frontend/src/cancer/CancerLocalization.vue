@@ -76,61 +76,61 @@ function downloadJson() {
 <template>
   <div class="cl-workspace">
     <header class="cl-intro">
-      <div><h3>Locate lesions &amp; cells</h3><p>Review a proposed outline on the original image using a model trained with reference masks. The classifier heatmap remains a separate view of model attention.</p></div>
-      <button class="cw-button" type="button" :disabled="checking || pending" @click="checkModels"><AppIcon name="scan" :size="18"/>{{ checking ? 'Checking…' : 'Check models' }}</button>
+      <div><h3>{{ $t('Locate lesions & cells') }}</h3><p>{{ $t('Review a proposed outline on the original image using a model trained with reference masks. The classifier heatmap remains a separate view of model attention.') }}</p></div>
+      <button class="cw-button" type="button" :disabled="checking || pending" @click="checkModels"><AppIcon name="scan" :size="18"/>{{ checking ? $t('Checking…') : $t('Check models') }}</button>
     </header>
-    <p class="cw-disclaimer"><AppIcon name="shield" :size="20"/><span>An outline does not confirm cancer. Cells require a matching microscope image and a separately trained cell model. These are experimental image regions for professional review.</span></p>
-    <div class="cl-registry" aria-label="Localization models">
+    <p class="cw-disclaimer"><AppIcon name="shield" :size="20"/><span>{{ $t('An outline does not confirm cancer. Cells require a matching microscope image and a separately trained cell model. These are experimental image regions for professional review.') }}</span></p>
+    <div class="cl-registry" :aria-label="$t('Localization models')">
       <button v-for="item in registry.models" :key="item.modality" type="button" :aria-pressed="modality === item.modality" :class="{ active: modality === item.modality }" @click="modality = item.modality">
-        <strong>{{ item.label }}</strong><span :class="{ 'cl-ready': item.configured }">{{ checking ? 'Checking' : item.configured ? 'Research outline model ready' : item.state === 'service-unavailable' ? 'Service offline' : item.state === 'invalid-artifacts' ? 'Model needs repair' : 'Needs annotated training data' }}</span>
+        <strong>{{ $t(item.label) }}</strong><span :class="{ 'cl-ready': item.configured }">{{ checking ? $t('Checking') : item.configured ? $t('Research outline model ready') : item.state === 'service-unavailable' ? $t('Service offline') : item.state === 'invalid-artifacts' ? $t('Model needs repair') : $t('Needs annotated training data') }}</span>
       </button>
     </div>
-    <div v-if="error" class="cancer-error" role="alert">{{ error }}</div>
+    <div v-if="error" class="cancer-error" role="alert">{{ $t(error) }}</div>
     <div class="cl-layout">
-      <section class="cl-controls" aria-label="Prepare image for localization">
-        <h4>{{ input.label }}</h4>
-        <p v-if="model.input_description">{{ model.input_description }}</p>
-        <p v-else>No supervised outline model is installed for this image type. A matching set of images with reviewed lesion or tumour-nuclei masks is required before it can propose locations.</p>
-        <p v-if="modality === 'histology_he'" class="cw-help">Use a cropped H&amp;E microscope field at the model’s training scale. Ordinary photographs and CT scans cannot show individual cells.</p>
-        <label class="cl-upload"><AppIcon name="plus" :size="22"/><span>{{ preparing ? 'Preparing image…' : image ? 'Replace image' : 'Choose a JPEG or PNG image' }}</span><input type="file" accept="image/jpeg,image/png" aria-label="Choose image for localization" :disabled="pending || preparing" @change="attach"/></label>
-        <p class="cw-help">{{ image ? image.name + ' · ' + image.width + ' × ' + image.height + ' px' : 'Up to 16 MB. One prepared 2D image; no scan volumes or whole-slide files.' }}</p>
+      <section class="cl-controls" :aria-label="$t('Prepare image for localization')">
+        <h4>{{ $t(input.label) }}</h4>
+        <p v-if="model.input_description">{{ $t(model.input_description) }}</p>
+        <p v-else>{{ $t('No supervised outline model is installed for this image type. A matching set of images with reviewed lesion or tumour-nuclei masks is required before it can propose locations.') }}</p>
+        <p v-if="modality === 'histology_he'" class="cw-help">{{ $t('Use a cropped H&E microscope field at the model’s training scale. Ordinary photographs and CT scans cannot show individual cells.') }}</p>
+        <label class="cl-upload"><AppIcon name="plus" :size="22"/><span>{{ preparing ? $t('Preparing image…') : image ? $t('Replace image') : $t('Choose a JPEG or PNG image') }}</span><input type="file" accept="image/jpeg,image/png" :aria-label="$t('Choose image for localization')" :disabled="pending || preparing" @change="attach"/></label>
+        <p class="cw-help"><template v-if="image"><bdi>{{ image.name }}</bdi> · <bdi dir="ltr">{{ image.width }} × {{ image.height }} px</bdi></template><template v-else>{{ $t('Up to 16 MB. One prepared 2D image; no scan volumes or whole-slide files.') }}</template></p>
         <div class="cl-permissions">
-          <label class="cw-check"><input v-model="consent" type="checkbox"/>Process this image locally without saving it or using it for training.</label>
-          <label class="cw-check"><input v-model="confirmed" type="checkbox"/>This image matches the selected input type and the model’s stated image scale.</label>
-          <label class="cw-check"><input v-model="acknowledged" type="checkbox"/>I understand the outline is unconfirmed research output and needs professional review.</label>
+          <label class="cw-check"><input v-model="consent" type="checkbox"/>{{ $t('Process this image locally without saving it or using it for training.') }}</label>
+          <label class="cw-check"><input v-model="confirmed" type="checkbox"/>{{ $t('This image matches the selected input type and the model’s stated image scale.') }}</label>
+          <label class="cw-check"><input v-model="acknowledged" type="checkbox"/>{{ $t('I understand the outline is unconfirmed research output and needs professional review.') }}</label>
         </div>
-        <button class="cw-button primary" type="button" :disabled="pending || preparing || checking || !model.configured || (!!userId && !ready) || paused" @click="analyze"><AppIcon name="scan" :size="20"/>{{ pending ? 'Generating outline…' : !userId ? 'Sign in to locate regions' : 'Locate regions' }}</button>
-        <button v-if="image" class="cw-link-button" type="button" @click="invalidate(true)">Clear image and result</button>
-        <p v-if="!model.configured" class="cw-help">No location will be guessed from the classifier’s heatmap. Uploading an image does not train a model.</p>
+        <button class="cw-button primary" type="button" :disabled="pending || preparing || checking || !model.configured || (!!userId && !ready) || paused" @click="analyze"><AppIcon name="scan" :size="20"/>{{ pending ? $t('Generating outline…') : !userId ? $t('Sign in to locate regions') : $t('Locate regions') }}</button>
+        <button v-if="image" class="cw-link-button" type="button" @click="invalidate(true)">{{ $t('Clear image and result') }}</button>
+        <p v-if="!model.configured" class="cw-help">{{ $t('No location will be guessed from the classifier’s heatmap. Uploading an image does not train a model.') }}</p>
         <details v-if="model.evaluation" class="cw-details cl-evidence">
-          <summary>Model evidence</summary>
-          <p><strong>{{ model.source_label }}</strong></p>
-          <dl><div><dt>Held-out mask overlap (Dice)</dt><dd>{{ model.evaluation.test_dice.toFixed(3) }} on {{ model.evaluation.test_images }} images</dd></div><div><dt>Intersection over union</dt><dd>{{ model.evaluation.test_iou.toFixed(3) }}</dd></div><div><dt>Patient separation</dt><dd>{{ model.evaluation.patient_disjoint === true ? 'Separated by supplied patient codes' : 'Not established' }}</dd></div></dl>
-          <p class="cw-help">Overlap measures agreement with reference outlines. It is not cancer diagnostic accuracy. Performance on new patients and devices is unestablished.</p>
-          <p class="cw-help">{{ model.evaluation.reference }}</p>
-          <a :href="model.source_url" target="_blank" rel="noopener noreferrer">Dataset source</a><span> · {{ model.license }}</span>
+          <summary>{{ $t('Model evidence') }}</summary>
+          <p><strong><bdi>{{ model.source_label }}</bdi></strong></p>
+          <dl><div><dt>{{ $t('Held-out mask overlap (Dice)') }}</dt><dd>{{ $t('{value} on {count} images', { value: model.evaluation.test_dice.toFixed(3), count: model.evaluation.test_images }) }}</dd></div><div><dt>{{ $t('Intersection over union') }}</dt><dd>{{ model.evaluation.test_iou.toFixed(3) }}</dd></div><div><dt>{{ $t('Patient separation') }}</dt><dd>{{ model.evaluation.patient_disjoint === true ? $t('Separated by supplied patient codes') : $t('Not established') }}</dd></div></dl>
+          <p class="cw-help">{{ $t('Overlap measures agreement with reference outlines. It is not cancer diagnostic accuracy. Performance on new patients and devices is unestablished.') }}</p>
+          <p class="cw-help" dir="auto">{{ model.evaluation.reference }}</p>
+          <a :href="model.source_url" target="_blank" rel="noopener noreferrer">{{ $t('Dataset source') }}</a><span> · <bdi>{{ model.license }}</bdi></span>
         </details>
       </section>
-      <section class="cl-viewer" aria-label="Region localization result">
+      <section class="cl-viewer" :aria-label="$t('Region localization result')">
         <template v-if="image">
           <div v-if="result?.mask" class="cw-heatmap-toolbar">
-            <div class="cw-segmented" role="group" aria-label="Localization image view"><button v-for="option in (['original', 'outline', 'mask'] as const)" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ option === 'original' ? 'Original' : option === 'outline' ? 'Outline' : 'Filled mask' }}</button></div>
-            <label class="cw-opacity">Strength<input v-model.number="opacity" type="range" min="0.2" max="1" step="0.05" :disabled="view === 'original'" aria-label="Region overlay strength"/></label>
+            <div class="cw-segmented" role="group" :aria-label="$t('Localization image view')"><button v-for="option in (['original', 'outline', 'mask'] as const)" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ option === 'original' ? $t('Original') : option === 'outline' ? $t('Outline') : $t('Filled mask') }}</button></div>
+            <label class="cw-opacity">{{ $t('Strength') }}<input v-model.number="opacity" type="range" min="0.2" max="1" step="0.05" :disabled="view === 'original'" :aria-label="$t('Region overlay strength')"/></label>
           </div>
           <figure class="cl-image">
-            <div class="cl-image-frame" :style="{ aspectRatio: image.width + '/' + image.height }"><img :src="image.dataUrl" :alt="input.label + ' supplied for region review'"/><canvas v-if="result?.mask" v-show="view !== 'original'" ref="canvas" aria-hidden="true"></canvas></div>
-            <figcaption>{{ result?.mask ? 'Green marks the model’s proposed source-label region. Compare it with the original image; it may miss tissue or include the wrong region.' : 'Original image. No confirmed lesion or cell location is shown.' }}</figcaption>
+            <div class="cl-image-frame" :style="{ aspectRatio: image.width + '/' + image.height }"><img :src="image.dataUrl" :alt="$t('{input} supplied for region review', { input: $t(input.label) })"/><canvas v-if="result?.mask" v-show="view !== 'original'" ref="canvas" aria-hidden="true"></canvas></div>
+            <figcaption>{{ result?.mask ? $t('Green marks the model’s proposed source-label region. Compare it with the original image; it may miss tissue or include the wrong region.') : $t('Original image. No confirmed lesion or cell location is shown.') }}</figcaption>
           </figure>
           <div v-if="result" class="cl-result" role="status">
-            <h4 id="localization-result-title" tabindex="-1">{{ headline }}</h4>
-            <p v-if="result.mask">Proposed region covers {{ percent(result.area_fraction) }} of this image. The area is measured in image pixels, not physical tumour size.</p>
-            <p v-else-if="result.outcome === 'no-region'">This does not mean the image is normal or free of cancer. The model may have missed the target.</p>
-            <ul v-if="result.outcome === 'input-rejected' || result.outcome === 'inconclusive'"><li v-for="finding in result.image_checks.findings.filter(item => ['limiting', 'reject'].includes(item.severity))" :key="finding.code">{{ finding.message }}</li></ul>
-            <p>Review this image with the appropriate clinician. A predicted region cannot establish cancer or diagnose an individual cell.</p>
-            <button class="cw-button" type="button" @click="downloadJson"><AppIcon name="download" :size="18"/>Export region data (JSON)</button>
+            <h4 id="localization-result-title" tabindex="-1">{{ $t(headline) }}</h4>
+            <p v-if="result.mask">{{ $t('Proposed region covers {percent} of this image. The area is measured in image pixels, not physical tumour size.', { percent: percent(result.area_fraction) }) }}</p>
+            <p v-else-if="result.outcome === 'no-region'">{{ $t('This does not mean the image is normal or free of cancer. The model may have missed the target.') }}</p>
+            <ul v-if="result.outcome === 'input-rejected' || result.outcome === 'inconclusive'"><li v-for="finding in result.image_checks.findings.filter(item => ['limiting', 'reject'].includes(item.severity))" :key="finding.code">{{ $t(finding.message) }}</li></ul>
+            <p>{{ $t('Review this image with the appropriate clinician. A predicted region cannot establish cancer or diagnose an individual cell.') }}</p>
+            <button class="cw-button" type="button" @click="downloadJson"><AppIcon name="download" :size="18"/>{{ $t('Export region data (JSON)') }}</button>
           </div>
         </template>
-        <div v-else class="cl-empty"><AppIcon name="scan" :size="48"/><h4>Compare the outline with your image</h4><p>Select an image type and attach a matching image. A ready supervised model can propose a region; no overlay appears for an untrained image type.</p></div>
+        <div v-else class="cl-empty"><AppIcon name="scan" :size="48"/><h4>{{ $t('Compare the outline with your image') }}</h4><p>{{ $t('Select an image type and attach a matching image. A ready supervised model can propose a region; no overlay appears for an untrained image type.') }}</p></div>
       </section>
     </div>
   </div>

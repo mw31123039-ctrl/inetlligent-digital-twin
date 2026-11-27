@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { bodyParts, partLabel, type PatientSide } from '../data/bodyParts'
 import { disposeScene } from '../three/disposeScene'
+import { t } from '../i18n'
 import type { RegionId } from '../types'
 
 const props = defineProps<{ part: RegionId; side: PatientSide; reducedMotion: boolean; autoRotate: boolean; variant?: 'surface' | 'vascular' }>()
@@ -135,5 +136,5 @@ onBeforeUnmount(() => {
 })
 </script>
 <template>
-  <div ref="host" class="anatomy-canvas" tabindex="0" role="application" :aria-label="`3D ${partLabel(part, side)}. Drag to rotate 360 degrees. Scroll or pinch to zoom. Right-drag or two-finger drag to pan. Arrow keys rotate; Shift and arrows pan; plus and minus zoom; R resets.`" @keydown="key" />
+  <div ref="host" class="anatomy-canvas" tabindex="0" role="application" :aria-label="t('3D {part}. Drag to rotate 360 degrees. Scroll or pinch to zoom. Right-drag or two-finger drag to pan. Arrow keys rotate; Shift and arrows pan; plus and minus zoom; R resets.', { part: t(partLabel(part, side)) })" @keydown="key" />
 </template>

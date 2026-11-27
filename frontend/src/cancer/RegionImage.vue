@@ -12,9 +12,9 @@ onMounted(draw)
 
 <template>
   <figure class="cw-region-image">
-    <div class="cw-segmented" role="group" aria-label="Proposed lesion image view"><button v-for="option in (['original', 'outline', 'mask'] as const)" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ option === 'original' ? 'Original' : option === 'outline' ? 'Lesion outline' : 'Filled mask' }}</button></div>
-    <div class="cw-region-frame" :style="{ aspectRatio: String(aspect) }"><img :src="src" alt="Image with an optional supervised lesion proposal"/><canvas v-show="view !== 'original'" ref="canvas" aria-hidden="true"></canvas></div>
-    <figcaption>Green marks the separately trained model’s lesion proposal, including possible benign lesions. It does not confirm where cancer is. Review the original image with a clinician.</figcaption>
+    <div class="cw-segmented" role="group" :aria-label="$t('Proposed lesion image view')"><button v-for="option in (['original', 'outline', 'mask'] as const)" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ option === 'original' ? $t('Original') : option === 'outline' ? $t('Lesion outline') : $t('Filled mask') }}</button></div>
+    <div class="cw-region-frame" :style="{ aspectRatio: String(aspect) }"><img :src="src" :alt="$t('Image with an optional supervised lesion proposal')"/><canvas v-show="view !== 'original'" ref="canvas" aria-hidden="true"></canvas></div>
+    <figcaption>{{ $t('Green marks the separately trained model’s lesion proposal, including possible benign lesions. It does not confirm where cancer is. Review the original image with a clinician.') }}</figcaption>
   </figure>
 </template>
 

@@ -20,7 +20,7 @@ function move(current: CancerTrack, step: number) {
 
 <template>
   <div class="cw-body-map">
-    <svg viewBox="0 0 320 400" role="radiogroup" aria-label="Choose a body area on the reference figure" @keydown.down.prevent="move(props.selected, 1)" @keydown.right.prevent="move(props.selected, 1)" @keydown.up.prevent="move(props.selected, -1)" @keydown.left.prevent="move(props.selected, -1)">
+    <svg viewBox="0 0 320 400" role="radiogroup" :aria-label="$t('Choose a body area on the reference figure')" @keydown.down.prevent="move(props.selected, 1)" @keydown.right.prevent="move(props.selected, 1)" @keydown.up.prevent="move(props.selected, -1)" @keydown.left.prevent="move(props.selected, -1)">
       <defs><linearGradient id="cw-body-shade" x1="0" x2="1"><stop class="cw-body-stop-a" offset="0"/><stop class="cw-body-stop-b" offset=".5"/><stop class="cw-body-stop-a" offset="1"/></linearGradient></defs>
       <g transform="translate(30 20)" class="cw-figure" aria-hidden="true">
         <ellipse cx="130" cy="352" rx="62" ry="9" class="cw-figure-shadow"/>
@@ -29,15 +29,15 @@ function move(current: CancerTrack, step: number) {
         <path d="M130 91v72m-3-63c-11 2-23 15-23 34 0 12 12 15 21 7zm6 0c11 2 23 15 23 34 0 12-12 15-21 7z" class="cw-figure-organ"/>
       </g>
       <g v-for="area in areas" :key="area.id" :data-map-area="area.id" class="cw-map-spot" :class="{ selected: selected === area.id, ready: ready[area.id] }"
-         role="radio" :aria-checked="selected === area.id" :tabindex="selected === area.id ? 0 : -1" :aria-label="area.label + (ready[area.id] ? '' : ', no model ready')"
+         role="radio" :aria-checked="selected === area.id" :tabindex="selected === area.id ? 0 : -1" :aria-label="ready[area.id] ? $t(area.label) : $t('{area}, no model ready', { area: $t(area.label) })"
          @click="emit('select', area.id)" @keydown.enter.prevent="emit('select', area.id)" @keydown.space.prevent="emit('select', area.id)">
         <line :x1="area.x" :y1="area.y" :x2="area.lx + (area.anchor === 'end' ? 6 : -6)" :y2="area.ly" class="cw-map-leader"/>
         <circle :cx="area.x" :cy="area.y" r="24" class="cw-map-hit"/>
         <circle :cx="area.x" :cy="area.y" r="15" class="cw-map-ring"/>
         <circle :cx="area.x" :cy="area.y" r="6" class="cw-map-dot"/>
-        <text :x="area.lx" :y="area.ly + 5" :text-anchor="area.anchor" class="cw-map-label">{{ area.label }}</text>
+        <text :x="area.lx" :y="area.ly + 5" :text-anchor="area.anchor" class="cw-map-label">{{ $t(area.label) }}</text>
       </g>
     </svg>
-    <p class="cw-map-caption">Select an area on the figure or in the list. The figure is a reference drawing, not your anatomy.</p>
+    <p class="cw-map-caption">{{ $t('Select an area on the figure or in the list. The figure is a reference drawing, not your anatomy.') }}</p>
   </div>
 </template>

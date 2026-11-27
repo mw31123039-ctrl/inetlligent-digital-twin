@@ -163,3 +163,63 @@
 .hd-history-table td { color: var(--ht-ink); font-variant-numeric: tabular-nums }
 .hd-history-table td span { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
 .hd-history-table tbody tr:last-child :is(th, td) { border-bottom: 0 }
+
+/* ===== Dashboard redesign (Apple Health inspired): quiet notice, feature cards, clean charts ===== */
+.hd-banner { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid var(--ht-line); border-left: 0; border-radius: 14px; background: var(--ht-surface-2); box-shadow: none }
+.hd-banner p { margin: 0; font-size: var(--ht-fs-sm); color: var(--ht-muted) }
+.hd-banner strong { color: var(--ht-ink) }
+.hd-banner-icon { flex: none; color: var(--ht-ai-text) }
+.hd-toolbar { margin: 20px 0 18px; gap: 12px 16px }
+.hd-live-toggle { border-radius: 999px }
+
+.hd-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px }
+.hd-card { grid-column: span 4; display: flex; flex-direction: column; gap: 10px; padding: 20px 22px 18px; border-radius: 20px; transition: transform .2s ease, box-shadow .2s ease }
+.hd-card--wide { grid-column: span 6 }
+.hd-card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(20, 45, 70, .05), 0 14px 32px rgba(20, 45, 70, .09) }
+.hd-reduced .hd-card, .hd-reduced .hd-card:hover { transition: none; transform: none }
+
+.hd-card-head { display: flex; align-items: center; gap: 8px; margin: 0 }
+.hd-card-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--ht-ai-soft); color: var(--ht-ai-text); flex: none }
+.hd-card-head h2 { margin: 0; flex: 1; min-width: 0; font-size: var(--ht-fs-sm); font-weight: 650; letter-spacing: -.005em; color: var(--ht-ai-text) }
+.hd-card--heartRate .hd-card-icon, .hd-card--bp .hd-card-icon { background: var(--ht-accent-soft); color: var(--ht-accent-text) }
+.hd-card--heartRate h2, .hd-card--bp h2 { color: var(--ht-accent-text) }
+.hd-card-when { flex: none; font-size: var(--ht-fs-xs); color: var(--ht-muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+
+.hd-card-main { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.hd-value { display: flex; flex-direction: column; gap: 6px; min-width: 0 }
+.hd-value-number { font-size: clamp(32px, 3vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--ht-ink); font-variant-numeric: tabular-nums }
+.hd-card--wide .hd-value-number { font-size: clamp(38px, 3.6vw, 52px) }
+.hd-value-unit { margin-left: 6px; font-size: var(--ht-fs-sm); font-weight: 600; letter-spacing: 0; color: var(--ht-muted) }
+.hd-value-sep { margin: 0 2px; color: var(--ht-muted); font-weight: 500 }
+
+.hd-status { display: inline-flex; align-items: center; gap: 7px; font-size: var(--ht-fs-xs); font-weight: 600; color: var(--ht-muted) }
+.hd-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ht-line-strong); flex: none }
+.hd-status-note { font-weight: 500 }
+.hd-status.hd-chip--ok { color: var(--ht-success-text) }
+.hd-status.hd-chip--ok .hd-status-dot { background: var(--ht-success); box-shadow: 0 0 0 3px var(--ht-success-soft) }
+.hd-status.hd-chip--warn { color: var(--ht-warn-text) }
+.hd-status.hd-chip--warn .hd-status-dot { background: var(--ht-warn-line) }
+.hd-status .hd-status-note { color: var(--ht-muted) }
+
+.hd-chart { grid-template-rows: 118px auto; margin-top: 6px }
+.hd-card--wide .hd-chart { grid-template-rows: 150px auto }
+.hd-area { opacity: 1 }
+.hd-fill-top { stop-color: var(--ht-ai); stop-opacity: .26 }
+.hd-fill-bottom { stop-color: var(--ht-ai); stop-opacity: 0 }
+.hd-card--heartRate .hd-fill-top, .hd-card--bp .hd-fill-top { stop-color: var(--ht-accent) }
+.hd-card--heartRate .hd-line--0, .hd-card--bp .hd-line--0 { stroke: var(--ht-accent) }
+.hd-card--bp .hd-line--1 { stroke: var(--ht-ai) }
+.hd-card--bp .hd-key--0 { background: var(--ht-accent) }
+.hd-card--bp .hd-key--1 { background: var(--ht-ai) }
+.hd-gridline { stroke: var(--ht-line); stroke-dasharray: 2 4 }
+.hd-legend { margin-top: 2px }
+
+@media (max-width: 1180px) { .hd-card, .hd-card--wide { grid-column: span 6 } }
+@media (max-width: 720px) { .hd-grid { gap: 14px } .hd-card, .hd-card--wide { grid-column: 1 / -1 } }
+/* Feature row first (heart rate + blood pressure), then two even rows of three. */
+.hd-card { order: 3 }
+.hd-card--heartRate, .hd-card--bp { order: 1 }
+.hd-status { background: none !important; border: 0 !important; padding: 0 !important; white-space: nowrap }
+.hd-root, .hd-grid, .hd-card { min-width: 0 }
+.hd-root > * { min-width: 0 }
+.hd-banner { flex-direction: row !important; align-items: flex-start; text-align: left } .hd-banner-icon { margin-top: 2px }

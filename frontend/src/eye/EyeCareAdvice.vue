@@ -2,13 +2,14 @@
 import { computed,ref } from 'vue'
 import { care,eyeCarePlan,eyeDoctorSummary } from './care'
 import type { EyeSession } from './types'
+import { t } from '../i18n'
 const props=defineProps<{session:EyeSession;compact?:boolean}>()
 const plan=computed(()=>eyeCarePlan(props.session)),summary=computed(()=>eyeDoctorSummary(props.session)),copyState=ref('')
 const locale=computed(()=>props.session.locale)
 async function copy(){try{await navigator.clipboard.writeText(summary.value);copyState.value=({en:'Copied. Share this with the clinician.','ar-IQ':'تم النسخ. شاركه ويا الطبيب.',ckb:'کۆپیکرا. لەگەڵ پزیشک هاوبەشی بکە.'})[locale.value]}catch{copyState.value=({en:'Copy is unavailable here. Download the summary instead.','ar-IQ':'النسخ مو متاح. نزل الملخص بدل ذلك.',ckb:'کۆپیکردن بەردەست نییە. لە جیاتی ئەوە پوختەکە دابگرە.'})[locale.value]}}
 function download(){const url=URL.createObjectURL(new Blob([summary.value],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`humantwin-eye-doctor-${props.session.id}.txt`;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000)}
 </script>
-<template><section class="eye-care-advice" :class="[plan.level,{'care-compact':compact}]" aria-label="Eye care advice and doctor recommendation" data-testid="eye-care-advice">
+<template><section class="eye-care-advice" :class="[plan.level,{'care-compact':compact}]" :aria-label="t('Eye care advice and doctor recommendation')" data-testid="eye-care-advice">
  <span class="eye-kicker">{{locale==='en'?'DRAFT CARE GUIDANCE':locale==='ar-IQ'?'إرشادات رعاية مسودة':'ڕێنمایی چاودێریی ڕەشنووس'}}</span>
  <h3>{{care.headings.title[locale]}}</h3><div class="eye-doctor-route" data-testid="eye-doctor-route"><span>{{care.headings.doctor[locale]}}</span><strong>{{plan.doctor.title[locale]}}</strong><p>{{plan.doctor.description[locale]}}</p></div>
  <ol v-if="!compact" class="eye-care-steps"><li v-for="step in plan.steps" :key="step.id" :data-care-step="step.id">{{step.text[locale]}}</li></ol>
