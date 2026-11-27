@@ -14,7 +14,9 @@ export default {
   'Right eye model': { ckb: 'مۆدێلی چاوی ڕاست', ar: 'نموذج العين اليمنى' },
   'reported side not set': { ckb: 'لای ڕاگەیەنراو دیاری نەکراوە', ar: 'لم تُحدَّد الجهة المُبلَّغ عنها' },
   'reported: {side}': { ckb: 'ڕاگەیەنراو: {side}', ar: 'المُبلَّغ عنه: {side}' },
-  'both eyes': { ckb: 'هەردوو چاو', ar: 'العينان معاً' },
+  'left': { ckb: 'چاوی چەپ', ar: 'العين اليسرى' },
+  'right': { ckb: 'چاوی ڕاست', ar: 'العين اليمنى' },
+  'both': { ckb: 'هەردوو چاو', ar: 'العينان معاً' },
   '3D anatomy & saved summary': { ckb: 'تویکاریی سێڕەهەندی و پوختەی پاشەکەوتکراو', ar: 'التشريح ثلاثي الأبعاد والملخص المحفوظ' },
   'Saving failed.': { ckb: 'پاشەکەوتکردن سەرکەوتوو نەبوو.', ar: 'فشل الحفظ.' },
   'History unavailable.': { ckb: 'مێژوو بەردەست نییە.', ar: 'السجل غير متاح.' },
@@ -56,6 +58,10 @@ export default {
   'Enter a valid number.': { ckb: 'ژمارەیەکی دروست بنووسە.', ar: 'أدخل رقماً صالحاً.' },
   'This educational topic is unavailable.': { ckb: 'ئەم بابەتە فێرکارییە بەردەست نییە.', ar: 'هذا الموضوع التعليمي غير متاح.' },
   'Laterality is ambiguous. Please choose left, right, both or not sure. / الجهة غير واضحة / لا نادیارە.': { ckb: 'لای چاوەکە ڕوون نییە. تکایە چەپ، ڕاست، هەردووک یان دڵنیا نیم هەڵبژێرە.', ar: 'الجهة غير واضحة. يرجى اختيار اليسار أو اليمين أو كلتيهما أو «غير متأكد».' },
+
+  // learning prompts whose topic aliases are English (contracts/eye/knowledge.v1.json): display only
+  'ڕوونی بکەوە pain scale': { ckb: 'ڕوونی بکەوە: پێوەری ئازار', ar: 'اشرح مقياس الألم' },
+  'اشرح pain scale': { ckb: 'ڕوونی بکەوە: پێوەری ئازار', ar: 'اشرح مقياس الألم' },
 
   // catalogue
   'Eye condition educational catalogue': { ckb: 'کەتەلۆگی فێرکاریی نەخۆشییەکانی چاو', ar: 'الدليل التعليمي لحالات العين' },

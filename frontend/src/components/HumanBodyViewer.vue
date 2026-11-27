@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="host" class="body-canvas human-body-viewer" tabindex="0" role="application"
-    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="[t(modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body'), selected ? t('Selected: {area}', { area: t(regionLabels[selected]) }) : '', t('Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom.'), organs && modelConfig.kind === 'anatomy' ? t('Click or tap an organ to learn about it, or use the organ buttons.') : '', t('Use the region buttons for keyboard selection.')].filter(Boolean).join(' ')"
+    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="[t(modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body') + '.', selected ? t('Selected: {area}.', { area: t(regionLabels[selected]) }) : '', t('Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom.'), organs && modelConfig.kind === 'anatomy' ? t('Click or tap an organ to learn about it, or use the organ buttons.') : '', t('Use the region buttons for keyboard selection.')].filter(Boolean).join(' ')"
     @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerCancel" @pointerleave="pointerLeave" @keydown="handleKey">
     <div v-if="ready && selected" ref="label" class="human-region-label" aria-hidden="true"><span></span>{{ t(regionLabels[selected]) }}</div>
   </div>

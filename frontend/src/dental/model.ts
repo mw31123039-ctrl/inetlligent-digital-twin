@@ -1,3 +1,4 @@
+import { locale, t as translate } from '../i18n'
 export type DentalMode = 'pain' | 'braces' | 'research' | 'cases'
 export type DentalView = 'front' | 'upper' | 'lower' | 'side' | 'section'
 export type Appliance = 'none' | 'metal' | 'ceramic'
@@ -12,7 +13,23 @@ export const teeth: Tooth[] = [1, 2, 3, 4].flatMap(q => names.map((name, i) => (
 } as Tooth)))
 export const toothById = (id: number) => teeth.find(t => t.fdi === id)
 export const chartRows = [[18,17,16,15,14,13,12,11,21,22,23,24,25,26,27,28], [48,47,46,45,44,43,42,41,31,32,33,34,35,36,37,38]]
-export function toothLabel(id: number) { const t = toothById(id); return t ? `FDI ${id} · ${t.jaw} ${t.side} ${t.name.toLowerCase()}` : 'Choose a permanent tooth' }
+/** English arch-and-side phrase ("Upper right" …); translate at render time with `t()`. */
+export const toothPosition = (tooth: Pick<Tooth, 'jaw' | 'side'>) => `${tooth.jaw === 'upper' ? 'Upper' : 'Lower'} ${tooth.side}`
+/** Accessible tooth label. English output is unchanged; other languages get a translated, reactive label. */
+export function toothLabel(id: number) {
+  const t = toothById(id)
+  if (locale.value !== 'en') return t ? `FDI ${id} · ${translate(t.name)} · ${translate(toothPosition(t))}` : translate('Choose a permanent tooth')
+  return t ? `FDI ${id} · ${t.jaw} ${t.side} ${t.name.toLowerCase()}` : 'Choose a permanent tooth'
+}
+/** Translate a validation message thrown by `parseMeasurements` (messages stay English in code and exports). */
+export function translateMeasurementError(message: string): string {
+  const row = /^Row (\d+): (.*)$/.exec(message)
+  if (row) return translate('Row {n}: {message}', { n: row[1]!, message: translateMeasurementError(row[2]!) })
+  const metric = /^Metric (.+) mixes units; convert them before importing\.$/.exec(message)
+  if (metric) return translate('Metric {metric} mixes units; convert them before importing.', { metric: metric[1]! })
+  for (const field of ['value', 'age', 'tooth_fdi']) if (message === `${field} must be a number.`) return translate('{field} must be a number.', { field })
+  return translate(message)
+}
 export const safetySigns = [
   { id: 'airway', label: 'Difficulty breathing, swallowing or speaking', emergency: true, source: 'nhs-abscess' },
   { id: 'eye-neck', label: 'Swelling near the eye or neck, or new vision problems', emergency: true, source: 'nhs-toothache' },

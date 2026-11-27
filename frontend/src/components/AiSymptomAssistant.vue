@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import type { AiChatState, BodySide } from '../types/ai'
-import { getRegion } from '../data/regions'
+import { getRegion, regions } from '../data/regions'
 import AppIcon from './AppIcon.vue'
 import { t } from '../i18n'
 
@@ -17,6 +17,8 @@ const blocked = computed(() => !props.state.region || !props.state.user || !prop
 // Opening suggestions: only before the first message and only when sending is actually allowed
 // (`blocked` covers sign-in, consent, service availability, pending, read-only and urgent states).
 const suggestions = computed(() => !blocked.value && !props.state.envelope && props.state.region ? getRegion(props.state.region).symptomOptions.slice(0, 3) : [])
+// Suggested first messages are sent in English (server input); show them translated, never alter typed text.
+const suggestionTexts = new Set(regions.flatMap(region => region.symptomOptions))
 function submit() { if (blocked.value || !input.value.trim()) return; emit('send', input.value, correctionId.value) }
 function correct(id: string, text: string) { correctionId.value = id; input.value = text; nextTick(() => document.getElementById('ai-message')?.focus()) }
 function login() { emit('authenticate', email.value, password.value, register.value); password.value = '' }
@@ -42,7 +44,7 @@ watch(() => assessment.value?.phase, async value => { if (value === 'urgent') { 
     <div v-if="assessment?.phase === 'urgent'" ref="urgent" class="ai-urgency" role="alert" aria-live="assertive" tabindex="-1"><strong>{{ t(assessment.urgency.level === 'emergency' ? 'Seek emergency help now' : 'Seek urgent assessment today') }}</strong><p>{{ assessment.recommended_next_action }}</p><ul><li v-for="reason in assessment.urgency.reasons" :key="reason">{{ reason }}</li></ul><small>{{ t('Draft warning rules require clinical review. Do not wait for this chat to establish a diagnosis.') }}</small></div>
     <div ref="transcript" class="conversation ai-conversation" role="log" :aria-label="t('AI symptom conversation')" aria-live="polite" :aria-busy="state.pending">
       <div v-if="!state.envelope" class="message-row assistant"><span class="message-avatar"><AppIcon name="bot" :size="20" /></span><div class="message-bubble">{{ state.region ? t('You selected your {area}. In your own words, what is bothering you?', { area: t(getRegion(state.region).label.toLowerCase()) }) : t('Select a body region to start a conversation.') }}</div></div>
-      <TransitionGroup name="msg"><div v-for="message in state.envelope?.messages" :key="message.id" class="message-row" :class="message.role"><span class="message-avatar"><AppIcon :name="message.role === 'user' ? 'user' : 'bot'" :size="19" /></span><div class="message-bubble" dir="auto">{{ message.role === 'user' ? t(message.text) : message.text }}<button v-if="message.role === 'user' && !state.readOnly" class="ai-edit-answer" :disabled="state.pending" :aria-label="t('Correct answer: {text}', { text: message.text.slice(0, 50) })" @click="correct(message.id, message.text)">{{ t('Correct answer') }}</button></div></div></TransitionGroup>
+      <TransitionGroup name="msg"><div v-for="message in state.envelope?.messages" :key="message.id" class="message-row" :class="message.role"><span class="message-avatar"><AppIcon :name="message.role === 'user' ? 'user' : 'bot'" :size="19" /></span><div class="message-bubble" dir="auto">{{ message.role === 'user' && suggestionTexts.has(message.text) ? t(message.text) : message.text }}<button v-if="message.role === 'user' && !state.readOnly" class="ai-edit-answer" :disabled="state.pending" :aria-label="t('Correct answer: {text}', { text: message.text.slice(0, 50) })" @click="correct(message.id, message.text)">{{ t('Correct answer') }}</button></div></div></TransitionGroup>
       <Transition name="msg"><div v-if="state.pending" class="message-row assistant"><span class="message-avatar"><AppIcon name="bot" :size="20" /></span><div class="message-bubble typing" role="status" :aria-label="t('Assistant is processing your answer')"><i></i><i></i><i></i></div></div></Transition>
       <div v-if="suggestions.length" class="answer-options ai-suggestions" role="group" :aria-label="t('Suggested first messages')"><button v-for="text in suggestions" :key="text" type="button" @click="emit('send', text)">{{ t(text) }}</button></div>
       <div v-if="assessment?.next_question && !blocked" class="answer-options"><button v-for="option in assessment.next_question.options" :key="option" @click="emit('send', option)">{{ t(option) }}</button></div>

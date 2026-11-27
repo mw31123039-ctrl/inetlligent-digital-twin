@@ -106,10 +106,10 @@ function escape(event: KeyboardEvent) {
 @keyframes organ-panel-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
 @media (prefers-reduced-motion: reduce) { .organ-panel { animation: none } }
 .organ-panel.no-motion { animation: none }
-:global([dir="rtl"]) .organ-panel { right: auto; left: 10px }
-:global([dir="rtl"]) .organ-close { margin: -6px 0 0 -8px }
-:global([dir="rtl"]) .organ-facts li { padding: 7px 24px 7px 10px }
-:global([dir="rtl"]) .organ-facts li::before { left: auto; right: 10px }
+@media (min-width: 541px) { [dir="rtl"] .organ-panel { right: auto; left: 10px } }
+[dir="rtl"] .organ-close { margin: -6px 0 0 -8px }
+[dir="rtl"] .organ-facts li { padding: 7px 24px 7px 10px }
+[dir="rtl"] .organ-facts li::before { left: auto; right: 10px }
 @media (max-width: 540px) {
   .organ-chips { left: 8px; right: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; pointer-events: auto }
   .organ-chips button { flex: none }

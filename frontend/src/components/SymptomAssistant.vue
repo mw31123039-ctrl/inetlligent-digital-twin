@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import type { Message, RegionId } from '../types'
-import { getRegion } from '../data/regions'
+import { characterOptions, getRegion, onsetOptions, regions } from '../data/regions'
 import AppIcon from './AppIcon.vue'
 import { partLabel, type PatientSide } from '../data/bodyParts'
 import EyeChatCard from '../eye/EyeChatCard.vue'
@@ -9,7 +9,9 @@ import { t } from '../i18n'
 // Scripted messages, options and saved answers stay in English (they are stored and exported);
 // they are translated only for display. Free text typed by the user has no entry and stays as typed.
 const opening = /^You selected your (.+)\. What is bothering you\?$/
-function display(text: string) {
+const scriptedAnswers = new Set([...regions.flatMap(r => [...r.symptomOptions, ...r.locations]), ...onsetOptions, ...characterOptions])
+function display(text: string, role: string) {
+  if (role === 'user') return scriptedAnswers.has(text) ? t(text) : text
   const match = opening.exec(text)
   return match ? t('You selected your {area}. What is bothering you?', { area: t(match[1]!) }) : t(text)
 }
@@ -30,7 +32,7 @@ function submit() { if (!input.value.trim() || props.pending || props.canRetry) 
     <div class="assistant-context"><span v-if="region" class="region-pill"><AppIcon :name="region" :size="19"/>{{ t(side ? partLabel(region, side) : getRegion(region).label) }}<button :aria-label="t('Clear selected area and conversation')" @click="$emit('clear')"><AppIcon name="x" :size="14"/></button></span><span class="scripted-label"><span></span> {{ t('SCRIPTED DEMO') }}</span></div>
     <div ref="transcript" class="conversation" role="log" aria-live="polite" aria-relevant="additions text" :aria-label="t('Symptom conversation')" :aria-busy="pending">
       <div v-if="!region" class="conversation-empty"><span><AppIcon name="body" :size="36"/></span><h3>{{ t('Let’s start with an area') }}</h3><p>{{ t('Select a body region on the model or use the area buttons. Your guided conversation will appear here.') }}</p></div>
-      <TransitionGroup name="msg"><div v-for="message in messages" :key="message.id" class="message-row" :class="message.role"><span class="message-avatar"><AppIcon :name="message.role === 'assistant' ? 'bot' : 'user'" :size="20"/></span><div class="message-bubble" dir="auto">{{ display(message.text) }}</div></div></TransitionGroup>
+      <TransitionGroup name="msg"><div v-for="message in messages" :key="message.id" class="message-row" :class="message.role"><span class="message-avatar"><AppIcon :name="message.role === 'assistant' ? 'bot' : 'user'" :size="20"/></span><div class="message-bubble" dir="auto">{{ display(message.text, message.role) }}</div></div></TransitionGroup>
       <Transition name="msg"><div v-if="pending" class="message-row assistant"><span class="message-avatar"><AppIcon name="bot" :size="20"/></span><div class="message-bubble typing" role="status" :aria-label="t('Assistant is preparing a simulated response')"><i></i><i></i><i></i></div></div></Transition>
       <div v-if="error" class="conversation-error" role="alert"><AppIcon name="error" :size="18"/><div><p>{{ t(error) }}</p><button v-if="canRetry" @click="$emit('retry')" :disabled="pending">{{ t(pending ? 'Retrying…' : 'Retry response') }}</button></div></div>
       <div v-if="options.length && !pending && !canRetry" class="answer-options" role="group" :aria-label="t('Suggested answers')"><button v-for="option in options" :key="option" type="button" @click="$emit('send', option)">{{ t(option) }}</button></div>

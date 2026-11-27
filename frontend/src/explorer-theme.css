@@ -390,3 +390,6 @@
 :root[dir="rtl"] :is(.answer-options button, .region-selector button, .body-display-options button, .eye-quick-answers button) { white-space: normal; text-align: center }
 :root[dir="rtl"] .viewer-hint { white-space: normal }
 :root[dir="rtl"] :is(.body-part-viewer, .viewer-panel, .assistant-panel, .assessment-summary) { min-width: 0; overflow-wrap: break-word }
+/* Longer translated titles wrap beside the status chip instead of overlapping it. */
+:root[dir="rtl"] .assistant-header { flex-wrap: wrap }
+:root[dir="rtl"] .assistant-header h2 { white-space: normal; letter-spacing: 0 }

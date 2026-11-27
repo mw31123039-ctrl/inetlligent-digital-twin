@@ -53,7 +53,6 @@ export default {
   'Personal 3D human model': { ckb: 'مۆدێلی سێڕەهەندیی کەسیی مرۆڤ', ar: 'نموذج إنسان شخصي ثلاثي الأبعاد' },
   'Animated 3D human body': { ckb: 'لەشی مرۆڤی سێڕەهەندیی جووڵاو', ar: 'جسم إنسان متحرك ثلاثي الأبعاد' },
   'Selected: {area}.': { ckb: 'هەڵبژێردراو: {area}.', ar: 'المحدد: {area}.' },
-  'Selected: {area}': { ckb: 'هەڵبژێردراو: {area}', ar: 'المحدد: {area}' },
   'Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom.': { ckb: 'بۆ سووڕاندن ڕایبکێشە، بۆ گەورەکردن پەنجە بگوشە یان سکڕۆڵ بکە. کلیلەکانی تیر دەیسووڕێنن، کۆ و کەم گەورە و بچووکی دەکەن.', ar: 'اسحب للتدوير، واقرص أو مرّر للتكبير. مفاتيح الأسهم للتدوير، والزائد والناقص للتكبير والتصغير.' },
   'Click or tap an organ to learn about it, or use the organ buttons.': { ckb: 'کرتە لەسەر ئەندامێک بکە بۆ زانیاری لەبارەیەوە، یان دوگمەکانی ئەندام بەکاربهێنە.', ar: 'انقر أو المس عضواً للتعرف عليه، أو استخدم أزرار الأعضاء.' },
   'Use the region buttons for keyboard selection.': { ckb: 'بۆ هەڵبژاردن بە تەختەکلیل دوگمەکانی ناوچە بەکاربهێنە.', ar: 'استخدم أزرار المناطق للاختيار عبر لوحة المفاتيح.' },
@@ -186,8 +185,8 @@ export default {
   'Retry illustration': { ckb: 'دووبارە تاقیکردنەوەی وێنە', ar: 'إعادة تحميل الرسم' },
   'Auto Rotate': { ckb: 'سووڕانی خۆکار', ar: 'تدوير تلقائي' },
   'Anatomical illustration view': { ckb: 'دیمەنی وێنەی تویکاری', ar: 'عرض الرسم التشريحي' },
-  'Cross-section': { ckb: 'بڕگەی تەنیشتی', ar: 'مقطع عرضي' },
-  'Side': { ckb: 'لا', ar: 'الجانب' },
+  'Cross-section': { ckb: 'بڕگە', ar: 'مقطع عرضي' },
+  'Side': { ckb: 'لاتەنیشت', ar: 'الجانب' },
   'Visible anatomical structures': { ckb: 'پێکهاتە تویکارییە بینراوەکان', ar: 'التراكيب التشريحية الظاهرة' },
   'Z-Anatomy reference surfaces': { ckb: 'ڕووە نموونەییەکانی Z-Anatomy', ar: 'أسطح Z-Anatomy المرجعية' },
   'Illustrative colors; not a patient scan': { ckb: 'ڕەنگەکان بۆ ڕوونکردنەوەن؛ سکانی نەخۆش نییە', ar: 'ألوان توضيحية؛ ليست تصويراً لمريض' },
@@ -364,7 +363,7 @@ export default {
   'Export assessment as JSON': { ckb: 'هەناردەکردنی هەڵسەنگاندن وەک JSON', ar: 'تصدير التقييم بصيغة JSON' },
 
   // ---------- AI symptom assistant ----------
-  'AI symptom assistant': { ckb: 'یاریدەدەری نیشانەکانی زیرەکی دەستکرد', ar: 'مساعد الأعراض بالذكاء الاصطناعي' },
+  'AI symptom assistant': { ckb: 'یاریدەدەری زیرەکی نیشانەکان', ar: 'مساعد الأعراض الذكي' },
   'AI configured': { ckb: 'زیرەکی دەستکرد ڕێکخراوە', ar: 'الذكاء الاصطناعي مُهيّأ' },
   'AI not configured': { ckb: 'زیرەکی دەستکرد ڕێکنەخراوە', ar: 'الذكاء الاصطناعي غير مُهيّأ' },
   'This AI symptom assistant does not replace a clinician’s examination or diagnosis. Use mock inputs while this prototype awaits clinical review.': { ckb: 'ئەم یاریدەدەرە جێگەی پشکنین یان دەستنیشانکردنی پزیشک ناگرێتەوە. تا ئەم نموونە سەرەتاییە پێداچوونەوەی پزیشکیی بۆ دەکرێت، تەنها زانیاریی نموونەیی بەکاربهێنە.', ar: 'لا يحلّ مساعد الأعراض هذا محلّ فحص الطبيب أو تشخيصه. استخدم مدخلات تجريبية بينما ينتظر هذا النموذج الأولي المراجعة السريرية.' },
