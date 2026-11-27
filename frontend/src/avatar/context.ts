@@ -5,7 +5,7 @@ export type BodyDisplay = 'realistic' | 'anatomy' | 'personal'
 const modes: BodyDisplay[] = ['realistic', 'anatomy', 'personal']
 type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem'>
 export function createBodyDisplayContext(storage?: Storage) {
-  const mode = ref<BodyDisplay>('realistic'), account = ref('guest'), personalUrl = ref(''), fileName = ref(''), fileHash = ref(''), rotation = ref(0), pending = ref(false)
+  const mode = ref<BodyDisplay>('anatomy'), account = ref('guest'), personalUrl = ref(''), fileName = ref(''), fileHash = ref(''), rotation = ref(0), pending = ref(false)
   let generation = 0, disposed = false
   const key = () => 'humantwin.bodyDisplay.v1.' + account.value
   const title = computed(() => ({ realistic: 'Reference person', anatomy: 'Reference anatomy', personal: 'Personal 3D model' })[mode.value])
@@ -22,7 +22,7 @@ export function createBodyDisplayContext(storage?: Storage) {
   function restore() {
     let stored: string | null = null
     try { stored = storage?.getItem(key()) ?? null } catch {}
-    mode.value = modes.includes(stored as BodyDisplay) ? stored as BodyDisplay : 'realistic'
+    mode.value = modes.includes(stored as BodyDisplay) ? stored as BodyDisplay : 'anatomy'
   }
   function setMode(value: BodyDisplay) {
     if (!modes.includes(value)) return

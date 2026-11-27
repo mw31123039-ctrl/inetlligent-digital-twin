@@ -1,0 +1,26 @@
+{
+  "dataset": "BodyParts3D 4.0 / IS-A 99% polygon-reduced meshes",
+  "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "element": "FJ2810",
+  "fma": "FMA7163",
+  "name": "skin",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original whole-body skin mesh; welded duplicate vertices, recomputed smooth normals; Z-up to Y-up; display centering/scale; exported as GLB. Rendered translucent at runtime.",
+  "source_sha256": "21406d8210a3e1e6127f1bcfb97d6ebdfa16cb831c1e04de1b04e0aa7efa1148",
+  "source_bounds": {
+    "min": [
+      -334.1189880371094,
+      -78.11119842529303,
+      -45.247600555419936
+    ],
+    "max": [
+      332.82501220703125,
+      1641.3599853515625,
+      246.78300476074256
+    ]
+  },
+  "triangles": 203382,
+  "bytes": 4882848,
+  "sha256": "9f737b78d6ed643e8497121f82fd1331d46bcf2e5a86b95de8c73a4a68db3f5a"
+}

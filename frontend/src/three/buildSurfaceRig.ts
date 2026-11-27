@@ -9,6 +9,7 @@ export function buildSurfaceRig(root: T.Group, anatomy: boolean, facingRotation 
   root.traverse(object => {
     if (object instanceof T.Light) object.visible = false
     if (!(object instanceof T.Mesh)) return
+    if (object.userData.bodyShell) { object.castShadow = false; object.receiveShadow = false; return }
     surfaces.push(object); object.castShadow = true; object.receiveShadow = true
     if (object instanceof T.SkinnedMesh) { object.frustumCulled = false; bones += object.skeleton.bones.length; skinned++ }
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
