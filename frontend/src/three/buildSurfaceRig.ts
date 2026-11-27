@@ -56,10 +56,12 @@ export function buildSurfaceRig(root: T.Group, anatomy: boolean, facingRotation 
     selected = id; lastSide = side
     marker.visible = !!id && !anatomy
     if (id && !anatomy) { marker.position.copy(root.worldToLocal(anchor(id, side))); marker.scale.setScalar(1 / Math.abs(root.getWorldScale(new T.Vector3()).x)) }
-    if (anatomy) for (const mesh of surfaces) for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-      if (material instanceof T.MeshStandardMaterial) {
-        const active = mesh.userData.bodyRegion === id && (!side || !mesh.userData.patientSide || mesh.userData.patientSide === side)
-        material.emissive.set(active ? '#185c50' : '#000000'); material.emissiveIntensity = active ? .65 : 0
+    if (anatomy) for (const mesh of surfaces) {
+      const active = mesh.userData.bodyRegion === id && (!side || !mesh.userData.patientSide || mesh.userData.patientSide === side)
+      // Recorded so the optional organ highlighter can layer its glow over the region tint.
+      mesh.userData.regionActive = active
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (material instanceof T.MeshStandardMaterial) { material.emissive.set(active ? '#185c50' : '#000000'); material.emissiveIntensity = active ? .65 : 0 }
       }
     }
   }

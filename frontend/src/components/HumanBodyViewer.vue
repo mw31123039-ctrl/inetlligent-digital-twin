@@ -9,6 +9,7 @@ import { enhanceHumanMaterials } from '../three/humanRealism'
 import { buildSurfaceRig } from '../three/buildSurfaceRig'
 import { loadAnatomyOverview } from '../three/anatomyOverview'
 import { disposeScene } from '../three/disposeScene'
+import { createOrganHighlighter, organIds, type OrganHighlighter, type OrganId } from '../three/anatomyOrgans'
 import { humanModelConfig, regionLabels, viewAngles, viewFromAngle, type HumanModelConfig, type HumanView } from '../three/humanViewerConfig'
 import type { RegionId } from '../types'
 import { bodyParts, type PatientSide } from '../data/bodyParts'
@@ -21,10 +22,14 @@ const props = withDefaults(defineProps<{
   reducedMotion: boolean
   paused?: boolean
   modelConfig?: HumanModelConfig
-}>(), { paused: false, modelConfig: () => humanModelConfig })
+  /** Enables organ picking and glow; only takes effect in the reference anatomy view. */
+  organs?: boolean
+  organ?: OrganId | null
+}>(), { paused: false, modelConfig: () => humanModelConfig, organs: false, organ: null })
 const emit = defineEmits<{
   select: [id: RegionId, side?: PatientSide]; error: [message: string]; ready: []
   progress: [percent: number | null]; orientation: [view: HumanView]; zoom: [value: number]
+  organ: [id: OrganId | null]
 }>()
 const host = ref<HTMLDivElement>()
 const label = ref<HTMLDivElement>()
@@ -34,6 +39,10 @@ let scene: THREE.Scene | undefined
 let camera: THREE.PerspectiveCamera | undefined
 let controls: OrbitControls | undefined
 let rig: ReturnType<typeof buildHumanRig> | ReturnType<typeof buildSurfaceRig> | undefined
+let organLayer: OrganHighlighter | undefined
+let hoverPending = false
+const hoverPoint = new THREE.Vector2()
+const hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 let mixer: THREE.AnimationMixer | undefined
 let environment: THREE.WebGLRenderTarget | undefined
 let loadingManager: THREE.LoadingManager | undefined
@@ -112,7 +121,9 @@ function animate(now: number) {
       if (t === 1) tween = undefined
     }
     const changed = controls?.update()
-    if (animating || moving || changed || needsRender) render()
+    if (hoverPending) updateHover()
+    const glowing = organLayer?.update(now, reduceMotion()) ?? false
+    if (animating || moving || changed || glowing || needsRender) render()
     else projectLabel()
   }
   frame = requestAnimationFrame(animate)
@@ -165,6 +176,22 @@ function pointerDown(event: PointerEvent) {
 }
 function pointerMove(event: PointerEvent) {
   if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 5) down.moved = true
+  // Desktop hover glow: only record the position here; the raycast runs at most once per animation frame.
+  if (organLayer && hoverCapable && event.pointerType === 'mouse' && !pointers.size) { hoverPoint.set(event.clientX, event.clientY); hoverPending = true }
+}
+function pointerLeave() { hoverPending = false; setHover(null) }
+function setHover(id: OrganId | null) {
+  if (!organLayer || organLayer.hovered === id) return
+  organLayer.hover(id)
+  if (host.value) host.value.style.cursor = id ? 'pointer' : ''
+}
+function updateHover() {
+  hoverPending = false
+  if (!organLayer || !camera || !host.value || !ready.value || focused) return setHover(null)
+  const rect = host.value.getBoundingClientRect()
+  pointer.set((hoverPoint.x - rect.left) / rect.width * 2 - 1, -(hoverPoint.y - rect.top) / rect.height * 2 + 1)
+  raycaster.setFromCamera(pointer, camera)
+  setHover(organLayer.pick(raycaster))
 }
 function pointerCancel(event: PointerEvent) { pointers.delete(event.pointerId); down = undefined }
 function pointerUp(event: PointerEvent) {
@@ -176,8 +203,13 @@ function pointerUp(event: PointerEvent) {
   pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1)
   scene?.updateMatrixWorld(true)
   raycaster.setFromCamera(pointer, camera)
+  // Anatomy view with organ picking: an organ hit selects the organ (its info panel offers the region flow);
+  // bones and muscles keep the original region selection, and empty space clears the organ.
+  const organ = organLayer?.pick(raycaster)
+  if (organ) { emit('organ', organ); return }
   const region = rig.pick(raycaster, camera.position)
   if (region) emit('select', region, rig.pickSide(raycaster, region))
+  else if (organLayer && props.organ) emit('organ', null)
 }
 function contextLost(event: Event) {
   event.preventDefault()
@@ -221,6 +253,7 @@ function focusPart(id: RegionId, side: PatientSide): Promise<void> {
   tween = undefined; focused = true
   controls.enableDamping = false; controls.update(); controls.enabled = false; controls.minDistance = .05
   rig.highlight(id, bodyParts[id].paired ? side : undefined)
+  organLayer?.refresh()
   const point = rig.anchor(id, bodyParts[id].paired ? side : undefined)
   const destination = point.clone().add(new THREE.Vector3(0, .015, bodyParts[id].focusDistance))
   if (reduceMotion()) { camera.position.copy(destination); controls.target.copy(point); controls.update(); render(); return Promise.resolve() }
@@ -237,6 +270,13 @@ function getSnapshot() {
       const point = rig!.anchor(id).project(camera!)
       return [id, { x: (point.x + 1) / 2 * host.value!.clientWidth, y: (1 - point.y) / 2 * host.value!.clientHeight }]
     })) : {},
+    ...(organLayer && camera && host.value ? {
+      selectedOrgan: organLayer.selected, hoveredOrgan: organLayer.hovered, organMeshCount: organLayer.organMeshCount,
+      organs: Object.fromEntries(organIds.map(id => {
+        const point = organLayer!.anchor(id, new THREE.Vector3())?.project(camera!)
+        return [id, point ? { x: (point.x + 1) / 2 * host.value!.clientWidth, y: (1 - point.y) / 2 * host.value!.clientHeight } : null]
+      })),
+    } : {}),
   }
 }
 defineExpose({ reset, setView, focusPart, getSnapshot })
@@ -334,6 +374,7 @@ onMounted(async () => {
     if (rig.idle) { mixer = new THREE.AnimationMixer(gltf.scene); mixer.clipAction(rig.idle).play(); mixer.update(0) }
     resize()
     rig.highlight(props.selected, props.side)
+    if (props.organs && props.modelConfig.kind === 'anatomy') { organLayer = createOrganHighlighter(gltf.scene); organLayer.select(props.organ); organLayer.update(performance.now(), true) }
     ready.value = true
     emit('progress', 100)
     render()
@@ -346,7 +387,8 @@ onMounted(async () => {
 })
 let intersectionObserver: IntersectionObserver | undefined
 let loadTimeout = 0
-watch(() => [props.selected, props.side] as const, ([id, side]) => { rig?.highlight(id, side); projectLabel() })
+watch(() => [props.selected, props.side] as const, ([id, side]) => { rig?.highlight(id, side); organLayer?.refresh(); needsRender = true; projectLabel() })
+watch(() => props.organ, id => { organLayer?.select(id); needsRender = true })
 watch(() => props.view, value => {
   if (!camera || tween) { if (tween) moveCamera(value); return }
   const angle = Math.atan2(camera.position.x, camera.position.z)
@@ -369,6 +411,7 @@ onBeforeUnmount(() => {
   intersectionObserver?.disconnect()
   motionPreference.removeEventListener('change', preferenceChanged)
   controls?.dispose()
+  organLayer?.dispose(); organLayer = undefined
   mixer?.stopAllAction()
   if (rig && mixer) mixer.uncacheRoot(rig.root)
   renderer?.domElement.removeEventListener('webglcontextlost', contextLost)
@@ -383,8 +426,8 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="host" class="body-canvas human-body-viewer" tabindex="0" role="application"
-    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="`${modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body'}${selected ? `. Selected: ${regionLabels[selected]}` : ''}. Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom. Use the region buttons for keyboard selection.`"
-    @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerCancel" @keydown="handleKey">
+    :data-body-kind="modelConfig.kind ?? 'reference'" :aria-busy="!ready" :aria-label="`${modelConfig.kind === 'anatomy' ? 'Reference organs and bones' : modelConfig.kind === 'personal' ? 'Personal 3D human model' : 'Animated 3D human body'}${selected ? `. Selected: ${regionLabels[selected]}` : ''}. Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom. ${organs && modelConfig.kind === 'anatomy' ? 'Click or tap an organ to learn about it, or use the organ buttons. ' : ''}Use the region buttons for keyboard selection.`"
+    @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerCancel" @pointerleave="pointerLeave" @keydown="handleKey">
     <div v-if="ready && selected" ref="label" class="human-region-label" aria-hidden="true"><span></span>{{ regionLabels[selected] }}</div>
   </div>
 </template>

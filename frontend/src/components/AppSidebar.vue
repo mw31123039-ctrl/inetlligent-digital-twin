@@ -3,7 +3,7 @@ import type { Navigation } from '../types'
 import AppIcon from './AppIcon.vue'
 defineProps<{ active: Navigation; open: boolean; demo: boolean }>()
 defineEmits<{ navigate: [page: Navigation]; close: [] }>()
-const links: { label: Navigation; icon: string }[] = [{ label: 'Overview', icon: 'overview' }, { label: 'Body explorer', icon: 'body' }, { label: 'Clinical assistant', icon: 'sparkles' }, { label: 'Care team', icon: 'team' }, { label: 'Dental studio', icon: 'tooth' }, { label: 'Patient twin', icon: 'activity' }, { label: 'Cancer research', icon: 'scan' }, { label: 'Assessments', icon: 'clipboard' }, { label: 'History', icon: 'history' }, { label: 'Settings', icon: 'settings' }]
+const links: { label: Navigation; icon: string }[] = [{ label: 'Overview', icon: 'overview' }, { label: 'Body explorer', icon: 'body' }, { label: 'Clinical assistant', icon: 'sparkles' }, { label: 'Care team', icon: 'team' }, { label: 'Dental studio', icon: 'tooth' }, { label: 'Patient twin', icon: 'activity' }, { label: 'Health dashboard', icon: 'activity' }, { label: 'Cancer research', icon: 'scan' }, { label: 'Assessments', icon: 'clipboard' }, { label: 'History', icon: 'history' }, { label: 'Settings', icon: 'settings' }]
 </script>
 <template>
   <button v-if="open" class="sidebar-scrim" aria-label="Close navigation" @click="$emit('close')"></button>
