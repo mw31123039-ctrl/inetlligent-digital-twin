@@ -27,7 +27,7 @@ async function load() {
 onMounted(load)
 watch(() => [props.signedIn, props.refreshKey], load)
 
-const date = (value: string) => new Intl.DateTimeFormat(locale.value === 'en' ? 'en' : locale.value + '-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value))
+const date = (value: string) => new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-u-nu-latn' : locale.value === 'ckb' ? 'en-GB' : 'en', { dateStyle: locale.value === 'ckb' ? 'short' : 'medium', timeStyle: 'short' }).format(new Date(value))
 const area = (track: string) => t(pathways.find(item => item.id === track)?.label ?? track)
 function title(item: ReportSummaryRow) {
   if (item.outcome === 'input-rejected') return t('Image not accepted')

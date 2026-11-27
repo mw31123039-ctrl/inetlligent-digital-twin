@@ -100,4 +100,5 @@ export default {
   'breaths/min': { ckb: 'هەناسە/خولەک', ar: 'نفس/دقيقة' },
   'steps': { ckb: 'هەنگاو', ar: 'خطوة' },
   'h': { ckb: 'کاتژمێر', ar: 'س' },
+  'sample': { ckb: 'نموونە', ar: 'عيّنة' },
 } satisfies Record<string, { ckb: string; ar: string }>

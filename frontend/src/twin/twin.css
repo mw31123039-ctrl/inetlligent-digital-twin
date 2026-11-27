@@ -176,3 +176,11 @@
   .twin-empty{padding:var(--ht-space-4) var(--ht-space-2)}
   .twin-notice{padding:12px 14px}
 }
+
+/* Right-to-left (Sorani Kurdish, Arabic). The chart keeps LTR geometry; IDs and codes stay LTR. */
+.twin-chart { direction:ltr }
+[dir=rtl] .twin-import-review button { margin-right:0; margin-left:var(--ht-space-1) }
+[dir=rtl] .twin-memory i { margin-right:0; margin-left:8px }
+[dir=rtl] .patient-twin th,[dir=rtl] .patient-twin td { text-align:right }
+[dir=rtl] .twin-ledger table,[dir=rtl] .twin-empty .twin-human-preview { text-align:right }
+@media (max-width:560px){ [dir=rtl] .twin-stats strong { text-align:left } }

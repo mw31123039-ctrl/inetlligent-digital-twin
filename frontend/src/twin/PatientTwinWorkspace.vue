@@ -33,7 +33,7 @@ const regionIds: RegionId[] = ['eyes', 'head', 'chest', 'abdomen', 'arms', 'legs
 watch(metric, () => { method.value = metrics[metric.value].methods[0] })
 watch(() => document.value?.subject_id, () => { correction.value = null; activeKey.value = ''; error.value = '' })
 const number = (input: number | null | undefined) => input === null || input === undefined ? '—' : Number(input.toFixed(2)).toLocaleString('en-US')
-const date = (input: string) => new Intl.DateTimeFormat(locale.value === 'en' ? 'en-GB' : locale.value + '-u-nu-latn', { timeZone: 'Asia/Baghdad', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(input))
+const date = (input: string) => new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { timeZone: 'Asia/Baghdad', day: '2-digit', month: locale.value === 'ckb' ? '2-digit' : 'short', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(input))
 // Display labels only: stored values (metric, method, side, region, source kind) stay as English logic keys.
 const METHOD_LABELS: Record<string, string> = { 'manual-pulse': 'Manual pulse', 'wrist-sensor': 'Wrist sensor', oral: 'Oral', axillary: 'Axillary', tympanic: 'Tympanic', 'self-report': 'Self-report' }
 const SIDE_LABELS: Record<ObservationSide, string> = { unspecified: 'Unspecified', left: 'Left', right: 'Right', both: 'Both' }

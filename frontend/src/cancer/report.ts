@@ -204,7 +204,7 @@ export function reportHtml({ result, imageDataUrl, heatmapDataUrl, createdAt, no
   const ranked = [...result.scores].sort((a, b) => b.value - a.value)
   const confidence = result.confidence
   const lang = locale.value, rtl = lang !== 'en'
-  const date = new Intl.DateTimeFormat(lang === 'en' ? 'en' : lang + '-u-nu-latn', { dateStyle: 'long', timeStyle: 'short' }).format(new Date(createdAt))
+  const date = new Intl.DateTimeFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang === 'ckb' ? 'en-GB' : 'en', { dateStyle: lang === 'ckb' ? 'short' : 'long', timeStyle: 'short' }).format(new Date(createdAt))
   const checks = result.image_checks.findings.filter(item => item.severity !== 'info')
   const e = (english: string, values?: Record<string, string | number>) => escapeHtml(t(english, values))
   return `<!doctype html><html lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${e('HumanTwin research report – {area}', { area: t(area.label) })}</title><style>

@@ -781,4 +781,5 @@ export default {
   'Document or screenshot': { ckb: 'بەڵگەنامە یان وێنەی شاشە', ar: 'مستند أو لقطة شاشة' },
   'Illustration or synthetic image': { ckb: 'وێنەکێشان یان وێنەی دەستکرد', ar: 'رسم توضيحي أو صورة مُصطنعة' },
   'Everyday object': { ckb: 'شتێکی ڕۆژانە', ar: 'غرض يومي' },
+  'or': { ckb: 'یان', ar: 'أو' },
 } satisfies Record<string, { ckb: string; ar: string }>

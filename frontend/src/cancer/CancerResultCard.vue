@@ -30,7 +30,7 @@ const guide = computed(() => guideFor(props.result.track))
 const ranked = computed(() => [...props.result.scores].sort((a, b) => b.value - a.value))
 const confidence = computed(() => props.result.confidence)
 const visibleChecks = computed(() => props.result.image_checks.findings.filter(item => item.severity !== 'info'))
-const date = computed(() => props.createdAt ? new Intl.DateTimeFormat(locale.value === 'en' ? 'en' : locale.value + '-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(props.createdAt)) : '')
+const date = computed(() => props.createdAt ? new Intl.DateTimeFormat(locale.value === 'ar' ? 'ar-u-nu-latn' : locale.value === 'ckb' ? 'en-GB' : 'en', { dateStyle: locale.value === 'ckb' ? 'short' : 'medium', timeStyle: 'short' }).format(new Date(props.createdAt)) : '')
 const percent = (value: number) => Math.round(value * 100) + '%'
 const severityLabel: Record<string, string> = { reject: 'Not accepted', limiting: 'Limits the result', warning: 'Check', info: 'Note' }
 </script>

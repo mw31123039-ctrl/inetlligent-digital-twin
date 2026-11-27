@@ -305,3 +305,13 @@
 .cw-report-dialog-body { padding:var(--ht-space-3); display:flex; flex-direction:column; gap:var(--ht-space-2) }
 .cw-report-dialog-top { display:flex; justify-content:space-between; align-items:center }
 @media (max-width:680px) { .cw-history-item { grid-template-columns:1fr } .cw-history-actions { justify-content:space-between } .cw-report-dialog-body { padding:var(--ht-space-2) } }
+
+/* Right-to-left (Sorani Kurdish, Arabic): mirror alignment and side-specific spacing. The body map keeps LTR geometry. */
+[dir=rtl] .cw-area-card,[dir=rtl] .care-topic-list > button,[dir=rtl] .cl-registry button { text-align:right }
+[dir=rtl] .cw-scores strong { text-align:left }
+[dir=rtl] .cw-reasons,[dir=rtl] .care-topic-columns ul,[dir=rtl] .care-treatment-box ul,[dir=rtl] .care-plan-grid ul { padding-left:0; padding-right:var(--ht-space-3) }
+[dir=rtl] .care-source-stamp { border-left:0; border-right:2px solid var(--ht-line-strong); padding:4px var(--ht-space-2) 4px 0 }
+[dir=rtl] .cw-meter i { inset:0 0 0 auto }
+[dir=rtl] .cw-meter b { margin-left:0; margin-right:-1px }
+.cw-body-map svg { direction:ltr }
+[dir=rtl] .cw-link-button svg,[dir=rtl] .care-text-button svg,[dir=rtl] .care-primary svg,[dir=rtl] .care-secondary svg,[dir=rtl] .care-topic-sources a svg,[dir=rtl] .care-review-sources a svg,[dir=rtl] .care-topic-list > button svg { transform:scaleX(-1) }

@@ -223,3 +223,9 @@
 .hd-root, .hd-grid, .hd-card { min-width: 0 }
 .hd-root > * { min-width: 0 }
 .hd-banner { flex-direction: row !important; align-items: flex-start; text-align: left } .hd-banner-icon { margin-top: 2px }
+
+/* Right-to-left (Sorani Kurdish, Arabic): mirror text alignment and unit spacing; chart geometry stays LTR. */
+[dir=rtl] .hd-banner { text-align:right }
+[dir=rtl] .hd-value-unit { margin-left:0; margin-right:6px }
+[dir=rtl] .hd-history-table :is(th, td) { text-align:right }
+[dir=rtl] .hd-root .hd-card, [dir=rtl] .hd-root .hd-scan { text-align: right }
