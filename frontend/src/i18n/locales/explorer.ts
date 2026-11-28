@@ -365,6 +365,7 @@ export default {
   // ---------- AI symptom assistant ----------
   'AI symptom assistant': { ckb: 'یاریدەدەری زیرەکی نیشانەکان', ar: 'مساعد الأعراض الذكي' },
   'AI configured': { ckb: 'زیرەکی دەستکرد ڕێکخراوە', ar: 'الذكاء الاصطناعي مُهيّأ' },
+  'Local AI on this computer': { ckb: 'زیرەکی دەستکردی ناوخۆیی لەسەر ئەم کۆمپیوتەرە', ar: 'ذكاء اصطناعي محلي على هذا الحاسوب' },
   'AI not configured': { ckb: 'زیرەکی دەستکرد ڕێکنەخراوە', ar: 'الذكاء الاصطناعي غير مُهيّأ' },
   'This AI symptom assistant does not replace a clinician’s examination or diagnosis. Use mock inputs while this prototype awaits clinical review.': { ckb: 'ئەم یاریدەدەرە جێگەی پشکنین یان دەستنیشانکردنی پزیشک ناگرێتەوە. تا ئەم نموونە سەرەتاییە پێداچوونەوەی پزیشکیی بۆ دەکرێت، تەنها زانیاریی نموونەیی بەکاربهێنە.', ar: 'لا يحلّ مساعد الأعراض هذا محلّ فحص الطبيب أو تشخيصه. استخدم مدخلات تجريبية بينما ينتظر هذا النموذج الأولي المراجعة السريرية.' },
   'Affected side': { ckb: 'لای تووشبوو', ar: 'الجهة المصابة' },

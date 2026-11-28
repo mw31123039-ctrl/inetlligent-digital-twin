@@ -5,8 +5,9 @@ message; the engine re-checks every quote and ID. It never writes explanations, 
 saved history and repeated prompting do not change any model's weights.
 
 Configure on the private Python service only (never in the browser):
-  CLINICAL_LM_PROVIDER=openai  CLINICAL_LM_MODEL=<a model that supports structured outputs>
-  OPENAI_API_KEY=...  ALLOW_EXTERNAL_AI=true
+  free and local:  CLINICAL_LM_PROVIDER=local  LOCAL_LLM_MODEL=qwen3:8b   (Ollama on this computer)
+  external:        CLINICAL_LM_PROVIDER=openai  CLINICAL_LM_MODEL=<a model that supports structured outputs>
+                   OPENAI_API_KEY=...  ALLOW_EXTERNAL_AI=true
 """
 import json
 from typing import Literal
@@ -43,8 +44,25 @@ class DisabledLanguageModel:
         return []
 
 
+class LocalExtractionModel:
+    """The same closed-vocabulary extraction by a free model on this computer (see app/local_llm.py)."""
+    configured = True
+    external = False
+    prompt_version = PROMPT_VERSION
+
+    def __init__(self, llm):
+        self.llm = llm
+        self.model = llm.model
+
+    async def extract(self, messages, allowed):
+        payload = {'allowed_symptoms': allowed, 'messages': [{'id': m.id, 'text': m.text} for m in messages]}
+        parsed = await self.llm.parse(SYSTEM, payload, Proposals, max_tokens=1500)
+        return [item.model_dump() for item in parsed.items]
+
+
 class OpenAIExtractionModel:
     configured = True
+    external = True
     prompt_version = PROMPT_VERSION
 
     def __init__(self, api_key: str, model: str, timeout: float):

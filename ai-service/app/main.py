@@ -1,3 +1,4 @@
+import asyncio
 import logging
 import secrets
 import re
@@ -10,7 +11,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from .schemas import AssessRequest, Assessment
 from .engine import AssessmentEngine
 from .evidence import EvidenceRetriever
-from .provider import OpenAIProvider, DisabledProvider
+from .provider import OpenAIProvider, DisabledProvider, LocalProvider
+from .local_llm import LocalModel
 from .dental_photo import PhotoDetectionRequest
 from .dental_local import LocalSegmentRequest, detect_local_crowns, local_status, refine_local_outline
 from .dental_local import TrainingExample
@@ -23,7 +25,7 @@ from .cancer_localization import LocalizationRequest, LocalizationResult, locali
 from .cancer_image_type import ImageTypeRequest, ImageTypeResult, image_type_status, identify_image_type
 from .cancer_knowledge import KnowledgeQuestion, KnowledgeAnswer, knowledge_status, retrieve_knowledge
 from .clinical import api as clinical_api
-from .clinical.language_model import DisabledLanguageModel, OpenAIExtractionModel
+from .clinical.language_model import DisabledLanguageModel, OpenAIExtractionModel, LocalExtractionModel
 from .agents import api as agents_api
 
 class Settings(BaseSettings):
@@ -47,19 +49,40 @@ class Settings(BaseSettings):
     # symptom extraction, and only when every one of these is set.
     clinical_lm_provider: str = 'disabled'
     clinical_lm_model: str = ''
+    # Free local model through Ollama (AI_PROVIDER=local / CLINICAL_LM_PROVIDER=local). Loopback only, so
+    # nothing leaves this computer and ALLOW_EXTERNAL_AI is not needed.
+    local_llm_url: str = 'http://127.0.0.1:11434'
+    local_llm_model: str = ''
+    local_llm_context: int = 16384
 
 settings = Settings()
-configured = settings.ai_provider == 'openai' and bool(settings.openai_api_key and settings.openai_model and settings.allow_external_ai)
-provider = OpenAIProvider(settings.openai_api_key, settings.openai_model, settings.ai_timeout_seconds) if configured else DisabledProvider()
+local_wanted = 'local' in (settings.ai_provider, settings.clinical_lm_provider) and bool(settings.local_llm_model)
+local_llm = LocalModel(settings.local_llm_url, settings.local_llm_model, settings.ai_timeout_seconds, settings.local_llm_context) if local_wanted else None
+if settings.ai_provider == 'local' and local_llm:
+    configured, provider = True, LocalProvider(local_llm)
+elif settings.ai_provider == 'openai' and settings.openai_api_key and settings.openai_model and settings.allow_external_ai:
+    configured, provider = True, OpenAIProvider(settings.openai_api_key, settings.openai_model, settings.ai_timeout_seconds)
+else:
+    configured, provider = False, DisabledProvider()
 engine = AssessmentEngine(provider, EvidenceRetriever(settings.retrieval_timeout_seconds), settings.ai_timeout_seconds)
 learning = LocalDentalLearning(Path(settings.dental_learning_dir))
-clinical_lm_configured = settings.clinical_lm_provider == 'openai' and bool(settings.openai_api_key and settings.clinical_lm_model and settings.allow_external_ai)
-clinical_language_model = OpenAIExtractionModel(settings.openai_api_key, settings.clinical_lm_model, settings.ai_timeout_seconds) if clinical_lm_configured else DisabledLanguageModel()
+if settings.clinical_lm_provider == 'local' and local_llm:
+    clinical_lm_configured, clinical_language_model = True, LocalExtractionModel(local_llm)
+elif settings.clinical_lm_provider == 'openai' and settings.openai_api_key and settings.clinical_lm_model and settings.allow_external_ai:
+    clinical_lm_configured = True
+    clinical_language_model = OpenAIExtractionModel(settings.openai_api_key, settings.clinical_lm_model, settings.ai_timeout_seconds)
+else:
+    clinical_lm_configured, clinical_language_model = False, DisabledLanguageModel()
 clinical_api.configure(clinical_language_model)
 
 @asynccontextmanager
 async def lifespan(_app):
+    warming = asyncio.create_task(local_llm.warm()) if local_llm else None
     yield
+    if warming:
+        warming.cancel()
+    if local_llm:
+        await local_llm.close()
     if isinstance(provider, OpenAIProvider):
         await provider.client.close()
     if isinstance(clinical_language_model, OpenAIExtractionModel):
@@ -94,6 +117,8 @@ async def private_response(request, call_next):
 @app.get('/health', dependencies=[Depends(authorize)])
 def health():
     return {'available': True, 'provider_configured': configured, 'clinical_review_required': True,
+            'provider': ('local' if isinstance(provider, LocalProvider) else 'openai') if configured else None,
+            'model': getattr(provider, 'model', None) if configured else None,
             'clinical_v2': True, 'clinical_language_model_configured': clinical_lm_configured, 'agents': True}
 
 app.include_router(clinical_api.router, dependencies=[Depends(authorize)])

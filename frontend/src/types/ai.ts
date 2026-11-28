@@ -27,7 +27,7 @@ export interface ChatEnvelope { id: string; revision: number; token: string; mes
 export interface SavedChat { id: string; region: RegionId; created_at: string }
 export interface AiChatState {
   user: { id: number; email: string } | null
-  status: { available: boolean; provider_configured: boolean } | null
+  status: { available: boolean; provider_configured: boolean; provider?: 'local' | 'openai' | null; model?: string | null } | null
   region: RegionId | null
   side: BodySide
   envelope: ChatEnvelope | null

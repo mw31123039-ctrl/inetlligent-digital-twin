@@ -866,7 +866,7 @@ class Engine:
                           urgency=urgency, next_question=next_question, related_reading=[r for r in related_ids if r], citations=citation_list, limitations=limitations,
                           clinician_summary=clinician, versions=versions,
                           processing=Processing(engine_ms=round((time.perf_counter() - started) * 1000, 2), retrieval='bm25-anatomy-tier-freshness', language_model_used=language_model_used,
-                                                external_requests=language_model_used, stages=stages),
+                                                external_requests=language_model_used and getattr(self.language_model, 'external', True), stages=stages),
                           disclaimer=i18n.t('disclaimer', locale))
 
     async def _augment_with_language_model(self, case, request):
