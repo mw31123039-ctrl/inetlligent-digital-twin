@@ -43,10 +43,13 @@ watch(locale, value => {
 export function setLocale(value: Locale) { if (isLocale(value)) locale.value = value }
 
 const dictionary = new Map<string, Translation>()
+/** Bumped when tables arrive, so text already on screen re-renders in the chosen language. */
+const revision = ref(0)
 
 /** Register translations keyed by their exact English text. Later registrations win. */
 export function registerTranslations(entries: Record<string, Translation>) {
   for (const [english, translation] of Object.entries(entries)) dictionary.set(english, translation)
+  revision.value++
 }
 
 function interpolate(text: string, values?: Record<string, string | number>) {
@@ -56,7 +59,7 @@ function interpolate(text: string, values?: Record<string, string | number>) {
 /** Translate English UI text into the current language (reactive inside templates and computed values). */
 export function t(english: string, values?: Record<string, string | number>): string {
   const current = locale.value
-  const entry = current === 'en' ? undefined : dictionary.get(english)
+  const entry = current === 'en' ? undefined : (revision.value, dictionary.get(english))
   return interpolate(entry?.[current as 'ckb' | 'ar'] || english, values)
 }
 

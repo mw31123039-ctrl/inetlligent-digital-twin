@@ -14,7 +14,7 @@ const emit = defineEmits<{ ready: []; error: [message: string] }>()
 const host = ref<HTMLDivElement>()
 let scene: T.Scene, camera: T.PerspectiveCamera, renderer: T.WebGLRenderer, controls: OrbitControls
 let model: T.Group | undefined, observer: ResizeObserver | undefined, frame = 0, generation = 0, disposed = false, failed = false
-let lastTime = 0
+let lastTime = 0, settle = 2
 let loadingManager: T.LoadingManager | undefined, loadTimeout = 0
 let environment:T.WebGLRenderTarget|undefined
 const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -60,18 +60,19 @@ function resize() {
   camera.aspect = width / height
   // Preserve framing on narrow screens without changing model scale.
   camera.fov = width < height ? T.MathUtils.radToDeg(2 * Math.atan(Math.tan(T.MathUtils.degToRad(35 / 2)) / camera.aspect)) : 35
-  camera.updateProjectionMatrix(); renderer.setSize(width, height)
+  camera.updateProjectionMatrix(); renderer.setSize(width, height); settle = Math.max(settle, 2)
 }
 function tick(time: number) {
   if (disposed || failed) return
   const delta = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0; lastTime = time
   if (!document.hidden && host.value?.getBoundingClientRect().width) {
     controls.autoRotate = props.autoRotate && !reduced()
-    controls.update(delta)
+    const moved = controls.update(delta)
     // Clamp orbit target and move camera by the same delta to bound mouse/touch/keyboard panning.
     const before = controls.target.clone(); controls.target.clampLength(0, .65)
     camera.position.add(controls.target.clone().sub(before))
-    renderer.render(scene, camera)
+    // Draw only while moving, or for a short settle period after loading/resizing (late textures).
+    if (moved || settle > 0) { renderer.render(scene, camera); if (settle > 0) settle-- }
   }
   frame = requestAnimationFrame(tick)
 }
@@ -86,7 +87,7 @@ async function load() {
     const candidate = config.kind === 'procedural' ? (await config.load())(props.side) : (await new GLTFLoader(loadingManager).loadAsync(props.variant==='vascular'&&config.alternateUrl?config.alternateUrl:config.sideUrls?.[props.side] ?? config.url)).scene
     if (disposed || version !== generation) { disposeScene(candidate); return }
     window.clearTimeout(loadTimeout)
-    model = candidate; scene.add(candidate); reset(); emit('ready')
+    model = candidate; scene.add(candidate); reset(); settle = 120; emit('ready')
   } catch { if (version === generation) { window.clearTimeout(loadTimeout); fail('The detailed model could not load. Retry, or explore its 2D illustration.') } }
 }
 function contextLost(event: Event) { event.preventDefault(); fail('The graphics connection was lost. Retry 3D, or switch to the 2D illustration.') }
@@ -112,7 +113,7 @@ onMounted(() => {
     const keyLight = new T.DirectionalLight('#fff1df', 2.1); keyLight.position.set(-3, 4, 5); scene.add(keyLight)
     const fill = new T.DirectionalLight('#d9e8ee', .7); fill.position.set(3, 1, 2); scene.add(fill)
     const rim = new T.DirectionalLight('#ffffff', .9); rim.position.set(-1, 2, -4); scene.add(rim)
-    controls = new OrbitControls(camera, renderer.domElement)
+    controls = new OrbitControls(camera, renderer.domElement); controls.addEventListener('change', () => { settle = Math.max(settle, 1) })
     controls.enableDamping = !reduced(); controls.dampingFactor = .09; controls.enablePan = true
     controls.minDistance = 2; controls.maxDistance = 12; controls.autoRotateSpeed = 1.25
     controls.minPolarAngle = .01; controls.maxPolarAngle = Math.PI - .01

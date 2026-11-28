@@ -3,20 +3,20 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, provide, re
 import AppIcon from './components/AppIcon.vue'
 import AppSidebar from './components/AppSidebar.vue'
 import BodyViewer from './components/BodyViewer.vue'
-import SymptomAssistant from './components/SymptomAssistant.vue'
-import AiSymptomAssistant from './components/AiSymptomAssistant.vue'
-import AiAssessmentSummary from './components/AiAssessmentSummary.vue'
-import AiHistoryView from './components/AiHistoryView.vue'
+const SymptomAssistant = defineAsyncComponent(() => import('./components/SymptomAssistant.vue'))
+const AiSymptomAssistant = defineAsyncComponent(() => import('./components/AiSymptomAssistant.vue'))
+const AiAssessmentSummary = defineAsyncComponent(() => import('./components/AiAssessmentSummary.vue'))
+const AiHistoryView = defineAsyncComponent(() => import('./components/AiHistoryView.vue'))
 import { useAiAssessment } from './composables/useAiAssessment'
 import type { BodySide } from './types/ai'
 import type { PatientSide } from './data/bodyParts'
-import AssessmentSummary from './components/AssessmentSummary.vue'
+const AssessmentSummary = defineAsyncComponent(() => import('./components/AssessmentSummary.vue'))
 import OverviewView from './components/OverviewView.vue'
-import HealthDashboard from './dashboard/HealthDashboard.vue'
+const HealthDashboard = defineAsyncComponent(() => import('./dashboard/HealthDashboard.vue'))
 import LanguageSwitcher from './components/LanguageSwitcher.vue'
 import { t } from './i18n'
-import HistoryView from './components/HistoryView.vue'
-import SettingsView from './components/SettingsView.vue'
+const HistoryView = defineAsyncComponent(() => import('./components/HistoryView.vue'))
+const SettingsView = defineAsyncComponent(() => import('./components/SettingsView.vue'))
 import AppDialog from './components/AppDialog.vue'
 import { useAssessment } from './composables/useAssessment'
 import { assessmentRepository } from './services/localAssessmentRepository'
@@ -24,8 +24,8 @@ import { getRegion } from './data/regions'
 import type { Assessment, DemoSettings, Navigation, RegionId } from './types'
 import { createEyeContext,eyeContextKey } from './eye/context'
 import { createBodyDisplayContext, bodyDisplayKey } from './avatar/context'
-import EyeSummary from './eye/EyeSummary.vue'
-import CancerReportHistory from './cancer/CancerReportHistory.vue'
+const EyeSummary = defineAsyncComponent(() => import('./eye/EyeSummary.vue'))
+const CancerReportHistory = defineAsyncComponent(() => import('./cancer/CancerReportHistory.vue'))
 import type { DentalMode } from './dental/model'
 import type { TwinDocument } from './twin/model'
 

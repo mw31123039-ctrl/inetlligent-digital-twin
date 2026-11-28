@@ -11,8 +11,8 @@ import './theme.css'
 import './motion.css'
 import './explorer-theme.css'
 import { installMotion } from './motion'
-import { installI18n } from './i18n'
-import './i18n/translations'
+import { installI18n, locale } from './i18n'
+import { loadTranslations } from './i18n/translations'
 import '@fontsource-variable/noto-sans-arabic'
 import './rtl.css'
 
@@ -24,4 +24,5 @@ try {
 const app = createApp(App)
 installMotion(app)
 installI18n(app)
-app.mount('#app')
+// Kurdish/Arabic visitors wait for their tables so the first paint is already translated.
+;(locale.value === 'en' ? Promise.resolve() : loadTranslations().catch(() => undefined)).then(() => app.mount('#app'))

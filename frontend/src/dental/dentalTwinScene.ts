@@ -1,8 +1,7 @@
 /**
  * Realistic dental atlas scene: BodyParts3D 4.0 permanent teeth, maxilla and mandible (public/models/dental/teeth.glb)
  * with ivory enamel, a generated gingiva band, translucent jaw bone, per-tooth selection glow, smooth camera views,
- * an individual-tooth cutaway (clipping plane + procedural pulp, canals and neurovascular bundle), dental markers and
- * a visual scan sweep. Educational anatomy only — not a diagnosis. Per-frame work reuses preallocated objects.
+ * an individual-tooth cutaway (clipping plane + procedural pulp, canals and neurovascular bundle) and dental markers. Educational anatomy only — not a diagnosis. Per-frame work reuses preallocated objects.
  */
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
@@ -19,7 +18,6 @@ export interface SceneCallbacks {
   select(fdi: number): void
   hover(fdi: number | null): void
   marker(id: string): void
-  scan(progress: number, done: boolean): void
   translate(text: string): string
 }
 interface ToothRecord {
@@ -56,9 +54,6 @@ export class DentalTwinScene {
   private sectionMaterials: T.Material[] = []
   private inspectMid = 0
   private inspectInfo: InspectInfo = { crown: 0, cej: 0, apex: 0, rCrown: .3, rRoot: .25, rNeck: .3, rBone: .5, chamber: new T.Vector3(), canalMid: new T.Vector3() }
-  private uniforms = { uScanX: { value: -99 }, uScanOn: { value: 0 } }
-  private scanBand: T.Mesh
-  private scanState = { running: false, t: 0, fade: 0, reduced: false, start: 0 }
   private overlays: Overlay[] = []
   private overlayRoot: HTMLElement
   private ray = new T.Raycaster()
@@ -79,6 +74,9 @@ export class DentalTwinScene {
   private width = 1
   private height = 1
   private loaded = false
+  /** Render on demand: the GPU only draws when something on screen changed (saves battery, keeps the page smooth). */
+  private dirty = true
+  private layersStale = true
   private tmjAnchor = new T.Vector3(-4, 2, -3)
 
   constructor(private host: HTMLElement, overlayRoot: HTMLElement, private callbacks: SceneCallbacks) {
@@ -101,14 +99,8 @@ export class DentalTwinScene {
     this.controls = new OrbitControls(this.camera, renderer.domElement)
     this.controls.enableDamping = true; this.controls.dampingFactor = .09; this.controls.minDistance = 2.2; this.controls.maxDistance = 22
     this.controls.rotateSpeed = .8; this.controls.zoomSpeed = .9
+    this.controls.addEventListener('change', () => { this.dirty = true })
     this.dentition.add(this.upperGroup, this.lowerGroup); this.scene.add(this.dentition, this.inspect)
-    this.scanBand = new T.Mesh(new T.PlaneGeometry(.9, 9), new T.ShaderMaterial({
-      transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending,
-      uniforms: { uOpacity: { value: 0 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-      fragmentShader: 'uniform float uOpacity; varying vec2 vUv; void main(){ float d=(vUv.x-0.5)/0.5; float core=exp(-d*d*180.0); float glow=exp(-d*d*9.0)*0.35; float v=smoothstep(0.0,0.22,vUv.y)*smoothstep(1.0,0.78,vUv.y); gl_FragColor=vec4(vec3(0.3,0.68,1.0)*(core+glow)*v*uOpacity, 1.0); }',
-    }))
-    this.scanBand.visible = false; this.scanBand.renderOrder = 10; this.scanBand.frustumCulled = false; this.scene.add(this.scanBand)
   }
 
   /** Load teeth.glb lazily and build the dentition (teeth, gingiva, bone, markers). */
@@ -175,17 +167,12 @@ export class DentalTwinScene {
       sheen: .4, sheenRoughness: .55, sheenColor: new T.Color('#fff1dc'), specularIntensity: .6, ior: 1.62,
       emissive: new T.Color('#1f8fff'), emissiveIntensity: 0, side: T.FrontSide })
     material.onBeforeCompile = shader => {
-      shader.uniforms.uScanX = this.uniforms.uScanX; shader.uniforms.uScanOn = this.uniforms.uScanOn
-      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vDentalWorld;')
-        .replace('#include <project_vertex>', '#include <project_vertex>\nvDentalWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;')
-      shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vDentalWorld;\nuniform float uScanX;\nuniform float uScanOn;')
-        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      // Selection/hover glow, strongest at the silhouette so the tooth stays readable.
+      shader.fragmentShader = shader.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           float dentalRim = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 2.0);
-          totalEmissiveRadiance *= 0.55 + dentalRim * 2.4;
-          float dentalD = (vDentalWorld.x - uScanX) / 0.24;
-          totalEmissiveRadiance += vec3(0.22, 0.56, 1.0) * uScanOn * (exp(-dentalD * dentalD) * 0.55 + step(vDentalWorld.x, uScanX) * 0.12);`)
+          totalEmissiveRadiance *= 0.55 + dentalRim * 2.4;`)
     }
-    material.customProgramCacheKey = () => 'dental-tooth-v1'
+    material.customProgramCacheKey = () => 'dental-tooth-v2'
     return material
   }
 
@@ -318,6 +305,7 @@ export class DentalTwinScene {
 
   // ---------- Individual tooth and cutaway ----------
   private rebuildInspect() {
+    this.layersStale = true; this.dirty = true
     for (const child of [...this.inspect.children]) { this.inspect.remove(child); disposeInspect(child) }
     for (const key of layerIds) this.layerMeshes[key] = []
     this.sectionMaterials = []
@@ -444,13 +432,14 @@ export class DentalTwinScene {
     if (this.view === 'closeup' || this.view === 'tooth' || this.view === 'internal') this.setView(this.view)
   }
 
-  setLayers(layers: Record<LayerId, boolean>) { for (const key of layerIds) this.layerTarget[key] = layers[key] ? 1 : 0; if (this.reducedMotion) for (const key of layerIds) this.layerValue[key] = this.layerTarget[key] }
+  setLayers(layers: Record<LayerId, boolean>) { this.dirty = true; for (const key of layerIds) this.layerTarget[key] = layers[key] ? 1 : 0; if (this.reducedMotion) for (const key of layerIds) this.layerValue[key] = this.layerTarget[key] }
 
-  setReducedMotion(value: boolean) { this.reducedMotion = value; this.controls.enableDamping = !value }
+  setReducedMotion(value: boolean) { this.reducedMotion = value; this.dirty = true; this.controls.enableDamping = !value }
 
   setView(view: TwinView, instant = false) {
     const changed = view !== this.view
     this.view = view
+    this.dirty = true; this.layersStale = true
     const isolated = view === 'tooth' || view === 'internal'
     this.dentition.visible = !isolated
     this.upperGroup.visible = view !== 'lower'
@@ -483,12 +472,6 @@ export class DentalTwinScene {
   zoom(delta: number) { this.transition.active = false; this.camera.position.sub(this.controls.target).multiplyScalar(delta > 0 ? .82 : 1.22).clampLength(this.controls.minDistance, this.controls.maxDistance).add(this.controls.target); this.controls.update() }
   rotate(delta: number) { this.transition.active = false; const s = new T.Spherical().setFromVector3(this.tmp.copy(this.camera.position).sub(this.controls.target)); s.theta += delta; this.camera.position.copy(this.controls.target).add(this.tmp.setFromSpherical(s)); this.controls.update() }
 
-  startScan() {
-    this.scanState.running = true; this.scanState.t = 0; this.scanState.start = performance.now(); this.scanState.fade = 0; this.scanState.reduced = this.reducedMotion
-    this.uniforms.uScanOn.value = 1; this.uniforms.uScanX.value = this.reducedMotion ? 99 : -4
-    this.callbacks.scan(0, false)
-  }
-  cancelScan() { this.scanState.running = false; this.scanState.fade = 0; this.uniforms.uScanOn.value = 0; this.scanBand.visible = false }
 
   resize(width: number, height: number) {
     if (!width || !height) return
@@ -496,7 +479,7 @@ export class DentalTwinScene {
     this.camera.aspect = width / height
     // Keep the whole arch in frame on narrow screens.
     this.camera.fov = width / height < .8 ? 46 : 32
-    this.camera.updateProjectionMatrix(); this.renderer.setSize(width, height)
+    this.camera.updateProjectionMatrix(); this.renderer.setSize(width, height); this.dirty = true
   }
 
   hoverAt(x: number, y: number) { this.pendingHover = { x, y } }
@@ -524,14 +507,16 @@ export class DentalTwinScene {
 
   frame() {
     const dt = Math.min(.12, this.clock.getDelta())
+    let changed = this.dirty; this.dirty = false
     if (this.transition.active) {
+      changed = true
       this.transition.t = Math.min(1, (performance.now() - this.transition.start) / 850)
       const k = ease(this.transition.t)
       this.camera.position.lerpVectors(this.transition.fromPos, this.transition.toPos, k)
       this.controls.target.lerpVectors(this.transition.fromTarget, this.transition.toTarget, k)
       if (this.transition.t >= 1) this.transition.active = false
     }
-    this.controls.update()
+    if (this.controls.update()) changed = true
     if (this.pendingHover && this.loaded) {
       const { x, y } = this.pendingHover; this.pendingHover = null
       const fdi = this.pick(x, y)
@@ -541,12 +526,15 @@ export class DentalTwinScene {
     for (const t of this.teeth) {
       const goal = t.fdi === this.selected ? .62 : t.fdi === this.hovered ? .5 : 0
       if (Math.abs(t.glow - goal) > .002) {
+        changed = true
         t.glow += (goal - t.glow) * step; t.material.emissiveIntensity = t.glow
         t.material.color.setRGB(1, 1, 1).lerp(HOVER_TINT, Math.min(1, t.glow * 1.25))
       }
     }
     for (const key of layerIds) {
       const goal = this.layerTarget[key]
+      if (this.layerValue[key] === goal && !this.layersStale) continue
+      changed = true
       if (Math.abs(this.layerValue[key] - goal) > .002) this.layerValue[key] += (goal - this.layerValue[key]) * (this.reducedMotion ? 1 : Math.min(1, dt * 8))
       else this.layerValue[key] = goal
       const value = this.layerValue[key]
@@ -558,16 +546,20 @@ export class DentalTwinScene {
         material.opacity = base * value; material.transparent = transparent || value < .999
       }
     }
+    this.layersStale = false
+    if (this.updateJaw(dt)) changed = true
+    if (!changed) return
     if (this.view === 'internal') {
       // Section plane through the tooth axis, removing the half that faces the camera.
       this.tmp.set(this.camera.position.x, 0, this.camera.position.z)
       if (this.tmp.lengthSq() > 1e-4) { this.tmp.normalize(); this.section.normal.copy(this.tmp).negate(); this.section.constant = 0 }
     }
-    this.updateJaw(dt)
-    this.updateScan(dt)
     this.renderer.render(this.scene, this.camera)
     this.updateOverlays()
   }
+
+  /** Ask for a redraw on the next animation frame. */
+  invalidate() { this.dirty = true }
 
   /* ---- Jaw opening: the lower jaw (mandible, lower teeth and gum) swings down on the temporomandibular hinge ---- */
   private jawValue = 0
@@ -596,10 +588,11 @@ export class DentalTwinScene {
   get jawOpen() { return this.jawTarget > .5 }
 
   private updateJaw(dt: number) {
-    if (Math.abs(this.jawValue - this.jawTarget) < .001) return
+    if (this.jawValue === this.jawTarget) return false
     this.jawValue += (this.jawTarget - this.jawValue) * Math.min(1, dt * 4.5)
     if (Math.abs(this.jawValue - this.jawTarget) < .002) this.jawValue = this.jawTarget
     this.applyJaw()
+    return true
   }
 
   private hingeFound = false
@@ -638,6 +631,7 @@ export class DentalTwinScene {
     this.lowerGroup.position.z += this.jawValue * DentalTwinScene.JAW_GLIDE
     this.lowerGroup.position.add(this.jawShift)
     this.lowerGroup.updateMatrixWorld(true)
+    this.dirty = true
   }
 
   /* ---- Orthodontic teaching: brackets + archwire, exaggerated case poses and a partial jaw opening ---- */
@@ -650,7 +644,7 @@ export class DentalTwinScene {
   private markersOn = true
 
   /** Show or hide the clickable dental points (the cutaway labels of the internal view always stay). */
-  setMarkersVisible(on: boolean) { this.markersOn = on }
+  setMarkersVisible(on: boolean) { this.markersOn = on; this.dirty = true }
 
   /** Open the mouth by a fraction (0–1) without moving the camera; used by the jaw separation slider. */
   setOpening(amount: number) {
@@ -707,23 +701,6 @@ export class DentalTwinScene {
     }
   }
 
-  private updateScan(dt: number) {
-    const s = this.scanState
-    if (s.running) {
-      s.t = Math.min(1, (performance.now() - s.start) / (s.reduced ? 900 : 3600))
-      if (!s.reduced) {
-        this.uniforms.uScanX.value = T.MathUtils.lerp(-3.9, 3.9, ease(s.t))
-        this.scanBand.visible = true; this.scanBand.quaternion.copy(this.camera.quaternion)
-        this.scanBand.position.set(this.uniforms.uScanX.value, this.controls.target.y, this.controls.target.z)
-        ;(this.scanBand.material as T.ShaderMaterial).uniforms.uOpacity!.value = Math.min(1, s.t * 8, (1 - s.t) * 8)
-      }
-      this.callbacks.scan(s.reduced ? Math.floor(s.t * 4) / 4 : s.t, false)
-      if (s.t >= 1) { s.running = false; s.fade = 1; this.scanBand.visible = false; this.callbacks.scan(1, true) }
-    } else if (s.fade > 0) {
-      s.fade = Math.max(0, s.fade - dt / 2.4)
-      this.uniforms.uScanOn.value = s.fade
-    }
-  }
 
   private updateOverlays() {
     if (!this.loaded) return
@@ -780,6 +757,7 @@ export class DentalTwinScene {
   }
 
   refreshText() {
+    this.dirty = true
     const tr = this.callbacks.translate
     for (const o of this.overlays) {
       if (o.kind === 'tooth') { const title = `FDI ${o.fdi} · ${tr(toothById(o.fdi!)!.name)}`; o.el.title = title; o.el.setAttribute('aria-label', title); continue }

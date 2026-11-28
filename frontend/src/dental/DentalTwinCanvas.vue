@@ -8,7 +8,7 @@ import { DentalTwinScene, type LayerId } from './dentalTwinScene'
 import './dental-twin.css'
 
 const props = withDefaults(defineProps<{ view: TwinView; selected: number; layers: Record<LayerId, boolean>; reducedMotion: boolean; appliance?: Appliance; elastic?: string; opening?: number | null; simulation?: DentalSimulation; markers?: boolean }>(), { appliance: 'none', elastic: '#399d91', opening: null, simulation: undefined, markers: true })
-const emit = defineEmits<{ select: [fdi: number]; marker: [id: string]; error: [message: string]; scan: [progress: number, done: boolean] }>()
+const emit = defineEmits<{ select: [fdi: number]; marker: [id: string]; error: [message: string]}>()
 const host = ref<HTMLDivElement>(), overlay = ref<HTMLDivElement>(), busy = ref(true)
 const hover = ref<{ fdi: number; x: number; y: number } | null>(null)
 let scene: DentalTwinScene | undefined, frame = 0, disposed = false, active = true, down = { x: 0, y: 0, id: -1 }
@@ -49,7 +49,6 @@ onMounted(async () => {
       select: fdi => emit('select', fdi),
       marker: id => emit('marker', id),
       hover: fdi => { hover.value = fdi ? { fdi, x: pointerX, y: pointerY } : null; host.value?.classList.toggle('is-pointing', !!fdi) },
-      scan: (progress, done) => emit('scan', progress, done),
       translate: text => t(text),
     })
     scene.renderer.domElement.addEventListener('webglcontextlost', lost)
@@ -80,7 +79,6 @@ onBeforeUnmount(() => {
 })
 defineExpose({
   zoom: (delta: number) => scene?.zoom(delta), reset: () => scene?.reset(),
-  startScan: () => scene?.startScan(), cancelScan: () => scene?.cancelScan(),
   setJawOpen: (open: boolean) => scene?.setJawOpen(open),
   getSnapshot: () => ({ ...(scene?.snapshot() ?? {}), busy: busy.value }),
   toothScreen: (fdi: number) => scene?.toothScreen(fdi) ?? null,

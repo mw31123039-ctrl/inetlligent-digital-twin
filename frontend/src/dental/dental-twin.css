@@ -1,4 +1,4 @@
-/* Realistic dental atlas: overlays, markers, labels, tooltip, scan and tooth details. Uses theme tokens only. */
+/* Realistic dental atlas: overlays, markers, labels, tooltip, jaw control and tooth details. Uses theme tokens only. */
 .dtw-wrap{position:relative}
 .dtw-canvas.is-pointing{cursor:pointer}
 .dtw-overlays{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
@@ -26,20 +26,13 @@
 .dtw-scan-ui{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(300px,calc(100% - 32px))}
 .dtw-scan-button{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid var(--ht-line);background:color-mix(in srgb,var(--ht-surface) 90%,transparent);color:var(--ht-ink);padding:8px 14px;font-size:12px;font-weight:600;box-shadow:var(--ht-card-shadow);backdrop-filter:blur(10px)}
 .dtw-scan-button:hover:not(:disabled){border-color:var(--ht-ai);color:var(--ht-ai-text)}
-.dtw-scan-status{background:color-mix(in srgb,var(--ht-surface) 92%,transparent);border:1px solid var(--ht-line);border-radius:12px;padding:9px 12px;font-size:11px;color:var(--ht-muted);box-shadow:var(--ht-card-shadow);backdrop-filter:blur(10px);width:240px;max-width:100%}
-.dtw-scan-status strong{display:flex;justify-content:space-between;color:var(--ht-ink);font-size:12px;margin-bottom:6px}
-.dtw-scan-status strong span{color:var(--ht-ai-text);font-variant-numeric:tabular-nums}
-.dtw-scan-bar{height:4px;border-radius:2px;background:var(--ht-ai-soft);overflow:hidden}
-.dtw-scan-bar i{display:block;height:100%;background:var(--ht-ai);border-radius:2px;transition:width .12s linear}
-.dtw-scan-status p{margin:6px 0 0;line-height:1.4!important}
-.dtw-scan-status.is-done{border-color:color-mix(in srgb,var(--ht-ai) 45%,var(--ht-line))}
 .dtw-note{position:absolute;left:16px;top:58px;width:min(270px,calc(100% - 32px));background:color-mix(in srgb,var(--ht-surface) 94%,transparent);border:1px solid var(--ht-line);border-radius:14px;padding:12px 14px;box-shadow:var(--ht-card-shadow);backdrop-filter:blur(12px);font-size:12px;color:var(--ht-muted);animation:dtw-in .22s ease-out}
 .dtw-note strong{display:block;color:var(--ht-ink);font-size:13px;margin-bottom:4px;padding-inline-end:24px}
 .dtw-note p{margin:0;line-height:1.5!important}
 .dtw-note button{position:absolute;inset-inline-end:8px;top:8px;border:0;background:none;color:var(--ht-muted);width:24px;height:24px;border-radius:6px;display:grid;place-items:center}
 .dtw-missing{position:absolute;left:50%;top:16px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--ht-surface);border:1px solid var(--ht-line);border-radius:12px;padding:8px 12px;font-size:11px;color:var(--ht-muted);box-shadow:var(--ht-card-shadow);text-align:center}
 @keyframes dtw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.dtw-note{animation:none}.dtw-scan-bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.dtw-note{animation:none}}
 .dental-tooth-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 4px;font-size:12px}
 .dental-tooth-meta dt{color:var(--ht-muted)}
 .dental-tooth-meta dd{margin:0;color:var(--ht-ink);font-weight:550}
@@ -49,5 +42,4 @@
  .dtw-honesty{display:none}
  .dtw-note{top:auto;bottom:64px;left:12px}
  .dtw-scan-ui{right:12px;bottom:12px}
- .dtw-scan-status{width:210px}
 }
