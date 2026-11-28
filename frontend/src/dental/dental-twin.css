@@ -1,0 +1,53 @@
+/* Realistic dental atlas: overlays, markers, labels, tooltip, scan and tooth details. Uses theme tokens only. */
+.dtw-wrap{position:relative}
+.dtw-canvas.is-pointing{cursor:pointer}
+.dtw-overlays{position:absolute;inset:0;pointer-events:none;overflow:hidden;direction:ltr}
+.dtw-overlay{position:absolute;left:0;top:0;will-change:transform}
+.dtw-tooth,.dtw-gum,.dtw-jaw,.dtw-root{pointer-events:auto;font:inherit;cursor:pointer;border:0;padding:0;background:none}
+.dtw-tooth span{display:grid;place-items:center;min-width:24px;height:20px;margin:-10px 0 0 -12px;padding:0 5px;border-radius:10px;font-size:10px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--ht-ink);background:color-mix(in srgb,var(--ht-surface) 84%,transparent);border:1px solid var(--ht-line);box-shadow:0 1px 6px #0000001a;backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.dtw-tooth:hover span,.dtw-tooth:focus-visible span{border-color:var(--ht-accent);transform:scale(1.08)}
+.dtw-tooth.is-selected span{background:var(--ht-accent);border-color:var(--ht-accent);color:#fff}
+.dtw-gum,.dtw-jaw,.dtw-root{display:flex;align-items:center;gap:6px;margin:-7px 0 0 -7px}
+.dtw-gum i,.dtw-jaw i,.dtw-root i{width:14px;height:14px;border-radius:50%;flex-shrink:0;background:color-mix(in srgb,var(--ht-surface) 70%,transparent);border:2px solid var(--ht-ai);box-shadow:0 0 0 3px color-mix(in srgb,var(--ht-ai) 22%,transparent);transition:transform .2s}
+.dtw-jaw i{border-color:var(--ht-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ht-accent) 20%,transparent)}
+.dtw-gum span,.dtw-jaw span,.dtw-root span{font-size:10px;font-weight:600;color:var(--ht-ink);background:color-mix(in srgb,var(--ht-surface) 86%,transparent);border:1px solid var(--ht-line);border-radius:8px;padding:3px 7px;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s;pointer-events:none}
+.dtw-gum:hover span,.dtw-jaw:hover span,.dtw-root:hover span,.dtw-gum:focus-visible span,.dtw-jaw:focus-visible span,.dtw-root:focus-visible span{opacity:1;transform:none}
+.dtw-gum:hover i,.dtw-jaw:hover i,.dtw-root:hover i{transform:scale(1.15)}
+.dtw-label{display:flex;align-items:center;margin:-4px 0 0 -4px;pointer-events:none}
+.dtw-label i{width:8px;height:8px;border-radius:50%;background:var(--ht-surface);border:2px solid var(--ht-ink);flex-shrink:0}
+.dtw-label b{width:26px;height:1px;background:var(--ht-ink);opacity:.55}
+.dtw-label span{font-size:10.5px;font-weight:600;color:var(--ht-ink);background:color-mix(in srgb,var(--ht-surface) 88%,transparent);border:1px solid var(--ht-line);border-radius:7px;padding:3px 7px;white-space:nowrap;backdrop-filter:blur(6px)}
+.dtw-label.is-left{flex-direction:row-reverse;transform-origin:right;margin:-4px 0 0 0}
+.dtw-label.is-left{translate:calc(-100% + 4px) 0}
+.dtw-tooltip{position:absolute;left:0;top:0;pointer-events:none;display:flex;gap:7px;align-items:baseline;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ht-surface) 92%,transparent);border:1px solid var(--ht-line);box-shadow:var(--ht-card-shadow);font-size:11px;color:var(--ht-muted);white-space:nowrap;backdrop-filter:blur(10px);direction:ltr}
+.dtw-tooltip strong{font-size:14px;color:var(--ht-accent-text);font-variant-numeric:tabular-nums}
+/* Stage chrome for the realistic atlas */
+.dtw-honesty{position:absolute;right:16px;top:16px;max-width:230px;text-align:end;font-size:10px;line-height:1.45;color:var(--ht-muted);pointer-events:none}
+.dtw-scan-ui{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:min(300px,calc(100% - 32px))}
+.dtw-scan-button{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid var(--ht-line);background:color-mix(in srgb,var(--ht-surface) 90%,transparent);color:var(--ht-ink);padding:8px 14px;font-size:12px;font-weight:600;box-shadow:var(--ht-card-shadow);backdrop-filter:blur(10px)}
+.dtw-scan-button:hover:not(:disabled){border-color:var(--ht-ai);color:var(--ht-ai-text)}
+.dtw-scan-status{background:color-mix(in srgb,var(--ht-surface) 92%,transparent);border:1px solid var(--ht-line);border-radius:12px;padding:9px 12px;font-size:11px;color:var(--ht-muted);box-shadow:var(--ht-card-shadow);backdrop-filter:blur(10px);width:240px;max-width:100%}
+.dtw-scan-status strong{display:flex;justify-content:space-between;color:var(--ht-ink);font-size:12px;margin-bottom:6px}
+.dtw-scan-status strong span{color:var(--ht-ai-text);font-variant-numeric:tabular-nums}
+.dtw-scan-bar{height:4px;border-radius:2px;background:var(--ht-ai-soft);overflow:hidden}
+.dtw-scan-bar i{display:block;height:100%;background:var(--ht-ai);border-radius:2px;transition:width .12s linear}
+.dtw-scan-status p{margin:6px 0 0;line-height:1.4!important}
+.dtw-scan-status.is-done{border-color:color-mix(in srgb,var(--ht-ai) 45%,var(--ht-line))}
+.dtw-note{position:absolute;left:16px;top:58px;width:min(270px,calc(100% - 32px));background:color-mix(in srgb,var(--ht-surface) 94%,transparent);border:1px solid var(--ht-line);border-radius:14px;padding:12px 14px;box-shadow:var(--ht-card-shadow);backdrop-filter:blur(12px);font-size:12px;color:var(--ht-muted);animation:dtw-in .22s ease-out}
+.dtw-note strong{display:block;color:var(--ht-ink);font-size:13px;margin-bottom:4px;padding-inline-end:24px}
+.dtw-note p{margin:0;line-height:1.5!important}
+.dtw-note button{position:absolute;inset-inline-end:8px;top:8px;border:0;background:none;color:var(--ht-muted);width:24px;height:24px;border-radius:6px;display:grid;place-items:center}
+.dtw-missing{position:absolute;left:50%;top:16px;transform:translateX(-50%);max-width:calc(100% - 32px);background:var(--ht-surface);border:1px solid var(--ht-line);border-radius:12px;padding:8px 12px;font-size:11px;color:var(--ht-muted);box-shadow:var(--ht-card-shadow);text-align:center}
+@keyframes dtw-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dtw-note{animation:none}.dtw-scan-bar i{transition:none}}
+.dental-tooth-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:12px 0 4px;font-size:12px}
+.dental-tooth-meta dt{color:var(--ht-muted)}
+.dental-tooth-meta dd{margin:0;color:var(--ht-ink);font-weight:550}
+.dental-inspect-button{margin-top:12px;display:inline-flex;align-items:center;gap:7px}
+.dental-honesty-line{display:block;margin-top:10px;font-size:10.5px;color:var(--ht-muted)}
+@media (max-width:640px){
+ .dtw-honesty{display:none}
+ .dtw-note{top:auto;bottom:64px;left:12px}
+ .dtw-scan-ui{right:12px;bottom:12px}
+ .dtw-scan-status{width:210px}
+}

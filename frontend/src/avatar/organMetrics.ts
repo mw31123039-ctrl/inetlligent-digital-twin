@@ -47,6 +47,15 @@ export const organMetrics: Record<OrganId, OrganMetric[]> = {
     { label: 'Blood glucose', unit: 'mg/dL', decimals: 0, values: weekly('glucose'), period: WEEK, typical: 'Fasting: about 70–100 mg/dL' },
   ],
   intestines: [],
+  pancreas: [
+    { label: 'Blood glucose', unit: 'mg/dL', decimals: 0, values: weekly('glucose'), period: WEEK, typical: 'Fasting: about 70–100 mg/dL' },
+  ],
+  spleen: [],
+  bladder: [],
+  thyroid: [],
+  eyes: [],
+  jaw: [],
+  spine: [],
   kidneys: [
     { label: 'Kidney function (eGFR)', unit: 'mL/min', decimals: 0, values: checks('egfr', 92, 108), period: CHECKS, typical: 'Usually 90 or higher' },
     { label: 'Blood pressure (upper)', unit: 'mmHg', decimals: 0, values: weekly('bpSystolic'), period: WEEK, typical: 'Healthy: below 120–130 mmHg' },

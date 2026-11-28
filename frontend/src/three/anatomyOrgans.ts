@@ -1,9 +1,13 @@
 import * as T from 'three'
 import type { RegionId } from '../types'
 
-/** Organ groups that can be picked in the reference anatomy ("Organs & bones") view. */
-export const organIds = ['brain', 'heart', 'lungs', 'liver', 'stomach', 'intestines', 'kidneys'] as const
-export type OrganId = typeof organIds[number]
+/** Organ groups offered as chips in the reference anatomy ("Organs & bones") view. */
+export const organIds = ['brain', 'heart', 'lungs', 'liver', 'stomach', 'pancreas', 'spleen', 'intestines', 'kidneys', 'bladder', 'thyroid'] as const
+/** Further structures that can be picked and glow (used by the anatomical selection points), without a chip. */
+export const structureIds = ['eyes', 'jaw', 'spine'] as const
+/** Every group the highlighter knows. */
+export const highlightIds = [...organIds, ...structureIds] as const
+export type OrganId = typeof highlightIds[number]
 
 /** BodyParts3D element names (the text before " / " in each node name) mapped to organ groups. */
 const elementOrgans: Record<string, OrganId> = {
@@ -14,6 +18,22 @@ const elementOrgans: Record<string, OrganId> = {
   stomach: 'stomach',
   'small intestine': 'intestines', 'large intestine': 'intestines',
   'left kidney': 'kidneys', 'right kidney': 'kidneys',
+  // extras.glb (prepare-extra-anatomy.mjs). BodyParts3D 4.0 has no thyroid-gland mesh: the thyroid group shows
+  // the thyroid and cricoid cartilages that the gland wraps around.
+  pancreas: 'pancreas', spleen: 'spleen', 'urinary bladder': 'bladder',
+  'thyroid cartilage': 'thyroid', 'cricoid cartilage': 'thyroid',
+  mandible: 'jaw', 'cervical vertebral column': 'spine', 'left eyeball': 'eyes', 'right eyeball': 'eyes',
+}
+
+/**
+ * The BodyParts3D concept of a node name such as "right lung / FJ2041". GLTFLoader sanitizes node names
+ * (whitespace to "_", "/" removed), so "right_lung__FJ2041" is accepted too.
+ */
+export function conceptFromName(name: string | undefined): string | null {
+  if (!name) return null
+  if (name.includes(' / ')) return name.split(' / ')[0]!.trim().toLowerCase() || null
+  if (!/__FJ\d/.test(name)) return null
+  return name.split('__')[0]!.replace(/_/g, ' ').trim().toLowerCase() || null
 }
 
 /**
@@ -22,7 +42,7 @@ const elementOrgans: Record<string, OrganId> = {
  */
 export function organFromName(name: string | undefined): OrganId | null {
   if (!name) return null
-  const element = (name.includes(' / ') ? name.split(' / ')[0]! : name.split('__')[0]!.replace(/_/g, ' ')).trim().toLowerCase()
+  const element = conceptFromName(name) ?? name.split('__')[0]!.replace(/_/g, ' ').trim().toLowerCase()
   return element ? elementOrgans[element] ?? null : null
 }
 
@@ -75,6 +95,41 @@ export const organInfo: Record<OrganId, OrganInfo> = {
     summary: 'The two kidneys filter the blood, removing waste and extra water as urine. They also help balance salts, control blood pressure, and release hormones that support red blood cell production.',
     facts: ['Sit toward the back of the abdomen, on either side of the spine.', 'Each is roughly the size of a fist and shaped like a bean.', 'Together they filter the body’s whole blood volume many times a day.'],
   },
+  pancreas: {
+    name: 'Pancreas', region: 'abdomen',
+    summary: 'The pancreas lies behind the stomach. It releases digestive juices into the small intestine and makes hormones such as insulin and glucagon that keep blood sugar in balance.',
+    facts: ['Is about 15 cm long and lies across the back of the upper abdomen.', 'Insulin is made in small cell clusters called islets.'],
+  },
+  spleen: {
+    name: 'Spleen', region: 'abdomen',
+    summary: 'The spleen sits in the upper left of the abdomen, behind the lower ribs. It filters the blood, removes old red blood cells and helps the immune system fight some infections.',
+    facts: ['Is roughly the size of a fist.', 'People can live without a spleen, but some infections become more of a risk.'],
+  },
+  bladder: {
+    name: 'Bladder', region: 'abdomen',
+    summary: 'The urinary bladder is a stretchy muscular bag low in the pelvis. It stores urine made by the kidneys until it is convenient to empty it.',
+    facts: ['Urine reaches it through two thin tubes called ureters.', 'An adult bladder comfortably holds a few hundred millilitres.'],
+  },
+  thyroid: {
+    name: 'Thyroid', region: 'head',
+    summary: 'The thyroid is a butterfly-shaped gland at the front of the neck, wrapped around the windpipe just below the larynx. Its hormones help set how fast the body uses energy. The reference dataset has no thyroid-gland model, so the neighbouring larynx cartilages are highlighted.',
+    facts: ['Needs iodine from food to make its hormones.', 'Moves up and down when you swallow, together with the larynx.'],
+  },
+  eyes: {
+    name: 'Eyes', region: 'eyes',
+    summary: 'The eyes focus light onto the retina, which turns it into nerve signals that the brain reads as images. The clear cornea and the lens do the focusing, and the coloured iris controls how much light gets in.',
+    facts: ['Each eyeball is about 2.4 cm across.', 'Six small muscles move each eye.'],
+  },
+  jaw: {
+    name: 'Jaw', region: 'head',
+    summary: 'The lower jaw (mandible) is the only skull bone that moves. It holds the lower teeth and hinges just in front of each ear, which lets you chew, speak and yawn.',
+    facts: ['Is the largest and strongest bone of the face.', 'Its hinge is called the temporomandibular joint.'],
+  },
+  spine: {
+    name: 'Cervical spine', region: 'head',
+    summary: 'The cervical spine is the neck part of the backbone, made of seven vertebrae. It supports the head, protects the spinal cord and lets the head nod and turn.',
+    facts: ['The top two vertebrae (atlas and axis) allow most of the head’s turning.', 'Discs between the vertebrae act as cushions.'],
+  },
 }
 
 const GLOW = new T.Color('#43cbe8')
@@ -92,26 +147,27 @@ interface Entry { mesh: T.Mesh; material: T.MeshStandardMaterial; base: T.Color;
 export function createOrganHighlighter(root: T.Object3D) {
   const entries: Entry[] = [], organMeshes: T.Mesh[] = []
   const owners = new Map<T.Material, T.Mesh>()
-  const meshesByOrgan = organIds.map(() => [] as T.Mesh[])
+  const meshesByOrgan = highlightIds.map(() => [] as T.Mesh[])
   root.traverse(object => {
-    if (!(object instanceof T.Mesh) || Array.isArray(object.material) || !(object.material instanceof T.MeshStandardMaterial)) return
+    // The skin (glass shell / opaque body) keeps its own materials and never dims or glows.
+    if (!(object instanceof T.Mesh) || object.userData.bodyShell || Array.isArray(object.material) || !(object.material instanceof T.MeshStandardMaterial)) return
     if (owners.has(object.material) && owners.get(object.material) !== object) object.material = object.material.clone()
     owners.set(object.material, object)
-    const organ = resolveOrgan(object), index = organ ? organIds.indexOf(organ) : -1
+    const organ = resolveOrgan(object), index = organ ? highlightIds.indexOf(organ) : -1
     entries.push({ mesh: object, material: object.material, base: object.material.color.clone(), organ: index })
     if (index >= 0) { organMeshes.push(object); meshesByOrgan[index]!.push(object) }
   })
   // Current and target levels for the selection glow, hover glow and the dimming of everything else.
-  const glow = new Float32Array(organIds.length), glowTarget = new Float32Array(organIds.length)
-  const hover = new Float32Array(organIds.length), hoverTarget = new Float32Array(organIds.length)
+  const glow = new Float32Array(highlightIds.length), glowTarget = new Float32Array(highlightIds.length)
+  const hover = new Float32Array(highlightIds.length), hoverTarget = new Float32Array(highlightIds.length)
   let dim = 0, dimTarget = 0, last = 0, dirty = true
   let selected: OrganId | null = null, hovered: OrganId | null = null
   const hits: T.Intersection[] = []
 
   function setTargets() {
-    for (let i = 0; i < organIds.length; i++) {
-      glowTarget[i] = organIds[i] === selected ? 1 : 0
-      hoverTarget[i] = organIds[i] === hovered && hovered !== selected ? 1 : 0
+    for (let i = 0; i < highlightIds.length; i++) {
+      glowTarget[i] = highlightIds[i] === selected ? 1 : 0
+      hoverTarget[i] = highlightIds[i] === hovered && hovered !== selected ? 1 : 0
     }
     dimTarget = selected ? 1 : 0
     dirty = true
@@ -170,7 +226,7 @@ export function createOrganHighlighter(root: T.Object3D) {
 
   function anchor(id: OrganId, target: T.Vector3) {
     const box = new T.Box3()
-    for (const mesh of meshesByOrgan[organIds.indexOf(id)]!) box.expandByObject(mesh)
+    for (const mesh of meshesByOrgan[highlightIds.indexOf(id)]!) box.expandByObject(mesh)
     return box.isEmpty() ? null : box.getCenter(target)
   }
 

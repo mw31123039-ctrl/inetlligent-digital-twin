@@ -7,7 +7,7 @@ import * as THREE from 'three'
  */
 const looks: Record<string, Partial<THREE.MeshPhysicalMaterialParameters>> = {
   // Face, neck and scalp: soft skin highlight plus a warm sheen that stands in for light scattering under skin.
-  m002_head: { roughness: .5, specularIntensity: .45, specularColor: new THREE.Color('#ffe9df'), sheen: .2, sheenColor: new THREE.Color('#e8957a'), sheenRoughness: .55, clearcoat: .04, clearcoatRoughness: .6 },
+  m002_head: { roughness: .55, specularIntensity: .5, specularColor: new THREE.Color('#ffe6da'), sheen: .26, sheenColor: new THREE.Color('#d9826a'), sheenRoughness: .55, clearcoat: .04, clearcoatRoughness: .6 },
   // Clothing atlas (also holds arm and leg skin): matte fabric with a gentle cloth sheen.
   m002_body: { roughness: .84, specularIntensity: .3, sheen: .4, sheenColor: new THREE.Color('#fff4ec'), sheenRoughness: .8 },
   // Hair, eyelashes and other alpha-masked cards.
@@ -29,6 +29,10 @@ export function enhanceHumanMaterials(root: THREE.Object3D, maxAnisotropy: numbe
         ...looks[material.name],
       })
       physical.envMapIntensity = 1
+      // Stronger surface relief: fabric folds, seams and facial detail from the original normal maps.
+      if (physical.normalMap) physical.normalScale = material.normalScale.clone().multiplyScalar(1.6)
+      // Hair and lashes: anti-aliased cut-out edges (alpha-to-coverage with MSAA) instead of jagged alpha test.
+      if (material.name === 'm002_opacity') { physical.alphaToCoverage = true; physical.transparent = false; physical.alphaTest = Math.max(.45, material.alphaTest) }
       for (const texture of [physical.map, physical.normalMap]) if (texture) { texture.anisotropy = Math.min(8, maxAnisotropy); texture.needsUpdate = true }
       replaced.set(material, physical)
       return physical

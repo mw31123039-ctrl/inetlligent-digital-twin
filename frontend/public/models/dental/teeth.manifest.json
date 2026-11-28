@@ -1,0 +1,806 @@
+{
+  "dataset": "BodyParts3D 4.0 / IS-A 99% polygon-reduced meshes",
+  "archive": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "archive_etag": "\"881b153-6613cce719e43\"",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Selected original meshes (28 permanent teeth, right and left maxilla, mandible); welded duplicate vertices; one level of Loop subdivision on the teeth (smoother surfaces from the 99%-reduced source); recomputed smooth normals; source Z-up to Y-up with anterior -Y mapped to +Z; scaled to 1 unit = 10 mm and centred on the dentition; each node re-centred on its centroid; exported GLB.",
+  "notation": "FDI two-digit; patient perspective. Quadrants 1 upper right, 2 upper left, 3 lower left, 4 lower right.",
+  "third_molars": "not present in BodyParts3D 4.0",
+  "frame": {
+    "up": "+Y",
+    "anterior": "+Z",
+    "patient_left": "+X",
+    "units": "1 unit = 10 mm",
+    "occlusal_plane_y": 0.1437
+  },
+  "triangles": 175074,
+  "bytes": 4146360,
+  "sha256": "c9a01136e064be44afc354c61e7cdfc7b701feb005c4845d2a9712d7257fe344",
+  "teeth": [
+    {
+      "fdi": 11,
+      "node": "tooth-11",
+      "concept": "right upper central secondary incisor tooth",
+      "fma": "FMA55681",
+      "source_element": "FJ1279",
+      "sha256": "f3af0f99e3bd6ae73e8e8cc3bc99a7e1ef13d39ab5b7b51a36ab8145d91c3017",
+      "triangles": 5152,
+      "centroid": [
+        -0.4148,
+        0.7155,
+        2.2705
+      ],
+      "size": [
+        0.8839,
+        2.635,
+        1.2846
+      ],
+      "axis": [
+        -0.0423,
+        -0.9099,
+        0.4128
+      ],
+      "crown_extent": 1.1234,
+      "apex_extent": -1.7164
+    },
+    {
+      "fdi": 12,
+      "node": "tooth-12",
+      "concept": "right upper lateral secondary incisor tooth",
+      "fma": "FMA55680",
+      "source_element": "FJ1280",
+      "sha256": "2e6b185fcf5ef54d44bf95b6b2fbf7b555079c445526a0a15ad7d336d568f235",
+      "triangles": 5472,
+      "centroid": [
+        -1.1037,
+        0.8652,
+        1.9671
+      ],
+      "size": [
+        0.9539,
+        2.8879,
+        1.1301
+      ],
+      "axis": [
+        -0.1525,
+        -0.947,
+        0.2829
+      ],
+      "crown_extent": 1.3369,
+      "apex_extent": -1.6924
+    },
+    {
+      "fdi": 13,
+      "node": "tooth-13",
+      "concept": "right upper secondary canine tooth",
+      "fma": "FMA55798",
+      "source_element": "FJ1281",
+      "sha256": "1a57bb8e71b3a612ef031c05004dcf3d2717004c3259f67961bf968dfc50fe44",
+      "triangles": 5568,
+      "centroid": [
+        -1.6973,
+        1.0725,
+        1.5453
+      ],
+      "size": [
+        0.9235,
+        3.1359,
+        0.9285
+      ],
+      "axis": [
+        -0.1602,
+        -0.9761,
+        0.1467
+      ],
+      "crown_extent": 1.3631,
+      "apex_extent": -1.842
+    },
+    {
+      "fdi": 14,
+      "node": "tooth-14",
+      "concept": "right upper first secondary premolar tooth",
+      "fma": "FMA55689",
+      "source_element": "FJ1277",
+      "sha256": "fe6aa07dcd622bebf9c2a2ee041685adf790626fdba047cf7d5ba6816433135f",
+      "triangles": 6440,
+      "centroid": [
+        -2.002,
+        1.1688,
+        0.8691
+      ],
+      "size": [
+        0.9471,
+        2.8393,
+        0.7997
+      ],
+      "axis": [
+        -0.0822,
+        -0.9965,
+        0.0141
+      ],
+      "crown_extent": 1.295,
+      "apex_extent": -1.5688
+    },
+    {
+      "fdi": 15,
+      "node": "tooth-15",
+      "concept": "right upper second secondary premolar tooth",
+      "fma": "FMA55688",
+      "source_element": "FJ1278",
+      "sha256": "338da9cdb9a1472bd6c648376461319d2436c7fa415464414f7b5a8ff184bfbf",
+      "triangles": 5864,
+      "centroid": [
+        -2.3235,
+        1.2766,
+        0.2758
+      ],
+      "size": [
+        0.9243,
+        2.5914,
+        0.7521
+      ],
+      "axis": [
+        -0.0624,
+        -0.998,
+        -0.0143
+      ],
+      "crown_extent": 1.2881,
+      "apex_extent": -1.3287
+    },
+    {
+      "fdi": 16,
+      "node": "tooth-16",
+      "concept": "right upper first secondary molar tooth",
+      "fma": "FMA55698",
+      "source_element": "FJ1276",
+      "sha256": "d30b1a6d57c64b6d66bfbaee85071a4b76bf3ef80d38f91bbebdf95e960bbf8d",
+      "triangles": 8624,
+      "centroid": [
+        -2.5087,
+        1.3599,
+        -0.6068
+      ],
+      "size": [
+        1.1466,
+        2.448,
+        1.1434
+      ],
+      "axis": [
+        -0.028,
+        -0.9981,
+        -0.0548
+      ],
+      "crown_extent": 1.1436,
+      "apex_extent": -1.3035
+    },
+    {
+      "fdi": 17,
+      "node": "tooth-17",
+      "concept": "right upper second secondary molar tooth",
+      "fma": "FMA55697",
+      "source_element": "FJ1275",
+      "sha256": "a2f4def141fddfb40d05bbac3284c7a2bcef7357bd26596386b4e9f0a001c215",
+      "triangles": 7400,
+      "centroid": [
+        -2.5179,
+        1.7361,
+        -1.516
+      ],
+      "size": [
+        1.1863,
+        2.2611,
+        0.9723
+      ],
+      "axis": [
+        -0.1117,
+        -0.9937,
+        -0.0126
+      ],
+      "crown_extent": 1.1658,
+      "apex_extent": -1.1533
+    },
+    {
+      "fdi": 21,
+      "node": "tooth-21",
+      "concept": "left upper central secondary incisor tooth",
+      "fma": "FMA55682",
+      "source_element": "FJ1265",
+      "sha256": "150211725bd22e20f161b79aeba9fe590b4b6978adfff23eb4f749f38e807962",
+      "triangles": 5152,
+      "centroid": [
+        0.4364,
+        0.7242,
+        2.2591
+      ],
+      "size": [
+        0.8811,
+        2.6401,
+        1.2834
+      ],
+      "axis": [
+        0.0386,
+        -0.9116,
+        0.4092
+      ],
+      "crown_extent": 1.135,
+      "apex_extent": -1.7082
+    },
+    {
+      "fdi": 22,
+      "node": "tooth-22",
+      "concept": "left upper lateral secondary incisor tooth",
+      "fma": "FMA55683",
+      "source_element": "FJ1266",
+      "sha256": "1040c1ea441d2316da98f4a244e30b9a37505b073e820f776fda463d88f42038",
+      "triangles": 5512,
+      "centroid": [
+        1.0986,
+        0.8593,
+        1.9706
+      ],
+      "size": [
+        0.9579,
+        2.8895,
+        1.1654
+      ],
+      "axis": [
+        0.1592,
+        -0.9429,
+        0.2927
+      ],
+      "crown_extent": 1.3344,
+      "apex_extent": -1.699
+    },
+    {
+      "fdi": 23,
+      "node": "tooth-23",
+      "concept": "left upper secondary canine tooth",
+      "fma": "FMA55799",
+      "source_element": "FJ1267",
+      "sha256": "3c4f6bb95411a494f472c5938682bb36791d935107bd534437ee3b84c17744e5",
+      "triangles": 5568,
+      "centroid": [
+        1.6966,
+        1.0347,
+        1.5657
+      ],
+      "size": [
+        0.9218,
+        3.135,
+        0.9231
+      ],
+      "axis": [
+        0.1463,
+        -0.9782,
+        0.1476
+      ],
+      "crown_extent": 1.3215,
+      "apex_extent": -1.8826
+    },
+    {
+      "fdi": 24,
+      "node": "tooth-24",
+      "concept": "left upper first secondary premolar tooth",
+      "fma": "FMA55690",
+      "source_element": "FJ1262",
+      "sha256": "9c78837171d3973511b3e806744aefbc88e8c238c9fe0b5cd5f1b7c5341329d8",
+      "triangles": 6440,
+      "centroid": [
+        1.9834,
+        1.2413,
+        0.8716
+      ],
+      "size": [
+        0.9428,
+        2.8414,
+        0.7968
+      ],
+      "axis": [
+        0.0844,
+        -0.9963,
+        0.0144
+      ],
+      "crown_extent": 1.3726,
+      "apex_extent": -1.5009
+    },
+    {
+      "fdi": 25,
+      "node": "tooth-25",
+      "concept": "left upper second secondary premolar tooth",
+      "fma": "FMA55691",
+      "source_element": "FJ1264",
+      "sha256": "40c17ed79ccb8f2a69e7341a75880c42cad413b59828336a288e3d86c35c5dd6",
+      "triangles": 5864,
+      "centroid": [
+        2.3178,
+        1.307,
+        0.2749
+      ],
+      "size": [
+        0.9268,
+        2.5914,
+        0.7529
+      ],
+      "axis": [
+        0.077,
+        -0.997,
+        -0.0106
+      ],
+      "crown_extent": 1.3229,
+      "apex_extent": -1.3002
+    },
+    {
+      "fdi": 26,
+      "node": "tooth-26",
+      "concept": "left upper first secondary molar tooth",
+      "fma": "FMA55699",
+      "source_element": "FJ1261",
+      "sha256": "62a023fa29e7740b5eb6157ea84b3a998b310734174f483971a7b2bc0cc7d10c",
+      "triangles": 8624,
+      "centroid": [
+        2.5097,
+        1.4311,
+        -0.6012
+      ],
+      "size": [
+        1.1482,
+        2.4529,
+        1.1465
+      ],
+      "axis": [
+        0.0354,
+        -0.9978,
+        -0.0557
+      ],
+      "crown_extent": 1.2177,
+      "apex_extent": -1.2397
+    },
+    {
+      "fdi": 27,
+      "node": "tooth-27",
+      "concept": "left upper second secondary molar tooth",
+      "fma": "FMA55700",
+      "source_element": "FJ1263",
+      "sha256": "371ff1cc5f6ced4b100448ecd83771e3dba1f639f0ad116b527b8d68cd5f5312",
+      "triangles": 7392,
+      "centroid": [
+        2.521,
+        1.7303,
+        -1.5178
+      ],
+      "size": [
+        1.1792,
+        2.2627,
+        0.9782
+      ],
+      "axis": [
+        0.1096,
+        -0.9934,
+        -0.0336
+      ],
+      "crown_extent": 1.1524,
+      "apex_extent": -1.158
+    },
+    {
+      "fdi": 31,
+      "node": "tooth-31",
+      "concept": "left lower central secondary incisor tooth",
+      "fma": "FMA57143",
+      "source_element": "FJ1258",
+      "sha256": "bfe5e2bef9ad7c82cd15a0e993ddf76fea5b880cdd05019a14507a2921209329",
+      "triangles": 3672,
+      "centroid": [
+        0.2541,
+        -1.3051,
+        1.5227
+      ],
+      "size": [
+        0.5851,
+        2.5433,
+        1.8186
+      ],
+      "axis": [
+        0.0474,
+        0.8277,
+        0.5592
+      ],
+      "crown_extent": 1.3231,
+      "apex_extent": -1.7541
+    },
+    {
+      "fdi": 32,
+      "node": "tooth-32",
+      "concept": "left lower lateral secondary incisor tooth",
+      "fma": "FMA57141",
+      "source_element": "FJ1259",
+      "sha256": "386caaaacdfefbaba05d1cdc5a7f59fb20b5703d393346949e1954d9ca7025e1",
+      "triangles": 3840,
+      "centroid": [
+        0.7358,
+        -1.1852,
+        1.5355
+      ],
+      "size": [
+        0.7832,
+        2.5109,
+        1.6815
+      ],
+      "axis": [
+        0.1615,
+        0.8427,
+        0.5136
+      ],
+      "crown_extent": 1.1636,
+      "apex_extent": -1.8201
+    },
+    {
+      "fdi": 33,
+      "node": "tooth-33",
+      "concept": "left lower secondary canine tooth",
+      "fma": "FMA55687",
+      "source_element": "FJ1260",
+      "sha256": "f4bf2c94a66e52eba0586eb19e2cc5aed7ef4ad883c81255427b543603da46ca",
+      "triangles": 4720,
+      "centroid": [
+        1.2555,
+        -1.3042,
+        1.1683
+      ],
+      "size": [
+        0.8545,
+        2.6794,
+        1.5555
+      ],
+      "axis": [
+        0.0922,
+        0.8934,
+        0.4398
+      ],
+      "crown_extent": 1.2595,
+      "apex_extent": -1.749
+    },
+    {
+      "fdi": 34,
+      "node": "tooth-34",
+      "concept": "left lower first secondary premolar tooth",
+      "fma": "FMA55693",
+      "source_element": "FJ1255",
+      "sha256": "61906849a3ad1e65af108e24874bc55b5cf0a229a4c9025b6793e419bc87eb83",
+      "triangles": 4704,
+      "centroid": [
+        1.7207,
+        -0.9694,
+        0.6217
+      ],
+      "size": [
+        0.7855,
+        2.2475,
+        1.4094
+      ],
+      "axis": [
+        -0.0174,
+        0.914,
+        0.4054
+      ],
+      "crown_extent": 0.9516,
+      "apex_extent": -1.5644
+    },
+    {
+      "fdi": 35,
+      "node": "tooth-35",
+      "concept": "left lower second secondary premolar tooth",
+      "fma": "FMA55692",
+      "source_element": "FJ1257",
+      "sha256": "fbf5dd0ea281e5e2465197a46cdd2175cb330e9ec570be8d65d86d3ef6856672",
+      "triangles": 4488,
+      "centroid": [
+        2.0705,
+        -0.8226,
+        -0.048
+      ],
+      "size": [
+        0.8051,
+        2.3346,
+        1.3253
+      ],
+      "axis": [
+        -0.0919,
+        0.9157,
+        0.3913
+      ],
+      "crown_extent": 0.9153,
+      "apex_extent": -1.6269
+    },
+    {
+      "fdi": 36,
+      "node": "tooth-36",
+      "concept": "left lower first secondary molar tooth",
+      "fma": "FMA55704",
+      "source_element": "FJ1254",
+      "sha256": "6b6bba3d6ffd62f86388592bfabf5931f254b8cdbc89240abe51b3ddd37040fc",
+      "triangles": 7048,
+      "centroid": [
+        2.3535,
+        -0.5416,
+        -0.8887
+      ],
+      "size": [
+        1.2282,
+        1.9659,
+        1.5072
+      ],
+      "axis": [
+        -0.2833,
+        0.8884,
+        0.3612
+      ],
+      "crown_extent": 0.9501,
+      "apex_extent": -1.2813
+    },
+    {
+      "fdi": 37,
+      "node": "tooth-37",
+      "concept": "left lower second secondary molar tooth",
+      "fma": "FMA55703",
+      "source_element": "FJ1256",
+      "sha256": "17af0025998f8591896c004f0cfeb83afc92bf3acccbbaaac33e836b99e5ebc4",
+      "triangles": 6464,
+      "centroid": [
+        2.7089,
+        -0.145,
+        -1.9672
+      ],
+      "size": [
+        1.2075,
+        1.8651,
+        1.6452
+      ],
+      "axis": [
+        -0.3066,
+        0.8171,
+        0.4882
+      ],
+      "crown_extent": 0.8591,
+      "apex_extent": -1.0866
+    },
+    {
+      "fdi": 41,
+      "node": "tooth-41",
+      "concept": "right lower central secondary incisor tooth",
+      "fma": "FMA57142",
+      "source_element": "FJ1272",
+      "sha256": "7f2d300ffa2e066bcf49e769e598703c6673984c33a55bf5ebebd75089f64f1b",
+      "triangles": 3680,
+      "centroid": [
+        -0.2599,
+        -1.2994,
+        1.5279
+      ],
+      "size": [
+        0.5848,
+        2.5429,
+        1.821
+      ],
+      "axis": [
+        -0.0472,
+        0.8247,
+        0.5637
+      ],
+      "crown_extent": 1.3154,
+      "apex_extent": -1.7608
+    },
+    {
+      "fdi": 42,
+      "node": "tooth-42",
+      "concept": "right lower lateral secondary incisor tooth",
+      "fma": "FMA57140",
+      "source_element": "FJ1273",
+      "sha256": "d44fc54c89caf1049b61e6c0e1661327f6e0b3fc5c1baea04439ba5618a837d7",
+      "triangles": 3832,
+      "centroid": [
+        -0.7321,
+        -1.1695,
+        1.5684
+      ],
+      "size": [
+        0.7802,
+        2.5109,
+        1.6843
+      ],
+      "axis": [
+        -0.161,
+        0.8381,
+        0.5212
+      ],
+      "crown_extent": 1.1364,
+      "apex_extent": -1.8496
+    },
+    {
+      "fdi": 43,
+      "node": "tooth-43",
+      "concept": "right lower secondary canine tooth",
+      "fma": "FMA55686",
+      "source_element": "FJ1274",
+      "sha256": "483c693dcb695e2ea01ec905264aeb4b6a0f182c3fd35db5a15c79211cc450a1",
+      "triangles": 4712,
+      "centroid": [
+        -1.2698,
+        -1.3354,
+        1.1507
+      ],
+      "size": [
+        0.8591,
+        2.6809,
+        1.5555
+      ],
+      "axis": [
+        -0.0867,
+        0.8972,
+        0.433
+      ],
+      "crown_extent": 1.2914,
+      "apex_extent": -1.716
+    },
+    {
+      "fdi": 44,
+      "node": "tooth-44",
+      "concept": "right lower first secondary premolar tooth",
+      "fma": "FMA55694",
+      "source_element": "FJ1269",
+      "sha256": "965e4db9ea49c29f68b92577dfbb0a793e6bbfae61c00585bc778f6a8e2c9802",
+      "triangles": 4720,
+      "centroid": [
+        -1.7081,
+        -0.9665,
+        0.6259
+      ],
+      "size": [
+        0.79,
+        2.2477,
+        1.4083
+      ],
+      "axis": [
+        0.0297,
+        0.9116,
+        0.41
+      ],
+      "crown_extent": 0.944,
+      "apex_extent": -1.5698
+    },
+    {
+      "fdi": 45,
+      "node": "tooth-45",
+      "concept": "right lower second secondary premolar tooth",
+      "fma": "FMA55695",
+      "source_element": "FJ1271",
+      "sha256": "28ebfe7b3f56e2e61e201e303df2df27de62980dba500fb1ea04be03a03bc673",
+      "triangles": 4496,
+      "centroid": [
+        -2.0533,
+        -0.7797,
+        -0.037
+      ],
+      "size": [
+        0.8075,
+        2.3304,
+        1.3278
+      ],
+      "axis": [
+        0.0925,
+        0.9185,
+        0.3844
+      ],
+      "crown_extent": 0.8682,
+      "apex_extent": -1.6693
+    },
+    {
+      "fdi": 46,
+      "node": "tooth-46",
+      "concept": "right lower first secondary molar tooth",
+      "fma": "FMA55705",
+      "source_element": "FJ1268",
+      "sha256": "57a0c1b2c687bf4e614d584941d5607ff3eea845391296b7b398ee95d7709694",
+      "triangles": 7048,
+      "centroid": [
+        -2.3613,
+        -0.5642,
+        -0.8969
+      ],
+      "size": [
+        1.2275,
+        1.9709,
+        1.5061
+      ],
+      "axis": [
+        0.2441,
+        0.9025,
+        0.3549
+      ],
+      "crown_extent": 0.9584,
+      "apex_extent": -1.2473
+    },
+    {
+      "fdi": 47,
+      "node": "tooth-47",
+      "concept": "right lower second secondary molar tooth",
+      "fma": "FMA55706",
+      "source_element": "FJ1270",
+      "sha256": "a509554f19ae838a37fe82e0283ca96509fafb290797f77ed76f9abec27ce8a9",
+      "triangles": 6480,
+      "centroid": [
+        -2.6972,
+        -0.1113,
+        -1.9478
+      ],
+      "size": [
+        1.2041,
+        1.8644,
+        1.645
+      ],
+      "axis": [
+        0.3401,
+        0.804,
+        0.4878
+      ],
+      "crown_extent": 0.8097,
+      "apex_extent": -1.1351
+    }
+  ],
+  "jaws": [
+    {
+      "node": "maxilla-right",
+      "concept": "right maxilla",
+      "fma": "FMA53649",
+      "source_element": "FJ3375",
+      "sha256": "57c6fc64a4de7ee70888609dae3e61304e6fafb0cbd103b40133e8f2dcb47f9c",
+      "triangles": 5324,
+      "centroid": [
+        -1.8803,
+        2.8796,
+        0.0065
+      ],
+      "size": [
+        4.736,
+        6.936,
+        5.4655
+      ]
+    },
+    {
+      "node": "maxilla-left",
+      "concept": "left maxilla",
+      "fma": "FMA53650",
+      "source_element": "FJ3269",
+      "sha256": "4b2fc7ca9807f2ff698356bd6db32d4eb784fd399c0aa14b032bb8c01ce34626",
+      "triangles": 5198,
+      "centroid": [
+        1.8163,
+        2.8286,
+        0.0114
+      ],
+      "size": [
+        4.8863,
+        6.93,
+        5.6066
+      ]
+    },
+    {
+      "node": "mandible",
+      "concept": "mandible",
+      "fma": "FMA52748",
+      "source_element": "FJ3289",
+      "sha256": "9719365b56b7d2fd93d7aa443e97b284dfc6163d81075ea70c6b175d84fbaf55",
+      "triangles": 5576,
+      "centroid": [
+        0.0001,
+        0.5259,
+        -2.1617
+      ],
+      "size": [
+        10.64,
+        8.447,
+        8.3978
+      ]
+    }
+  ]
+}
