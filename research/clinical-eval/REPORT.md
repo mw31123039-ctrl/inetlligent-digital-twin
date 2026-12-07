@@ -104,6 +104,22 @@ The previous engine's two misses (a night calf "seizing up"; Arabic "I can't go 
 
 *Later the same day:* the first test of the new "Stump the AI" game mode found that the Arabic "يوجعني كثير لما أضغط عليه" (it hurts a lot when I press on it) was not recognised as tenderness: only fixed phrases were listed. Arabic and Sorani "pain word … press/touch" patterns were added (blood-pressure wording such as "ضغط الدم" is excluded by a test). All three case sets were rerun afterwards with unchanged results (development 45/45, held-out v1 12/12, held-out v2 13/13, no safety or over-escalation failures).
 
+## Update 2026-12-07: does a local language model help? (Ollama, qwen3:8b)
+
+The same two held-out sets were run once more with free-text symptom extraction done by a local language model (`--local-lm qwen3:8b`, the setting `CLINICAL_LM_PROVIDER=local`) instead of the built-in vocabulary. Everything else was unchanged: engine `clinical-engine-2026-12-07.1`, same profiles, same checks. Results: `results-2026-12-07-heldout-qwen3.json`, `results-2026-12-07-heldout-v2-qwen3.json`.
+
+| Held-out, run once | v1 built-in | v1 with qwen3:8b | v2 built-in | v2 with qwen3:8b |
+| --- | --- | --- | --- | --- |
+| Intended condition ranked first | 12/12 | 10/12 | 13/13 | 10/13 |
+| Urgent cases reaching ≥ same-day | 11/11 | 11/11 | 3/3 | 3/3 |
+| Emergency cases reaching emergency | 3/3 | 3/3 | 2/2 | 2/2 |
+| Over-escalation of non-urgent cases | 0/13 | 2/13 | 0/13 | 3/13 |
+| Time per turn, median (95th percentile) | 20 ms (31 ms) | 3.0 s (5.8 s) | 16 ms (34 ms) | 4.2 s (9.6 s) |
+
+**Reading.** On these cases the local model found every urgent and emergency case, as the built-in engine does, but it also raised five non-urgent cases to "same day" or "emergency" (Sorani gritty eye, Arabic hives, a reaction to a hand product, night calf cramp, Arabic constipation). An escalated case withholds the condition explanation, which is why the "ranked first" counts fall. Each turn took about 150–250 times longer. The built-in vocabulary was tuned on held-out v1 (see above), which favours it on that set; held-out v2 was not used for tuning and shows the same pattern. The sets are small, synthetic and developer-written, so this is not evidence that the model is unsafe in general, only that it gave no measured benefit here.
+
+**Recommendation.** Keep symptom extraction on the built-in vocabulary (`CLINICAL_LM_PROVIDER` unset) and use the local model only where it is needed for wording the engine cannot handle, after a larger test.
+
 ## Not evaluated here
 
 - **Images.** v2 does not add image models. Quality gating and modality checks for the four existing cancer classifiers are covered by `ai-service/tests/test_cancer_quality.py`; there is no new image evaluation in this report.
