@@ -29,3 +29,5 @@ research/results/
 ai-service/models/
 ai-service/training-data/
 ai-service/Ultralytics/
+# Base checkpoints that Ultralytics downloads into the working directory
+ai-service/yolo*.pt

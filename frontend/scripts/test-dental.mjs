@@ -3,10 +3,12 @@ import fs from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
-import ts from 'typescript'
+import { pathToFileURL } from 'node:url'
 import { bundleModule } from './portable.mjs'
-const code=ts.transpileModule(await fs.readFile('src/dental/model.ts','utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText
-const m=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))
+// Bundle (not just transpile) so the module's own imports, such as ../i18n, resolve.
+const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'humantwin-dental-tests-')),output=path.join(temporary,'anatomy.mjs'),modelOutput=path.join(temporary,'model.mjs')
+await bundleModule(path.resolve('src/dental/model.ts'),modelOutput)
+const m=await import(pathToFileURL(modelOutput).href)
 let passed=0
 function test(name,fn){fn();passed++;console.log('PASS '+name)}
 test('32 unique permanent FDI teeth; anatomical sides match chart',()=>{assert.equal(m.teeth.length,32);assert.equal(new Set(m.teeth.map(t=>t.fdi)).size,32);assert.equal(m.toothById(11).side,'right');assert.equal(m.toothById(21).side,'left');assert.equal(m.toothById(41).jaw,'lower');assert.equal(m.toothById(31).side,'left');assert.deepEqual(m.chartRows.flat().toSorted(),m.teeth.map(t=>t.fdi).toSorted());assert.equal(m.toothById(51),undefined)})
@@ -32,9 +34,8 @@ const manifest=JSON.parse(await fs.readFile('public/data/dental/manifest.json','
 for(const file of manifest.files){const bytes=await fs.readFile('public/data/dental/'+file.name);test('Published sample integrity and provenance: '+file.name,()=>{assert.equal(createHash('sha256').update(bytes).digest('hex'),file.sha256);assert.equal(bytes.length,file.bytes);assert.equal(file.modified,false);assert.ok(file.source.startsWith('https://'))})}
 const annotation=JSON.parse(await fs.readFile('public/data/dental/reference-landmarks.json','utf8'))
 test('Expert annotation has 29 labeled landmarks from the published image',()=>{assert.equal(annotation.landmarks.length,29);assert.equal(new Set(annotation.landmarks.map(p=>p.symbol)).size,29)})
-const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'humantwin-dental-tests-')),output=path.join(temporary,'anatomy.mjs')
 await bundleModule(path.resolve('src/dental/anatomy.ts'),output)
-const {buildDentalAtlas}=await import((await import('node:url')).pathToFileURL(output).href)
+const {buildDentalAtlas}=await import(pathToFileURL(output).href)
 for(const [view,count]of [['front',32],['upper',16],['lower',16],['side',32],['section',1]]){
  const atlas=buildDentalAtlas({view,selected:16,appliance:'metal',elastic:'#399d91',opening:.14})
  test('Selectable finite geometry for view '+view,()=>{assert.equal(atlas.children.filter(o=>o.userData.toothFdi).length,count);let vertices=0;atlas.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.getAttribute('position');vertices+=pos.count;assert.ok(Array.from(pos.array).every(Number.isFinite))});assert.ok(vertices>1000)})
@@ -45,5 +46,5 @@ for(const [appliance,count]of [['none',0],['metal',24],['ceramic',24]]){
  test('Hardware is attached to the atlas; '+appliance,()=>{let brackets=0;atlas.traverse(o=>{if(o.name==='bracket')brackets++});assert.equal(brackets,count)})
  atlas.traverse(o=>{o.geometry?.dispose();for(const mat of Array.isArray(o.material)?o.material:o.material?[o.material]:[])mat.dispose()})
 }
-await fs.unlink(output);await fs.rmdir(temporary)
+await fs.rm(temporary,{recursive:true,force:true})
 console.log(`PASS ${passed} dental checks`)

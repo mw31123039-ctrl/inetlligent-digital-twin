@@ -111,4 +111,4 @@ cd frontend;   npm run test:clinical:browser            # live end-to-end; needs
 cd ai-service; python scripts/evaluate-clinical.py      # synthetic evaluation → research/clinical-eval/
 ```
 
-On this workstation the copied venv `python.exe` is blocked by Application Control; use the uv-managed interpreter with `PYTHONPATH=.venv/Lib/site-packages;.` (as `scripts/start-ai-service.ps1` does).
+If Windows Smart App Control blocks the venv `python.exe`, follow [the fix in the main README](../../README.md#windows-smart-app-control).

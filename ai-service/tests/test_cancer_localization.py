@@ -148,6 +148,7 @@ def test_exported_result_contract_matches_model():
 def trainer():
     import importlib.util
     from pathlib import Path
+    pytest.importorskip('torch')  # the training script needs the optional cancer-models group
     spec = importlib.util.spec_from_file_location('localizer_training_test', Path(__file__).parents[1] / 'scripts/train-cancer-localizer.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

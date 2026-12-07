@@ -1,0 +1,86 @@
+# Runs every software test suite on each push and pull request.
+# Optional model files, training data and .env files are not in Git, so tests
+# that need them skip themselves here; nothing calls an external AI service.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ai-service:
+    name: AI service (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: ai-service/uv.lock
+      - name: Install dependencies
+        run: uv sync --locked --group dev
+      - name: Run tests
+        run: uv run --no-sync python -m pytest -q
+
+  backend:
+    name: Backend (Laravel)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: sqlite3, pdo_sqlite, openssl, mbstring, dom, curl, zip
+          coverage: none
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Prepare test environment
+        run: cp .env.example .env && php artisan key:generate
+      - name: Run tests
+        run: php artisan test --compact
+
+  frontend:
+    name: Frontend (Vue)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check and build
+        run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: Eye, twin, realism and dental checks
+        run: |
+          npm run test:eye
+          npm run test:twin
+          npm run test:realism
+          npm run test:dental
+      - name: Research evaluation tests
+        run: npm run research:test

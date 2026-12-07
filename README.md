@@ -4,7 +4,7 @@
 
 After **Analyse image**, a supported classifier and, where installed, a separate supervised localizer use the same prepared image. The report brings together the unconfirmed model category, source-linked explanation and an available lesion outline. **Cancer stage and tumour grade remain not determined** in the interface, PDF and JSON. Model confidence, an image category and the size of a coloured mask are never converted into a stage or grade. Staging needs cancer-specific clinical information about tumour extent and spread; grading needs tissue/pathology assessment. See [NCI staging](https://www.cancer.gov/about-cancer/diagnosis-staging/staging) and [tumour grading](https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-grade). An unsupported image cannot be used to invent a diagnosis, location or level.
 
-Install the image-kind model from `ai-service` with `python scripts/install-cancer-image-type.py`, using the existing optional `cancer-models` dependencies. Its official source revision is pinned, source bytes are fingerprinted, weights are loaded with `weights_only=True`, and the float ONNX export must reproduce the official preprocessing and learned reference features. Quantization was rejected when it failed that parity check. The actual model is a general research encoder, not a medically validated image router; cosine/margin gates are development heuristics and do not establish routing accuracy. Inference uses local ONNX Runtime, downloads nothing, saves no images and makes no provider calls. Set `CANCER_IMAGE_TYPE_MODEL_DIR` to change its ignored local artifact directory. On this machine, use the managed Python interpreter with `ai-service/.venv/Lib/site-packages` on `PYTHONPATH` when the copied virtual-environment executable is blocked.
+Install the image-kind model from `ai-service` with `python scripts/install-cancer-image-type.py`, using the existing optional `cancer-models` dependencies. Its official source revision is pinned, source bytes are fingerprinted, weights are loaded with `weights_only=True`, and the float ONNX export must reproduce the official preprocessing and learned reference features. Quantization was rejected when it failed that parity check. The actual model is a general research encoder, not a medically validated image router; cosine/margin gates are development heuristics and do not establish routing accuracy. Inference uses local ONNX Runtime, downloads nothing, saves no images and makes no provider calls. Set `CANCER_IMAGE_TYPE_MODEL_DIR` to change its ignored local artifact directory. If Windows blocks the virtual-environment interpreter, see [Windows Smart App Control](#windows-smart-app-control).
 
 Current PDF/JSON exports include the separate outline when available; History retains the existing classifier report. `frontend/scripts/smoke-cancer-auto-review.mjs` checks the real image encoder, input confirmation, same-image classification and segmentation, stage/grade deferral, structured export, a synthetic unrelated chart and the mobile layout. It uses a downloaded public validation image and a disposable local test account; it does not measure clinical accuracy.
 
@@ -76,6 +76,18 @@ php artisan serve --host=127.0.0.1 --port=8000 --no-reload
 cd frontend
 npm run dev
 ```
+
+### Windows Smart App Control
+
+Smart App Control blocks unsigned programs. The `python.exe` that uv copies into `ai-service/.venv/Scripts` is unsigned, so Windows shows "Part of this app has been blocked" and the service cannot start. Fix it once by using the signed launcher from the python.org Python 3.12 install (`winget install Python.Python.3.12 --scope user`):
+
+```powershell
+$base = "$env:LOCALAPPDATA\Programs\Python\Python312"
+Copy-Item "$base\Lib\venv\scripts\nt\python.exe","$base\Lib\venv\scripts\nt\pythonw.exe" ai-service\.venv\Scripts\ -Force
+# then set "home = <that $base path>" in ai-service\.venv\pyvenv.cfg
+```
+
+The packages already in the environment keep working. The other `.exe` tools in `.venv\Scripts` (`uvicorn.exe`, `pytest.exe`) stay unsigned, so call them as `python -m uvicorn` and `python -m pytest`. Recreating the environment with uv brings back the unsigned launcher.
 
 Open http://127.0.0.1:5173. Create an account using a test email and a password of at least 12 characters. Acknowledge processing, select a body area and describe a synthetic symptom. Correct answer edits an earlier answer and removes derived later answers. Changing region or side starts fresh intake. Start over clears the on-screen draft. Save with consent is optional. Assessments/History show only the authenticated owner's saved records; deletion removes the saved record and invalidates the draft token.
 
