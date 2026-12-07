@@ -83,7 +83,7 @@ try {
   await page.getByRole('button', { name: 'Patient twin', exact: true }).click()
   await ready('personal')
   await expect(page.locator('.twin-human-heading')).toContainText('Personal 3D model')
-  await page.getByRole('button', { name: 'Account menu', exact: true }).click()
+  await page.getByRole('button', { name: /Account menu$/ }).click()
   await page.getByRole('button', { name: 'Sign out', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Organs & bones', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await ready('anatomy')

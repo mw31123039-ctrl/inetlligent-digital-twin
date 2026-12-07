@@ -55,7 +55,6 @@
 .header-actions { gap: var(--ht-space-1) }
 .header-toggle { display: inline-flex; align-items: center; gap: var(--ht-space-1); min-height: 40px; padding: 4px 12px; border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-sm); font-weight: 600 }
 .header-toggle[aria-pressed="true"] { border-color: var(--ht-accent); background: var(--ht-accent-soft) }
-.header-toggle .toggle-glyph { font-size: 16px; font-weight: 700 }
 @media (max-width: 1100px) { .header-toggle .toggle-label { display: none } .header-toggle { padding: 4px 10px } }
 
 /* Sidebar information card: readable sizes and an aligned bullet. */
@@ -131,7 +130,7 @@
 :root[data-theme="dark"] .app-shell.light-content .main-content .icon-button { background: #fff; color: #52677d; border-color: #dce6f0 }
 :root[data-theme="dark"] .app-shell.light-content .main-content { --ht-bg: #f5f7fa; --ht-surface: #fff; --ht-surface-2: #e8f2fc; --ht-ink: #142d46; --ht-muted: #52677d; --ht-line: #dce6f0; --ht-line-strong: #7a8fa6; --ht-shadow: rgba(20, 45, 70, .08); --ht-card-shadow: 0 1px 2px rgba(20, 45, 70, .05), 0 4px 14px rgba(20, 45, 70, .06); --ht-accent: #1677d2; --ht-accent-strong: #1268b8; --ht-accent-hover: #0f5ba3; --ht-accent-text: #1268b8; --ht-accent-soft: #e8f2fc; --ht-on-accent: #fff; --ht-focus: #1677d2; --ht-ai: #1aa6c7; --ht-ai-text: #0a6c86; --ht-ai-soft: #e3f6fb; --ht-success: #159b83; --ht-success-text: #0f7a67; --ht-success-soft: #e3f5f0; --ht-warn-text: #7a4a0c; --ht-warn-bg: #fdf1dc; --ht-warn-line: #d39a3a; --ht-danger-text: #9b2c1f; --ht-danger-bg: #fdecea; --ht-danger-line: #d0705f; --ht-figure-a: #cfe0f0; --ht-figure-b: #eef4fa; --ht-figure-line: #8fa9c3; --ht-figure-organ: #b7cde3 }
 
-/* "A+" text size: scale the shared type tokens (the cancer page and History use them). */
+/* Larger text (header Text size toggle): scale the shared type tokens (the cancer page and History use them). */
 .app-shell.large-text { --ht-fs-xs: 15px; --ht-fs-sm: 17px; --ht-fs-md: 20px; --ht-fs-lg: 23px; --ht-fs-xl: 28px; --ht-fs-2xl: 36px }
 
 /* Descriptions: larger and semi-bold so they are easy to see. Sizes here are also enlarged by postcss-readable-text.ts. */
