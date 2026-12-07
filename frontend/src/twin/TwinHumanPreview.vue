@@ -7,7 +7,7 @@ import AppIcon from '../components/AppIcon.vue'
 import BodyDisplayControls from '../avatar/BodyDisplayControls.vue'
 import { useBodyDisplay } from '../avatar/context'
 const HumanBodyViewer = defineAsyncComponent(() => import('../avatar/HumanAvatarView.vue'))
-defineProps<{ selected?: RegionId | null; side?: PatientSide; reducedMotion?: boolean }>()
+defineProps<{ selected?: RegionId | null; side?: PatientSide; reducedMotion?: boolean; paint?: Record<string, string> }>()
 const emit = defineEmits<{ explore: [region: RegionId, side?: PatientSide] }>()
 const view = ref<HumanView>('front'), zoom = ref(1), loaded = ref(false), error = ref(''), key = ref(0)
 const bodyDisplay = useBodyDisplay()
@@ -20,7 +20,7 @@ watch([bodyDisplay.mode, bodyDisplay.personalUrl, bodyDisplay.rotation, bodyDisp
     <div class="twin-human-heading"><span class="twin-eyebrow">{{ $t(bodyDisplay.title.value) }}</span><span>{{ bodyDisplay.mode.value === 'personal' ? $t('Local model') : $t('Reference adult') }}</span></div>
     <BodyDisplayControls/>
     <div class="twin-human-stage">
-      <HumanBodyViewer v-if="!error" :key="key" :selected="selected ?? null" :side="side ?? 'left'" :view="view" :zoom="zoom" :reduced-motion="reducedMotion ?? false" @ready="loaded = true" @error="error = $event" @orientation="view = $event" @zoom="zoom = $event" @select="(region, patientSide) => emit('explore', region, patientSide)"/>
+      <HumanBodyViewer v-if="!error" :key="key" :selected="selected ?? null" :side="side ?? 'left'" :view="view" :zoom="zoom" :reduced-motion="reducedMotion ?? false" :paint="paint" @ready="loaded = true" @error="error = $event" @orientation="view = $event" @zoom="zoom = $event" @select="(region, patientSide) => emit('explore', region, patientSide)"/>
       <p v-if="!loaded && !error" class="twin-human-status" role="status">{{ $t('Loading the textured human…') }}</p>
       <div v-if="error" class="twin-human-status" role="alert"><p>{{ $t(error) }}</p><button class="button-secondary" @click="retry">{{ $t('Retry 3D human') }}</button></div>
     </div>

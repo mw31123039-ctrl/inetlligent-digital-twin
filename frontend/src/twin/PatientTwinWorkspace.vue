@@ -3,6 +3,8 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { locale, t } from '../i18n'
 import AppIcon from '../components/AppIcon.vue'
 import TwinHumanPreview from './TwinHumanPreview.vue'
+import TwinBodyTimeline from './TwinBodyTimeline.vue'
+import { bodyAt, paintMap, timelineMoments, withExamplePain } from './timeline'
 import { getRegion } from '../data/regions'
 import type { RegionId } from '../types'
 import type { PatientSide } from '../data/bodyParts'
@@ -30,6 +32,17 @@ const selectedDefinition = computed(() => summary.value.latest ? metrics[summary
 const activeIds = computed(() => new Set(document.value ? activeObservations(document.value).map(item => item.id) : []))
 const ledger = computed(() => document.value ? [...document.value.observations].reverse() : [])
 const regionIds: RegionId[] = ['eyes', 'head', 'chest', 'abdomen', 'arms', 'legs']
+// Body timeline: the 3D body shows the chosen moment; a new or changed record jumps back to the latest one.
+const moments = computed(() => document.value ? timelineMoments(document.value) : [])
+const momentIndex = ref(0)
+watch(moments, list => { momentIndex.value = Math.max(0, list.length - 1) }, { immediate: true })
+const bodyMoment = computed(() => document.value && moments.value.length ? bodyAt(document.value, moments.value[Math.min(momentIndex.value, moments.value.length - 1)]!) : null)
+const bodyPaint = computed(() => paintMap(bodyMoment.value))
+const hasPain = computed(() => !!document.value?.observations.some(item => item.metric === 'pain'))
+function examplePain() {
+  if (!document.value) return
+  try { document.value = withExamplePain(document.value); error.value = ''; notice.value = 'Six synthetic pain scores were added to the ledger. Move the body timeline to see them on the body.' } catch (cause) { fail(cause) }
+}
 watch(metric, () => { method.value = metrics[metric.value].methods[0] })
 watch(() => document.value?.subject_id, () => { correction.value = null; activeKey.value = ''; error.value = '' })
 const number = (input: number | null | undefined) => input === null || input === undefined ? '—' : Number(input.toFixed(2)).toLocaleString('en-US')
@@ -168,7 +181,7 @@ const chart = computed(() => {
     <template v-else>
       <div class="twin-identity"><div><span class="twin-eyebrow">{{ $t('ACTIVE SUBJECT') }}</span><h2 dir="ltr">{{ document.subject_id }}</h2><p>{{ $t('Revision {revision} · {active} active observations · {streams} measurement streams', { revision: document.observations.length, active: activeIds.size, streams: allStreams.length }) }}</p></div><span class="twin-memory"><i></i>{{ $t('In-memory research record') }}</span></div>
       <div class="twin-layout">
-        <aside class="twin-panel twin-capture"><TwinHumanPreview :selected="summary.latest?.region === 'systemic' ? null : summary.latest?.region ?? null" :side="summary.latest?.side === 'right' ? 'right' : 'left'" :reduced-motion="reducedMotion" @explore="(id, patientSide) => emit('explore', id, patientSide)"/><h3>{{ correction ? $t('Correct a reading') : $t('Record an observation') }}</h3><button v-if="selected && !correction" class="twin-text-button twin-use-stream" @click="useSelectedStream">{{ $t('Use selected stream') }}</button><p v-if="correction" class="twin-caption">{{ $t('Correcting {id}. Time, measurement method and source stay attached to the original reading.', { id: correction.id }) }}</p><form @submit.prevent="saveObservation">
+        <aside class="twin-panel twin-capture"><TwinHumanPreview :selected="summary.latest?.region === 'systemic' ? null : summary.latest?.region ?? null" :side="summary.latest?.side === 'right' ? 'right' : 'left'" :reduced-motion="reducedMotion" :paint="bodyPaint" @explore="(id, patientSide) => emit('explore', id, patientSide)"/><TwinBodyTimeline v-model:index="momentIndex" :moments="moments" :moment="bodyMoment" :has-pain="hasPain" :reduced-motion="reducedMotion" @example="examplePain"/><h3>{{ correction ? $t('Correct a reading') : $t('Record an observation') }}</h3><button v-if="selected && !correction" class="twin-text-button twin-use-stream" @click="useSelectedStream">{{ $t('Use selected stream') }}</button><p v-if="correction" class="twin-caption">{{ $t('Correcting {id}. Time, measurement method and source stay attached to the original reading.', { id: correction.id }) }}</p><form @submit.prevent="saveObservation">
           <label>{{ $t('Measurement') }}<select :aria-label="$t('Measurement')" v-model="metric" :disabled="!!correction"><option v-for="(item, id) in metrics" :key="id" :value="id">{{ metricLabel(id) }} ({{ item.unit }})</option></select></label>
           <template v-if="metric === 'pain' && !correction"><label>{{ $t('Reported body region') }}<select :aria-label="$t('Reported body region')" v-model="region"><option v-for="id in regionIds" :key="id" :value="id">{{ regionLabel(id) }}</option></select></label><label>{{ $t('Patient side') }}<select :aria-label="$t('Patient side')" v-model="side"><option value="unspecified">{{ $t('Unspecified') }}</option><option value="left">{{ $t('Left') }}</option><option value="right">{{ $t('Right') }}</option><option value="both">{{ $t('Both') }}</option></select></label></template>
           <label for="twin-reading">{{ $t('{measurement} value ({unit})', { measurement: correction ? metricLabel(correction.metric) : metricLabel(metric), unit: correction ? correction.unit : definition.unit }) }}<input id="twin-reading" v-model="value" type="number" step="any" required inputmode="decimal"/></label>

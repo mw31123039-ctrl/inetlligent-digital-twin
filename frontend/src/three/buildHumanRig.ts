@@ -107,15 +107,21 @@ export function buildHumanRig(root: THREE.Group, clips: THREE.AnimationClip[], c
     idle = new THREE.AnimationClip('HumanTwin_BreathingIdle', 6, tracks)
   }
 
-  let selected: RegionId | null = null
-  function highlight(id: RegionId | null, side?: PatientSide) {
-    selected = id
+  let selected: RegionId | null = null, selectedSide: PatientSide | undefined, painted: Record<string, string> = {}
+  const selectionColour = new THREE.Color(0x14bac5)
+  function tint() {
     for (const mesh of zones) {
-      const active = mesh.userData.region === id && (!side || !['eyes', 'arms', 'legs'].includes(id ?? '') || mesh.userData.side === side)
-      mesh.material.colorWrite = active
-      mesh.material.opacity = active ? (id === 'eyes' ? .10 : .08) : 0
+      const region = mesh.userData.region as RegionId
+      const active = region === selected && (!selectedSide || !['eyes', 'arms', 'legs'].includes(region) || mesh.userData.side === selectedSide)
+      // Twin timeline: an area with a reported pain score shows its colour; the selection keeps its own tint.
+      const colour = painted[`${region}-${mesh.userData.side}`] ?? painted[region]
+      if (colour) mesh.material.color.set(colour); else mesh.material.color.copy(selectionColour)
+      mesh.material.colorWrite = active || !!colour
+      mesh.material.opacity = colour ? (active ? .5 : .38) : active ? (region === 'eyes' ? .10 : .08) : 0
     }
   }
+  function highlight(id: RegionId | null, side?: PatientSide) { selected = id; selectedSide = side; tint() }
+  function paint(colours: Record<string, string>) { painted = { ...colours }; tint() }
   function anchor(id: RegionId, side?: PatientSide) {
     const matching = zones.filter(mesh => mesh.userData.region === id && (!side || mesh.userData.side === side))
     // Use one side for limbs, and the right eye for a readable small-area callout.
@@ -178,5 +184,5 @@ export function buildHumanRig(root: THREE.Group, clips: THREE.AnimationClip[], c
     const hit = raycaster.intersectObjects(zones.filter(mesh => mesh.userData.region === id), false)[0]
     return hit?.object.userData.side as PatientSide | undefined
   }
-  return { root, idle, highlight, anchor, pick, pickSide, diagnostics }
+  return { root, idle, highlight, paint, anchor, pick, pickSide, diagnostics }
 }

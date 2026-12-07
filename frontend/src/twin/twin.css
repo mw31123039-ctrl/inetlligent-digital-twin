@@ -184,3 +184,22 @@
 [dir=rtl] .patient-twin th,[dir=rtl] .patient-twin td { text-align:right }
 [dir=rtl] .twin-ledger table,[dir=rtl] .twin-empty .twin-human-preview { text-align:right }
 @media (max-width:560px){ [dir=rtl] .twin-stats strong { text-align:left } }
+
+/* Body timeline (TwinBodyTimeline.vue): reported pain per area at a chosen moment. */
+.twin-timeline{display:grid;gap:var(--ht-space-2);margin-block:var(--ht-space-3);padding:var(--ht-space-3);border:1px solid var(--ht-line);border-radius:14px;background:var(--ht-surface-2)}
+.twin-timeline h3{margin:0;font-size:var(--ht-fs-md, 17px)}
+.twin-timeline-controls{display:flex;align-items:center;gap:var(--ht-space-2)}
+.twin-timeline-controls input[type=range]{flex:1;min-width:0;accent-color:var(--ht-accent)}
+.twin-timeline-time{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:0;font-size:var(--ht-fs-sm, 14px);color:var(--ht-ink)}
+.twin-timeline-time span{color:var(--ht-muted)}
+.twin-timeline-areas{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.twin-timeline-areas li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;column-gap:8px;font-size:var(--ht-fs-sm, 14px);color:var(--ht-ink)}
+.twin-timeline-areas i{inline-size:14px;block-size:14px;border-radius:50%;border:1px solid rgb(0 0 0 / .15)}
+.twin-timeline-areas small{grid-column:2/-1;font-size:var(--ht-fs-xs);color:var(--ht-muted)}
+.twin-timeline-scale{display:flex;align-items:center;gap:8px;font-size:var(--ht-fs-xs);color:var(--ht-muted)}
+.twin-timeline-scale i{flex:1;block-size:8px;border-radius:8px}
+[dir=rtl] .twin-timeline-scale{flex-direction:row-reverse}
+.twin-timeline-systemic{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;font-size:var(--ht-fs-xs);color:var(--ht-muted)}
+.twin-timeline-systemic b{color:var(--ht-ink)}
+.twin-timeline-example{display:grid;gap:6px;justify-items:start}
+.twin-timeline-example button{display:inline-flex;align-items:center;gap:6px}

@@ -180,7 +180,8 @@ export function createOrganHighlighter(root: T.Object3D) {
       const regional = !!mesh.userData.regionActive
       const g = organ >= 0 ? glow[organ]! : 0, h = organ >= 0 ? hover[organ]! : 0
       const amount = Math.min(1, g + h)
-      material.emissive.copy(regional ? REGION_TINT : BLACK).lerp(GLOW, amount)
+      // A painted area (twin timeline) carries its own colour; a plain selection uses the standard tint.
+      material.emissive.copy(regional ? (mesh.userData.regionTint as T.Color | undefined) ?? REGION_TINT : BLACK).lerp(GLOW, amount)
       material.emissiveIntensity = (regional ? REGION_INTENSITY : 0) * (1 - amount) + g * SELECT_INTENSITY + h * HOVER_INTENSITY
       material.color.copy(base).multiplyScalar(1 - DIM * dim * (1 - g))
     }

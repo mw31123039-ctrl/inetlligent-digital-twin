@@ -52,18 +52,42 @@ export function buildSurfaceRig(root: T.Group, anatomy: boolean, facingRotation 
   marker.visible = false; marker.name = 'Approximate selected body area'
   if (anatomy) { marker.geometry.dispose(); marker.material.dispose() }
   else { marker.position.copy(anchors.chest); root.attach(marker) }
-  let selected: RegionId | null = null, lastSide: PatientSide | undefined
+  let selected: RegionId | null = null, lastSide: PatientSide | undefined, painted: Record<string, string> = {}
+  function paintedColour(region: RegionId, side?: PatientSide) {
+    return side ? painted[`${region}-${side}`] ?? painted[region] : painted[region] ?? painted[`${region}-left`] ?? painted[`${region}-right`]
+  }
+  function tintAnatomy() {
+    for (const mesh of surfaces) {
+      const region = mesh.userData.bodyRegion as RegionId | undefined
+      const colour = region ? paintedColour(region, mesh.userData.patientSide) : undefined
+      const active = !!colour || (mesh.userData.bodyRegion === selected && (!lastSide || !mesh.userData.patientSide || mesh.userData.patientSide === lastSide))
+      // Recorded so the optional organ highlighter can layer its glow over the region tint.
+      mesh.userData.regionActive = active
+      mesh.userData.regionTint = colour ? new T.Color(colour) : undefined
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (material instanceof T.MeshStandardMaterial) { material.emissive.set(colour ?? (active ? '#185c50' : '#000000')); material.emissiveIntensity = colour ? .9 : active ? .65 : 0 }
+      }
+    }
+  }
   function highlight(id: RegionId | null, side?: PatientSide) {
     selected = id; lastSide = side
     marker.visible = !!id && !anatomy
     if (id && !anatomy) { marker.position.copy(root.worldToLocal(anchor(id, side))); marker.scale.setScalar(1 / Math.abs(root.getWorldScale(new T.Vector3()).x)) }
-    if (anatomy) for (const mesh of surfaces) {
-      const active = mesh.userData.bodyRegion === id && (!side || !mesh.userData.patientSide || mesh.userData.patientSide === side)
-      // Recorded so the optional organ highlighter can layer its glow over the region tint.
-      mesh.userData.regionActive = active
-      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
-        if (material instanceof T.MeshStandardMaterial) { material.emissive.set(active ? '#185c50' : '#000000'); material.emissiveIntensity = active ? .65 : 0 }
-      }
+    if (anatomy) tintAnatomy()
+  }
+  // A personal model has no anatomical parts, so painted areas are shown as soft spheres at their approximate place.
+  const paintGeometry = new T.SphereGeometry(.07, 20, 14), paintMarkers: T.Mesh<T.SphereGeometry, T.MeshBasicMaterial>[] = []
+  function paint(colours: Record<string, string>) {
+    painted = { ...colours }
+    if (anatomy) { tintAnatomy(); return }
+    for (const sphere of paintMarkers.splice(0)) { sphere.removeFromParent(); sphere.material.dispose() }
+    const scale = 1 / Math.abs(root.getWorldScale(new T.Vector3()).x)
+    for (const [key, colour] of Object.entries(painted)) {
+      const [region, side] = key.split('-') as [RegionId, PatientSide | undefined]
+      const sphere = new T.Mesh(paintGeometry, new T.MeshBasicMaterial({ color: colour, transparent: true, opacity: .5, depthWrite: false }))
+      sphere.name = `Reported pain: ${key}`
+      sphere.position.copy(root.worldToLocal(anchor(region, side))); sphere.scale.setScalar(scale)
+      root.add(sphere); paintMarkers.push(sphere)
     }
   }
   function intersection(ray: T.Raycaster) { return ray.intersectObjects(surfaces, false)[0] }
@@ -89,5 +113,5 @@ export function buildSurfaceRig(root: T.Group, anatomy: boolean, facingRotation 
       bodyKind: anatomy ? 'anatomy' : 'personal', referenceMeshCount: surfaces.length,
       framingHalfWidth: box.getSize(new T.Vector3()).x / 2 + .1 }
   }
-  return { root, idle: undefined as T.AnimationClip | undefined, highlight, anchor, pick, pickSide, diagnostics }
+  return { root, idle: undefined as T.AnimationClip | undefined, highlight, paint, anchor, pick, pickSide, diagnostics }
 }

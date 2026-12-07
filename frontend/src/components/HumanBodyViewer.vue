@@ -35,7 +35,9 @@ const props = withDefaults(defineProps<{
   twinView?: 'external' | 'internal'
   /** Active anatomical selection point. */
   marker?: string | null
-}>(), { paused: false, modelConfig: () => humanModelConfig, organs: false, organ: null, twinView: 'external', marker: null })
+  /** Areas coloured by recorded data (patient twin timeline): `region` or `region-left|right` → CSS colour. */
+  paint?: Record<string, string>
+}>(), { paused: false, modelConfig: () => humanModelConfig, organs: false, organ: null, twinView: 'external', marker: null, paint: () => ({}) })
 const emit = defineEmits<{
   select: [id: RegionId, side?: PatientSide]; error: [message: string]; ready: []
   progress: [percent: number | null]; orientation: [view: HumanView]; zoom: [value: number]
@@ -613,6 +615,7 @@ onMounted(async () => {
     if (rig.idle) { mixer = new THREE.AnimationMixer(gltf.scene); mixer.clipAction(rig.idle).play(); mixer.update(0) }
     resize()
     rig.highlight(props.selected, props.side)
+    rig.paint(props.paint)
     if (props.organs && props.modelConfig.kind === 'anatomy') {
       organLayer = createOrganHighlighter(gltf.scene); organLayer.select(props.organ); organLayer.update(performance.now(), true)
       setupTwin(gltf.scene)
@@ -673,6 +676,7 @@ function setupTwin(root: THREE.Object3D) {
 let intersectionObserver: IntersectionObserver | undefined
 let loadTimeout = 0
 watch(() => [props.selected, props.side] as const, ([id, side]) => { rig?.highlight(id, side); organLayer?.refresh(); needsRender = true; projectLabel() })
+watch(() => props.paint, colours => { rig?.paint(colours); organLayer?.refresh(); needsRender = true }, { deep: true })
 watch(() => props.organ, id => { organLayer?.select(id); needsRender = true })
 watch(() => props.twinView, view => {
   extTarget = view === 'internal' || !skin ? 0 : 1
