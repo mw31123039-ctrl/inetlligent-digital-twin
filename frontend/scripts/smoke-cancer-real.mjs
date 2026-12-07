@@ -87,7 +87,7 @@ try {
     console.log('Live public-image demo ready. Close the browser window to end the demo session.')
     await new Promise(resolve => browser.once('disconnected', resolve))
   } else {
-  await page.getByRole('button', { name: 'Account menu', exact: true }).click()
+  await page.getByRole('button', { name: /Account menu$/ }).click()
   await page.getByRole('button', { name: 'Sign out', exact: true }).click()
   }
 } finally { await browser.close() }

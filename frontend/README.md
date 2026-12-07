@@ -91,6 +91,8 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
+`npm run test:a11y` (after `npm run build`) serves the build on a free port and checks every page with axe-core against WCAG 2.1 A/AA in the light and dark themes and in Arabic (right-to-left); it fails on serious or critical violations and also runs on GitHub. Set `A11Y_PAGES=cancer,dental` or `A11Y_RUNS=dark` to check fewer pages.
+
 Playwright starts Vite automatically, or reuses the development server at port 5173. Tests cover a complete eye assessment, live pain summary, local persistence after reload, export, deletion, all six SVG selections, 3D raycast selection, rotation, WebGL context loss and 2D fallback, retry without duplicated messages, cancellation on region change, mobile navigation, settings, and help. Browser screenshots and failure traces go into the ignored `test-results/` directory.
 
 Optional preview capture, with the dev server running:
