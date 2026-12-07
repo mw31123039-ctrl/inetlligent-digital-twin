@@ -56,8 +56,8 @@ const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math
 /** Loads teeth.glb once; afterwards the atlas uses realistic crowns. Falls back to generated shapes on failure. */
 export function loadRealisticTeeth(url: string) {
   return realLoading ??= (async () => {
-    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
-    const gltf = await new GLTFLoader().loadAsync(url)
+    const { createGltfLoader } = await import('../three/gltfLoader')
+    const gltf = await createGltfLoader().loadAsync(url)
     gltf.scene.updateMatrixWorld(true)
     const sources: { fdi: number; mesh: T.Mesh; centre: T.Vector3 }[] = []
     gltf.scene.traverse(o => { const m = o instanceof T.Mesh ? /^tooth-(\d\d)$/.exec(o.name) : null; if (m && toothById(Number(m[1]))) sources.push({ fdi: Number(m[1]), mesh: o as T.Mesh, centre: o.getWorldPosition(new T.Vector3()) }) })

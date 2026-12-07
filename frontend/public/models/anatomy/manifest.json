@@ -5,12 +5,12 @@
   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "official_license": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
-  "modifications": "Selected original meshes; welded duplicate position vertices and recomputed smooth normals; source Z-up to Y-up with anterior -Y mapped to +Z; uniform regional centering/scaling; illustrative PBR colors and subtle vertex variation; exported GLB. No polygon decimation or patient-specific reconstruction.",
+  "modifications": "Selected original meshes; welded duplicate position vertices and recomputed smooth normals; source Z-up to Y-up with anterior -Y mapped to +Z; uniform regional centering/scaling; illustrative PBR colors and subtle vertex variation; exported GLB. No polygon decimation or patient-specific reconstruction. Stored with lossless EXT_meshopt_compression (scripts/compress-models.mjs; no quantization, filters, reordering or decimation), so decoded vertices and triangles are identical to the uncompressed export.",
   "models": {
     "head": {
       "file": "head.glb",
-      "bytes": 6531824,
-      "sha256": "5f8dff46a7024f6f0c862550c2dee9bd8f86bfe6534264786b3e079ef4e295f7",
+      "bytes": 4008460,
+      "sha256": "fa718d4e0491d8472b5d1dddf915d3a1f2e68e62ada57483aac82400e6be2147",
       "triangles": 322262,
       "source_bounds": {
         "min": [
@@ -379,12 +379,16 @@
           "name": "brain",
           "sha256": "374934ec8c016aec1aae2cad47d80b1d2668354cc890b0227a0b102c9b3b4469"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 6531824,
+        "uncompressed_sha256": "5f8dff46a7024f6f0c862550c2dee9bd8f86bfe6534264786b3e079ef4e295f7"
+      }
     },
     "chest": {
       "file": "chest.glb",
-      "bytes": 8601000,
-      "sha256": "7aa2420d1482da88798085e55feb08761682eda1b986dd2da40db11794b259d4",
+      "bytes": 5483424,
+      "sha256": "5c752441b56d9a5892d2f8942f7f6a6d7185c10594f82c76f4a651d4575d7fd1",
       "triangles": 401424,
       "source_bounds": {
         "min": [
@@ -2745,12 +2749,16 @@
           "name": "left twelfth rib",
           "sha256": "3b7e5d6673a1be5bc14d72a4ea659d361b143f3fda5bca3ec758c176daba16c5"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 8601000,
+        "uncompressed_sha256": "7aa2420d1482da88798085e55feb08761682eda1b986dd2da40db11794b259d4"
+      }
     },
     "abdomen": {
       "file": "abdomen.glb",
-      "bytes": 5680464,
-      "sha256": "038c3af5e4d8be2e927ac0ab2c68f8d045e9fd2175305b5a3628d66c72e51365",
+      "bytes": 3387220,
+      "sha256": "2d89b8960d86e784875e1a0ee36c367ced0539a68bfbfc0865a106eb13183ba1",
       "triangles": 273778,
       "source_bounds": {
         "min": [
@@ -3521,12 +3529,16 @@
           "name": "left kidney",
           "sha256": "7d60d27da6d4d5d3e9fd78dde04a8401cb55d998a31f05cc9c8968955d83add9"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 5680464,
+        "uncompressed_sha256": "038c3af5e4d8be2e927ac0ab2c68f8d045e9fd2175305b5a3628d66c72e51365"
+      }
     },
     "arms-right": {
       "file": "arms-right.glb",
-      "bytes": 179292,
-      "sha256": "08ec1979940628f764c8463ae866ba9bffd78f0fd3dbe36e7e939c488a0eccf9",
+      "bytes": 115700,
+      "sha256": "3550f3cfcb529c84f6d346478a9cc2cceef0b87b195557b193c837c492b605be",
       "triangles": 8572,
       "source_bounds": {
         "min": [
@@ -3571,12 +3583,16 @@
           "name": "long head of right biceps brachii",
           "sha256": "2442d2b5ac30c5da42e72eeff83d143df51c7617001cbc6552096a504f29bc07"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 179292,
+        "uncompressed_sha256": "08ec1979940628f764c8463ae866ba9bffd78f0fd3dbe36e7e939c488a0eccf9"
+      }
     },
     "legs-right": {
       "file": "legs-right.glb",
-      "bytes": 271628,
-      "sha256": "28e119f0ace58c7576f5f870a8205b99a2609f2f611a17caf2d7bde0ccddc486",
+      "bytes": 180624,
+      "sha256": "e37b54c1173ed41e967bfc7078be5aa809e7a25ef4d0896803aa4eeb9e2b7620",
       "triangles": 13108,
       "source_bounds": {
         "min": [
@@ -3627,12 +3643,16 @@
           "name": "lateral head of right gastrocnemius",
           "sha256": "621dc10e974bcc1c53a8843bf1db3a1c322c8327d279010c58533bd28952bf08"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 271628,
+        "uncompressed_sha256": "28e119f0ace58c7576f5f870a8205b99a2609f2f611a17caf2d7bde0ccddc486"
+      }
     },
     "arms-left": {
       "file": "arms-left.glb",
-      "bytes": 179476,
-      "sha256": "8089c1eee115fc90ac7794188fd73417b3b80e3e9514e59ba63acf93899555ac",
+      "bytes": 115324,
+      "sha256": "a36325985aa2a858303938efb9ae5e0d2dc22979c735148e441bfae93e989170",
       "triangles": 8582,
       "source_bounds": {
         "min": [
@@ -3677,12 +3697,16 @@
           "name": "long head of left biceps brachii",
           "sha256": "10189f1d7b5220df3baef2b259ae9855ed301c1afaadfc2de25af3222c5a08fc"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 179476,
+        "uncompressed_sha256": "8089c1eee115fc90ac7794188fd73417b3b80e3e9514e59ba63acf93899555ac"
+      }
     },
     "legs-left": {
       "file": "legs-left.glb",
-      "bytes": 273940,
-      "sha256": "50fe922515bd5b76f3cd50dcd0a8d172f0cbcf33c500e0ad08773f699b6aed81",
+      "bytes": 181664,
+      "sha256": "c8e8c4b849b505c3d3c0e3f35167b465fa2c20db01fac61bde47aaf03b22c64a",
       "triangles": 13224,
       "source_bounds": {
         "min": [
@@ -3733,7 +3757,15 @@
           "name": "lateral head of left gastrocnemius",
           "sha256": "18df6c6fe718aa0d60f4a98ad9ed3dab7d95c1da0aacd641a498b97ddf31ceb6"
         }
-      ]
+      ],
+      "compression": {
+        "uncompressed_bytes": 273940,
+        "uncompressed_sha256": "50fe922515bd5b76f3cd50dcd0a8d172f0cbcf33c500e0ad08773f699b6aed81"
+      }
     }
+  },
+  "compression": {
+    "tool": "scripts/compress-models.mjs (glTF Transform 4.5.1, meshoptimizer 1.3.0)",
+    "geometry": "EXT_meshopt_compression, lossless: no quantization, no filters, no vertex/triangle reordering, no decimation. Decoded vertex values and triangles (order and winding) are identical to the uncompressed file."
   }
 }

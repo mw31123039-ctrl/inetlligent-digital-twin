@@ -1,6 +1,6 @@
 # Asset provenance and attribution
 
-Updated 1 November 2026. These are reference representations, not a reconstruction of the study subject or a claim of clinical validation.
+Updated 7 December 2026. These are reference representations, not a reconstruction of the study subject or a claim of clinical validation.
 
 ## Textured 3D human
 
@@ -8,7 +8,7 @@ The active avatar is `public/models/human-detailed.glb`, derived from **Male_Adu
 
 Copyright (c) 2020 Microsoft. **MIT license**; the complete notice remains bundled at [public/models/LICENSE-Rocketbox.txt](public/models/LICENSE-Rocketbox.txt) and is copied into builds.
 
-The original `human.glb` is retained. Its FBX conversion preserves the highest-detail mesh, original UVs and skeleton, with 1024px body/head/opacity colors. `scripts/prepare-human-model.mjs` documents that conversion. The new `scripts/prepare-human-realism.mjs` adds the pinned original **2048px head color and head/body normal maps**, preserves the rig and UV layout, and adjusts PBR roughness. Source pixels are encoded losslessly as embedded PNGs with the original export orientation. Source/output hashes and dimensions are in `human-detailed.manifest.json`.
+The original `human.glb` is retained. Its FBX conversion preserves the highest-detail mesh, original UVs and skeleton, with 1024px body/head/opacity colors. `scripts/prepare-human-model.mjs` documents that conversion. The new `scripts/prepare-human-realism.mjs` adds the pinned original **2048px head color and head/body normal maps**, preserves the rig and UV layout, and adjusts PBR roughness. Source pixels are embedded losslessly with the original export orientation (now as lossless WebP; see Model file compression). Source/output hashes and dimensions are in `human-detailed.manifest.json`.
 
 The application creates its own subtle skeletal breathing/idle clip from the rig and lowers the arms into a standing posture. No additional third-party animation is used. Both Body explorer and Patient twin load the actual skinned 3D model; Patient twin no longer defaults to its earlier SVG figure. The reference adult is not a scan or likeness of the study subject.
 
@@ -50,7 +50,7 @@ Surface view opens first in compact and full eye workspaces. All 63 anatomy IDs 
 - Eighteen original regional front/side/section SVGs remain in `public/illustrations/`, under its distributed MIT notice. Rebuild with `scripts/prepare-anatomy-illustrations.mjs`. They remain schematic fallbacks.
 - Original procedural eye/organ artwork and the new eye surface geometry are project work under `public/illustrations/LICENSE.txt`; third-party geometry and textures retain their own licenses above.
 - HumanTwin mark and favicon are original SVG artwork. The historical user-supplied design-reference attachment is not redistributed.
-- Three.js/OrbitControls: MIT, the Three.js authors, [threejs.org](https://threejs.org/).
+- Three.js/OrbitControls/GLTFLoader: MIT, the Three.js authors, [threejs.org](https://threejs.org/). The Meshopt decoder bundled with three.js is part of [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT, Copyright (c) 2016-2024 Arseny Kapoulkine.
 - Lucide: ISC, with retained MIT notices for Feather-derived portions, [lucide.dev](https://lucide.dev/).
 - Vue, Vite and Tailwind CSS retain their installed licenses. `package-lock.json` records exact versions.
 
@@ -62,9 +62,13 @@ The chest's default **Organ surfaces** view is a separate reference asset, `publ
 
 This derivative model asset is distributed under **CC BY-SA 4.0**, separately from application code and the CC BY 4.0 BodyParts3D models. Its full source license and attribution are retained as `LICENSE-Z-Anatomy.txt` and `ATTRIBUTION-Z-Anatomy.txt`, with detailed provenance in `chest-surface.manifest.json`. Retain these notices and the same asset license when redistributing this adapted model.
 
-Only **18 explicitly named meshes** are included: five lung lobes, trachea/main bronchi, four heart chambers and selected great/coronary vessels. Source files are `VisceralSystem100.fbx` and `CardioVascular41.fbx`, pinned at revision `6c7f9016bd5899ac8edafd31b9900c151df42ed6`. Their original world transforms are retained together, vertices are welded and smooth normals recomputed, illustrative materials are assigned, and the selection is uniformly scaled/centered for GLB export. Unrelated organs, annotation markers and source textures are excluded; the complete source FBXs are not redistributed. Rebuild with `node scripts/prepare-chest-surface.mjs`.
+Only **18 explicitly named meshes** are included: five lung lobes, trachea/main bronchi, four heart chambers and selected great/coronary vessels. Source files are `VisceralSystem100.fbx` and `CardioVascular41.fbx`, pinned at revision `6c7f9016bd5899ac8edafd31b9900c151df42ed6`. Their original world transforms are retained together, vertices are welded and smooth normals recomputed, illustrative materials are assigned, and the selection is uniformly scaled/centered for GLB export. Unrelated organs, annotation markers and source textures are excluded; the complete source FBXs are not redistributed. Rebuild with `node scripts/prepare-chest-surface.mjs`, then `node scripts/compress-models.mjs`. The file is stored with lossless Meshopt compression (see Model file compression).
 
 The separate **Vessels and ribs** view retains the BodyParts3D model and its own attribution. The historical BodyParts3D lung aggregate mainly describes pulmonary branches; it is not presented as a complete outer lung surface. Both views are educational reference anatomy and still require specialist review before clinical use.
+
+## Model file compression
+
+To load faster, every bundled GLB except the retained source `human.glb` is stored losslessly compressed by `scripts/compress-models.mjs` (glTF Transform 4.5.1, meshoptimizer 1.3.0, sharp 0.35.6); run it after any `prepare-*.mjs` script. Geometry uses `EXT_meshopt_compression` with no quantization, filters, reordering or decimation: decoded vertex values, triangles (order and winding), node transforms, names, materials and the rig are identical to the uncompressed export. In `human-detailed.glb` the embedded PNG textures are lossless WebP (`EXT_texture_webp`, exact RGBA, original 2048px resolution), JPEG textures are unchanged, and one embedded 1024px head-colour JPEG that no material used (superseded by the 2048px map) was removed. The script checks every result by decoding it with the app's own three.js loader and comparing it with the input. Each manifest records the new size and SHA-256 plus the uncompressed file's size and SHA-256 under `compression`. Sources, licences and attributions are unchanged; for the CC BY 4.0 and CC BY-SA 4.0 models this compression is listed among the recorded changes. The app's single loader (`src/three/gltfLoader.ts`) registers three's built-in Meshopt decoder for bundled models; personal body models and dental scans that users attach are still loaded without any compression decoder.
 
 ## Dental and orthodontic research references
 

@@ -1,6 +1,6 @@
 import * as T from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { disposeScene } from './disposeScene'
+import { createGltfLoader } from './gltfLoader'
 import { conceptFromName } from './anatomyOrgans'
 import { createScanUniforms, injectScanBand, type ScanUniforms } from './bodySkin'
 import type { RegionId } from '../types'
@@ -47,7 +47,7 @@ export function createBodyShellMaterial() {
 /** Optional whole-body skin (BodyParts3D FJ2810) in the same source frame. Missing or broken file: organs still show. */
 async function loadBodyShell(manager: T.LoadingManager) {
   try {
-    const gltf = await new GLTFLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/skin.glb`)
+    const gltf = await createGltfLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/skin.glb`)
     const source = gltf.scene.getObjectByName('BodyParts3D-skin')
     if (!source) { disposeScene(gltf.scene); return null }
     source.position.set(0, 0, 0); source.scale.set(1, 1, 1); source.updateMatrixWorld(true)
@@ -80,7 +80,7 @@ function extrasRegion(concept: string): { region: RegionId; side?: 'left' | 'rig
  */
 async function loadExtras(manager: T.LoadingManager) {
   try {
-    const gltf = await new GLTFLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/extras.glb`)
+    const gltf = await createGltfLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/extras.glb`)
     const source = gltf.scene.getObjectByName('BodyParts3D-extras')
     if (!source || gltf.scene.children.length !== 1) { disposeScene(gltf.scene); return null }
     source.position.set(0, 0, 0); source.scale.set(1, 1, 1); source.updateMatrixWorld(true)
@@ -101,7 +101,7 @@ export async function loadAnatomyOverview(manager: T.LoadingManager) {
   // All files load in parallel; the skin and the extras are optional.
   const shell = loadBodyShell(manager), extras = loadExtras(manager)
   const results = await Promise.allSettled(parts.map(async name => {
-    const gltf = await new GLTFLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/${name}.glb`)
+    const gltf = await createGltfLoader(manager).loadAsync(`${import.meta.env.BASE_URL}models/anatomy/${name}.glb`)
     try { return restoreAnatomySourcePose(gltf.scene, name) } catch (error) { disposeScene(gltf.scene); throw error }
   }))
   const failed = results.find(result => result.status === 'rejected')

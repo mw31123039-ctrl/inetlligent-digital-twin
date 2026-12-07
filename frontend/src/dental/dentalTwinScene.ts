@@ -105,8 +105,8 @@ export class DentalTwinScene {
 
   /** Load teeth.glb lazily and build the dentition (teeth, gingiva, bone, markers). */
   async load(url: string) {
-    const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js')
-    const gltf = await new GLTFLoader().loadAsync(url)
+    const { createGltfLoader } = await import('../three/gltfLoader')
+    const gltf = await createGltfLoader().loadAsync(url)
     const meshes = new Map<string, T.Mesh>()
     gltf.scene.traverse(o => { if (o instanceof T.Mesh) meshes.set(o.name, o) })
     for (const [name, mesh] of meshes) {

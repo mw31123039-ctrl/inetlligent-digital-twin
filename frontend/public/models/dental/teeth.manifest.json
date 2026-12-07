@@ -4,7 +4,7 @@
   "archive_etag": "\"881b153-6613cce719e43\"",
   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Selected original meshes (28 permanent teeth, right and left maxilla, mandible); welded duplicate vertices; one level of Loop subdivision on the teeth (smoother surfaces from the 99%-reduced source); recomputed smooth normals; source Z-up to Y-up with anterior -Y mapped to +Z; scaled to 1 unit = 10 mm and centred on the dentition; each node re-centred on its centroid; exported GLB.",
+  "modifications": "Selected original meshes (28 permanent teeth, right and left maxilla, mandible); welded duplicate vertices; one level of Loop subdivision on the teeth (smoother surfaces from the 99%-reduced source); recomputed smooth normals; source Z-up to Y-up with anterior -Y mapped to +Z; scaled to 1 unit = 10 mm and centred on the dentition; each node re-centred on its centroid; exported GLB. Stored with lossless EXT_meshopt_compression (scripts/compress-models.mjs; no quantization, filters, reordering or decimation), so decoded vertices and triangles are identical to the uncompressed export.",
   "notation": "FDI two-digit; patient perspective. Quadrants 1 upper right, 2 upper left, 3 lower left, 4 lower right.",
   "third_molars": "not present in BodyParts3D 4.0",
   "frame": {
@@ -15,8 +15,8 @@
     "occlusal_plane_y": 0.1437
   },
   "triangles": 175074,
-  "bytes": 4146360,
-  "sha256": "c9a01136e064be44afc354c61e7cdfc7b701feb005c4845d2a9712d7257fe344",
+  "bytes": 2427044,
+  "sha256": "11bda4010c01586b60621b76ce6d9c417ed4d1909f558125d1e9d7bc78cc4597",
   "teeth": [
     {
       "fdi": 11,
@@ -802,5 +802,11 @@
         8.3978
       ]
     }
-  ]
+  ],
+  "compression": {
+    "tool": "scripts/compress-models.mjs (glTF Transform 4.5.1, meshoptimizer 1.3.0)",
+    "geometry": "EXT_meshopt_compression, lossless: no quantization, no filters, no vertex/triangle reordering, no decimation. Decoded vertex values and triangles (order and winding) are identical to the uncompressed file.",
+    "uncompressed_bytes": 4146360,
+    "uncompressed_sha256": "c9a01136e064be44afc354c61e7cdfc7b701feb005c4845d2a9712d7257fe344"
+  }
 }
