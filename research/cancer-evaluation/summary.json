@@ -30,18 +30,18 @@
   ]
  },
  "breast_ultrasound": {
-  "model_version": "busi-vit-257147b3-onnx",
+  "model_version": "breast-ultrasound-efficientnetv2s-20261207-4a4f7b2d",
   "row": [
-   "busi-vit-257147b3-onnx",
+   "breast-ultrasound-efficientnetv2s-20261207-4a4f7b2d",
    1310,
-   "76.2%",
-   "67.6%",
-   0.694,
-   "43.5%",
-   "92.8%",
-   0.817,
-   1.3082,
-   "24.9%"
+   "74.7%",
+   "75.0%",
+   0.732,
+   "75.6%",
+   "75.0%",
+   0.839,
+   0.8438,
+   "30.5%"
   ]
  },
  "dermoscopy": {

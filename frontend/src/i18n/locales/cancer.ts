@@ -449,7 +449,7 @@ export default {
   'A single chest CT slice': { ckb: 'یەک بڕگەی CT ی سنگ', ar: 'مقطع CT واحد للصدر' },
   'Lung CT EfficientNet-B0 (4 classes)': { ckb: 'Lung CT EfficientNet-B0 (4 پۆل)', ar: 'Lung CT EfficientNet-B0 (4 فئات)' },
   'A single breast ultrasound image': { ckb: 'یەک وێنەی ئەڵتراساوەندی مەمک', ar: 'صورة واحدة للثدي بالموجات فوق الصوتية' },
-  'Breast ultrasound ViT (3 classes)': { ckb: 'Breast ultrasound ViT (3 پۆل)', ar: 'Breast ultrasound ViT (3 فئات)' },
+  'Breast ultrasound EfficientNetV2-S (3 classes)': { ckb: 'Breast ultrasound EfficientNetV2-S (3 پۆل)', ar: 'Breast ultrasound EfficientNetV2-S (3 فئات)' },
   'The research service returned an invalid object.': { ckb: 'خزمەتگوزاریی توێژینەوە ئۆبجێکتێکی نادروستی گەڕاندەوە.', ar: 'أعادت خدمة البحث كائنًا غير صالح.' },
   'The model status contract is unsupported.': { ckb: 'گرێبەستی دۆخی مۆدێل پشتگیری ناکرێت.', ar: 'عقد حالة النموذج غير مدعوم.' },
   'The model registry is incomplete.': { ckb: 'تۆماری مۆدێلەکان ناتەواوە.', ar: 'سجل النماذج غير مكتمل.' },
@@ -782,4 +782,7 @@ export default {
   'Illustration or synthetic image': { ckb: 'وێنەکێشان یان وێنەی دەستکرد', ar: 'رسم توضيحي أو صورة مُصطنعة' },
   'Everyday object': { ckb: 'شتێکی ڕۆژانە', ar: 'غرض يومي' },
   'or': { ckb: 'یان', ar: 'أو' },
+  // Image-kind gate messages from ai-service/app/cancer_image_type.py
+  'The image-type check recognised a different kind of image than this model expects. Choose a matching image or a different area.': { ckb: 'پشکنینی جۆری وێنە جۆرێکی جیاوازی وێنەی ناسییەوە لەوەی ئەم مۆدێلە چاوەڕێی دەکات. وێنەیەکی گونجاو یان ناوچەیەکی تر هەڵبژێرە.', ar: 'تعرّف فحص نوع الصورة على نوع صورة مختلف عمّا يتوقعه هذا النموذج. اختر صورة مطابقة أو منطقة أخرى.' },
+  'The image-type check is not installed, so this image cannot be confirmed as the kind this model expects. The result stays inconclusive.': { ckb: 'پشکنینی جۆری وێنە دانەمەزراوە، بۆیە ناتوانرێت دڵنیا بکرێتەوە کە ئەم وێنەیە لەو جۆرەیە کە ئەم مۆدێلە چاوەڕێی دەکات. ئەنجامەکە یەکلانەکەرەوە دەمێنێتەوە.', ar: 'فحص نوع الصورة غير مثبّت، لذلك لا يمكن التأكد من أن هذه الصورة من النوع الذي يتوقعه هذا النموذج. تبقى النتيجة غير حاسمة.' },
 } satisfies Record<string, { ckb: string; ar: string }>

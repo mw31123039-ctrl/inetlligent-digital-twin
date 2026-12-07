@@ -75,7 +75,7 @@ export const pathways: { id: CancerTrack; label: string; icon: string; summary: 
   { id: 'skin', label: 'Skin', icon: 'scan', summary: 'Skin lesions seen through a dermatoscope', modalities: ['skin_photo', 'dermoscopy'], modelName: 'Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)' },
   { id: 'oral', label: 'Oral', icon: 'tooth', summary: 'Visible lesions inside the mouth', modalities: ['oral_photo'], modelName: 'Oral lesion ResNet-18 (2 classes)' },
   { id: 'lung', label: 'Lung', icon: 'chest', summary: 'A single chest CT slice', modalities: ['lung_ct_slice'], modelName: 'Lung CT EfficientNet-B0 (4 classes)' },
-  { id: 'breast', label: 'Breast', icon: 'layers', summary: 'A single breast ultrasound image', modalities: ['mammogram', 'breast_ultrasound', 'breast_mri_slice'], modelName: 'Breast ultrasound ViT (3 classes)' },
+  { id: 'breast', label: 'Breast', icon: 'layers', summary: 'A single breast ultrasound image', modalities: ['mammogram', 'breast_ultrasound', 'breast_mri_slice'], modelName: 'Breast ultrasound EfficientNetV2-S (3 classes)' },
 ]
 export const blankHistory = (): CancerHistory => ({ symptoms: '', duration: '', family_history: 'unknown', tobacco_exposure: 'unknown', prior_findings: '' })
 export function emptyStatus(): CancerStatus {

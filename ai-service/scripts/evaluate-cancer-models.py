@@ -7,7 +7,8 @@ For each model the script builds a cohort with two disjoint parts:
   test         used only for the reported metrics.
 
 Every image goes through the same path as the app: browser-style preparation (white background,
-longest side <= 2048 px, JPEG quality 0.95), JPEG decoding, input checks, the manifest's
+longest side <= 2048 px, JPEG quality 0.95), JPEG decoding, input checks (including the image-kind
+gate for app.cancer_image_type.GATED_MODALITIES, using models/cancer-image-type), the manifest's
 preprocessing and the installed ONNX model. Model files are only read, never changed.
 
 Outputs (default ../research/cancer-evaluation/<modality>/): metrics.json, metrics.md,
@@ -45,12 +46,13 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.cancer import MODALITIES, decode_image, load_bundle, prepare_input  # noqa: E402
+from app.cancer import MODALITIES, decode_image, load_bundle, prepare_input, with_image_kind  # noqa: E402
 from app.cancer_calibration import CalibrationEntry, FamiliarityReference, write_entry  # noqa: E402
 from app.cancer_quality import check_image  # noqa: E402
 
 SEED = 2026
 DOWNLOADS = ROOT / 'training-data/cancer-eval/downloads'
+IMAGE_TYPE_DIR = ROOT / 'models/cancer-image-type'
 SOURCES = {
     'ISIC2018_Task3_Validation_Input.zip': 'https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Validation_Input.zip',
     'ISIC2018_Task3_Validation_GroundTruth.zip': 'https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Validation_GroundTruth.zip',
@@ -204,7 +206,7 @@ def browser_jpeg(raw):
 
 def run_model(manifest, runner, raw, modality):
     image, _ = decode_image(browser_jpeg(raw))
-    checks = check_image(image, modality, manifest.input_size)
+    checks = with_image_kind(check_image(image, modality, manifest.input_size), image, modality, IMAGE_TYPE_DIR)
     blob = prepare_input(image, manifest)
     names = [runner.output_name] + ([runner.explainer.embedding_output] if runner.explainer else [])
     values = runner.network.run(names, {runner.input_name: blob})
@@ -726,10 +728,11 @@ CARD_FACTS = {
         'input': 'One breast ultrasound image (not a mammogram or MRI).',
         'preprocessing': 'RGB (grayscale replicated); exact resize to 224 x 224 with antialiased bilinear interpolation (PIL); scale 1/255; normalise with mean 0.5 and std 0.5.',
         'explanation': 'Attention rollout over the 12 encoder layers (14 x 14 patch grid); not class-specific.',
-        'limitations': ['On the external BUS-BRA dataset (Brazil, different devices) it misses more than half of the cancers: this is a domain shift that the in-domain benchmark hides.',
-                        'The "normal" class could not be evaluated externally because BUS-BRA contains only biopsied lesions.',
-                        'Grayscale CT slices are not always recognised as the wrong image type.',
+        'limitations': ['The "normal" class could not be evaluated externally because BUS-BRA contains only biopsied lesions.',
+                        'Grayscale images of other kinds (such as a CT slice) can look like ultrasound to the quality checks. The image-type check '
+                        '(research/cancer-evaluation/breast_ultrasound/image-kind-gate.md) stops them; without it installed every breast result stays inconclusive.',
                         'Not suitable for screening or for deciding whether a lump needs a biopsy.'],
+        'upstream_limitations': ['On the external BUS-BRA dataset (Brazil, different devices) it misses more than half of the cancers: this is a domain shift that the in-domain benchmark hides.'],
     },
 }
 

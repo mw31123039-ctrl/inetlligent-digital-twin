@@ -24,7 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .cancer_calibration import DEFAULT_DECISION_THRESHOLD, CalibrationEntry, calibration_for
 from .cancer_explain import Explainer, augment, normalized, replay_head
-from .cancer_quality import ImageChecks, check_image
+from .cancer_quality import ImageChecks, InputCheck, check_image
 
 Track = Literal['skin', 'oral', 'lung', 'breast']
 Modality = Literal['skin_photo', 'dermoscopy', 'oral_photo', 'lung_ct_slice', 'mammogram', 'breast_ultrasound', 'breast_mri_slice']
@@ -436,14 +436,28 @@ def familiarity_check(embedding: np.ndarray, calibration: CalibrationEntry | Non
                        familiar=similarity >= reference.minimum_similarity)
 
 
-def infer_cancer(root: Path, request: CancerRequest, calibration_path: Path | None = None) -> CancerResult:
+def with_image_kind(checks: ImageChecks, image: np.ndarray, modality: str, image_type_dir: Path | None) -> ImageChecks:
+    """Add the image-kind gate (cancer_image_type.GATED_MODALITIES) to the quality checks, before any model runs."""
+    from .cancer_image_type import image_kind_finding  # imported here: cancer_image_type imports this module
+    if checks.decision == 'rejected':
+        return checks
+    found = image_kind_finding(image_type_dir, image, modality)
+    if found is None:
+        return checks
+    code, severity, message = found
+    findings = [*checks.findings, InputCheck(code=code, severity=severity, message=message)]
+    decision = 'rejected' if severity == 'reject' else 'accepted-with-warnings'
+    return ImageChecks(**{**checks.model_dump(exclude={'findings', 'decision'}), 'findings': findings, 'decision': decision})
+
+
+def infer_cancer(root: Path, request: CancerRequest, calibration_path: Path | None = None, image_type_dir: Path | None = None) -> CancerResult:
     image, raw = decode_image(request.image_data_url)
     started = time.perf_counter()
     with _lock:
         manifest, runner = load_model(root, request.modality)
         if manifest.track != request.track:
             raise ValueError('The model does not match this pathway.')
-        checks = check_image(image, request.modality, manifest.input_size)
+        checks = with_image_kind(check_image(image, request.modality, manifest.input_size), image, request.modality, image_type_dir)
         common = dict(schema_version=RESULT_SCHEMA, track=request.track, modality=request.modality, model_version=manifest.model_version,
                       target=manifest.target, weights_sha256=manifest.weights_sha256, input_sha256=hashlib.sha256(raw).hexdigest(),
                       image_checks=checks, clinical_validation=False, calibrated_cancer_probability=False, scope='single-2d-image',

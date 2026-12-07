@@ -1,4 +1,4 @@
 class,support,sensitivity,specificity,precision,f1,auc_one_vs_rest
-benign,887,0.9177,0.435,0.773,0.8392,0.808
-malignant,423,0.435,0.9278,0.7419,0.5484,0.817
-normal,0,,0.9931,0.0,,
+benign,887,0.743,0.766,0.8694,0.8012,0.8342
+malignant,423,0.7565,0.7497,0.5904,0.6632,0.8393
+normal,0,,0.9924,0.0,,

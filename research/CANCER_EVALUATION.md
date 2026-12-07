@@ -48,6 +48,11 @@ ImageNet mean and std; see the [activation record](cancer-evaluation/candidates-
 Its parity test compares the service tensor with the PIL stretch, `ToTensor` and `Normalize` evaluation
 transform of `scripts/train-cancer-advanced.py`; the `ViTImageProcessor` test now covers breast only.
 
+*Later on 2026-12-07:* the breast ViT was also replaced by a locally trained EfficientNetV2-S (BUSI plus BUS-BRA
+development patients), with the same training-transform parity test, so no ViT remains among the active cancer
+models. The breast pathway now also has a hard image-type check, because the new model's own familiarity check let
+lung CT slices through: [breast_ultrasound/image-kind-gate.md](cancer-evaluation/breast_ultrasound/image-kind-gate.md).
+
 ## 4. Evaluation protocol
 
 Script: `ai-service/scripts/evaluate-cancer-models.py`. Every image passes through the same path
@@ -59,7 +64,7 @@ installed ONNX file). Model files are only read.
 | Skin (dermoscopy EfficientNetV2-S; the ViT until 2026-12-07) | ISIC 2018 Task 3 validation, 193 images | ISIC 2018 Task 3 test, 1,512 images | The model was fine-tuned on HAM10000 (the challenge training set); validation and test were released separately. |
 | Oral (ResNet-18) | Project validation split, 49 images | Project test split, 48 images | Fixed image-group split from training. The test split was inspected during earlier development. |
 | Lung (EfficientNet-B0) | 40% of the author's 165-image held-out split, by near-duplicate cluster | Remaining 60% (98 images) | The author's own held-out images; the public dataset's original "test" folder overlaps the training pool. |
-| Breast (ViT) | 30% of BUS-BRA, by patient | 70% of BUS-BRA (1,310 images, 752 patients) | External data (Brazil) rather than BUSI, which the model was trained on. BUS-BRA has no "normal" images. |
+| Breast (EfficientNetV2-S; the ViT until 2026-12-07) | 30% of BUS-BRA, by patient, minus the 421 images of patients used in training (144 images) | 70% of BUS-BRA (1,310 images, 752 patients, never used in training) | BUS-BRA test patients are external to training. BUS-BRA has no "normal" images. |
 
 Metrics on the test split (argmax decision): accuracy, balanced accuracy, macro F1, per-class
 sensitivity/specificity/precision/F1/one-vs-rest AUC, confusion matrix, and a binary "cancer vs not"
@@ -106,7 +111,8 @@ checks (see "Input checks and familiarity" in each `metrics.md`).
 
 - These are research evaluations on public datasets, not clinical validation.
 - Oral and lung test sets are small (48 and 98 images); intervals are wide.
-- The breast model's malignant sensitivity drops to about 44% on external data (domain shift).
+- The breast model finds 75.6% of cancers on external test patients but labels about a quarter of benign lesions as
+  malignant (specificity 75.0%). The earlier ViT found only about 44% (domain shift).
 - Skin results are for dermoscopy images from the ISIC archive; phone photographs and darker skin
   types are not represented.
 - Splits are by image group, cluster or patient as available; the oral data has no patient IDs.

@@ -165,7 +165,7 @@ def cancer_localization_analyze(request: LocalizationRequest):
 def cancer_analyze(request: CancerRequest):
     try:
         current = Settings()
-        return infer_cancer(Path(current.cancer_model_dir), request, Path(current.cancer_calibration_path))
+        return infer_cancer(Path(current.cancer_model_dir), request, Path(current.cancer_calibration_path), Path(current.cancer_image_type_model_dir))
     except Exception:
         return JSONResponse(status_code=503, content={'detail': 'No research result was generated. Check the model installation and the supported JPEG input.'})
 

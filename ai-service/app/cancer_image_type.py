@@ -184,10 +184,43 @@ def identify_image_type(directory: Path, request: ImageTypeRequest):
     payload = dict(model_version=manifest['model_version'], weights_sha256=manifest['weights_sha256'], input_sha256=hashlib.sha256(raw).hexdigest())
     if cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).std() < 6:
         return ImageTypeResult(outcome='unusable-image', suggested_modality=None, candidates=[], **payload)
-    tensor = prepare_image_type(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+    outcome, modality, candidates = rank_image_types(kind_similarities(session, text_features, image))
+    return ImageTypeResult(outcome=outcome, suggested_modality=modality, candidates=candidates, **payload)
+
+
+def kind_similarities(session, text_features: np.ndarray, image_bgr: np.ndarray) -> np.ndarray:
+    tensor = prepare_image_type(cv2.cvtColor(image_bgr, cv2.COLOR_BGR2RGB))
     feature = np.asarray(session.run(None, {session.get_inputs()[0].name: tensor})[0], np.float64)
     if feature.shape != (1, 512) or not np.isfinite(feature).all() or np.linalg.norm(feature) < 1e-8:
         raise ValueError('The image-kind encoder returned an invalid embedding.')
-    feature = feature[0] / np.linalg.norm(feature)
-    outcome, modality, candidates = rank_image_types(text_features @ feature)
-    return ImageTypeResult(outcome=outcome, suggested_modality=modality, candidates=candidates, **payload)
+    return text_features @ (feature[0] / np.linalg.norm(feature))
+
+
+# Classifier pathways that must not run on an image the encoder decisively recognises as another kind.
+# Breast ultrasound, measured 2026-12-07 (research/cancer-evaluation/breast_ultrasound/image-kind-gate.md): the rule
+# stopped 172 of 172 wrong-area and synthetic images and 0 of 1,310 BUS-BRA test images; without it 56 of 60 lung CT
+# slices received a breast finding. Other pathways are not gated until their in-area images are measured the same way.
+GATED_MODALITIES = frozenset({'breast_ultrasound'})
+WRONG_KIND_MESSAGE = 'The image-type check recognised a different kind of image than this model expects. Choose a matching image or a different area.'
+UNCHECKED_KIND_MESSAGE = 'The image-type check is not installed, so this image cannot be confirmed as the kind this model expects. The result stays inconclusive.'
+
+
+def image_kind_finding(directory: Path | None, image_bgr: np.ndarray, modality: str) -> tuple[str, str, str] | None:
+    """Return (check code, severity, message) when the image kind rules this classifier out, else None.
+
+    Only a decisive suggestion of another kind rejects; ambiguous images pass to the model's own checks.
+    A gated pathway without the encoder fails closed: its result can only be inconclusive."""
+    if modality not in GATED_MODALITIES:
+        return None
+    try:
+        if directory is None:
+            raise FileNotFoundError('No image-kind encoder directory.')
+        _, session, text_features = load_image_type_model(directory)
+    except Exception:
+        return 'image-kind-unchecked', 'limiting', UNCHECKED_KIND_MESSAGE
+    if cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY).std() < 6:
+        return None  # nearly uniform: the quality checks already reject it
+    outcome, _, candidates = rank_image_types(kind_similarities(session, text_features, image_bgr))
+    if outcome != 'uncertain' and candidates[0].kind != modality:
+        return 'wrong-image-kind', 'reject', WRONG_KIND_MESSAGE
+    return None

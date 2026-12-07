@@ -14,9 +14,9 @@ was not used: HAM10000 groups images by lesion, not by verified patient, so the 
 | --- | --- | --- | --- |
 | Dermoscopy classifier | `dermoscopy-efficientnetv2s-20261206-c17b92b9` (weights SHA-256 `c17b92b9…`) | `ham10000-vit-q8-25be9e61` | Re-evaluated in place with `evaluate-cancer-models.py --models dermoscopy --write-calibration`: identical to the candidate evaluation (accuracy 86.2%, AUC 0.946, wrong images caught 170/172). New calibration entry: temperature 0.593, decision threshold 0.85. Grad-CAM heatmaps verified. |
 | Breast ultrasound outline | `breast_ultrasound-mask-20261207T105508Z` (weights SHA-256 `4b42dc35…`, 256 px) | `breast_ultrasound-mask-20261120T113446Z` (192 px) | Loader accepts it (`research-ready`); a verification image gives an accepted region proposal. |
+| Breast ultrasound classifier (activated later the same day) | `breast-ultrasound-efficientnetv2s-20261207-4a4f7b2d` (weights SHA-256 `4a4f7b2d…`) | `busi-vit-257147b3-onnx` | Activated only after the wrong-input weakness below was fixed with a hard image-type check for the breast pathway ([`../breast_ultrasound/image-kind-gate.md`](../breast_ultrasound/image-kind-gate.md)). Re-evaluated in place with the check on (`evaluate-cancer-models.py --models breast_ultrasound --write-calibration --exclude-from-calibration …/training-exclusions.json`): accuracy 74.7%, cancer sensitivity 75.6%, specificity 75.0%, AUC 0.839, wrong images caught **172/172** (lung CT 60/60), 0 of 1,310 breast test images rejected. New calibration entry: temperature 0.844, decision threshold 0.70. |
 
-Not activated: the breast **classifier** candidate (weak wrong-input gate, see below), both oral candidates (no gain)
-and the dental YOLO11s candidate (no gain, see below).
+Not activated: both oral candidates (no gain) and the dental YOLO11s candidate (no gain, see below).
 
 **Rollback.** The replaced files are in `ai-service/models/cancer-backups/20261207-before-activation/`, with
 `SHA256SUMS.txt`. Copy `cancer/dermoscopy` back to `ai-service/models/cancer/dermoscopy`,
@@ -24,6 +24,11 @@ and the dental YOLO11s candidate (no gain, see below).
 `calibration/cancer-calibration.json` back to `ai-service/calibration/`. The old dermoscopy evaluation outputs are in
 `research-dermoscopy-evaluation/` there. The old calibration entry is also still in the live calibration file, so
 restoring only the model files works too.
+
+The breast classifier was replaced separately: its old files are in
+`ai-service/models/cancer-backups/20261207-breast-before-activation/` (with `SHA256SUMS.txt`). Copy
+`cancer/breast_ultrasound` back to `ai-service/models/cancer/breast_ultrasound`; its calibration entry is still in the
+live calibration file, and the file as it was before is in `calibration/` there.
 
 All numbers are image-level results on public research datasets. They are not clinical accuracy and say nothing about
 patients outside those datasets.
@@ -53,7 +58,9 @@ calibration images instead of 565); oral, the fixed 48-image test split of the M
   vs 92.8%). But its familiarity check, fitted on only 144 calibration images, is much weaker: 56 of 60 lung CT slices
   would receive a breast finding (10 of 60 for the active model). **Not recommended until the wrong-input gate is
   fixed**, for example by fitting the familiarity reference on more in-area images or by making the image-type check a
-  hard gate for the breast pathway.
+  hard gate for the breast pathway. *Update:* the image-type check was made a hard gate for the breast pathway (172 of
+  172 wrong images stopped, no breast test image stopped) and the candidate was then activated; see the activation
+  record.
 - *Oral*: neither candidate beats the active model; with 48 test images the differences (2–3 images) are within noise.
   More oral images, not a larger network, is the next step.
 

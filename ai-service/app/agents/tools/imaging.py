@@ -220,7 +220,8 @@ async def image_classify(arguments, ctx: ToolContext) -> ToolOutput:
     try:
         payload = CancerRequest(track=track, modality=modality, image_data_url=request.image.image_data_url, consent_local=request.consents.image_processing,
                                 modality_confirmed=request.image.confirmed_modality == modality, research_only_acknowledged=request.consents.research_use, explain=False)
-        result = await asyncio.to_thread(infer_cancer, Path(ctx.settings.cancer_model_dir), payload, Path(ctx.settings.cancer_calibration_path))
+        result = await asyncio.to_thread(infer_cancer, Path(ctx.settings.cancer_model_dir), payload, Path(ctx.settings.cancer_calibration_path),
+                                         Path(ctx.settings.cancer_image_type_model_dir))
     except FileNotFoundError:
         return _stop(IMAGE_CLASSIFY, 'not-installed', 'No research classifier installed for this image kind',
                      'No research classifier is installed for the confirmed image kind. No result was generated.', reason='not_installed', extra={'modality': modality, 'track': track})

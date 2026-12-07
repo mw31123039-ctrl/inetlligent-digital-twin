@@ -138,7 +138,9 @@
             "small-image",
             "elongated-image",
             "face-detected",
-            "content-not-verified"
+            "content-not-verified",
+            "wrong-image-kind",
+            "image-kind-unchecked"
           ],
           "title": "Code",
           "type": "string"

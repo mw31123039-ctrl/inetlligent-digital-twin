@@ -44,7 +44,7 @@ Severity = Literal['info', 'warning', 'limiting', 'reject']
 CheckCode = Literal[
     'blank-image', 'low-contrast', 'overexposed', 'bright-areas', 'very-dark', 'dark', 'severe-blur', 'blur',
     'unexpected-color', 'color-content', 'unexpected-grayscale', 'weak-color', 'small-image', 'elongated-image',
-    'face-detected', 'content-not-verified',
+    'face-detected', 'content-not-verified', 'wrong-image-kind', 'image-kind-unchecked',
 ]
 
 
