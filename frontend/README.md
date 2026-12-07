@@ -27,6 +27,10 @@ npm run preview
 
 `build` checks TypeScript and produces the static site in `dist/`. Preview normally runs at http://127.0.0.1:4173. Host the contents of `dist/` on any static web host. Sites deployment metadata lives in `.openai/hosting.json`; it is not needed for local development or other hosting.
 
+### Installing it as an app
+
+The built site can be installed like an app: in Chrome or Edge use the install button in the address bar, on a phone use "Add to Home Screen". It then opens in its own window and still opens without a connection: the page, its code and any 3D models, pictures and data already viewed are kept on the device by the service worker in `pwa/service-worker.js` (`vite build` writes it to `dist/sw.js`). Server answers under `/api/` and `/sanctum/` (accounts, saved records, AI results) are never stored by it, so features that need the backend or the AI service still need a connection. The worker runs only in a built app served over https or from this computer, never during `npm run dev`. The icons in `public/brand/` are drawn by `node scripts/make-app-icons.mjs`.
+
 ## Using the demo
 
 - **Body explorer:** starts at the full body with Eyes selected in the symptom panel. Click the body or any of the six area buttons to animate into a detailed model. Use Back to full body or Escape to return. Supported regions: eyes, head, chest, abdomen, arms, and legs. Eyes, Arms and Legs have patient-left/right selection.

@@ -15,6 +15,7 @@ import { installI18n, locale } from './i18n'
 import { loadTranslations } from './i18n/translations'
 import '@fontsource-variable/noto-sans-arabic'
 import './rtl.css'
+import { registerServiceWorker } from './pwa'
 
 try {
   const stored = localStorage.getItem('humantwin.theme')
@@ -26,3 +27,4 @@ installMotion(app)
 installI18n(app)
 // Kurdish/Arabic visitors wait for their tables so the first paint is already translated.
 ;(locale.value === 'en' ? Promise.resolve() : loadTranslations().catch(() => undefined)).then(() => app.mount('#app'))
+registerServiceWorker()
