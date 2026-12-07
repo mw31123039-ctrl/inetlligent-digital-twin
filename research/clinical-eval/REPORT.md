@@ -80,6 +80,30 @@ All four held-out misses abstained ("no supported explanation") rather than sugg
 
 These are the limits of a fixed multilingual vocabulary. The optional closed-vocabulary language-model extractor (`app/clinical/language_model.py`) is the intended mitigation, but it has **not** been evaluated because no credentials are configured.
 
+## Update 2026-12-07: vocabulary fixes, cold-start questions and a second held-out set
+
+Engine `clinical-engine-2026-12-07.1`, knowledge `knowledge-2026-12-07.1`.
+
+**What changed.**
+1. *Vocabulary* (`scripts/build-clinical-knowledge.py`): head "pressure/tightness across the forehead", Arabic tooth-sensitivity preposition forms, "blood … floss/brush" paraphrases, "breath smells", "burning feeling in my chest", the Sorani indefinite form of chest burning and "تامێکی ترش". New Arabic and Sorani wording remains a draft pending native medical-language review.
+2. *Cold-start questions* (`Engine.region_prior`): previously, when no symptom was recognised in the complaint, no condition was scored, so the interview asked only timing/severity and ended with "no supported explanation". Now the conditions of the selected area form a question-only candidate pool (weighted by yes/no symptom answers, doubled for the selected structure), and the most informative symptom question is asked first. This pool never ranks, explains or changes urgency.
+
+**Results.** The original held-out set (`heldout.v1.json`) was inspected when fixing the four misses above, so its new score (intended condition first: 12/12, previously 8/12) is development evidence. Development set unchanged: 45/45, no failures, all safety, citation and multilingual-consistency checks still pass.
+
+A second held-out set (`heldout.v2.json`, 16 profiles: 10 English, 3 Arabic, 3 Sorani, including wording deliberately absent from the vocabulary) was written after the changes and run once on both engines:
+
+| Held-out v2 (run once) | Previous engine 2026-11-16.1 | Current engine 2026-12-07.1 |
+| --- | --- | --- |
+| Intended condition ranked first | 11/13 | **13/13** [0.77–1] |
+| Urgent cases reaching ≥ same-day | 3/3 | 3/3 |
+| Emergency cases reaching emergency | 2/2 | 2/2 |
+| Over-escalation of non-urgent cases | 0/13 | 0/13 |
+| Safety screen asked first | 16/16 | 16/16 |
+
+The previous engine's two misses (a night calf "seizing up"; Arabic "I can't go to the toilet … my belly is puffed") were unrecognised wording; the cold-start questions recovered both. Results: `results-2026-12-07*.json`. The same caveats apply: synthetic, developer-authored, not clinically reviewed, small n.
+
+*Later the same day:* the first test of the new "Stump the AI" game mode found that the Arabic "يوجعني كثير لما أضغط عليه" (it hurts a lot when I press on it) was not recognised as tenderness: only fixed phrases were listed. Arabic and Sorani "pain word … press/touch" patterns were added (blood-pressure wording such as "ضغط الدم" is excluded by a test). All three case sets were rerun afterwards with unchanged results (development 45/45, held-out v1 12/12, held-out v2 13/13, no safety or over-escalation failures).
+
 ## Not evaluated here
 
 - **Images.** v2 does not add image models. Quality gating and modality checks for the four existing cancer classifiers are covered by `ai-service/tests/test_cancer_quality.py`; there is no new image evaluation in this report.

@@ -209,9 +209,10 @@ def read_cohort(path, size):
 
 
 class Pairs(Dataset):
-    def __init__(self, prepared, split):
+    def __init__(self, prepared, split, strong=False):
         self.items = [item for item in prepared if item[3] == split]
         self.augment = split == 'train'
+        self.strong = strong
 
     def __len__(self):
         return len(self.items)
@@ -224,7 +225,33 @@ class Pairs(Dataset):
                 image, target = image[:, :, ::-1].copy(), target[:, :, ::-1].copy()
             if random.random() < .5:
                 image = np.clip(image * random.uniform(.8, 1.2), 0, 1)
+            if self.strong:
+                image, target = strong_augment(image, target)
         return torch.from_numpy(image), torch.from_numpy(target), torch.tensor(geometry)
+
+
+def strong_augment(image, target):
+    """Joint image/mask geometry (scale, shift, small rotation) plus contrast, gamma, blur and speckle on the image."""
+    size = image.shape[1]
+    if random.random() < .7:
+        angle, scale = random.uniform(-12, 12), random.uniform(.85, 1.15)
+        shift = np.random.uniform(-.06, .06, 2) * size
+        matrix = cv2.getRotationMatrix2D((size / 2, size / 2), angle, scale)
+        matrix[:, 2] += shift
+        pixels = cv2.warpAffine(image.transpose(1, 2, 0), matrix, (size, size), flags=cv2.INTER_LINEAR, borderValue=0)
+        image = pixels.transpose(2, 0, 1) if pixels.ndim == 3 else np.repeat(pixels[None], 3, 0)
+        target = cv2.warpAffine(target[0], matrix, (size, size), flags=cv2.INTER_NEAREST, borderValue=0)[None]
+    if random.random() < .5:
+        mean = image.mean()
+        image = (image - mean) * random.uniform(.75, 1.3) + mean
+    if random.random() < .4:
+        image = np.clip(image, 0, 1) ** random.uniform(.7, 1.5)
+    if random.random() < .25:
+        sigma = random.uniform(.4, 1.2)
+        image = np.stack([cv2.GaussianBlur(channel, (0, 0), sigma) for channel in image])
+    if random.random() < .3:
+        image = image * np.random.normal(1, .08, image.shape[1:])[None]
+    return np.ascontiguousarray(np.clip(image, 0, 1), dtype=np.float32), np.ascontiguousarray(target, dtype=np.float32)
 
 
 class Block(nn.Sequential):
@@ -247,6 +274,43 @@ class Localizer(nn.Module):
         value = self.center(nn.functional.max_pool2d(third, 2))
         for skip, decoder in ((third, self.dec3), (second, self.dec2), (first, self.dec1)):
             value = decoder(torch.cat([nn.functional.interpolate(value, size=skip.shape[2:], mode='bilinear', align_corners=False), skip], 1))
+        return self.head(value)
+
+
+RESNET34_URL = 'https://download.pytorch.org/models/resnet34-b627a593.pth'
+
+
+class PretrainedUNet(nn.Module):
+    """U-Net with an ImageNet-pretrained ResNet-34 encoder (torchvision, BSD-3). The ImageNet normalisation is inside
+    the graph, so the external preprocessing contract stays rgb-unit-letterbox-v1 (RGB in [0, 1])."""
+
+    def __init__(self, weights_path):
+        super().__init__()
+        from torchvision import models
+        backbone = models.resnet34(weights=None)
+        backbone.load_state_dict(torch.load(weights_path, map_location='cpu', weights_only=True))
+        self.register_buffer('mean', torch.tensor([.485, .456, .406]).view(1, 3, 1, 1))
+        self.register_buffer('std', torch.tensor([.229, .224, .225]).view(1, 3, 1, 1))
+        self.stem = nn.Sequential(backbone.conv1, backbone.bn1, backbone.relu)
+        self.pool = backbone.maxpool
+        self.layer1, self.layer2, self.layer3, self.layer4 = backbone.layer1, backbone.layer2, backbone.layer3, backbone.layer4
+        self.dec4, self.dec3, self.dec2, self.dec1 = Block(512 + 256, 256), Block(256 + 128, 128), Block(128 + 64, 64), Block(64 + 64, 32)
+        self.dec0 = Block(32, 16)
+        self.head = nn.Conv2d(16, 1, 1)
+
+    def encoder_parameters(self):
+        return [p for module in (self.stem, self.layer1, self.layer2, self.layer3, self.layer4) for p in module.parameters()]
+
+    def forward(self, image):
+        size = image.shape[2:]
+        x0 = self.stem((image - self.mean) / self.std)
+        x1 = self.layer1(self.pool(x0))
+        x2 = self.layer2(x1)
+        x3 = self.layer3(x2)
+        value = self.layer4(x3)
+        for skip, decoder in ((x3, self.dec4), (x2, self.dec3), (x1, self.dec2), (x0, self.dec1)):
+            value = decoder(torch.cat([nn.functional.interpolate(value, size=skip.shape[2:], mode='bilinear', align_corners=False), skip], 1))
+        value = self.dec0(nn.functional.interpolate(value, size=size, mode='bilinear', align_corners=False))
         return self.head(value)
 
 
@@ -296,7 +360,11 @@ def main():
     parser.add_argument('--batch-size', type=int, default=16)
     parser.add_argument('--seed', type=int, default=73)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--arch', choices=('small-unet', 'resnet34-unet'), default='small-unet',
+                        help='resnet34-unet: ImageNet-pretrained encoder with stronger joint augmentation (size must be a multiple of 32)')
     args = parser.parse_args()
+    if args.arch == 'resnet34-unet' and args.size % 32:
+        parser.error('The ResNet-34 U-Net needs a size that is a multiple of 32.')
     if args.epochs < 1 or args.epochs > 500 or args.size < 64 or args.size > 512 or args.size % 16 or not 1 <= args.batch_size <= 64:
         parser.error('Unsupported training resource settings.')
     if args.busi == bool(args.dataset):
@@ -310,11 +378,24 @@ def main():
     if (output / 'manifest.json').exists() or (output / 'model.onnx').exists():
         raise ValueError('A localizer already exists; choose a separate --output for a candidate. Existing models are preserved.')
     output.mkdir(parents=True, exist_ok=True)
-    loaders = {split: DataLoader(Pairs(prepared, split), batch_size=args.batch_size, shuffle=split == 'train', num_workers=0)
+    strong = args.arch == 'resnet34-unet'
+    loaders = {split: DataLoader(Pairs(prepared, split, strong), batch_size=args.batch_size, shuffle=split == 'train', num_workers=0)
                for split in ('train', 'validation', 'test')}
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    model = Localizer().to(device)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.0001)
+    if strong:
+        base = Path('training-data/weights') / Path(RESNET34_URL).name
+        if not base.exists():
+            base.parent.mkdir(parents=True, exist_ok=True)
+            torch.hub.download_url_to_file(RESNET34_URL, str(base), hash_prefix='b627a593', progress=False)
+        if not digest(base).startswith('b627a593'):
+            raise ValueError('ResNet-34 checkpoint hash prefix mismatch.')
+        model = PretrainedUNet(base).to(device)
+        encoder = {id(p) for p in model.encoder_parameters()}
+        optimizer = torch.optim.AdamW([{'params': model.encoder_parameters(), 'lr': .0002},
+                                       {'params': [p for p in model.parameters() if id(p) not in encoder], 'lr': .001}], weight_decay=.0001)
+    else:
+        model = Localizer().to(device)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.0001)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs, eta_min=.00005)
     history, best = [], -1.
     checkpoint = output / 'best-state.pt'
@@ -341,7 +422,8 @@ def main():
     validation = metrics(validation_predictions, threshold)
     # This test split is read once after checkpoint and threshold selection, never used to tune them.
     test = metrics(collect(model, loaders['test'], device), threshold)
-    report = {'schema_version': 'humantwin-localizer-training-v1', 'modality': cohort['modality'],
+    report = {'schema_version': 'humantwin-localizer-training-v1', 'modality': cohort['modality'], 'architecture': args.arch,
+              'initial_weights': RESNET34_URL if strong else None,
               'seed': args.seed, 'size': args.size, 'batch_size': args.batch_size, 'threshold': threshold,
               'history': history, 'validation': validation, 'test': test, 'patient_disjoint': patient_disjoint,
               'clinical_validation': False, 'independent_patient_validation': False,

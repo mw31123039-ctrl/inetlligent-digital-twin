@@ -1,0 +1,567 @@
+{
+ "schema_version": "humantwin-cancer-evaluation-v1",
+ "generated": "2026-12-07",
+ "modality": "dermoscopy",
+ "track": "skin",
+ "model_version": "dermoscopy-efficientnetv2s-20261206-c17b92b9",
+ "weights_sha256": "c17b92b93f8ef7a8b40ac4871aefbbc605b68af837e73ee2dabd3dd93c338ae7",
+ "labels": [
+  "benign_keratosis-like_lesions",
+  "basal_cell_carcinoma",
+  "actinic_keratoses",
+  "vascular_lesions",
+  "melanocytic_Nevi",
+  "melanoma",
+  "dermatofibroma"
+ ],
+ "data": "ISIC 2018 Task 3 (HAM10000 challenge; CC BY-NC 4.0, attribution: ISIC Archive, Tschandl et al. 2018, Codella et al. 2019): official validation set (193 images) for calibration and official test set (1,512 images) for metrics. The model was fine-tuned on HAM10000, i.e. the challenge training set; the validation and test images were released separately.",
+ "splits": {
+  "calibration_images": 193,
+  "test_images": 1512,
+  "calibration_images_excluded_as_training": 0,
+  "test_groups": 1512,
+  "unreadable_images": 0,
+  "test_label_counts": {
+   "benign_keratosis-like_lesions": 217,
+   "basal_cell_carcinoma": 93,
+   "actinic_keratoses": 43,
+   "vascular_lesions": 35,
+   "melanocytic_Nevi": 909,
+   "melanoma": 171,
+   "dermatofibroma": 44
+  }
+ },
+ "pipeline": "browser-style JPEG preparation -> app.cancer.decode_image -> app.cancer_quality.check_image -> app.cancer.prepare_input -> installed ONNX model",
+ "test_metrics_uncalibrated": {
+  "images": 1512,
+  "accuracy": 0.8624,
+  "accuracy_95ci": [
+   0.8442,
+   0.8789
+  ],
+  "balanced_accuracy": 0.8111,
+  "macro_f1": 0.8004,
+  "macro_auc_one_vs_rest": 0.9671,
+  "confusion_matrix": {
+   "labels": [
+    "benign_keratosis-like_lesions",
+    "basal_cell_carcinoma",
+    "actinic_keratoses",
+    "vascular_lesions",
+    "melanocytic_Nevi",
+    "melanoma",
+    "dermatofibroma"
+   ],
+   "rows_actual_columns_predicted": [
+    [
+     172,
+     3,
+     4,
+     1,
+     18,
+     17,
+     2
+    ],
+    [
+     5,
+     78,
+     3,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     5,
+     2,
+     31,
+     0,
+     2,
+     3,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     31,
+     1,
+     0,
+     1
+    ],
+    [
+     22,
+     9,
+     4,
+     5,
+     836,
+     29,
+     4
+    ],
+    [
+     8,
+     3,
+     1,
+     2,
+     37,
+     120,
+     0
+    ],
+    [
+     2,
+     1,
+     0,
+     1,
+     4,
+     0,
+     36
+    ]
+   ]
+  },
+  "per_class": {
+   "benign_keratosis-like_lesions": {
+    "support": 217,
+    "precision": 0.8037,
+    "sensitivity_recall": 0.7926,
+    "sensitivity_95ci": [
+     0.7338,
+     0.8412
+    ],
+    "specificity": 0.9676,
+    "specificity_95ci": [
+     0.9565,
+     0.9759
+    ],
+    "f1": 0.7981,
+    "auc_one_vs_rest": 0.9632
+   },
+   "basal_cell_carcinoma": {
+    "support": 93,
+    "precision": 0.7959,
+    "sensitivity_recall": 0.8387,
+    "sensitivity_95ci": [
+     0.7508,
+     0.8997
+    ],
+    "specificity": 0.9859,
+    "specificity_95ci": [
+     0.9783,
+     0.9909
+    ],
+    "f1": 0.8168,
+    "auc_one_vs_rest": 0.9676
+   },
+   "actinic_keratoses": {
+    "support": 43,
+    "precision": 0.7209,
+    "sensitivity_recall": 0.7209,
+    "sensitivity_95ci": [
+     0.5731,
+     0.8325
+    ],
+    "specificity": 0.9918,
+    "specificity_95ci": [
+     0.9858,
+     0.9953
+    ],
+    "f1": 0.7209,
+    "auc_one_vs_rest": 0.9742
+   },
+   "vascular_lesions": {
+    "support": 35,
+    "precision": 0.775,
+    "sensitivity_recall": 0.8857,
+    "sensitivity_95ci": [
+     0.7405,
+     0.9546
+    ],
+    "specificity": 0.9939,
+    "specificity_95ci": [
+     0.9885,
+     0.9968
+    ],
+    "f1": 0.8267,
+    "auc_one_vs_rest": 0.9973
+   },
+   "melanocytic_Nevi": {
+    "support": 909,
+    "precision": 0.9289,
+    "sensitivity_recall": 0.9197,
+    "sensitivity_95ci": [
+     0.9002,
+     0.9356
+    ],
+    "specificity": 0.8939,
+    "specificity_95ci": [
+     0.8667,
+     0.916
+    ],
+    "f1": 0.9243,
+    "auc_one_vs_rest": 0.9711
+   },
+   "melanoma": {
+    "support": 171,
+    "precision": 0.6936,
+    "sensitivity_recall": 0.7018,
+    "sensitivity_95ci": [
+     0.6294,
+     0.7653
+    ],
+    "specificity": 0.9605,
+    "specificity_95ci": [
+     0.9487,
+     0.9697
+    ],
+    "f1": 0.6977,
+    "auc_one_vs_rest": 0.9369
+   },
+   "dermatofibroma": {
+    "support": 44,
+    "precision": 0.8182,
+    "sensitivity_recall": 0.8182,
+    "sensitivity_95ci": [
+     0.6804,
+     0.9049
+    ],
+    "specificity": 0.9946,
+    "specificity_95ci": [
+     0.9893,
+     0.9972
+    ],
+    "f1": 0.8182,
+    "auc_one_vs_rest": 0.9595
+   }
+  },
+  "cancer_vs_not": {
+   "positive_classes": [
+    "melanoma",
+    "basal_cell_carcinoma",
+    "actinic_keratoses"
+   ],
+   "positives": 307,
+   "negatives": 1205,
+   "sensitivity": 0.798,
+   "sensitivity_95ci": [
+    0.7496,
+    0.8391
+   ],
+   "specificity": 0.9427,
+   "specificity_95ci": [
+    0.9282,
+    0.9545
+   ],
+   "precision": 0.7803,
+   "f1": 0.789,
+   "auc": 0.9464,
+   "auc_95ci_bootstrap": [
+    0.9296,
+    0.9612
+   ],
+   "confusion": {
+    "true_positive": 245,
+    "false_negative": 62,
+    "true_negative": 1136,
+    "false_positive": 69
+   },
+   "decision_rule": "Predicted positive when the highest-scoring class is a cancer class."
+  },
+  "negative_log_likelihood": 0.5861,
+  "brier_score_multiclass": 0.2519,
+  "expected_calibration_error_15_bins": 0.1809
+ },
+ "test_metrics_calibrated": {
+  "images": 1512,
+  "accuracy": 0.8624,
+  "accuracy_95ci": [
+   0.8442,
+   0.8789
+  ],
+  "balanced_accuracy": 0.8111,
+  "macro_f1": 0.8004,
+  "macro_auc_one_vs_rest": 0.9688,
+  "confusion_matrix": {
+   "labels": [
+    "benign_keratosis-like_lesions",
+    "basal_cell_carcinoma",
+    "actinic_keratoses",
+    "vascular_lesions",
+    "melanocytic_Nevi",
+    "melanoma",
+    "dermatofibroma"
+   ],
+   "rows_actual_columns_predicted": [
+    [
+     172,
+     3,
+     4,
+     1,
+     18,
+     17,
+     2
+    ],
+    [
+     5,
+     78,
+     3,
+     0,
+     2,
+     4,
+     1
+    ],
+    [
+     5,
+     2,
+     31,
+     0,
+     2,
+     3,
+     0
+    ],
+    [
+     0,
+     2,
+     0,
+     31,
+     1,
+     0,
+     1
+    ],
+    [
+     22,
+     9,
+     4,
+     5,
+     836,
+     29,
+     4
+    ],
+    [
+     8,
+     3,
+     1,
+     2,
+     37,
+     120,
+     0
+    ],
+    [
+     2,
+     1,
+     0,
+     1,
+     4,
+     0,
+     36
+    ]
+   ]
+  },
+  "per_class": {
+   "benign_keratosis-like_lesions": {
+    "support": 217,
+    "precision": 0.8037,
+    "sensitivity_recall": 0.7926,
+    "sensitivity_95ci": [
+     0.7338,
+     0.8412
+    ],
+    "specificity": 0.9676,
+    "specificity_95ci": [
+     0.9565,
+     0.9759
+    ],
+    "f1": 0.7981,
+    "auc_one_vs_rest": 0.9635
+   },
+   "basal_cell_carcinoma": {
+    "support": 93,
+    "precision": 0.7959,
+    "sensitivity_recall": 0.8387,
+    "sensitivity_95ci": [
+     0.7508,
+     0.8997
+    ],
+    "specificity": 0.9859,
+    "specificity_95ci": [
+     0.9783,
+     0.9909
+    ],
+    "f1": 0.8168,
+    "auc_one_vs_rest": 0.9678
+   },
+   "actinic_keratoses": {
+    "support": 43,
+    "precision": 0.7209,
+    "sensitivity_recall": 0.7209,
+    "sensitivity_95ci": [
+     0.5731,
+     0.8325
+    ],
+    "specificity": 0.9918,
+    "specificity_95ci": [
+     0.9858,
+     0.9953
+    ],
+    "f1": 0.7209,
+    "auc_one_vs_rest": 0.9774
+   },
+   "vascular_lesions": {
+    "support": 35,
+    "precision": 0.775,
+    "sensitivity_recall": 0.8857,
+    "sensitivity_95ci": [
+     0.7405,
+     0.9546
+    ],
+    "specificity": 0.9939,
+    "specificity_95ci": [
+     0.9885,
+     0.9968
+    ],
+    "f1": 0.8267,
+    "auc_one_vs_rest": 0.9965
+   },
+   "melanocytic_Nevi": {
+    "support": 909,
+    "precision": 0.9289,
+    "sensitivity_recall": 0.9197,
+    "sensitivity_95ci": [
+     0.9002,
+     0.9356
+    ],
+    "specificity": 0.8939,
+    "specificity_95ci": [
+     0.8667,
+     0.916
+    ],
+    "f1": 0.9243,
+    "auc_one_vs_rest": 0.9709
+   },
+   "melanoma": {
+    "support": 171,
+    "precision": 0.6936,
+    "sensitivity_recall": 0.7018,
+    "sensitivity_95ci": [
+     0.6294,
+     0.7653
+    ],
+    "specificity": 0.9605,
+    "specificity_95ci": [
+     0.9487,
+     0.9697
+    ],
+    "f1": 0.6977,
+    "auc_one_vs_rest": 0.9359
+   },
+   "dermatofibroma": {
+    "support": 44,
+    "precision": 0.8182,
+    "sensitivity_recall": 0.8182,
+    "sensitivity_95ci": [
+     0.6804,
+     0.9049
+    ],
+    "specificity": 0.9946,
+    "specificity_95ci": [
+     0.9893,
+     0.9972
+    ],
+    "f1": 0.8182,
+    "auc_one_vs_rest": 0.9699
+   }
+  },
+  "cancer_vs_not": {
+   "positive_classes": [
+    "melanoma",
+    "basal_cell_carcinoma",
+    "actinic_keratoses"
+   ],
+   "positives": 307,
+   "negatives": 1205,
+   "sensitivity": 0.798,
+   "sensitivity_95ci": [
+    0.7496,
+    0.8391
+   ],
+   "specificity": 0.9427,
+   "specificity_95ci": [
+    0.9282,
+    0.9545
+   ],
+   "precision": 0.7803,
+   "f1": 0.789,
+   "auc": 0.9453,
+   "auc_95ci_bootstrap": [
+    0.9282,
+    0.9604
+   ],
+   "confusion": {
+    "true_positive": 245,
+    "false_negative": 62,
+    "true_negative": 1136,
+    "false_positive": 69
+   },
+   "decision_rule": "Predicted positive when the highest-scoring class is a cancer class."
+  },
+  "negative_log_likelihood": 0.4562,
+  "brier_score_multiclass": 0.2076,
+  "expected_calibration_error_15_bins": 0.0297
+ },
+ "calibration": {
+  "method": "temperature scaling (NLL on calibration split)",
+  "temperature": 0.593
+ },
+ "selective": {
+  "decision_threshold": 0.85,
+  "answered_fraction": 0.7381,
+  "inconclusive_fraction": 0.2619,
+  "accuracy_when_answered": 0.948,
+  "accuracy_when_inconclusive": 0.6212
+ },
+ "input_checks": {
+  "test_rejected": 2,
+  "test_limited": 21
+ },
+ "familiarity": {
+  "available": true,
+  "method": "class-centroid-cosine",
+  "minimum_similarity": 0.5904,
+  "test_flagged_unfamiliar": 0.0933
+ },
+ "wrong_input": {
+  "images": 172,
+  "caught": 170,
+  "caught_fraction": 0.9884,
+  "would_report_finding": 2,
+  "by_source": {
+   "oral_photo": {
+    "images": 48,
+    "rejected_by_checks": 0,
+    "flagged_unfamiliar": 46,
+    "would_report_finding": 1
+   },
+   "lung_ct_slice": {
+    "images": 60,
+    "rejected_by_checks": 60,
+    "flagged_unfamiliar": 0,
+    "would_report_finding": 0
+   },
+   "breast_ultrasound": {
+    "images": 60,
+    "rejected_by_checks": 60,
+    "flagged_unfamiliar": 0,
+    "would_report_finding": 0
+   },
+   "synthetic": {
+    "images": 4,
+    "rejected_by_checks": 1,
+    "flagged_unfamiliar": 2,
+    "would_report_finding": 1
+   }
+  }
+ },
+ "charts": [
+  "confusion_matrix.png",
+  "roc.png",
+  "reliability.png"
+ ]
+}

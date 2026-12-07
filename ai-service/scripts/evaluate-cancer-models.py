@@ -567,10 +567,18 @@ def markdown(metrics):
     return '\n'.join(lines)
 
 
-def evaluate(modality, models_root, output_root, write_calibration, calibration_path, limit):
+def evaluate(modality, models_root, output_root, write_calibration, calibration_path, limit, exclude_from_calibration=''):
     manifest, runner = load_bundle(models_root / modality, modality)
     labels = list(manifest.labels)
     items, description = cohort(modality)
+    excluded = 0
+    if exclude_from_calibration:
+        used = set(json.loads(Path(exclude_from_calibration).read_text(encoding='utf-8'))['ids'])
+        if any(item.key in used for item in items if item.split == 'test'):
+            raise ValueError('An image used in training is in the test split.')
+        excluded = sum(1 for item in items if item.split == 'calibration' and item.key in used)
+        items = [item for item in items if not (item.split == 'calibration' and item.key in used)]
+        description += f' {excluded} calibration-split images used in the candidate\'s training were removed from calibration; the test split is unchanged.'
     unknown = {item.label for item in items} - set(labels)
     if unknown:
         raise ValueError(f'Dataset labels {sorted(unknown)} are not model labels.')
@@ -625,7 +633,7 @@ def evaluate(modality, models_root, output_root, write_calibration, calibration_
     metrics = {
         'schema_version': 'humantwin-cancer-evaluation-v1', 'generated': time.strftime('%Y-%m-%d'), 'modality': modality, 'track': TRACK[modality],
         'model_version': manifest.model_version, 'weights_sha256': manifest.weights_sha256, 'labels': labels, 'data': description,
-        'splits': {'calibration_images': len(parts['calibration']), 'test_images': len(parts['test']),
+        'splits': {'calibration_images': len(parts['calibration']), 'test_images': len(parts['test']), 'calibration_images_excluded_as_training': excluded,
                    'test_groups': len({row['item'].group for row in parts['test']}), 'unreadable_images': len(failed),
                    'test_label_counts': {label: int((targets['test'] == index).sum()) for index, label in enumerate(labels)}},
         'pipeline': 'browser-style JPEG preparation -> app.cancer.decode_image -> app.cancer_quality.check_image -> app.cancer.prepare_input -> installed ONNX model',
@@ -677,9 +685,9 @@ CARD_FACTS = {
         'explanation': 'Attention rollout over the 12 encoder layers (14 x 14 patch grid); not class-specific.',
         'limitations': ['Trained on a dataset dominated by moles (about two thirds of images) and by lighter skin types; performance on darker skin is unknown.',
                         'Several images per lesion exist in HAM10000; image-level evaluation can be optimistic.',
-                        'The quantised export may differ slightly from the published full-precision model.',
-                        'Measured on ISIC 2018 test images it confuses benign keratoses and basal cell carcinoma with melanoma (see the confusion matrix).',
                         'Not trained on phone photographs; such images are often rejected or flagged as unfamiliar.'],
+        'upstream_limitations': ['The quantised export may differ slightly from the published full-precision model.',
+                                 'Measured on ISIC 2018 test images it confuses benign keratoses and basal cell carcinoma with melanoma (see the confusion matrix).'],
     },
     'oral_photo': {
         'title': 'Oral: mouth lesion photograph classifier',
@@ -726,8 +734,49 @@ CARD_FACTS = {
 }
 
 
-def model_card(metrics):
+TRAINED_ARCHITECTURES = {'efficientnet_v2_s': ('EfficientNetV2-S', 'ImageNet-1k initialisation'),
+                         'dinov2-base': ('DINOv2-base ViT-B/14', 'self-supervised DINOv2 initialisation')}
+
+
+def trained_report(models_root, metrics):
+    """The report.json (and its path) of a model trained by scripts/train-cancer-advanced.py, if it is the one evaluated."""
+    path = (Path(models_root) / metrics['modality'] / 'report.json').resolve()
+    try:
+        report = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None, path
+    if report.get('schema_version') != 'humantwin-cancer-advanced-training-v1' or report.get('model_version') != metrics['model_version']:
+        return None, path
+    return report, path
+
+
+def card_facts(metrics, models_root):
+    """Fixed facts for an upstream model; facts read from the model's own training report for a locally trained one."""
     facts = CARD_FACTS[metrics['modality']]
+    report, path = trained_report(models_root, metrics)
+    if not report:
+        return {**facts, 'limitations': facts['limitations'] + facts.get('upstream_limitations', [])}
+    where = path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.name
+    colour = facts['preprocessing'].split(';')[0]  # 'RGB' or 'RGB (grayscale replicated)', as for the upstream model of this area
+    model, hyper, selected, data, size = report['model'], report['hyperparameters'], report['selected'], report['data'], report['input_size']
+    name, start = TRAINED_ARCHITECTURES.get(model['arch'], (model['arch'], 'pretrained initialisation'))
+    explanation = ('Grad-CAM on the final feature map; class-specific, equal to the class activation map for this head.'
+                   if report['onnx'].get('service_heatmap') == 'grad-cam' else 'Attention rollout over the encoder layers; not class-specific.')
+    return {**facts,
+            'architecture': f"{name} ({start}), fine-tuned by this project with scripts/train-cancer-advanced.py ({hyper['epochs']} epochs, seed {hyper['seed']}, "
+                            f"{hyper['precision']}, label smoothing {hyper['label_smoothing']}, {hyper['sampling']} sampling); selected epoch {selected['epoch']} "
+                            f"({selected['weights']} weights) by {selected['rule']}. ONNX opset {report['onnx']['opset']}, checked against PyTorch.",
+            'source': f"Trained locally; training report in ai-service/{where}.",
+            'licence': f"Model trained by the project from {model['license']} initial weights; {data['name']} images are {data['license']}.",
+            'training': f"{data['name']}, split by {data['grouping']}; {report['validation']['images']} images held out for model selection."
+                        + (f" Plus {data['additional_images']} images from {data['additional_source']}." if data.get('additional_source') else ''),
+            'preprocessing': f'{colour}; exact resize to {size} x {size} with antialiased bilinear interpolation (PIL); scale 1/255; ImageNet mean and std.',
+            'explanation': explanation,
+            'limitations': facts['limitations'] + report.get('limitations', [])}
+
+
+def model_card(metrics, models_root=ROOT / 'models/cancer'):
+    facts = card_facts(metrics, models_root)
     raw, binary = metrics['test_metrics_uncalibrated'], metrics['test_metrics_uncalibrated']['cancer_vs_not']
     lines = [f"# Model card: {facts['title']}", '', f"*Model version `{metrics['model_version']}` · weights SHA-256 `{metrics['weights_sha256'][:16]}…` · "
              f"evaluated {metrics['generated']} with `ai-service/scripts/evaluate-cancer-models.py`.*", '',
@@ -771,27 +820,31 @@ def main():
     parser.add_argument('--download', action='store_true', help='download the public evaluation sets and exit')
     parser.add_argument('--limit', type=int, default=0, help='evaluate at most N images per split (quick check)')
     parser.add_argument('--cards-only', action='store_true', help='regenerate model cards from existing metrics.json files')
+    parser.add_argument('--cards-dir', default='../research/model-cards', help='where model cards are written (use a scratch folder for candidates)')
+    parser.add_argument('--exclude-from-calibration', default='', help="a candidate's training-exclusions.json: image IDs used in its training are "
+                        'removed from the calibration split (refused if any is a test image)')
     args = parser.parse_args()
     if args.download:
         download()
         return
     output = (ROOT / args.output).resolve()
-    cards = (ROOT / '../research/model-cards').resolve()
+    cards = (ROOT / args.cards_dir).resolve()
     if args.cards_only:
         cards.mkdir(parents=True, exist_ok=True)
         for modality in args.models:
             source = output / modality / 'metrics.json'
             if source.is_file():
-                (cards / f'{modality}.md').write_text(model_card(json.loads(source.read_text(encoding='utf-8'))), encoding='utf-8')
+                (cards / f'{modality}.md').write_text(model_card(json.loads(source.read_text(encoding='utf-8')), ROOT / args.models_root), encoding='utf-8')
                 print('model card written:', cards / f'{modality}.md')
         return
     results = {}
     for modality in args.models:
         try:
-            results[modality] = evaluate(modality, ROOT / args.models_root, output, args.write_calibration, ROOT / args.calibration_path, args.limit)
+            results[modality] = evaluate(modality, ROOT / args.models_root, output, args.write_calibration, ROOT / args.calibration_path, args.limit,
+                                         args.exclude_from_calibration)
             if not args.limit:
                 cards.mkdir(parents=True, exist_ok=True)
-                (cards / f'{modality}.md').write_text(model_card(results[modality]), encoding='utf-8')
+                (cards / f'{modality}.md').write_text(model_card(results[modality], ROOT / args.models_root), encoding='utf-8')
         except FileNotFoundError as error:
             print(f'\n== {modality}: data not found ({error}). Run with --download first.')
     if results and not args.limit:

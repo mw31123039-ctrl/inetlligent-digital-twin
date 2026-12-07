@@ -78,8 +78,13 @@ python scripts/ingest-clinical-knowledge.py --check        # integrity check onl
 python scripts/build-clinical-knowledge.py                 # regenerate symptoms.v1.json + knowledge.v1.json from the editable source
 python scripts/build-clinical-anatomy.py                   # regenerate anatomy.v1.json
 python scripts/export-schema.py                            # re-export JSON Schemas
-python -m pytest tests/test_clinical.py                    # fails if any evidence binding broke
+python scripts/build-triage-game.py                        # regenerate contracts/game/triage-game.v1.json after any knowledge change
+python -m pytest tests/test_clinical.py tests/test_triage_game.py   # fails if any evidence binding broke or the game is stale
 ```
+
+### Triage game ("Beat the Triage", `#game`)
+
+A learning page in the frontend (`src/game/`). **Triage challenge**: ten synthetic development stories (never the held-out sets) from `research/clinical-eval/cases.v1.json`; the player picks emergency / today / within days / routine, then sees the answer key, the words the engine noticed and the engine's recorded decision. The answer key comes from the knowledge base (authored red flags, or the intended condition's pathway), not from the engine run, and every recorded engine answer must lie inside the key's safe range. **Stump the AI**: the player describes a symptom in their own words; a browser port of the symptom recogniser (`src/game/recognise.ts`, checked span-for-span against Python on every game story in `tests/unit/game.test.ts`) says whether the lexicon understood it. Missed phrases stay in that browser's storage and can be downloaded as `humantwin-recognition-gaps-v1` JSON for a person to review before anything becomes a test or a lexicon entry. Nothing is sent or learned automatically.
 
 To add a source: add it to `contracts/clinical/sources.v1.json` (allowlisted host, publisher with usage rights), ingest, then bind features to its sentences in `build-clinical-knowledge.py`. Sources past their publisher's review date stay retrievable, are ranked lower and are marked "review overdue".
 

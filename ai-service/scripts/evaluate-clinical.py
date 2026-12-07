@@ -163,11 +163,23 @@ async def main():
     parser.add_argument('--out', default=str(ROOT / 'research/clinical-eval'))
     parser.add_argument('--cases', default=str(CASES))
     parser.add_argument('--label', default='')
+    parser.add_argument('--local-lm', default='', metavar='MODEL',
+                        help='also use the free local Ollama model (e.g. qwen3:8b) for closed-vocabulary extraction and the v1 provider; '
+                             'Ollama must be running on 127.0.0.1:11434. Nothing leaves this computer.')
     args = parser.parse_args()
     data = json.loads(Path(args.cases).read_text(encoding='utf-8'))
     kb = load_kb()
-    engine = Engine()
-    v1 = AssessmentEngine(DisabledProvider(), None)
+    if args.local_lm:
+        from app.clinical.language_model import LocalExtractionModel
+        from app.local_llm import LocalModel
+        from app.provider import LocalProvider
+        llm = LocalModel('http://127.0.0.1:11434', args.local_lm, timeout=120)
+        await llm.warm()
+        engine = Engine(language_model=LocalExtractionModel(llm))
+        v1 = AssessmentEngine(LocalProvider(llm), None)
+    else:
+        engine = Engine()
+        v1 = AssessmentEngine(DisabledProvider(), None)
     runs, failures, latencies, v1_rows = [], [], [], []
     for profile in data['profiles']:
         for locale in profile['complaint']:
@@ -323,4 +335,5 @@ async def main():
     print(json.dumps({'v2': {k: v for k, v in metrics.items() if k != 'special_cases'}, 'special': metrics['special_cases'], 'v1': baseline, 'failures': len(failures)}, ensure_ascii=False, indent=1))
 
 
-asyncio.run(main())
+if __name__ == '__main__':
+    asyncio.run(main())

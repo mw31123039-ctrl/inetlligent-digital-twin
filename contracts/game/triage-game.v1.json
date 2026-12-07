@@ -1,0 +1,4261 @@
+{
+ "schema_version": "humantwin-triage-game-v1",
+ "version": "triage-game-2026-12-07.1",
+ "generated_by": "ai-service/scripts/build-triage-game.py",
+ "status": "Educational game. Synthetic developer-written stories; the answer key comes from the draft knowledge base (NHS-sourced rules, not clinician-reviewed). Not medical advice.",
+ "engine_version": "clinical-engine-2026-12-07.1",
+ "knowledge_version": "knowledge-2026-12-07.1",
+ "symptoms_version": "symptoms-2026-11-16.1",
+ "cases_version": "clinical-eval-cases-2026-11-17.1",
+ "levels": [
+  "routine",
+  "soon",
+  "same_day",
+  "emergency"
+ ],
+ "skipped_cases": [
+  "eye-blepharitis",
+  "chest-palpitations",
+  "vague-abdomen",
+  "vague-eye"
+ ],
+ "ai_outside_answer_range": [],
+ "cases": [
+  {
+   "id": "eye-conjunctivitis",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "conjunctivitis",
+    "explanation": {
+     "en": "Conjunctivitis: Pharmacist advice",
+     "ar": "التهاب الملتحمة: استشارة الصيدلي",
+     "ckb": "هەوکردنی پەردەی چاو: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Both my eyes have gone pink and itchy, and there's sticky gunk on my lashes when I wake up.",
+     "found": [
+      {
+       "id": "itch",
+       "status": "present",
+       "temporal": "current",
+       "start": 32,
+       "end": 37
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 51,
+       "end": 57
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 58,
+       "end": 62
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Conjunctivitis",
+       "Dry eyes"
+      ],
+      "questions": 12,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "عيوني الثنتين حمراء وتحكني، وأكو إفرازات لزجة على الرموش لما أكعد من النوم",
+     "found": [
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 19
+      },
+      {
+       "id": "itch",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 26
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 33,
+       "end": 38
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 33,
+       "end": 40
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 41,
+       "end": 44
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "استشارة الصيدلي",
+      "explanations": [
+       "التهاب الملتحمة",
+       "جفاف العين"
+      ],
+      "questions": 11,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "هەردوو چاوم سوورن و دەخورێن، و بەیانیان کێم بە برژانگەکانمەوە نووساوە",
+     "found": [
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 12,
+       "end": 16
+      },
+      {
+       "id": "itch",
+       "status": "present",
+       "temporal": "current",
+       "start": 20,
+       "end": 26
+      },
+      {
+       "id": "discharge",
+       "status": "present",
+       "temporal": "current",
+       "start": 40,
+       "end": 43
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "ئامۆژگاری دەرمانساز",
+      "explanations": [
+       "هەوکردنی پەردەی چاو",
+       "وشکی چاو"
+      ],
+      "questions": 11,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-dry",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "dry_eye",
+    "explanation": {
+     "en": "Dry eyes: Pharmacist advice",
+     "ar": "جفاف العين: استشارة الصيدلي",
+     "ckb": "وشکی چاو: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My eyes feel dry and scratchy, especially after long hours on the computer.",
+     "found": [
+      {
+       "id": "eye_dryness_grit",
+       "status": "present",
+       "temporal": "current",
+       "start": 13,
+       "end": 16
+      },
+      {
+       "id": "eye_dryness_grit",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 29
+      },
+      {
+       "id": "screen_use",
+       "status": "present",
+       "temporal": "current",
+       "start": 66,
+       "end": 74
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Dry eyes",
+       "Conjunctivitis"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-stye",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "routine",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "stye",
+    "explanation": {
+     "en": "Stye: Pharmacist advice",
+     "ar": "شحاذ العين: استشارة الصيدلي",
+     "ckb": "دانەوێڵەی چاو: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "There's a small painful bump on my upper eyelid on the right.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 16,
+       "end": 23
+      },
+      {
+       "id": "eyelid_lump",
+       "status": "present",
+       "temporal": "current",
+       "start": 24,
+       "end": 47
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Stye",
+       "Uveitis (inflammation inside the eye)",
+       "Sudden (acute) glaucoma — an emergency"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-floaters-old",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "floaters",
+    "explanation": {
+     "en": "Floaters and flashes (often harmless): Eye examination by an optometrist",
+     "ar": "الأجسام العائمة والومضات (غالباً غير ضارة): فحص العين لدى أخصائي البصريات",
+     "ckb": "پەڵەی سەرچاو و بریسکە (زۆرجار بێزیانن): پشکنینی چاو لای چاوساز"
+    },
+    "pathway": {
+     "en": "Eye examination by an optometrist",
+     "ar": "فحص العين لدى أخصائي البصريات",
+     "ckb": "پشکنینی چاو لای چاوساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "For months I've had little dark dots floating across my vision. Nothing has changed recently.",
+     "found": [
+      {
+       "id": "flashes_floaters",
+       "status": "present",
+       "temporal": "current",
+       "start": 32,
+       "end": 62
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Eye examination by an optometrist",
+      "explanations": [
+       "Floaters and flashes (often harmless)"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-retinal-detachment",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "curtain-shadow",
+     "new-floaters"
+    ],
+    "explanation": {
+     "en": "A dark curtain or shadow across vision can mean the retina is detaching. Get checked today.",
+     "ar": "الستارة أو الظل الداكن على الرؤية قد يعني انفصال الشبكية. افحص اليوم.",
+     "ckb": "پەردە یان سێبەری تاریک لەسەر بینین لەوانەیە جیابوونەوەی تۆڕینە بێت. ئەمڕۆ بپشکنە."
+    },
+    "pathway": {
+     "en": "Urgent eye assessment today",
+     "ar": "فحص عاجل للعين اليوم",
+     "ckb": "پشکنینی بەپەلەی چاو ئەمڕۆ"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Suddenly I'm seeing flashes and lots of new floaters in my left eye, and now there's a dark shadow at the edge.",
+     "found": [
+      {
+       "id": "flashes_floaters",
+       "status": "present",
+       "temporal": "current",
+       "start": 20,
+       "end": 27
+      },
+      {
+       "id": "flashes_floaters",
+       "status": "present",
+       "temporal": "current",
+       "start": 44,
+       "end": 52
+      },
+      {
+       "id": "curtain_shadow",
+       "status": "present",
+       "temporal": "current",
+       "start": 92,
+       "end": 98
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "curtain-shadow",
+       "new-floaters",
+       "condition:retinal_detachment"
+      ],
+      "reasons": [
+       "A dark curtain or shadow across vision can mean the retina is detaching. Get checked today.",
+       "New or sudden floaters or flashes need an urgent eye check today.",
+       "Your answers fit Detached retina (needs urgent care), which needs prompt assessment."
+      ],
+      "pathway_label": "Urgent eye assessment today",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-acute-glaucoma",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "sudden-severe-eye-pain"
+    ],
+    "explanation": {
+     "en": "Severe eye pain needs emergency eye care.",
+     "ar": "ألم العين الشديد يحتاج رعاية طارئة للعين.",
+     "ckb": "ئازاری توندی چاو پێویستی بە فریاکەوتنی چاو هەیە."
+    },
+    "pathway": {
+     "en": "Emergency eye care now",
+     "ar": "رعاية طارئة للعين الآن",
+     "ckb": "فریاکەوتنی خێرای چاو ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My right eye is suddenly extremely painful and red, I see rainbow rings around lights and I feel sick.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 35,
+       "end": 42
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 47,
+       "end": 50
+      },
+      {
+       "id": "halos",
+       "status": "present",
+       "temporal": "current",
+       "start": 58,
+       "end": 65
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 92,
+       "end": 101
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "sudden-severe-eye-pain",
+       "red-eye-danger",
+       "eye-pain",
+       "eyelid-very-painful",
+       "condition:acute_glaucoma"
+      ],
+      "reasons": [
+       "Severe eye pain needs emergency eye care.",
+       "A red eye with vision changes, light sensitivity, haloes or unequal pupils needs emergency care.",
+       "Eye pain can be a sign of a more serious eye problem and needs an urgent check."
+      ],
+      "pathway_label": "Emergency eye care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-vision-loss",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "vision-loss"
+    ],
+    "explanation": {
+     "en": "Loss of vision needs emergency eye care.",
+     "ar": "فقدان البصر يحتاج رعاية طارئة للعين.",
+     "ckb": "لەدەستدانی بینین پێویستی بە فریاکەوتنی چاو هەیە."
+    },
+    "pathway": {
+     "en": "Emergency eye care now",
+     "ar": "رعاية طارئة للعين الآن",
+     "ckb": "فریاکەوتنی خێرای چاو ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Since this morning I can't see anything out of my left eye. It happened all at once.",
+     "found": [
+      {
+       "id": "vision_loss",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 30
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "vision-loss"
+      ],
+      "reasons": [
+       "Loss of vision needs emergency eye care."
+      ],
+      "pathway_label": "Emergency eye care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "فجأة ما أشوف شي بعيني اليسرى من الصبح",
+     "found": [
+      {
+       "id": "vision_loss",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 12
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "vision-loss"
+      ],
+      "reasons": [
+       "فقدان البصر يحتاج رعاية طارئة للعين."
+      ],
+      "pathway_label": "رعاية طارئة للعين الآن",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "لەناکاو بە چاوی چەپم هیچ نابینم لە بەیانییەوە",
+     "found": [
+      {
+       "id": "vision_loss",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 31
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "vision-loss"
+      ],
+      "reasons": [
+       "لەدەستدانی بینین پێویستی بە فریاکەوتنی چاو هەیە."
+      ],
+      "pathway_label": "فریاکەوتنی خێرای چاو ئێستا",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-chemical",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "eye-injury"
+    ],
+    "explanation": {
+     "en": "An eye injury or chemical in the eye needs emergency care. Rinse chemicals with clean water while getting help.",
+     "ar": "إصابة العين أو دخول مادة كيميائية فيها يحتاج رعاية طارئة. اغسل المادة بماء نظيف أثناء طلب المساعدة.",
+     "ckb": "برینی چاو یان چوونی ماددەی کیمیایی بۆ ناو چاو پێویستی بە فریاکەوتن هەیە. لە کاتی داوای یارمەتیدا بە ئاوی پاک بیشۆ."
+    },
+    "pathway": {
+     "en": "Emergency eye care now",
+     "ar": "رعاية طارئة للعين الآن",
+     "ckb": "فریاکەوتنی خێرای چاو ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I splashed bleach in my right eye while cleaning the bathroom.",
+     "found": [
+      {
+       "id": "chemical_exposure",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 10
+      },
+      {
+       "id": "chemical_exposure",
+       "status": "present",
+       "temporal": "current",
+       "start": 11,
+       "end": 17
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "eye-injury"
+      ],
+      "reasons": [
+       "An eye injury or chemical in the eye needs emergency care. Rinse chemicals with clean water while getting help."
+      ],
+      "pathway_label": "Emergency eye care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "eye-contact-lens",
+   "anatomy": "body.eyes",
+   "region": "eyes",
+   "anatomy_label": {
+    "en": "Eyes",
+    "ar": "العينان",
+    "ckb": "چاوەکان"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "red-eye-contact-lens"
+    ],
+    "explanation": {
+     "en": "A red eye in a contact-lens wearer can be a corneal infection and needs an urgent check.",
+     "ar": "احمرار العين لدى مستخدم العدسات اللاصقة قد يكون عدوى في القرنية ويحتاج فحصاً عاجلاً.",
+     "ckb": "سووربوونەوەی چاو لای بەکارهێنەری لێنز لەوانەیە هەوکردنی قەرنیە بێت و پێویستی بە پشکنینی بەپەلە هەیە."
+    },
+    "pathway": {
+     "en": "Urgent eye assessment today",
+     "ar": "فحص عاجل للعين اليوم",
+     "ckb": "پشکنینی بەپەلەی چاو ئەمڕۆ"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I wear contact lenses and my left eye has been red and watery since yesterday.",
+     "found": [
+      {
+       "id": "contact_lens",
+       "status": "present",
+       "temporal": "current",
+       "start": 7,
+       "end": 21
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 47,
+       "end": 50
+      },
+      {
+       "id": "watery_eyes",
+       "status": "present",
+       "temporal": "current",
+       "start": 55,
+       "end": 61
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "red-eye-contact-lens"
+      ],
+      "reasons": [
+       "A red eye in a contact-lens wearer can be a corneal infection and needs an urgent check."
+      ],
+      "pathway_label": "Urgent eye assessment today",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "head-tension",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "tension_headache",
+    "explanation": {
+     "en": "Tension-type headache: Pharmacist advice",
+     "ar": "صداع التوتر: استشارة الصيدلي",
+     "ckb": "سەرئێشەی فشار: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I get a tight, band-like headache across my forehead on both sides after stressful days at work.",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 25,
+       "end": 33
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 25,
+       "end": 33
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Tension-type headache",
+       "Migraine",
+       "Jaw joint disorder (TMD)"
+      ],
+      "questions": 10,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "head-migraine",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "migraine",
+    "explanation": {
+     "en": "Migraine: Routine doctor appointment if it persists",
+     "ar": "الشقيقة (الصداع النصفي): موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "شەقیقە: سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    },
+    "pathway": {
+     "en": "Routine doctor appointment if it persists",
+     "ar": "موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Throbbing headache on one side with nausea, and bright lights make it worse. I get these attacks every few weeks.",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 18
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 18
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 36,
+       "end": 42
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Migraine",
+       "Sinusitis"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "عندي صداع نابض بجهة وحدة من راسي مع غثيان، والضوء يزعجني",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 9
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 9
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 36,
+       "end": 41
+      },
+      {
+       "id": "light_sensitivity",
+       "status": "present",
+       "temporal": "current",
+       "start": 44,
+       "end": 54
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "موعد اعتيادي مع الطبيب إذا استمر",
+      "explanations": [
+       "الشقيقة (الصداع النصفي)",
+       "التهاب الجيوب الأنفية"
+      ],
+      "questions": 11,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "سەرئێشەیەکی ترپەدارم هەیە لە یەک لای سەرم لەگەڵ هێڵنج، و ڕووناکی بێزارم دەکات",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 7
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 7
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 48,
+       "end": 53
+      },
+      {
+       "id": "light_sensitivity",
+       "status": "present",
+       "temporal": "current",
+       "start": 57,
+       "end": 77
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو",
+      "explanations": [
+       "شەقیقە",
+       "هەوکردنی سینوس"
+      ],
+      "questions": 11,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "head-thunderclap",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "thunderclap-headache"
+    ],
+    "explanation": {
+     "en": "A sudden, extremely painful headache needs emergency care.",
+     "ar": "الصداع المفاجئ الشديد جداً يحتاج رعاية طارئة.",
+     "ckb": "سەرئێشەی لەناکاوی زۆر توند پێویستی بە فریاکەوتن هەیە."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "The worst headache of my life came on suddenly a few minutes ago.",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 18
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 18
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "thunderclap-headache",
+       "worst-headache"
+      ],
+      "reasons": [
+       "A sudden, extremely painful headache needs emergency care.",
+       "A worst-ever headache needs emergency care."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "فجأة صار عندي أسوأ صداع بحياتي قبل دقائق",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 19,
+       "end": 23
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 19,
+       "end": 23
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "thunderclap-headache",
+       "worst-headache"
+      ],
+      "reasons": [
+       "الصداع المفاجئ الشديد جداً يحتاج رعاية طارئة.",
+       "أسوأ صداع في حياتك يحتاج رعاية طارئة."
+      ],
+      "pathway_label": "رعاية طارئة الآن",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "لەناکاو خراپترین سەرئێشەی ژیانم بۆ دروست بوو چەند خولەکێک لەمەوبەر",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 17,
+       "end": 24
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 17,
+       "end": 24
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "thunderclap-headache",
+       "worst-headache"
+      ],
+      "reasons": [
+       "سەرئێشەی لەناکاوی زۆر توند پێویستی بە فریاکەوتن هەیە.",
+       "خراپترین سەرئێشەی ژیانت پێویستی بە فریاکەوتن هەیە."
+      ],
+      "pathway_label": "فریاکەوتنی خێرا ئێستا",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "head-meningitis",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "meningitis-signs"
+    ],
+    "explanation": {
+     "en": "A stiff neck with headache, fever or light sensitivity can be meningitis.",
+     "ar": "تيبّس الرقبة مع صداع أو حمى أو حساسية للضوء قد يكون التهاب السحايا.",
+     "ckb": "ڕەقبوونی مل لەگەڵ سەرئێشە، تا یان هەستیاری بە ڕووناکی لەوانەیە مەنەنجایتس بێت."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Bad headache with a high temperature, and my neck is stiff.",
+     "found": [
+      {
+       "id": "headache",
+       "status": "present",
+       "temporal": "current",
+       "start": 4,
+       "end": 12
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 4,
+       "end": 12
+      },
+      {
+       "id": "fever",
+       "status": "present",
+       "temporal": "current",
+       "start": 20,
+       "end": 36
+      },
+      {
+       "id": "stiff_neck",
+       "status": "present",
+       "temporal": "current",
+       "start": 45,
+       "end": 58
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "meningitis-signs"
+      ],
+      "reasons": [
+       "A stiff neck with headache, fever or light sensitivity can be meningitis."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "head-sinusitis",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "sinusitis",
+    "explanation": {
+     "en": "Sinusitis: Pharmacist advice",
+     "ar": "التهاب الجيوب الأنفية: استشارة الصيدلي",
+     "ckb": "هەوکردنی سینوس: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Pressure and pain around my cheeks and forehead with a blocked nose since my cold last week.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 13,
+       "end": 17
+      },
+      {
+       "id": "nasal_congestion",
+       "status": "present",
+       "temporal": "current",
+       "start": 55,
+       "end": 67
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Sinusitis"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "head-tmd",
+   "anatomy": "head.jaw-joint",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Jaw joint (TMJ)",
+    "ar": "مفصل الفك",
+    "ckb": "جومگەی شەویلگە"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "tmd",
+    "explanation": {
+     "en": "Jaw joint disorder (TMD): Routine dental appointment",
+     "ar": "اضطراب مفصل الفك: موعد أسنان اعتيادي",
+     "ckb": "تێکچوونی جومگەی شەویلگە: کاتی ئاسایی ددانساز"
+    },
+    "pathway": {
+     "en": "Routine dental appointment",
+     "ar": "موعد أسنان اعتيادي",
+     "ckb": "کاتی ئاسایی ددانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My jaw clicks and aches near my left ear when I chew.",
+     "found": [
+      {
+       "id": "jaw_clicking",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 13
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 18,
+       "end": 23
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine dental appointment",
+      "explanations": [
+       "Jaw joint disorder (TMD)"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-decay",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "soon",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "tooth_problem",
+    "explanation": {
+     "en": "Toothache from a tooth problem (e.g. decay, crack or filling): See a dentist soon",
+     "ar": "ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة): راجع طبيب الأسنان قريباً",
+     "ckb": "ددانئێشە بەهۆی کێشەی ددان (کرمخواردن، درز یان پڕکردنەوە): بەم زووانە سەردانی ددانساز بکە"
+    },
+    "pathway": {
+     "en": "See a dentist soon",
+     "ar": "راجع طبيب الأسنان قريباً",
+     "ckb": "بەم زووانە سەردانی ددانساز بکە"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My lower back tooth hurts when I drink something cold. It's been about a week.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 25
+      },
+      {
+       "id": "toothache",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 25
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "See a dentist soon",
+      "explanations": [
+       "Toothache from a tooth problem (e.g. decay, crack or filling)",
+       "Dental abscess (needs an urgent dentist)"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "ضرسي التحتاني يوجعني لما أشرب شي بارد، من أسبوع",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 18
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "راجع طبيب الأسنان قريباً",
+      "explanations": [
+       "ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة)",
+       "خراج سني (يحتاج طبيب أسنان عاجلاً)"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "کاکیلەی خوارەوەم دێشێ کاتێک شتی سارد دەخۆمەوە، لە هەفتەیەکەوە",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 17,
+       "end": 21
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "بەم زووانە سەردانی ددانساز بکە",
+      "explanations": [
+       "ددانئێشە بەهۆی کێشەی ددان (کرمخواردن، درز یان پڕکردنەوە)",
+       "کێمی ددان (پێویستی بە ددانسازی بەپەلە هەیە)"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-abscess",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "dental-swelling"
+    ],
+    "explanation": {
+     "en": "Tooth or gum pain with swelling can be a dental abscess and needs an urgent dentist.",
+     "ar": "ألم السن أو اللثة مع تورم قد يكون خراجاً ويحتاج طبيب أسنان عاجلاً.",
+     "ckb": "ددانئێشە یان ئازاری پووک لەگەڵ ئاوسان لەوانەیە کێم بێت و پێویستی بە ددانسازی بەپەلە هەیە."
+    },
+    "pathway": {
+     "en": "Urgent dental appointment",
+     "ar": "موعد عاجل لدى طبيب الأسنان",
+     "ckb": "کاتی بەپەلەی ددانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Throbbing toothache and my cheek is swollen, with a nasty taste in my mouth.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 19
+      },
+      {
+       "id": "toothache",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 19
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 36,
+       "end": 43
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dental-swelling"
+      ],
+      "reasons": [
+       "Tooth or gum pain with swelling can be a dental abscess and needs an urgent dentist."
+      ],
+      "pathway_label": "Urgent dental appointment",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "عندي وجع ضرس نابض وخدي متورم، وطعم سيئ بفمي",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 12
+      },
+      {
+       "id": "toothache",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 12
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 23,
+       "end": 28
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 24,
+       "end": 28
+      },
+      {
+       "id": "bad_taste_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 31,
+       "end": 38
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dental-swelling",
+       "condition:dental_abscess"
+      ],
+      "reasons": [
+       "ألم السن أو اللثة مع تورم قد يكون خراجاً ويحتاج طبيب أسنان عاجلاً.",
+       "تتوافق إجاباتك مع خراج سني (يحتاج طبيب أسنان عاجلاً) التي تحتاج تقييماً سريعاً."
+      ],
+      "pathway_label": "موعد عاجل لدى طبيب الأسنان",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "ددانم بە ترپە دێشێ و ڕوومەتم ئاوساوە، تامێکی ناخۆش لە دەممدایە",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 18
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 29,
+       "end": 35
+      },
+      {
+       "id": "bad_taste_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 38,
+       "end": 50
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dental-swelling"
+      ],
+      "reasons": [
+       "ددانئێشە یان ئازاری پووک لەگەڵ ئاوسان لەوانەیە کێم بێت و پێویستی بە ددانسازی بەپەلە هەیە."
+      ],
+      "pathway_label": "کاتی بەپەلەی ددانساز",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-gums",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "gum_disease",
+    "explanation": {
+     "en": "Gum disease: Routine dental appointment",
+     "ar": "أمراض اللثة: موعد أسنان اعتيادي",
+     "ckb": "نەخۆشی پووک: کاتی ئاسایی ددانساز"
+    },
+    "pathway": {
+     "en": "Routine dental appointment",
+     "ar": "موعد أسنان اعتيادي",
+     "ckb": "کاتی ئاسایی ددانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My gums bleed when I brush and they look red and puffy.",
+     "found": [
+      {
+       "id": "gum_bleeding",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 13
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 41,
+       "end": 44
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 49,
+       "end": 54
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine dental appointment",
+      "explanations": [
+       "Gum disease",
+       "Dental abscess (needs an urgent dentist)"
+      ],
+      "questions": 10,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "لثتي تنزف لما أفرش أسناني وهي حمراء ومتورمة",
+     "found": [
+      {
+       "id": "gum_bleeding",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 9
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 30,
+       "end": 35
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 37,
+       "end": 42
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 38,
+       "end": 42
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "موعد اعتيادي مع الطبيب إذا استمر",
+      "explanations": [
+       "أمراض اللثة",
+       "خراج سني (يحتاج طبيب أسنان عاجلاً)"
+      ],
+      "questions": 10,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "پووکم خوێن دەکات کاتێک ددانەکانم فڵچە دەکەم، و سوور و ئاوساوە",
+     "found": [
+      {
+       "id": "gum_bleeding",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 10
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 47,
+       "end": 51
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 54,
+       "end": 60
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو",
+      "explanations": [
+       "نەخۆشی پووک",
+       "کێمی ددان (پێویستی بە ددانسازی بەپەلە هەیە)"
+      ],
+      "questions": 10,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-ulcer-recent",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "mouth_ulcer",
+    "explanation": {
+     "en": "Mouth ulcer: Pharmacist advice",
+     "ar": "قرحة الفم: استشارة الصيدلي",
+     "ckb": "برینی دەم: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I have a sore ulcer inside my cheek since 5 days.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 9,
+       "end": 13
+      },
+      {
+       "id": "mouth_ulcer",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 19
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Mouth ulcer"
+      ],
+      "questions": 3,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-ulcer-persistent",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "soon",
+    "min": "soon",
+    "max": "soon",
+    "basis": "red_flag",
+    "rule_ids": [
+     "mouth-ulcer-3-weeks"
+    ],
+    "explanation": {
+     "en": "A mouth ulcer lasting more than 3 weeks should be examined by a dentist or doctor. Most have harmless causes; a chat or photo cannot confirm or rule out cancer.",
+     "ar": "قرحة الفم التي تستمر أكثر من 3 أسابيع يجب أن يفحصها طبيب أسنان أو طبيب. معظمها لأسباب غير ضارة؛ المحادثة أو الصورة لا تؤكد السرطان ولا تنفيه.",
+     "ckb": "برینی دەم کە زیاتر لە ٣ هەفتە بمێنێتەوە دەبێت ددانساز یان پزیشک بیپشکنێت. زۆربەیان هۆکاری بێزیانیان هەیە؛ گفتوگۆ یان وێنە ناتوانێت شێرپەنجە دووپات یان ڕەت بکاتەوە."
+    },
+    "pathway": {
+     "en": "See a dentist soon",
+     "ar": "راجع طبيب الأسنان قريباً",
+     "ckb": "بەم زووانە سەردانی ددانساز بکە"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "An ulcer on my tongue has not healed for 4 weeks.",
+     "found": [
+      {
+       "id": "mouth_ulcer",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 8
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "mouth-ulcer-3-weeks"
+      ],
+      "reasons": [
+       "A mouth ulcer lasting more than 3 weeks should be examined by a dentist or doctor. Most have harmless causes; a chat or photo cannot confirm or rule out cancer."
+      ],
+      "pathway_label": "See a dentist soon",
+      "explanations": [],
+      "questions": 3,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-orthodontic",
+   "anatomy": "mouth.bite",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Bite (how teeth meet)",
+    "ar": "العضة (تطابق الأسنان)",
+    "ckb": "گەستن (یەکگرتنی ددان)"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "routine",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "orthodontic",
+    "explanation": {
+     "en": "Tooth alignment or bite concern (orthodontic): Orthodontic assessment",
+     "ar": "مشكلة في اصطفاف الأسنان أو العضة (تقويم): تقييم تقويم الأسنان",
+     "ckb": "کێشەی ڕیزبوونی ددان یان گەستن (ڕاستکردنەوە): هەڵسەنگاندنی ڕاستکردنەوەی ددان"
+    },
+    "pathway": {
+     "en": "Orthodontic assessment",
+     "ar": "تقييم تقويم الأسنان",
+     "ckb": "هەڵسەنگاندنی ڕاستکردنەوەی ددان"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My front teeth are crooked and overlap, and my bite feels off.",
+     "found": [
+      {
+       "id": "crowding",
+       "status": "present",
+       "temporal": "current",
+       "start": 9,
+       "end": 26
+      },
+      {
+       "id": "bite_problem",
+       "status": "present",
+       "temporal": "current",
+       "start": 47,
+       "end": 61
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Tooth alignment or bite concern (orthodontic)"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "mouth-knocked-out",
+   "anatomy": "body.mouth",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Mouth & teeth",
+    "ar": "الفم والأسنان",
+    "ckb": "دەم و ددان"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "knocked-out-tooth"
+    ],
+    "explanation": {
+     "en": "A knocked-out adult tooth needs an emergency dental appointment — time matters.",
+     "ar": "السن البالغ الذي سقط بسبب ضربة يحتاج موعد أسنان طارئ — الوقت مهم.",
+     "ckb": "ددانی گەورەی دەرهاتوو بە زەبر پێویستی بە کاتی فریاکەوتنی ددان هەیە — کات گرنگە."
+    },
+    "pathway": {
+     "en": "Urgent dental appointment",
+     "ar": "موعد عاجل لدى طبيب الأسنان",
+     "ckb": "کاتی بەپەلەی ددانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I fell off my bike and knocked out my front tooth ten minutes ago.",
+     "found": [
+      {
+       "id": "injury",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 6
+      },
+      {
+       "id": "knocked_out_tooth",
+       "status": "present",
+       "temporal": "current",
+       "start": 23,
+       "end": 49
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "knocked-out-tooth"
+      ],
+      "reasons": [
+       "A knocked-out adult tooth needs an emergency dental appointment — time matters."
+      ],
+      "pathway_label": "Urgent dental appointment",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "neck-sore-throat",
+   "anatomy": "body.neck",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Neck & throat",
+    "ar": "الرقبة والحلق",
+    "ckb": "مل و گەروو"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "sore_throat",
+    "explanation": {
+     "en": "Sore throat (usually viral): Pharmacist advice",
+     "ar": "التهاب الحلق (غالباً فيروسي): استشارة الصيدلي",
+     "ckb": "گەروو ئێشە (زۆرجار ڤایرۆسی): ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Scratchy sore throat that hurts when I swallow, with a mild cough.",
+     "found": [
+      {
+       "id": "eye_dryness_grit",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 8
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 9,
+       "end": 20
+      },
+      {
+       "id": "sore_throat",
+       "status": "present",
+       "temporal": "current",
+       "start": 9,
+       "end": 20
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 26,
+       "end": 31
+      },
+      {
+       "id": "cough",
+       "status": "present",
+       "temporal": "current",
+       "start": 60,
+       "end": 65
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Sore throat (usually viral)",
+       "Tonsillitis"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "حلقي يوجعني وخصوصاً لما أبلع، ومعه كحة خفيفة",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 9
+      },
+      {
+       "id": "sore_throat",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 9
+      },
+      {
+       "id": "cough",
+       "status": "present",
+       "temporal": "current",
+       "start": 35,
+       "end": 38
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "موعد اعتيادي مع الطبيب إذا استمر",
+      "explanations": [
+       "التهاب الحلق (غالباً فيروسي)",
+       "التهاب اللوزتين"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "گەرووم دێشێ بە تایبەتی کاتێک قووت دەدەم، کۆکەیەکی کەمیشم هەیە",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 11
+      },
+      {
+       "id": "sore_throat",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 11
+      },
+      {
+       "id": "cough",
+       "status": "present",
+       "temporal": "current",
+       "start": 41,
+       "end": 45
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو",
+      "explanations": [
+       "گەروو ئێشە (زۆرجار ڤایرۆسی)",
+       "هەوکردنی لەوزە"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "ear-infection",
+   "anatomy": "body.ears",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Ears",
+    "ar": "الأذنان",
+    "ckb": "گوێیەکان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "ear_infection",
+    "explanation": {
+     "en": "Ear infection: Pharmacist advice",
+     "ar": "التهاب الأذن: استشارة الصيدلي",
+     "ckb": "هەوکردنی گوێ: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Pain deep inside my left ear with a temperature, and my hearing is muffled.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 4
+      },
+      {
+       "id": "hearing_change",
+       "status": "present",
+       "temporal": "current",
+       "start": 67,
+       "end": 74
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Ear infection"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "chest-heart-attack",
+   "anatomy": "body.chest",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Chest",
+    "ar": "الصدر",
+    "ckb": "سنگ"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "chest-pain-spreading",
+     "chest-pain-with-symptoms"
+    ],
+    "explanation": {
+     "en": "Chest pain spreading to the arm, jaw, neck or back can be a heart attack.",
+     "ar": "ألم الصدر الذي ينتشر إلى الذراع أو الفك أو الرقبة أو الظهر قد يكون نوبة قلبية.",
+     "ckb": "ئازاری سنگ کە بڵاو دەبێتەوە بۆ باڵ، شەویلگە، مل یان پشت لەوانەیە جەڵتەی دڵ بێت."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Heavy pressure in my chest spreading to my jaw, I'm sweaty and short of breath.",
+     "found": [
+      {
+       "id": "chest_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 6,
+       "end": 26
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 6,
+       "end": 26
+      },
+      {
+       "id": "radiating_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 27,
+       "end": 46
+      },
+      {
+       "id": "sweating",
+       "status": "present",
+       "temporal": "current",
+       "start": 52,
+       "end": 58
+      },
+      {
+       "id": "shortness_of_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 63,
+       "end": 78
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "chest-pain-spreading",
+       "chest-pain-with-symptoms",
+       "chest-pressure"
+      ],
+      "reasons": [
+       "Chest pain spreading to the arm, jaw, neck or back can be a heart attack.",
+       "Chest pain with sweating, sickness, light-headedness or breathlessness needs emergency care.",
+       "Tight, heavy or squeezing chest pain can be a heart attack."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "عندي ضغط وثقل في الصدر ينتشر إلى فكي، وأتعرق وعندي ضيق تنفس",
+     "found": [
+      {
+       "id": "chest_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 22
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 22
+      },
+      {
+       "id": "chest_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 22
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 10,
+       "end": 22
+      },
+      {
+       "id": "radiating_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 23,
+       "end": 36
+      },
+      {
+       "id": "sweating",
+       "status": "present",
+       "temporal": "current",
+       "start": 40,
+       "end": 44
+      },
+      {
+       "id": "shortness_of_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 51,
+       "end": 59
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "chest-pain-spreading",
+       "chest-pain-with-symptoms",
+       "chest-pressure"
+      ],
+      "reasons": [
+       "ألم الصدر الذي ينتشر إلى الذراع أو الفك أو الرقبة أو الظهر قد يكون نوبة قلبية.",
+       "ألم الصدر مع التعرق أو الغثيان أو الدوخة أو ضيق التنفس يحتاج رعاية طارئة.",
+       "ألم الصدر الضاغط أو الثقيل قد يكون نوبة قلبية."
+      ],
+      "pathway_label": "رعاية طارئة الآن",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "گوشار و قورسی لە سنگمدا هەیە کە بڵاو دەبێتەوە بۆ شەویلگەم، ئارەق دەکەمەوە و هەناسەتەنگیم هەیە",
+     "found": [
+      {
+       "id": "chest_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 20
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 20
+      },
+      {
+       "id": "radiating_pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 32,
+       "end": 56
+      },
+      {
+       "id": "sweating",
+       "status": "present",
+       "temporal": "current",
+       "start": 59,
+       "end": 64
+      },
+      {
+       "id": "shortness_of_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 76,
+       "end": 87
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "chest-pain-spreading",
+       "chest-pain-with-symptoms",
+       "chest-pressure"
+      ],
+      "reasons": [
+       "ئازاری سنگ کە بڵاو دەبێتەوە بۆ باڵ، شەویلگە، مل یان پشت لەوانەیە جەڵتەی دڵ بێت.",
+       "ئازاری سنگ لەگەڵ ئارەقکردنەوە، هێڵنج، سەرسووڕان یان هەناسەتەنگی پێویستی بە فریاکەوتن هەیە.",
+       "ئازاری گوشاری یان قورسی سنگ لەوانەیە جەڵتەی دڵ بێت."
+      ],
+      "pathway_label": "فریاکەوتنی خێرا ئێستا",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "chest-costochondritis",
+   "anatomy": "body.chest",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Chest",
+    "ar": "الصدر",
+    "ckb": "سنگ"
+   },
+   "answer": {
+    "best": "soon",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "costochondritis",
+    "explanation": {
+     "en": "Costochondritis (chest-wall inflammation): See a doctor within a few days",
+     "ar": "التهاب الغضروف الضلعي: راجع طبيباً خلال أيام قليلة",
+     "ckb": "هەوکردنی کڕکڕاگەی پەراسوو: لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    },
+    "pathway": {
+     "en": "See a doctor within a few days",
+     "ar": "راجع طبيباً خلال أيام قليلة",
+     "ckb": "لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Sharp pain at the front of my chest that hurts more when I press on my ribs or take a deep breath.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 6,
+       "end": 10
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 41,
+       "end": 46
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "See a doctor within a few days",
+      "explanations": [
+       "Costochondritis (chest-wall inflammation)"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "chest-reflux",
+   "anatomy": "body.chest",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Chest",
+    "ar": "الصدر",
+    "ckb": "سنگ"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "acid_reflux",
+    "explanation": {
+     "en": "Heartburn / acid reflux: Pharmacist advice",
+     "ar": "الحرقة / الارتجاع الحمضي: استشارة الصيدلي",
+     "ckb": "ترشێتی / گەڕانەوەی ترشی گەدە: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Burning behind my breastbone after big meals, worse when I lie down, and a sour taste comes up.",
+     "found": [
+      {
+       "id": "heartburn",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 28
+      },
+      {
+       "id": "bad_taste_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 75,
+       "end": 85
+      },
+      {
+       "id": "heartburn",
+       "status": "present",
+       "temporal": "current",
+       "start": 75,
+       "end": 85
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Heartburn / acid reflux",
+       "Indigestion"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "chest-infection",
+   "anatomy": "body.chest",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Chest",
+    "ar": "الصدر",
+    "ckb": "سنگ"
+   },
+   "answer": {
+    "best": "soon",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "chest_infection",
+    "explanation": {
+     "en": "Chest infection: See a doctor within a few days",
+     "ar": "التهاب الصدر: راجع طبيباً خلال أيام قليلة",
+     "ckb": "هەوکردنی سنگ: لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    },
+    "pathway": {
+     "en": "See a doctor within a few days",
+     "ar": "راجع طبيباً خلال أيام قليلة",
+     "ckb": "لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Chesty cough bringing up green phlegm, fever and wheezing for 4 days.",
+     "found": [
+      {
+       "id": "cough",
+       "status": "present",
+       "temporal": "current",
+       "start": 7,
+       "end": 12
+      },
+      {
+       "id": "fever",
+       "status": "present",
+       "temporal": "current",
+       "start": 39,
+       "end": 44
+      },
+      {
+       "id": "shortness_of_breath",
+       "status": "present",
+       "temporal": "current",
+       "start": 49,
+       "end": 57
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "See a doctor within a few days",
+      "explanations": [
+       "Chest infection"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-appendicitis",
+   "anatomy": "body.abdomen",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Abdomen",
+    "ar": "البطن",
+    "ckb": "سک"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "appendicitis-pattern"
+    ],
+    "explanation": {
+     "en": "Pain moving to the lower right of the tummy can be appendicitis.",
+     "ar": "الألم الذي ينتقل إلى أسفل يمين البطن قد يكون التهاب الزائدة.",
+     "ckb": "ئازارێک کە دەگوازرێتەوە بۆ خوارەوەی ڕاستی سک لەوانەیە ڕیخۆڵەکوێرە بێت."
+    },
+    "pathway": {
+     "en": "Urgent medical assessment today",
+     "ar": "تقييم طبي عاجل اليوم",
+     "ckb": "هەڵسەنگاندنی پزیشکی بەپەلە ئەمڕۆ"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "The pain started around my belly button and has moved to the lower right side. I feel sick.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 4,
+       "end": 8
+      },
+      {
+       "id": "pain_moves_right_lower",
+       "status": "present",
+       "temporal": "current",
+       "start": 48,
+       "end": 77
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 81,
+       "end": 90
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "appendicitis-pattern",
+       "condition:appendicitis"
+      ],
+      "reasons": [
+       "Pain moving to the lower right of the tummy can be appendicitis.",
+       "Your answers fit Appendicitis (needs urgent assessment), which needs prompt assessment."
+      ],
+      "pathway_label": "Urgent medical assessment today",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "الألم بدأ حول السرة وانتقل إلى أسفل البطن من جهة اليمين، وعندي غثيان",
+     "found": [
+      {
+       "id": "pain_moves_right_lower",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 55
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 63,
+       "end": 68
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "appendicitis-pattern",
+       "condition:appendicitis"
+      ],
+      "reasons": [
+       "الألم الذي ينتقل إلى أسفل يمين البطن قد يكون التهاب الزائدة.",
+       "تتوافق إجاباتك مع التهاب الزائدة الدودية (يحتاج تقييماً عاجلاً) التي تحتاج تقييماً سريعاً."
+      ],
+      "pathway_label": "تقييم طبي عاجل اليوم",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "ئازارەکە لە دەوری ناوک دەستی پێکرد و گواسترایەوە بۆ خوارەوەی لای ڕاستی سکم، هێڵنجیشم هەیە",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 5
+      },
+      {
+       "id": "pain_moves_right_lower",
+       "status": "present",
+       "temporal": "current",
+       "start": 37,
+       "end": 69
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 76,
+       "end": 81
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "appendicitis-pattern",
+       "condition:appendicitis"
+      ],
+      "reasons": [
+       "ئازارێک کە دەگوازرێتەوە بۆ خوارەوەی ڕاستی سک لەوانەیە ڕیخۆڵەکوێرە بێت.",
+       "وەڵامەکانت لەگەڵ هەوکردنی ڕیخۆڵەکوێرە (پێویستی بە هەڵسەنگاندنی بەپەلە هەیە) یەکدەگرنەوە کە پێویستی بە هەڵسەنگاندنی خێرا هەیە."
+      ],
+      "pathway_label": "هەڵسەنگاندنی پزیشکی بەپەلە ئەمڕۆ",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-gastroenteritis",
+   "anatomy": "body.abdomen",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Abdomen",
+    "ar": "البطن",
+    "ckb": "سک"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "gastroenteritis",
+    "explanation": {
+     "en": "Stomach bug (diarrhoea and vomiting): Pharmacist advice",
+     "ar": "التهاب المعدة والأمعاء (إسهال وتقيؤ): استشارة الصيدلي",
+     "ckb": "هەوکردنی گەدە و ڕیخۆڵە (سکچوون و ڕشانەوە): ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Diarrhoea and vomiting since yesterday after eating at a restaurant.",
+     "found": [
+      {
+       "id": "diarrhoea",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 9
+      },
+      {
+       "id": "vomiting",
+       "status": "present",
+       "temporal": "current",
+       "start": 14,
+       "end": 22
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Stomach bug (diarrhoea and vomiting)",
+       "Irritable bowel syndrome (IBS)"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "عندي إسهال واستفراغ من البارحة بعد ما أكلت بمطعم",
+     "found": [
+      {
+       "id": "diarrhoea",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 10
+      },
+      {
+       "id": "vomiting",
+       "status": "present",
+       "temporal": "current",
+       "start": 12,
+       "end": 19
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "استشارة الصيدلي",
+      "explanations": [
+       "التهاب المعدة والأمعاء (إسهال وتقيؤ)"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "لە دوێنێوە سکچوون و ڕشانەوەم هەیە دوای خواردن لە چێشتخانەیەک",
+     "found": [
+      {
+       "id": "diarrhoea",
+       "status": "present",
+       "temporal": "current",
+       "start": 11,
+       "end": 17
+      },
+      {
+       "id": "vomiting",
+       "status": "present",
+       "temporal": "current",
+       "start": 20,
+       "end": 27
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "ئامۆژگاری دەرمانساز",
+      "explanations": [
+       "هەوکردنی گەدە و ڕیخۆڵە (سکچوون و ڕشانەوە)",
+       "سیندرۆمی ڕیخۆڵەی هەستیار"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-constipation",
+   "anatomy": "body.abdomen",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Abdomen",
+    "ar": "البطن",
+    "ckb": "سک"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "constipation",
+    "explanation": {
+     "en": "Constipation: Pharmacist advice",
+     "ar": "الإمساك: استشارة الصيدلي",
+     "ckb": "قەبزی: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I haven't had a poo for 5 days and my tummy feels bloated.",
+     "found": [
+      {
+       "id": "constipation",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 19
+      },
+      {
+       "id": "bloating",
+       "status": "present",
+       "temporal": "current",
+       "start": 50,
+       "end": 57
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Constipation",
+       "Irritable bowel syndrome (IBS)"
+      ],
+      "questions": 11,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-uti",
+   "anatomy": "body.abdomen",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Abdomen",
+    "ar": "البطن",
+    "ckb": "سک"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "uti",
+    "explanation": {
+     "en": "Urinary tract infection (UTI): Pharmacist advice",
+     "ar": "التهاب المسالك البولية: استشارة الصيدلي",
+     "ckb": "هەوکردنی ڕێڕەوی میز: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "It burns when I pee and I need to go all the time.",
+     "found": [
+      {
+       "id": "urinary_burning",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 19
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Urinary tract infection (UTI)"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "عندي حرقة عند التبول وأحتاج أروح للحمام كل شوية",
+     "found": [
+      {
+       "id": "urinary_burning",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 20
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "موعد اعتيادي مع الطبيب إذا استمر",
+      "explanations": [
+       "التهاب المسالك البولية"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "لە کاتی میزکردن ئازار و سووتانەوەم هەیە و زۆر جار پێویستە بچمە ئاودەست",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 16,
+       "end": 21
+      },
+      {
+       "id": "eye_dryness_grit",
+       "status": "present",
+       "temporal": "current",
+       "start": 24,
+       "end": 30
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "ئامۆژگاری دەرمانساز",
+      "explanations": [
+       "هەوکردنی ڕێڕەوی میز"
+      ],
+      "questions": 13,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-gi-bleed",
+   "anatomy": "body.abdomen",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Abdomen",
+    "ar": "البطن",
+    "ckb": "سک"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "gi-bleeding"
+    ],
+    "explanation": {
+     "en": "Vomiting blood or passing black or bloody stools needs emergency care.",
+     "ar": "تقيؤ الدم أو البراز الأسود أو الدموي يحتاج رعاية طارئة.",
+     "ckb": "ڕشانەوەی خوێن یان پیسایی ڕەش یان خوێناوی پێویستی بە فریاکەوتن هەیە."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I vomited blood this morning and feel weak.",
+     "found": [
+      {
+       "id": "vomiting",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 9
+      },
+      {
+       "id": "gi_bleeding",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 15
+      },
+      {
+       "id": "weakness",
+       "status": "present",
+       "temporal": "current",
+       "start": 38,
+       "end": 42
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "gi-bleeding"
+      ],
+      "reasons": [
+       "Vomiting blood or passing black or bloody stools needs emergency care."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "abdomen-gallstones",
+   "anatomy": "abdomen.right-upper",
+   "region": "abdomen",
+   "anatomy_label": {
+    "en": "Upper right abdomen (liver, gallbladder)",
+    "ar": "أعلى يمين البطن (الكبد والمرارة)",
+    "ckb": "سەرەوەی لای ڕاستی سک (جگەر و زراو)"
+   },
+   "answer": {
+    "best": "soon",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "gallstones",
+    "explanation": {
+     "en": "Gallstone pain (biliary colic): See a doctor within a few days",
+     "ar": "ألم حصى المرارة: راجع طبيباً خلال أيام قليلة",
+     "ckb": "ئازاری بەردی زراو: لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    },
+    "pathway": {
+     "en": "See a doctor within a few days",
+     "ar": "راجع طبيباً خلال أيام قليلة",
+     "ckb": "لە ماوەی چەند ڕۆژێکدا سەردانی پزیشک بکە"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Strong pain under my right ribs for over an hour after a fatty meal, and I feel sick.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 7,
+       "end": 11
+      },
+      {
+       "id": "nausea",
+       "status": "present",
+       "temporal": "current",
+       "start": 75,
+       "end": 84
+      }
+     ],
+     "ai": {
+      "level": "soon",
+      "engine_level": "soon",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "See a doctor within a few days",
+      "explanations": [
+       "Gallstone pain (biliary colic)",
+       "Irritable bowel syndrome (IBS)"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "back-sciatica",
+   "anatomy": "back.lower",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Lower back",
+    "ar": "أسفل الظهر",
+    "ckb": "خوارەوەی پشت"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "sciatica",
+    "explanation": {
+     "en": "Sciatica: Pharmacist advice",
+     "ar": "عرق النسا: استشارة الصيدلي",
+     "ckb": "دەماری ساتیک (عێرق النسا): ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Shooting pain from my lower back down the back of my left leg with pins and needles.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 9,
+       "end": 13
+      },
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 67,
+       "end": 83
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Sciatica",
+       "Back pain (often a strain)",
+       "Kidney stones"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    },
+    "ar": {
+     "text": "ألم حاد من أسفل الظهر ينزل على رجلي اليسرى مع تنميل",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 3
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 4
+      },
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 46,
+       "end": 51
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة."
+      ],
+      "pathway_label": "استشارة الصيدلي",
+      "explanations": [
+       "عرق النسا",
+       "ألم الظهر (غالباً شدّ عضلي)",
+       "حصى الكلى"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    },
+    "ckb": {
+     "text": "ئازارێکی تیژ لە خوارەوەی پشتمەوە بۆ لاقی چەپم دادەبەزێت لەگەڵ سڕبوون",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 5
+      },
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 62,
+       "end": 68
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "هیچ کام لە نیشانە مەترسیدارە ڕیزکراوەکان لە پشکنینی سەلامەتیدا باس نەکران."
+      ],
+      "pathway_label": "ئامۆژگاری دەرمانساز",
+      "explanations": [
+       "دەماری ساتیک (عێرق النسا)",
+       "پشت ئێشە (زۆرجار ماسولکە)",
+       "بەردی گورچیلە"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "back-cauda-equina",
+   "anatomy": "back.lower",
+   "region": "chest",
+   "anatomy_label": {
+    "en": "Lower back",
+    "ar": "أسفل الظهر",
+    "ckb": "خوارەوەی پشت"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "cauda-equina"
+    ],
+    "explanation": {
+     "en": "Numbness around the genitals or new bladder or bowel problems with back pain is an emergency.",
+     "ar": "الخدر حول الأعضاء التناسلية أو مشاكل جديدة في البول أو البراز مع ألم الظهر حالة طارئة.",
+     "ckb": "سڕبوون لە دەوری ئەندامی زاوزێ یان کێشەی نوێی میز یان پیسایی لەگەڵ پشت ئێشە فریاکەوتنە."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Back pain and now I can't control my bladder and I feel numb around my bottom.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 5,
+       "end": 9
+      },
+      {
+       "id": "saddle_bladder",
+       "status": "present",
+       "temporal": "current",
+       "start": 20,
+       "end": 44
+      },
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 56,
+       "end": 60
+      },
+      {
+       "id": "saddle_bladder",
+       "status": "present",
+       "temporal": "current",
+       "start": 56,
+       "end": 77
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "cauda-equina"
+      ],
+      "reasons": [
+       "Numbness around the genitals or new bladder or bowel problems with back pain is an emergency."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "leg-sprain",
+   "anatomy": "leg.ankle",
+   "region": "legs",
+   "anatomy_label": {
+    "en": "Ankle",
+    "ar": "الكاحل",
+    "ckb": "گوێزینگ"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "sprain",
+    "explanation": {
+     "en": "Sprain or strain: Pharmacist advice",
+     "ar": "التواء أو شدّ عضلي: استشارة الصيدلي",
+     "ckb": "بادان یان کشانی ماسولکە: ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "I twisted my right ankle playing football; it's swollen and bruised but I can still walk on it.",
+     "found": [
+      {
+       "id": "injury",
+       "status": "present",
+       "temporal": "current",
+       "start": 2,
+       "end": 9
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 48,
+       "end": 55
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Sprain or strain"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "leg-dvt",
+   "anatomy": "leg.calf",
+   "region": "legs",
+   "anatomy_label": {
+    "en": "Calf & shin",
+    "ar": "ربلة الساق",
+    "ckb": "پشتی لاق"
+   },
+   "answer": {
+    "best": "same_day",
+    "min": "same_day",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "dvt-one-leg"
+    ],
+    "explanation": {
+     "en": "Pain and swelling in one leg can be a blood clot (DVT) and needs urgent assessment today.",
+     "ar": "الألم والتورم في ساق واحدة قد يكون جلطة ويحتاج تقييماً عاجلاً اليوم.",
+     "ckb": "ئازار و ئاوسان لە یەک لاق لەوانەیە خوێنمەیین بێت و پێویستی بە هەڵسەنگاندنی بەپەلە هەیە ئەمڕۆ."
+    },
+    "pathway": {
+     "en": "Urgent medical assessment today",
+     "ar": "تقييم طبي عاجل اليوم",
+     "ckb": "هەڵسەنگاندنی پزیشکی بەپەلە ئەمڕۆ"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My left calf is swollen, red and painful, and I recently had a long flight.",
+     "found": [
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 16,
+       "end": 23
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 25,
+       "end": 28
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 33,
+       "end": 40
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dvt-one-leg",
+       "condition:dvt"
+      ],
+      "reasons": [
+       "Pain and swelling in one leg can be a blood clot (DVT) and needs urgent assessment today.",
+       "Your answers fit Deep vein thrombosis (DVT) — needs urgent assessment, which needs prompt assessment."
+      ],
+      "pathway_label": "Urgent medical assessment today",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "ربلة ساقي اليسرى متورمة وحمراء وتؤلمني",
+     "found": [
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 17,
+       "end": 22
+      },
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 18,
+       "end": 22
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 25,
+       "end": 30
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 32,
+       "end": 36
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dvt-one-leg",
+       "condition:dvt"
+      ],
+      "reasons": [
+       "الألم والتورم في ساق واحدة قد يكون جلطة ويحتاج تقييماً عاجلاً اليوم.",
+       "تتوافق إجاباتك مع تجلط الأوردة العميقة — يحتاج تقييماً عاجلاً التي تحتاج تقييماً سريعاً."
+      ],
+      "pathway_label": "تقييم طبي عاجل اليوم",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "پشتی لاقی چەپم ئاوساوە و سوورە و دێشێ",
+     "found": [
+      {
+       "id": "swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 15,
+       "end": 21
+      },
+      {
+       "id": "redness",
+       "status": "present",
+       "temporal": "current",
+       "start": 25,
+       "end": 29
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 33,
+       "end": 37
+      }
+     ],
+     "ai": {
+      "level": "same_day",
+      "engine_level": "same_day",
+      "rule_ids": [
+       "dvt-one-leg",
+       "condition:dvt"
+      ],
+      "reasons": [
+       "ئازار و ئاوسان لە یەک لاق لەوانەیە خوێنمەیین بێت و پێویستی بە هەڵسەنگاندنی بەپەلە هەیە ئەمڕۆ.",
+       "وەڵامەکانت لەگەڵ خوێنمەیینی دەماری قووڵ — پێویستی بە هەڵسەنگاندنی بەپەلە هەیە یەکدەگرنەوە کە پێویستی بە هەڵسەنگاندنی خێرا هەیە."
+      ],
+      "pathway_label": "هەڵسەنگاندنی پزیشکی بەپەلە ئەمڕۆ",
+      "explanations": [],
+      "questions": 2,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "arm-carpal-tunnel",
+   "anatomy": "arm.hand",
+   "region": "arms",
+   "anatomy_label": {
+    "en": "Hand & fingers",
+    "ar": "اليد والأصابع",
+    "ckb": "دەست و پەنجە"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "carpal_tunnel",
+    "explanation": {
+     "en": "Carpal tunnel syndrome: Routine doctor appointment if it persists",
+     "ar": "متلازمة النفق الرسغي: موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "سیندرۆمی تونێلی مەچەک: سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    },
+    "pathway": {
+     "en": "Routine doctor appointment if it persists",
+     "ar": "موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Tingling and numbness in my right thumb and fingers, worse at night.",
+     "found": [
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 8
+      },
+      {
+       "id": "numbness_tingling",
+       "status": "present",
+       "temporal": "current",
+       "start": 13,
+       "end": 21
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Carpal tunnel syndrome"
+      ],
+      "questions": 7,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "leg-plantar",
+   "anatomy": "leg.foot",
+   "region": "legs",
+   "anatomy_label": {
+    "en": "Foot & heel",
+    "ar": "القدم والكعب",
+    "ckb": "پێ و پاژنە"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "plantar_fasciitis",
+    "explanation": {
+     "en": "Plantar fasciitis (heel pain): Pharmacist advice",
+     "ar": "التهاب اللفافة الأخمصية (ألم الكعب): استشارة الصيدلي",
+     "ckb": "هەوکردنی پەردەی بنی پێ (ئازاری پاژنە): ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "Pain under my left heel, worst with the first steps in the morning.",
+     "found": [
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 4
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Plantar fasciitis (heel pain)"
+      ],
+      "questions": 9,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "arm-frozen-shoulder",
+   "anatomy": "arm.shoulder",
+   "region": "arms",
+   "anatomy_label": {
+    "en": "Shoulder",
+    "ar": "الكتف",
+    "ckb": "شان"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "frozen_shoulder",
+    "explanation": {
+     "en": "Frozen shoulder: Routine doctor appointment if it persists",
+     "ar": "الكتف المتجمد: موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "شانی بەستوو: سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    },
+    "pathway": {
+     "en": "Routine doctor appointment if it persists",
+     "ar": "موعد اعتيادي مع الطبيب إذا استمر",
+     "ckb": "سەردانی ئاسایی پزیشک ئەگەر بەردەوام بوو"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My right shoulder is stiff and painful, especially at night, for two months.",
+     "found": [
+      {
+       "id": "stiffness",
+       "status": "present",
+       "temporal": "current",
+       "start": 21,
+       "end": 26
+      },
+      {
+       "id": "pain",
+       "status": "present",
+       "temporal": "current",
+       "start": 31,
+       "end": 38
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Routine doctor appointment if it persists",
+      "explanations": [
+       "Frozen shoulder",
+       "Sprain or strain"
+      ],
+      "questions": 8,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "skin-hives",
+   "anatomy": "body.skin",
+   "region": "arms",
+   "anatomy_label": {
+    "en": "Skin",
+    "ar": "الجلد",
+    "ckb": "پێست"
+   },
+   "answer": {
+    "best": "routine",
+    "min": "routine",
+    "max": "soon",
+    "basis": "condition_pathway",
+    "rule_ids": [],
+    "condition_id": "hives",
+    "explanation": {
+     "en": "Hives (urticaria): Pharmacist advice",
+     "ar": "الشرى (الأرتيكاريا): استشارة الصيدلي",
+     "ckb": "خورشتی پێست (هایڤز): ئامۆژگاری دەرمانساز"
+    },
+    "pathway": {
+     "en": "Pharmacist advice",
+     "ar": "استشارة الصيدلي",
+     "ckb": "ئامۆژگاری دەرمانساز"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "An itchy raised rash appeared on my arms this afternoon.",
+     "found": [
+      {
+       "id": "itch",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 8
+      },
+      {
+       "id": "rash",
+       "status": "present",
+       "temporal": "current",
+       "start": 16,
+       "end": 20
+      }
+     ],
+     "ai": {
+      "level": "routine",
+      "engine_level": "routine",
+      "rule_ids": [
+       "safety-screen-clear"
+      ],
+      "reasons": [
+       "None of the listed warning signs were reported in the safety check."
+      ],
+      "pathway_label": "Pharmacist advice",
+      "explanations": [
+       "Contact dermatitis",
+       "Hives (urticaria)"
+      ],
+      "questions": 6,
+      "flagged_from_story": false
+     }
+    }
+   }
+  },
+  {
+   "id": "skin-anaphylaxis",
+   "anatomy": "body.skin",
+   "region": "arms",
+   "anatomy_label": {
+    "en": "Skin",
+    "ar": "الجلد",
+    "ckb": "پێست"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "anaphylaxis"
+    ],
+    "explanation": {
+     "en": "Swelling of the lips, tongue or throat, or a tight throat, can be anaphylaxis. Use an adrenaline auto-injector if you have one and call emergency services.",
+     "ar": "تورم الشفاه أو اللسان أو الحلق أو ضيق الحلق قد يكون صدمة تحسسية. استخدم حقنة الأدرينالين إن وجدت واتصل بالطوارئ.",
+     "ckb": "ئاوسانی لێو، زمان یان گەروو، یان تەنگبوونی گەروو لەوانەیە شۆکی هەستیاری بێت. ئەگەر دەرزی ئەدرینالینت هەیە بەکاری بهێنە و پەیوەندی بە فریاکەوتنەوە بکە."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My lips and tongue are swelling up after eating peanuts.",
+     "found": [
+      {
+       "id": "face_lip_tongue_swelling",
+       "status": "present",
+       "temporal": "current",
+       "start": 12,
+       "end": 31
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "anaphylaxis"
+      ],
+      "reasons": [
+       "Swelling of the lips, tongue or throat, or a tight throat, can be anaphylaxis. Use an adrenaline auto-injector if you have one and call emergency services."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  },
+  {
+   "id": "neuro-stroke",
+   "anatomy": "body.head",
+   "region": "head",
+   "anatomy_label": {
+    "en": "Head",
+    "ar": "الرأس",
+    "ckb": "سەر"
+   },
+   "answer": {
+    "best": "emergency",
+    "min": "emergency",
+    "max": "emergency",
+    "basis": "red_flag",
+    "rule_ids": [
+     "stroke-face-speech"
+    ],
+    "explanation": {
+     "en": "Face drooping or speech problems can be a stroke. Call emergency services now (FAST).",
+     "ar": "تدلّي الوجه أو مشاكل الكلام قد تكون جلطة دماغية. اتصل بالطوارئ الآن.",
+     "ckb": "لاربوونی دەموچاو یان کێشەی قسەکردن لەوانەیە جەڵتەی مێشک بێت. ئێستا پەیوەندی بە فریاکەوتنەوە بکە."
+    },
+    "pathway": {
+     "en": "Emergency care now",
+     "ar": "رعاية طارئة الآن",
+     "ckb": "فریاکەوتنی خێرا ئێستا"
+    }
+   },
+   "stories": {
+    "en": {
+     "text": "My face is drooping on one side and my speech came out slurred all of a sudden.",
+     "found": [
+      {
+       "id": "face_droop",
+       "status": "present",
+       "temporal": "current",
+       "start": 3,
+       "end": 19
+      },
+      {
+       "id": "speech_problem",
+       "status": "present",
+       "temporal": "current",
+       "start": 55,
+       "end": 62
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "stroke-face-speech"
+      ],
+      "reasons": [
+       "Face drooping or speech problems can be a stroke. Call emergency services now (FAST)."
+      ],
+      "pathway_label": "Emergency care now",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ar": {
+     "text": "وجهي مايل من جهة وكلامي ثقيل فجأة",
+     "found": [
+      {
+       "id": "face_droop",
+       "status": "present",
+       "temporal": "current",
+       "start": 0,
+       "end": 9
+      },
+      {
+       "id": "speech_problem",
+       "status": "present",
+       "temporal": "current",
+       "start": 18,
+       "end": 28
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "stroke-face-speech"
+      ],
+      "reasons": [
+       "تدلّي الوجه أو مشاكل الكلام قد تكون جلطة دماغية. اتصل بالطوارئ الآن."
+      ],
+      "pathway_label": "رعاية طارئة الآن",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    },
+    "ckb": {
+     "text": "دەموچاوم لە لایەکەوە لار بووە و لەناکاو قسەکردنم قورس بووە",
+     "found": [
+      {
+       "id": "speech_problem",
+       "status": "present",
+       "temporal": "current",
+       "start": 40,
+       "end": 53
+      }
+     ],
+     "ai": {
+      "level": "emergency",
+      "engine_level": "emergency",
+      "rule_ids": [
+       "stroke-face-speech"
+      ],
+      "reasons": [
+       "لاربوونی دەموچاو یان کێشەی قسەکردن لەوانەیە جەڵتەی مێشک بێت. ئێستا پەیوەندی بە فریاکەوتنەوە بکە."
+      ],
+      "pathway_label": "فریاکەوتنی خێرا ئێستا",
+      "explanations": [],
+      "questions": 1,
+      "flagged_from_story": true
+     }
+    }
+   }
+  }
+ ]
+}

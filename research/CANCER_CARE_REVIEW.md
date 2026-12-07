@@ -26,7 +26,7 @@ Urgent-concern information is based on [NHS breathing-difficulty guidance](https
 
 ## Actual local AI
 
-Four existing learned image classifiers remain active: dermoscopy ViT, breast-ultrasound ViT, lung CT-slice EfficientNet-B0 and locally trained oral-lesion ResNet18. Their exact training sources, fingerprints, conversion checks and limited image-level evaluation are documented in [the service guide](../ai-service/README.md#cancer-research-models).
+Four existing learned image classifiers remain active: dermoscopy EfficientNetV2-S (trained locally; replaced the dermoscopy ViT on 2026-12-07), breast-ultrasound ViT, lung CT-slice EfficientNet-B0 and locally trained oral-lesion ResNet18. Their exact training sources, fingerprints, conversion checks and limited image-level evaluation are documented in [the service guide](../ai-service/README.md#cancer-research-models).
 
 The new knowledge AI uses [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), through a [pinned ONNX export](https://huggingface.co/Xenova/all-MiniLM-L6-v2/tree/751bff37182d3f1213fa05d7196b954e230abad9). It is an Apache-2.0 general sentence encoder, not a medically validated language model. Its model weights and tokenizer are fingerprinted. Attention-masked mean pooling and L2 normalization follow the source model documentation. The service computes real vectors for the 20 curated records and compares a question with them using cosine similarity.
 

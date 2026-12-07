@@ -45,18 +45,18 @@
   ]
  },
  "dermoscopy": {
-  "model_version": "ham10000-vit-q8-25be9e61",
+  "model_version": "dermoscopy-efficientnetv2s-20261206-c17b92b9",
   "row": [
-   "ham10000-vit-q8-25be9e61",
+   "dermoscopy-efficientnetv2s-20261206-c17b92b9",
    1512,
-   "68.4%",
-   "44.6%",
-   0.447,
+   "86.2%",
    "81.1%",
-   "80.8%",
-   0.884,
-   2.1881,
-   "25.9%"
+   0.8,
+   "79.8%",
+   "94.3%",
+   0.946,
+   0.593,
+   "26.2%"
   ]
  }
 }

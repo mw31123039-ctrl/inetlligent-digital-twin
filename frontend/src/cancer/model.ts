@@ -72,7 +72,7 @@ export const modalities: Record<CancerModality, { label: string; accepts: string
   breast_mri_slice: { label: 'Breast MRI slice export', accepts: 'Breast MRI slice export', scope: 'One prepared 8-bit MRI slice for research. Volumes, sequences and contrast timing are not supported.' },
 }
 export const pathways: { id: CancerTrack; label: string; icon: string; summary: string; modalities: CancerModality[]; modelName: string }[] = [
-  { id: 'skin', label: 'Skin', icon: 'scan', summary: 'Skin lesions seen through a dermatoscope', modalities: ['skin_photo', 'dermoscopy'], modelName: 'Dermoscopy ViT (HAM10000, 7 classes)' },
+  { id: 'skin', label: 'Skin', icon: 'scan', summary: 'Skin lesions seen through a dermatoscope', modalities: ['skin_photo', 'dermoscopy'], modelName: 'Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)' },
   { id: 'oral', label: 'Oral', icon: 'tooth', summary: 'Visible lesions inside the mouth', modalities: ['oral_photo'], modelName: 'Oral lesion ResNet-18 (2 classes)' },
   { id: 'lung', label: 'Lung', icon: 'chest', summary: 'A single chest CT slice', modalities: ['lung_ct_slice'], modelName: 'Lung CT EfficientNet-B0 (4 classes)' },
   { id: 'breast', label: 'Breast', icon: 'layers', summary: 'A single breast ultrasound image', modalities: ['mammogram', 'breast_ultrasound', 'breast_mri_slice'], modelName: 'Breast ultrasound ViT (3 classes)' },

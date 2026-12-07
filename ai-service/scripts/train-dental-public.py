@@ -18,6 +18,11 @@ SOURCE = 'https://universe.roboflow.com/dentalmate6v/intraoral-tooth-numbering-f
 ARCHIVE_URL = 'https://huggingface.co/datasets/Frallex/FDI_Intraoral/resolve/d9e032ddb9142325c3ca5cd399e14f03c6bd3bb7/FDI%20Intraoral%20Dataset.zip'
 WEIGHTS_URL = 'https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt'
 WEIGHTS_SHA256 = '0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1'
+# Official base checkpoints (ultralytics/assets v8.3.0; SHA-256 equal to the Hugging Face Ultralytics/YOLO11 LFS objects).
+ARCHITECTURES = {
+    'yolo11n': (WEIGHTS_URL, WEIGHTS_SHA256),
+    'yolo11s': ('https://huggingface.co/Ultralytics/YOLO11/resolve/main/yolo11s.pt', '85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5'),
+}
 
 
 def download(url: str, path: Path, expected_sha256: str):
@@ -97,20 +102,25 @@ def main():
     parser.add_argument('--archive', type=Path, default=Path('training-data/public/frallex/fdi-intraoral.zip'))
     parser.add_argument('--dataset', type=Path, default=Path('training-data/public/visible-teeth-v1'))
     parser.add_argument('--output', type=Path, default=Path('models/dental-public'))
-    parser.add_argument('--weights', default='models/dental-public/source/yolo11n.pt')
+    parser.add_argument('--arch', choices=sorted(ARCHITECTURES), default='yolo11n')
+    parser.add_argument('--weights', default='', help='base checkpoint path (default models/dental-public/source/<arch>.pt)')
     parser.add_argument('--epochs', type=int, default=30)
+    parser.add_argument('--patience', type=int, default=8)
+    parser.add_argument('--amp', action='store_true', help='mixed-precision training (faster; not bit-deterministic)')
     parser.add_argument('--prepare-only', action='store_true')
     parser.add_argument('--download', action='store_true', help='Download the pinned public dataset and official base weights if absent.')
     args = parser.parse_args()
+    weights_url, weights_sha256 = ARCHITECTURES[args.arch]
+    args.weights = args.weights or f'models/dental-public/source/{args.arch}.pt'
     if args.download and not args.archive.is_file():
         download(ARCHIVE_URL, args.archive, ARCHIVE_SHA256)
     if args.download and not Path(args.weights).is_file():
-        download(WEIGHTS_URL, Path(args.weights), WEIGHTS_SHA256)
+        download(weights_url, Path(args.weights), weights_sha256)
     provenance = prepare(args.archive, args.dataset)
     print(json.dumps(provenance), flush=True)
     if args.prepare_only:
         return
-    if hashlib.sha256(Path(args.weights).read_bytes()).hexdigest() != WEIGHTS_SHA256:
+    if hashlib.sha256(Path(args.weights).read_bytes()).hexdigest() != weights_sha256:
         raise ValueError('Expected the pinned official base checkpoint; untrusted pickle is not loaded.')
     os.environ['YOLO_OFFLINE'] = 'true'
     os.environ['YOLO_AUTOINSTALL'] = 'false'
@@ -130,9 +140,9 @@ def main():
         (args.output / 'training-plan.json').write_text(json.dumps(plan))
     model.add_callback('on_train_start', record_plan)
     model.train(data=str((args.dataset / 'tooth.yaml').resolve()), epochs=args.epochs, imgsz=640,
-                batch=16, device=0, workers=0, amp=False, cache=False, seed=731, deterministic=True,
+                batch=16, device=0, workers=0, amp=args.amp, cache=False, seed=731, deterministic=not args.amp,
                 project=str((args.output / 'runs').resolve()), name='visible-teeth', exist_ok=False,
-                patience=8, plots=False, verbose=False, pretrained=True, fliplr=0, flipud=0,
+                patience=args.patience, plots=False, verbose=False, pretrained=True, fliplr=0, flipud=0,
                 mosaic=0, close_mosaic=0, degrees=5, translate=.05, scale=.15)
     best = Path(model.trainer.best)
     trained = YOLO(str(best))
@@ -151,7 +161,7 @@ def main():
     temporary = args.output / 'detector.pending.onnx'
     shutil.copyfile(exported, temporary)
     sha = hashlib.sha256(temporary.read_bytes()).hexdigest()
-    report = {**provenance, 'format': 'humantwin-public-tooth-detector-v1', 'architecture': 'yolo11n',
+    report = {**provenance, 'format': 'humantwin-public-tooth-detector-v1', 'architecture': args.arch, 'mixed_precision': args.amp,
               'training_performed': True, 'epochs_completed': int(model.trainer.epoch + 1),
               'software_license': 'AGPL-3.0', 'model_sha256': sha, 'input_size': 640,
               'train_images': provenance['images']['train'], 'validation_images': provenance['images']['valid'],

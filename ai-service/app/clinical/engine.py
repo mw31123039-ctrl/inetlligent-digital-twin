@@ -22,7 +22,7 @@ from .schemas import (AnatomyRef, AnatomySelection, Assessment, Citation, Clinic
                       MissingInfo, Observation, Option, Processing, Question, Span, UrgencyReason, UrgencyResult, Versions)
 from .untrusted import clean
 
-ENGINE_VERSION = 'clinical-engine-2026-11-16.1'
+ENGINE_VERSION = 'clinical-engine-2026-12-07.1'
 LEVELS = {'not_established': 0, 'routine': 1, 'soon': 2, 'same_day': 3, 'emergency': 4}
 P_YES = {'typical': .85, 'common': .6, 'possible': .35}
 P_AGAINST = {'strong': .08, 'moderate': .2}
@@ -568,6 +568,41 @@ class Engine:
         total = sum(weights) + other
         return pool, [w / total for w in weights] + [other / total]
 
+    def region_prior(self, case, side):
+        """Cold start for question choice only. When no symptom has been recognised yet, the conditions of the selected
+        area become the candidate pool, weighted by the yes/no symptom answers already given (a naive-Bayes product over
+        the qualitative weights) and doubled for conditions of the selected structure. The next symptom question is then
+        the one that best separates them, instead of asking no symptom question at all. It never ranks or explains."""
+        kb = self.kb
+        regions = self.case_regions(case)
+        effective = self.effective_anatomy(case)
+        pool, weights = [], []
+        for condition in kb.conditions:
+            if not {kb.region(a) for a in condition['anatomy']} & regions:
+                continue
+            located = any(kb.within(effective, a) or kb.within(a, effective) for a in condition['anatomy']
+                          if kb.node(a) and kb.node(a)['kind'] != 'region')
+            if condition.get('requires_anatomy') and not located:
+                continue
+            weight, unknown = (2.0 if located else 1.0), []
+            for feature in condition['features']:
+                if not feature['match'].startswith('sym:'):
+                    continue
+                value = self.match(case, feature['match'], side)
+                if value is None:
+                    unknown.append(feature)
+                elif value is False:
+                    weight *= 1 - P_YES[feature['weight']]
+            pool.append({'condition': condition, 'score': weight, 'unknown': unknown})
+            weights.append(weight)
+        if not pool:
+            return [], []
+        order = sorted(range(len(pool)), key=lambda index: -weights[index])[:10]
+        pool, weights = [pool[index] for index in order], [weights[index] for index in order]
+        other = .3 * sum(weights) / len(weights) + .2
+        total = sum(weights) + other
+        return pool, [w / total for w in weights] + [other / total]
+
     @staticmethod
     def entropy(probabilities):
         return -sum(p * math.log(p) for p in probabilities if p > 0)
@@ -623,6 +658,11 @@ class Engine:
             return self.attribute_question('side', locale)
         candidates = []
         pool, probabilities = self.distribution(scored)
+        cold_start = False
+        if not pool and not any(state.kind == 'symptom' and state.current().status == 'present' and state.current().temporal == 'current'
+                                for state in case.facts.values()):
+            pool, probabilities = self.region_prior(case, side)
+            cold_start = bool(pool)
         # Attribute questions: information gain plus a safety bonus when an answer could complete a red-flag rule.
         for name in profile['attributes']:
             if name == 'side' or f'attr:{name}' in asked or case.facts.get(_fact_id('attribute', name)):
@@ -650,6 +690,8 @@ class Engine:
                 gain = self.information_gain(pool, probabilities, self.likelihood_for(match))
                 if self.completes_red_flag(case, side, match):
                     gain += .8
+                if cold_start:
+                    gain += .5  # without any recognised symptom, finding the main symptom matters most
                 tops = sorted(pool, key=lambda r: -abs(self.likelihood_for(match)(r['condition']) - BASE_RATE))[:2]
                 candidates.append((gain, 'sym', key, [r['condition']['id'] for r in tops]))
         if case.region in STRUCTURE_REGIONS and effective == case.region and 'structure' not in asked and kb.children.get(case.region) and case.region != 'body.mouth':

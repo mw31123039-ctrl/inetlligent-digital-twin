@@ -40,8 +40,12 @@ symptom('pain', L('Pain or soreness', 'ألم', 'ئازار'),
         [r'\b(pain|painful|hurts?|hurting|ache|aches|aching|achy|sore|soreness|tender)\b'],
         ['ألم', 'الم ', 'آلام', 'وجع', 'يوجع', 'توجع', 'يؤلم', 'تؤلم', 'موجوع'], ['ئازار', 'ئێش', 'ژان', 'دێشێ', 'دەیەشێ', 'دەئێشێ'])
 symptom('headache', L('Headache', 'صداع', 'سەرئێشە'),
-        [r'\bhead ?aches?\b', r'\bmy head (hurts|is pounding|aches|is killing me)\b'],
-        ['صداع', 'وجع راس', 'وجع رأس', 'ألم في الرأس', 'الم في الراس', 'راسي يوجع', 'رأسي يؤلم'], ['سەرئێشە', 'سەر ئێشە', 'ژانەسەر', 'سەرم دێشێ', 'سەرم دەیەشێ'],
+        [r'\bhead ?aches?\b', r'\bmy head (hurts|is pounding|aches|is killing me)\b',
+         r'\b(pressure|tightness|pressing|squeezing|heaviness)\b.{0,25}\b(across|in|on|around|over|behind)\b.{0,10}\b(my |the )?(forehead|head|temples?)\b',
+         r'\b(tight band|band) (around|across) (my |the )?(head|forehead)\b', r'\b(forehead|temples?) (hurts?|aches?|is aching|are aching|is sore)\b'],
+        ['صداع', 'وجع راس', 'وجع رأس', 'ألم في الرأس', 'الم في الراس', 'راسي يوجع', 'رأسي يؤلم', 'ضغط على الجبهة', 'ضغط في الجبهة', 'ضغط في الرأس', 'ضغط في الراس',
+         'ثقل في الرأس', 'ثقل في الراس', 'جبهتي توجع', 'وجع في الجبهة'],
+        ['سەرئێشە', 'سەر ئێشە', 'ژانەسەر', 'سەرم دێشێ', 'سەرم دەیەشێ', 'تەوێڵم دێشێ', 'ئازاری تەوێڵ', 'قورسی سەر', 'پەستان لەسەر سەر'],
         implies='body.head', group='head')
 symptom('fever', L('High temperature (fever)', 'حرارة مرتفعة (حمى)', 'پلەی گەرمی بەرز (تا)'),
         [r'\b(fever|feverish|high temperature|temperature of 3[89]|hot and cold|shivery|shivering|chills)\b'],
@@ -150,15 +154,21 @@ symptom('toothache', L('Toothache', 'ألم الأسنان', 'ددانئێشە')
         ['ددانئێشە', 'ددان ئێشە', 'ئازاری ددان', 'ددانم دێشێ', 'ددانم دەیەشێ', 'کاکیلەم دێشێ'], implies='mouth.teeth', group='dental')
 symptom('tooth_sensitivity', L('Sensitivity to hot, cold or sweet', 'حساسية للحار أو البارد أو الحلو', 'هەستیاری بە گەرم، سارد یان شیرین'),
         [r'\bsensitiv\w* (to )?(hot|cold|sweet)\b', r'\b(hot|cold|sweet) (food|drinks?|things?) (hurts?|causes? pain|makes? it hurt)\b', r'\bsensitive (teeth|tooth)\b'],
-        ['حساسية الأسنان', 'حساسية للبارد', 'حساسية للحار', 'يوجع مع البارد', 'البارد يوجع', 'الحار يوجع'], ['هەستیاری ددان', 'هەستیارە بە سارد', 'سارد دەیئێشێنێ'], group='dental')
+        ['حساسية الأسنان', 'حساسية للبارد', 'حساسية للحار', 'يوجع مع البارد', 'البارد يوجع', 'الحار يوجع', 'حساسية بالأسنان', 'حساسية في الأسنان', 'حساسية اسنان',
+         'حساسية أسنان', 'أسناني حساسة', 'اسناني حساسة', 'سني حساس', 'ضرسي حساس', 'حساسية من البارد', 'حساسية من الحلو'],
+        ['هەستیاری ددان', 'هەستیارە بە سارد', 'سارد دەیئێشێنێ', 'ددانم هەستیارە', 'ددانەکانم هەستیارن', 'هەستیاری بە سارد', 'هەستیاری بە شیرین'], group='dental')
 symptom('pain_on_biting', L('Pain when biting or chewing', 'ألم عند العض أو المضغ', 'ئازار لە کاتی گەستن یان جووین'),
         [r'\b(pain|hurts?) (when|while|on) (biting|chewing|i bite|i chew|eating)\b', r'\bbite down\b'], ['ألم عند العض', 'ألم عند المضغ', 'يوجع لما أعض', 'يوجع لما اعض', 'يوجع وكت المضغ'],
         ['ئازار لە کاتی جووین', 'کە دەیجووم دێشێ', 'کە دەگەزم دێشێ'], group='dental')
 symptom('gum_bleeding', L('Bleeding gums', 'نزيف اللثة', 'خوێنبەربوونی پووک'),
-        [r'\bgums? (bleed\w*|are bleeding)\b', r'\bbleeding gums?\b', r'\bblood when (i )?(brush|floss)\w*\b'], ['نزيف اللثة', 'اللثة تنزف', 'لثتي تنزف', 'دم من اللثة', 'دم وكت التفريش', 'دم عند التفريش', 'دم عند تنظيف الأسنان'],
+        [r'\bgums? (bleed\w*|are bleeding)\b', r'\bbleeding gums?\b', r'\bblood when (i )?(brush|floss)\w*\b',
+         r'\bblood\b.{0,40}\b(floss\w*|brush\w*)\b', r'\b(floss\w*|brush\w*)\b.{0,40}\b(blood|bleed\w*)\b'], ['نزيف اللثة', 'اللثة تنزف', 'لثتي تنزف', 'دم من اللثة', 'دم وكت التفريش', 'دم عند التفريش', 'دم عند تنظيف الأسنان'],
         ['خوێنبەربوونی پووک', 'پووکم خوێن', 'خوێن لە پووک'], implies='mouth.gums', group='dental')
 symptom('bad_taste_breath', L('Bad taste or bad breath', 'طعم سيئ أو رائحة فم كريهة', 'تامی ناخۆش یان بۆنی ناخۆشی دەم'),
-        [r'\b(bad|foul|sour|unpleasant) (taste|breath)\b', r'\bhalitosis\b'], ['رائحة كريهة', 'طعم سيء', 'طعم سيئ', 'طعم مر', 'ريحة الفم', 'نفس كريه', 'طعم حامض'], ['بۆنی ناخۆشی دەم', 'تامی ناخۆش', 'تامی ترش'], group='dental')
+        [r'\b(bad|foul|sour|unpleasant|bitter|metallic) (taste|breath)\b', r'\bhalitosis\b', r'\bbreath (smells?|stinks?|is (bad|smelly|foul))\b',
+         r'\b(smelly|stinky) breath\b', r'\b(bad|foul) smell\w* (from|in) (my |the )?mouth\b'],
+        ['رائحة كريهة', 'طعم سيء', 'طعم سيئ', 'طعم مر', 'ريحة الفم', 'نفس كريه', 'طعم حامض', 'رائحة الفم', 'ريحة فمي', 'رائحة فمي', 'طعم حمض'],
+        ['بۆنی ناخۆشی دەم', 'تامی ناخۆش', 'تامی ترش', 'تامێکی ترش', 'تامێکی ناخۆش', 'تامێکی تفت', 'دەمم بۆنی ناخۆشە', 'بۆنی دەمم'], group='dental')
 symptom('loose_tooth', L('Loose tooth', 'سن متحرك', 'ددانی لەق'),
         [r'\b(loose|wobbly|moving) (tooth|teeth)\b', r'\b(tooth|teeth) (is |are |feels? )?(loose|wobbly)\b'], ['سن متحرك', 'ضرس متحرك', 'أسنان متحركة', 'سني يتحرك', 'سن مخلخل'], ['ددانی لەق', 'ددانم لەقە', 'ددانەکانم دەلەقن'],
         implies='mouth.teeth', group='dental')
@@ -214,8 +224,11 @@ symptom('braces_problem', L('Problem with braces', 'مشكلة في تقويم �
         [r'\b(braces?|bracket|wire|aligner)\b.{0,30}\b(broken|loose|poking|hurt\w*|pain\w*|digging)\b'], ['التقويم مكسور', 'سلك التقويم', 'تقويم يوجع', 'التقويم يجرح'], ['تەلی ددان شکاوە', 'ئامرازی ددان ئازار دەدات'],
         group='ortho')
 symptom('heartburn', L('Heartburn or acid reflux', 'حرقة أو ارتجاع حمضي', 'سووتانەوەی گەدە یان ترشێتی'),
-        [r'\b(heartburn|acid reflux|reflux|indigestion|sour taste)\b', r'\bburning (in|behind) (my )?(chest|throat)\b'], ['حرقة(?! (البول|بالبول|في البول|عند التبول))', 'حموضة', 'حرقان المعدة', 'ارتجاع', 'عسر هضم', 'عسر الهضم'],
-        ['ترشێتی', 'سووتانەوەی گەدە', 'سووتانەوەی سنگ', 'هەرسنەکردن'], implies='chest.oesophagus', group='gi')
+        [r'\b(heartburn|acid reflux|reflux|indigestion|sour taste)\b', r'\bburning (feeling |sensation |pain )?(in|behind|up) (my |the )?(chest|throat|breastbone)\b',
+         r'\b(acid|stomach acid) (comes?|coming|rises?|rising) (up|into)\b'],
+        ['حرقة(?! (البول|بالبول|في البول|عند التبول))', 'حموضة', 'حرقان المعدة', 'ارتجاع', 'عسر هضم', 'عسر الهضم', 'حرقان في الصدر', 'حرقان بالصدر'],
+        ['ترشێتی', 'سووتانەوەی گەدە', 'سووتانەوەی سنگ', 'هەرسنەکردن', r'سووتانەوە[^.،؟!]{0,25}سنگ', r'سووتان[^.،؟!]{0,25}سنگ'],
+        implies='chest.oesophagus', group='gi')
 symptom('bloating', L('Bloating', 'انتفاخ', 'پڕبوونی سک'), [r'\b(bloat\w*|gassy|distended)\b'], ['انتفاخ', 'نفخة', 'غازات', 'امتلاء'], ['پڕبوونی سک', 'بای سک', 'گاز'], scope=['body.abdomen'], group='gi')
 symptom('constipation', L('Constipation', 'إمساك', 'قەبزی'), [r'\b(constipat\w*|hard (stools?|poo)|straining)\b', r"\b(can'?t|haven'?t|not) (had a )?poo\w*\b"], ['إمساك', 'امساك', 'قبض'], ['قەبزی', 'قەبز'], group='gi')
 symptom('diarrhoea', L('Diarrhoea', 'إسهال', 'سکچوون'), [r'\b(diarrh\w*|loose (stools?|poo)|runny poo|watery (stools?|poo))\b'], ['إسهال', 'اسهال', 'إسهالات'], ['سکچوون', 'ڕیخۆڵەچوون'], group='gi')
@@ -266,8 +279,10 @@ symptom('seizure', L('Seizure (fit)', 'نوبة تشنج', 'فێ'), [r'\b(seizur
 symptom('jaw_pain_eating', L('Jaw pain when eating', 'ألم الفك عند الأكل', 'ئازاری شەویلگە لە کاتی خواردن'),
         [r'\bjaw (pain|ache|aches|hurts?) (when|while) (eating|chewing)\b'], ['ألم الفك عند الأكل', 'فكي يوجع لما آكل', 'فكي يوجع وكت الأكل'], ['ئازاری شەویلگە لە کاتی خواردن', 'کە دەخۆم شەویلگەم دێشێ'], group='neuro')
 symptom('tender_on_press', L('Tender when pressed', 'مؤلم عند الضغط', 'بە گوشار دەئێشێت'),
-        [r'\btender\w*\b', r'\b(hurts?|sore|painful) (when|if) (i )?(press|touch|push)\w*\b', r'\bsore to (the )?touch\b'], ['يؤلم عند الضغط', 'يوجع لما أضغط', 'يوجع لما اضغط', 'يوجع باللمس'],
-        ['بە گوشار دەئێشێت', 'کە دەستی لێ دەدەم دێشێ'])
+        [r'\btender\w*\b', r'\b(hurts?|sore|painful) (when|if) (i )?(press|touch|push)\w*\b', r'\bsore to (the )?touch\b'], ['يؤلم عند الضغط', 'يوجع لما أضغط', 'يوجع لما اضغط', 'يوجع باللمس',
+        # Found with the triage game ("يوجعني كثير لما أضغط عليه"): a pain word, then pressing or touching, in the same clause.
+        r'(يوجع|يؤلم|توجع|تؤلم|وجع|ألم)[^.،؟!]{0,25}(أضغط|اضغط|نضغط|يضغط|تضغط|ضغطت|ألمس|المس|لمست)', r'(عند|بـ?)\s?(الضغط|اللمس)'],
+        ['بە گوشار دەئێشێت', 'کە دەستی لێ دەدەم دێشێ', r'(دێشێ|دەئێشێ|دەیەشێ|ئازار)[^.،؟!]{0,25}(گوشار|دەستی لێ)', r'(گوشار|دەستی لێ)[^.،؟!]{0,25}(دێشێ|دەئێشێ|دەیەشێ|ئازار)'])
 symptom('weight_loss', L('Weight loss without trying', 'فقدان الوزن دون سبب', 'دابەزینی کێش بەبێ هۆ'),
         [r'\b(lost (a lot of )?weight|weight loss|losing weight)\b'], ['نقص الوزن', 'نزل وزني', 'خسرت وزن', 'نقص وزني'], ['کێشم دابەزیوە', 'کێشم کەم بۆتەوە'])
 symptom('pale_blue_skin', L('Blue, grey or very pale lips or skin', 'زرقة أو شحوب شديد في الشفاه أو الجلد', 'لێو یان پێستی شین، خۆڵەمێشی یان زۆر زەرد'),
@@ -933,7 +948,7 @@ symptoms_doc = {'schema_version': 'humantwin-symptoms-v1', 'version': 'symptoms-
                 'triggers': {key: {'label': value[0], 'terms': {'en': value[1], 'ar': value[2], 'ckb': value[3]}} for key, value in TRIGGERS.items()},
                 'trigger_cues': TRIGGER_CUES, 'severity_words': SEVERITY_WORDS, 'negation': NEGATION, 'uncertain': UNCERTAIN, 'historical': HISTORICAL, 'yes': YES, 'no': NO,
                 'number_words': NUMBER_WORDS, 'duration_units': DURATION_UNITS, 'duration_special': DURATION_SPECIAL}
-knowledge_doc = {'schema_version': 'humantwin-clinical-knowledge-v1', 'version': 'knowledge-2026-11-16.1', **header,
+knowledge_doc = {'schema_version': 'humantwin-clinical-knowledge-v1', 'version': 'knowledge-2026-12-07.1', **header,
                  'weights': {'typical': 3, 'common': 2, 'possible': 1, 'strong': -4, 'moderate': -2, 'note': 'Ordering weights, not probabilities.'},
                  'questions': QUESTIONS, 'pathways': PATHWAYS, 'conditions': CONDITIONS, 'red_flags': RED_FLAGS, 'screens': SCREENS, 'screen_facts': SCREEN_FACTS,
                  'region_profiles': REGION_PROFILE, 'imaging_scope': IMAGING_SCOPE, 'coverage_gaps': COVERAGE_GAPS}

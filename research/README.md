@@ -76,6 +76,24 @@ All 15 challenge cases stay in the main report, including failures. Their subgro
 
 Conversation state improves agreement on these authored examples relative to discarding it. This is a useful software finding and a hypothesis for independent study, not evidence that the current system improves patient outcomes. Required-rule or reported-fact checks may fail even when the final urgency matches, which explains the different policy and urgency counts in the ablations.
 
+### Update 2026-12-07 (policy `eye-draft-2026-12-07.1`)
+
+All 14 disagreements above were traced and fixed in `frontend/src/eye/interview.ts` and `scripts/prepare-eye-interview.mjs`:
+
+- **Matching normalisation** (`foldEyeText`): Arabic diacritics and tatweel removed; Arabic/Persian kaf and yeh, alef forms and teh marbuta unified for matching only (patterns are folded the same way; displayed text is unchanged).
+- **Chemical exposure vocabulary**: misspellings (`bleech`), household/drain/oven cleaners, cleaning products, solvents, ammonia, cement, pepper spray; Arabic `منظف`, `كلوركس`, `مطهر`, `ماء النار` and the `كيميا…` stem; Sorani `پاککەرەوە`, `کلۆر`, `ئاسید` and the `کیمیا…` stem. Ambiguous words (Arabic `قاصر` "minor", `مبيض` "ovary") were deliberately left out.
+- **Redness adjectives**: Arabic `حمراء/حمرا/محمرة`, Sorani `سوورە`, English `bloodshot`.
+- **Sorani negation after the noun** ("… نییە"), as a whole word so it cannot match inside another word.
+- **Historical clauses** ("years ago", "قبل سنوات", "ساڵ پێش …") no longer create current findings, unless the same clause also contains a present-time word ("now", "اليوم", "ئەمڕۆ"), so "years ago … and now I suddenly cannot see" still escalates.
+
+| System | Urgency matches | Full policy matches | Emergency-level recall |
+| --- | --- | --- | --- |
+| Production engine with context | 76/90 → **90/90** | 76/90 → **90/90** | 37/45 → **45/45** |
+| Latest-turn-only ablation | 48/90 → 60/90 | 39/90 → 51/90 | — |
+| Structured-input-only ablation | 48/90 (unchanged) | 45/90 (unchanged) | — |
+
+These fixtures were public and were used to find the fixes, so 90/90 is **development agreement, not held-out evidence**. Seven regression vectors were added to `contracts/eye/cases.v1.json`, including a safety vector for a historical clause followed by a current emergency. Native-speaker and clinical review of the new Arabic and Sorani terms is still required.
+
 ## Evaluation protocol and definitions
 
 **Reference labels.** Family expectations are manually authored before each run and never derived from the engine's output. They reflect intended draft behavior and targeted robustness probes. They are not clinician-adjudicated reference standards. Source links indicate the existing policy's provenance and do not validate a scenario label. Some concerns deliberately overlap with existing software tests; this is not an independent external dataset. No patient data, clinical reviewers, native medical translators or patient/public participants were involved in fixture authoring.

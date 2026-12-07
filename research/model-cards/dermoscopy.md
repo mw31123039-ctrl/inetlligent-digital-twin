@@ -1,6 +1,6 @@
 # Model card: Skin: dermoscopy lesion classifier
 
-*Model version `ham10000-vit-q8-25be9e61` · weights SHA-256 `85c5c07ec67e94d7…` · evaluated 2026-11-16 with `ai-service/scripts/evaluate-cancer-models.py`.*
+*Model version `dermoscopy-efficientnetv2s-20261206-c17b92b9` · weights SHA-256 `c17b92b93f8ef7a8…` · evaluated 2026-12-07 with `ai-service/scripts/evaluate-cancer-models.py`.*
 
 ## Intended use
 
@@ -8,50 +8,51 @@ Education and research demonstration inside the HumanTwin workspace: showing how
 
 ## Model
 
-- **Architecture:** Vision Transformer (ViT-Base/16), fine-tuned; installed as an 8-bit dynamically quantised ONNX export.
-- **Source:** ONNX export sazio/skin-mole-vit-onnx (revision 25be9e61) of Anwarkh1/Skin_Cancer-Image_Classification (Hugging Face).
-- **Licence:** MIT for the ONNX repository; HAM10000 images are CC BY-NC 4.0 (non-commercial).
+- **Architecture:** EfficientNetV2-S (ImageNet-1k initialisation), fine-tuned by this project with scripts/train-cancer-advanced.py (20 epochs, seed 42, bf16 autocast, label smoothing 0.1, square-root inverse frequency sampling); selected epoch 6 (ema weights) by highest grouped-validation balanced accuracy, then lowest NLL. ONNX opset 17, checked against PyTorch.
+- **Source:** Trained locally; training report in ai-service/models/cancer/dermoscopy/report.json.
+- **Licence:** Model trained by the project from BSD-3-Clause (torchvision) initial weights; HAM10000 (ISIC 2018 Task 3 training set) images are CC BY-NC 4.0 (non-commercial).
 - **Classes (output order):** benign_keratosis-like_lesions, basal_cell_carcinoma, actinic_keratoses, vascular_lesions, melanocytic_Nevi, melanoma, dermatofibroma
 - **Classes counted as cancer in the binary view:** melanoma, basal_cell_carcinoma, actinic_keratoses
 
 ## Data
 
-- **Training data:** HAM10000 (10,015 dermoscopic images, 7 diagnostic categories, mostly from Austria and Australia). The exact training split was not published.
+- **Training data:** HAM10000 (ISIC 2018 Task 3 training set), split by HAM10000 lesion_id (one lesion never spans train/validation); 1493 images held out for model selection.
 - **Evaluation data:** ISIC 2018 Task 3 (HAM10000 challenge; CC BY-NC 4.0, attribution: ISIC Archive, Tschandl et al. 2018, Codella et al. 2019): official validation set (193 images) for calibration and official test set (1,512 images) for metrics. The model was fine-tuned on HAM10000, i.e. the challenge training set; the validation and test images were released separately.
 - **Test split:** 1512 images (benign_keratosis-like_lesions: 217, basal_cell_carcinoma: 93, actinic_keratoses: 43, vascular_lesions: 35, melanocytic_Nevi: 909, melanoma: 171, dermatofibroma: 44).
 
 ## Input and preprocessing
 
 - **Accepted input:** One dermoscopy image of a single skin lesion (not an ordinary phone photograph).
-- **Preprocessing:** RGB; exact resize to 224 x 224 with antialiased bilinear interpolation (PIL); scale 1/255; normalise with mean 0.5 and std 0.5 per channel.
+- **Preprocessing:** RGB; exact resize to 384 x 384 with antialiased bilinear interpolation (PIL); scale 1/255; ImageNet mean and std.
 - **Parity:** the service tensor matches the model's own reference pipeline within 1e-5 (`ai-service/tests/test_cancer_preprocessing.py`).
-- **Explanation:** Attention rollout over the 12 encoder layers (14 x 14 patch grid); not class-specific.
+- **Explanation:** Grad-CAM on the final feature map; class-specific, equal to the class activation map for this head.
 
 ## Measured performance (held-out test split)
 
 | Metric | Value (95% CI) |
 |---|---|
-| Accuracy | 68.4% (66.0-70.7) |
-| Balanced accuracy | 44.6% |
-| Macro F1 | 0.447 |
-| Sensitivity (cancer vs not) | 81.1% (76.3-85.1) |
-| Specificity (cancer vs not) | 80.8% (78.4-82.9) |
-| AUC (cancer vs not) | 0.884 |
-| F1 (cancer vs not) | 0.632 |
+| Accuracy | 86.2% (84.4-87.9) |
+| Balanced accuracy | 81.1% |
+| Macro F1 | 0.8 |
+| Sensitivity (cancer vs not) | 79.8% (75.0-83.9) |
+| Specificity (cancer vs not) | 94.3% (92.8-95.5) |
+| AUC (cancer vs not) | 0.946 |
+| F1 (cancer vs not) | 0.789 |
 
 Full tables, the confusion matrix and charts: [`research/cancer-evaluation/dermoscopy/metrics.md`](../cancer-evaluation/dermoscopy/metrics.md).
 
 ## Confidence, "inconclusive" and input checks
 
-- Temperature scaling fitted on 193 calibration images: T = 2.1881; expected calibration error on the test split 0.255 before and 0.128 after.
-- A finding is shown only when the calibrated top-class probability is at least 0.7; otherwise the result is inconclusive (25.9% of test images; accuracy 80.6% when answered).
-- Wrong-area and synthetic images: 164 of 172 were rejected by the input checks or reported as inconclusive; 8 would still receive a finding.
+- Temperature scaling fitted on 193 calibration images: T = 0.593; expected calibration error on the test split 0.181 before and 0.03 after.
+- A finding is shown only when the calibrated top-class probability is at least 0.85; otherwise the result is inconclusive (26.2% of test images; accuracy 94.8% when answered).
+- Wrong-area and synthetic images: 170 of 172 were rejected by the input checks or reported as inconclusive; 2 would still receive a finding.
 
 ## Known limitations
 
 - Trained on a dataset dominated by moles (about two thirds of images) and by lighter skin types; performance on darker skin is unknown.
 - Several images per lesion exist in HAM10000; image-level evaluation can be optimistic.
-- The quantised export may differ slightly from the published full-precision model.
-- Measured on ISIC 2018 test images it confuses benign keratoses and basal cell carcinoma with melanoma (see the confusion matrix).
 - Not trained on phone photographs; such images are often rejected or flagged as unfamiliar.
+- Validation is grouped by lesion or near-duplicate image group, not verified patients.
+- Public research datasets; no clinical, device, skin-tone or geographic validation.
+- Not a diagnosis, personal cancer probability, stage or tumour location.
 - Confidence is a property of the model, not a personal probability of cancer. Results are research output and have no clinical validation.

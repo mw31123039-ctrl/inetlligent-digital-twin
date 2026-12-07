@@ -1,0 +1,220 @@
+/* "Operating theatre" learning game. Logical properties keep the layout correct in RTL (ar, ckb). */
+.surgery-game {
+  --sg-skin: #f0c6a4; --sg-skin-line: #c58f6b; --sg-table: #d5e4e6; --sg-drape: #3d8d84; --sg-iodine: rgba(170, 92, 18, .3);
+  --sg-fat: #f2d27c; --sg-cut: #8e2335; --sg-cavity: #b9475a; --sg-bowel: #ebb9a5; --sg-bowel-line: #c78877; --sg-meso: rgba(246, 216, 150, .9);
+  --sg-artery: #b11f2e; --sg-appendix: #d64c48; --sg-tie: #24326a; --sg-blood: rgba(186, 18, 32, .78); --sg-leak: rgba(118, 108, 28, .72);
+  --sg-metal: #b9c2c9; --sg-metal-line: #7a8690; --sg-white: #fbfbf8; --sg-glass: rgba(166, 220, 242, .95); --sg-glass-line: #4f93ae;
+  display: grid; gap: var(--ht-space-2); color: var(--ht-ink); font-size: var(--ht-fs-sm); min-width: 0; max-width: 1320px
+}
+:root[data-theme="dark"] .surgery-game { --sg-table: #22383c; --sg-drape: #2f6f68 }
+.surgery-game :is(h2, h3) { margin: 0; line-height: 1.3; color: var(--ht-ink) }
+.surgery-game h2 { font-size: var(--ht-fs-lg) }
+.surgery-game h3 { display: flex; gap: 6px; align-items: center; font-size: var(--ht-fs-md) }
+.surgery-game p { margin: 0; line-height: 1.6 }
+.surgery-game button, .surgery-game input { font: inherit }
+.surgery-game :is(button, input, a, [tabindex]):focus-visible { outline: 3px solid var(--ht-focus); outline-offset: 2px }
+.sg-card { display: grid; gap: var(--ht-space-1); padding: var(--ht-space-3); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); box-shadow: var(--ht-card-shadow); min-width: 0 }
+.sg-muted { color: var(--ht-muted) }
+.sg-small { font-size: var(--ht-fs-xs) }
+.sg-sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.sg-disclaimer { display: flex; gap: var(--ht-space-1); align-items: flex-start; padding: 10px 14px; border: 1px solid var(--ht-warn-line); border-radius: var(--ht-radius); background: var(--ht-warn-bg); color: var(--ht-warn-text); font-weight: 600 }
+.sg-disclaimer svg { flex: none; margin-block-start: 3px }
+.sg-actions { display: flex; flex-wrap: wrap; gap: var(--ht-space-1); align-items: center; margin-block-start: var(--ht-space-1) }
+.sg-actions :is(.button-primary, .button-secondary), .sg-bar-actions .button-secondary { display: inline-flex; gap: 8px; align-items: center }
+.sg-best { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: var(--ht-ai-text) }
+.sg-link { justify-self: start; padding: 2px 4px; border: 0; background: none; color: var(--ht-muted); text-decoration: underline; cursor: pointer }
+
+/* Intro */
+.sg-intro { display: grid; gap: var(--ht-space-2) }
+.sg-how { display: grid; gap: 4px; margin: 0; padding-inline-start: 1.4em; line-height: 1.6 }
+.sg-procs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--ht-space-2) }
+.sg-proc { align-content: start; text-align: start; color: inherit; cursor: pointer; border-width: 2px; transition: border-color var(--ht-motion-fast) var(--ht-ease), transform var(--ht-motion-fast) var(--ht-ease) }
+.sg-proc strong { font-size: var(--ht-fs-md) }
+.sg-proc:hover { border-color: var(--ht-line-strong) }
+.sg-proc.chosen { border-color: var(--ht-accent); box-shadow: 0 0 0 3px var(--ht-accent-soft) }
+.sg-level { justify-self: start; padding: 2px 10px; border-radius: 999px; background: var(--ht-ai-soft); color: var(--ht-ai-text); font-size: var(--ht-fs-xs); font-weight: 700 }
+.sg-segmented { justify-self: start }
+.sg-segmented button { padding: 9px 20px; border: 0; background: none; color: var(--ht-muted); cursor: pointer }
+
+/* Status bar */
+.sg-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 14px; border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface) }
+.sg-title { font-size: var(--ht-fs-md) }
+.sg-chip { padding: 2px 10px; border-radius: 999px; font-size: var(--ht-fs-xs); font-weight: 700 }
+.sg-mode-guided { background: var(--ht-success-soft); color: var(--ht-success-text) }
+.sg-mode-exam { background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+.sg-stat { display: inline-flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums }
+.sg-points { font-weight: 700; color: var(--ht-ai-text) }
+.sg-bar-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto }
+.sg-bar-actions .button-secondary { padding: 7px 12px }
+.sg-confirm { border-color: var(--ht-danger-line) !important; color: var(--ht-danger-text) !important }
+
+/* Layout */
+.sg-grid { display: grid; grid-template-columns: minmax(230px, 290px) minmax(0, 1fr) minmax(250px, 320px); gap: var(--ht-space-2); align-items: start }
+.sg-side { display: grid; gap: var(--ht-space-2); min-width: 0 }
+.sg-stage { display: grid; gap: 10px; min-width: 0 }
+@media (max-width: 1180px) {
+  .sg-grid { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px) }
+  .sg-stage { order: 0 } .sg-right { order: 1 } .sg-left { order: 2; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start }
+}
+@media (max-width: 760px) {
+  .sg-grid { grid-template-columns: minmax(0, 1fr) }
+  .sg-bar-actions { margin-inline-start: 0 }
+}
+
+/* Patient record and checklist */
+.sg-patient ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none }
+.sg-patient li { padding: 4px 10px; border-radius: 8px; background: var(--ht-surface-2) }
+.sg-patient li.sg-allergy { background: var(--ht-danger-bg); color: var(--ht-danger-text); font-weight: 700 }
+.sg-board { gap: var(--ht-space-2) }
+.sg-phase { display: grid; gap: 6px }
+.sg-phase header { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline }
+.sg-phase header .sg-muted { flex-basis: 100% }
+.sg-count { margin-inline-start: auto; font-size: var(--ht-fs-xs); font-weight: 700; color: var(--ht-muted); font-variant-numeric: tabular-nums }
+.sg-phase.complete .sg-count { color: var(--ht-success-text) }
+.sg-phase ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none }
+.sg-item { display: flex; gap: 8px; align-items: flex-start; inline-size: 100%; padding: 7px 10px; border: 1px solid var(--ht-line); border-radius: 9px; background: var(--ht-surface); color: var(--ht-ink); text-align: start; line-height: 1.4; cursor: pointer }
+button.sg-item:hover:not(:disabled) { border-color: var(--ht-accent); background: var(--ht-accent-soft) }
+.sg-item:disabled { cursor: default; opacity: 1 }
+.sg-item-text { flex: 1; min-width: 0 }
+.sg-tick { display: inline-grid; flex: none; place-items: center; inline-size: 18px; block-size: 18px; margin-block-start: 1px }
+.sg-tick i { inline-size: 14px; block-size: 14px; border: 2px solid var(--ht-line-strong); border-radius: 50% }
+.sg-critical { flex: none; margin-block-start: 3px; color: var(--ht-danger-text) }
+.sg-item.is-done { border-color: transparent; background: var(--ht-success-soft); color: var(--ht-success-text) }
+.sg-item.is-wrong { border-color: transparent; background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+.sg-item.is-missed { border-color: transparent; background: var(--ht-danger-bg); color: var(--ht-danger-text); text-decoration: line-through }
+.sg-tool-step { cursor: default }
+.sg-hidden-steps { display: flex; gap: 6px; align-items: center; padding: 2px 10px; color: var(--ht-muted); font-size: var(--ht-fs-xs); font-style: italic }
+
+/* Scene */
+.sg-scene { position: relative; overflow: hidden; border: 1px solid var(--ht-line); border-radius: var(--ht-radius-card, var(--ht-radius)); background: var(--sg-table) }
+.sg-svg { display: block; inline-size: 100%; block-size: auto; max-block-size: 62vh; margin-inline: auto; direction: ltr }  /* anatomy keeps the patient’s right on the viewer’s left in every language */
+.sg-scene.holding .sg-zone { cursor: crosshair }
+.sg-table { fill: var(--sg-table) }
+.sg-skin { fill: var(--sg-skin); stroke: var(--sg-skin-line); stroke-width: 1.5 }
+.sg-skin-line { fill: none; stroke: var(--sg-skin-line); stroke-width: 2; stroke-linecap: round; opacity: .7 }
+.sg-navel { fill: var(--sg-skin-line); opacity: .8 }
+.sg-iodine { fill: var(--sg-iodine) }
+.sg-mark path { fill: none; stroke: #4b1f78; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+.sg-drape { fill: var(--sg-drape) }
+.sg-side-label { fill: var(--ht-ink); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--sg-table); stroke-width: 4px; stroke-linejoin: round }
+.sg-fat { fill: var(--sg-fat) }
+.sg-cut { fill: var(--sg-cut) }
+.sg-cavity { fill: var(--sg-cavity) }
+.sg-bowel { fill: var(--sg-bowel); stroke: var(--sg-bowel-line); stroke-width: 2 }
+.sg-bowel-line { fill: none; stroke: var(--sg-bowel-line); stroke-width: 2; opacity: .8 }
+.sg-meso { fill: var(--sg-meso); stroke: #d8b56b; stroke-width: 1.5 }
+.sg-artery { fill: none; stroke: var(--sg-artery); stroke-width: 3.5; stroke-linecap: round }
+.sg-appendix { fill: none; stroke: var(--sg-appendix); stroke-width: 20; stroke-linecap: round; opacity: .6 }
+.sg-appendix.lifted { opacity: 1; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .25)) }
+.sg-stump { opacity: 1; stroke-width: 16 }
+.sg-specimen { opacity: 1; stroke-width: 9 }
+.sg-tie { fill: var(--sg-tie) }
+.sg-blood { fill: var(--sg-blood); transform-box: fill-box; transform-origin: center; animation: sg-throb 1s ease-in-out infinite alternate }
+.sg-blood-stain { fill: var(--sg-blood) }
+.sg-leak { fill: var(--sg-leak) }
+.sg-metal { fill: var(--sg-metal); stroke: var(--sg-metal-line); stroke-width: 1.5 }
+.sg-swab rect { fill: var(--sg-white); stroke: #c9ced2 }
+.sg-swab path { stroke: #d5dadd; stroke-width: 1.5 }
+.sg-dish { fill: #dde2e6; stroke: #a6b0b8; stroke-width: 1.5 }
+.sg-dressing { fill: var(--sg-white); stroke: #c9ced2; stroke-width: 2; stroke-dasharray: 4 3 }
+.sg-stitches path { fill: none; stroke: var(--sg-tie); stroke-width: 2.6; stroke-linecap: round }
+.sg-dots circle { fill: #5b7fd6; opacity: .75 }
+.sg-dirt circle { fill: #6d4a2a; opacity: .8 }
+.sg-drip { fill: none; stroke: var(--sg-blood); stroke-width: 3; stroke-linecap: round }
+.sg-glass { fill: var(--sg-glass); stroke: var(--sg-glass-line); stroke-width: 1.2 }
+.sg-zone { fill: transparent; stroke: transparent; stroke-width: 2.5; pointer-events: all; cursor: pointer; outline: none }
+.sg-zone:hover, .sg-zone:focus-visible { stroke: var(--ht-accent); stroke-dasharray: 7 5; fill: rgba(255, 255, 255, .08) }
+.sg-effect { fill: none; stroke-width: 5; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: sg-pulse .8s ease-out forwards }
+.sg-effect.ok { stroke: var(--ht-success) }
+.sg-effect.bad { stroke: var(--ht-danger-text) }
+.sg-chips { position: absolute; inset-block-start: 10px; inset-inline-start: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-inline-size: calc(100% - 20px); margin: 0; padding: 0; list-style: none; pointer-events: none }
+.sg-chips li { display: inline-flex; gap: 4px; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--ht-success-soft); color: var(--ht-success-text); font-size: var(--ht-fs-xs); font-weight: 700; box-shadow: 0 1px 3px rgba(0, 0, 0, .15) }
+.sg-choice { position: absolute; inset-inline: 6%; inset-block-start: 8%; display: grid; gap: 10px; max-block-size: 84%; overflow: auto; padding: var(--ht-space-3); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); background: var(--ht-surface); box-shadow: var(--ht-shadow) }
+.sg-choice-option { padding: 11px 14px; border: 1px solid var(--ht-line-strong); border-radius: 10px; background: var(--ht-surface-2); color: var(--ht-ink); text-align: start; cursor: pointer }
+.sg-choice-option:hover { border-color: var(--ht-accent); background: var(--ht-accent-soft) }
+.sg-choice-feedback { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; border-radius: 9px; background: var(--ht-warn-bg); color: var(--ht-warn-text); font-weight: 600 }
+.sg-choice-feedback svg { flex: none; margin-block-start: 4px }
+
+/* Tray */
+.sg-tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px }
+.sg-tool { display: grid; gap: 4px; justify-items: center; padding: 8px 4px; border: 1px solid var(--ht-line); border-radius: 10px; background: var(--ht-surface); color: var(--ht-ink); font-size: var(--ht-fs-xs); line-height: 1.25; text-align: center; cursor: pointer; transition: border-color var(--ht-motion-fast) var(--ht-ease), background var(--ht-motion-fast) var(--ht-ease) }
+.sg-tool:hover { border-color: var(--ht-accent) }
+.sg-tool.chosen { border-color: var(--ht-accent); background: var(--ht-accent); color: var(--ht-on-accent) }
+.sg-holding { display: flex; gap: 6px; align-items: center; color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.sg-holding svg { flex: none }
+
+/* Monitor */
+.sg-monitor { display: grid; gap: 6px; padding: 12px 14px; border: 2px solid #1d2b2f; border-radius: var(--ht-radius); background: #0d1719; color: #cfe8e3 }
+.sg-monitor header { display: flex; gap: 6px; align-items: center; font-size: var(--ht-fs-xs); font-weight: 700; letter-spacing: .02em; color: #9fc4bd }
+/* Monitor colours are very light on purpose (dark screen) and the trace green sits outside the build's brand-recolour hue band. */
+.sg-monitor.off p { color: #b4cdc8; font-size: var(--ht-fs-xs) }
+.sg-monitor.alarm { border-color: #ff4d5e; animation: sg-alarm 1s steps(2, jump-none) infinite }
+.sg-alarm-label { display: inline-flex; gap: 4px; align-items: center; margin-inline-start: auto; color: #ff9aa5 }
+.sg-ecg { inline-size: 100%; block-size: 40px; overflow: hidden }
+.sg-ecg polyline { fill: none; stroke: #46e35a; stroke-width: 1.8; animation: sg-ecg 2.4s linear infinite }
+.sg-ecg polyline.fast { animation-duration: 1.4s }
+.sg-monitor dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0 }
+.sg-monitor dt { font-size: 11px; color: #b4cdc8 }
+.sg-monitor dd { margin: 0; font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2 }
+.sg-monitor dd small { margin-inline-start: 2px; font-size: 11px; font-weight: 600; opacity: .7 }
+.sg-monitor .hr dd { color: #46e35a }
+.sg-monitor .bp dd { color: #ff8f9b }
+.sg-monitor .spo2 dd { color: #5fd3ff }
+.sg-monitor.alarm dd { color: #ff9aa5 }
+
+/* Assistant */
+.sg-assistant { gap: 10px }
+.sg-assistant header { display: flex; gap: 10px; align-items: center }
+.sg-assistant header div { display: grid }
+.sg-bot { display: inline-grid; flex: none; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 50%; background: var(--ht-ai-soft); color: var(--ht-ai-text) }
+.sg-log { display: grid; align-content: start; gap: 8px; max-block-size: 420px; min-block-size: 160px; overflow-y: auto; margin: 0; padding: 2px; list-style: none; overscroll-behavior: contain }
+.sg-msg { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; border-inline-start: 4px solid var(--ht-line-strong); background: var(--ht-surface-2); line-height: 1.5 }
+.sg-msg p { font-size: var(--ht-fs-xs) }
+.sg-msg p.lead { font-size: var(--ht-fs-sm); font-weight: 700 }
+.sg-msg-icon { flex: none; margin-block-start: 3px }
+.sg-stop { border-color: var(--ht-danger-line); background: var(--ht-danger-bg); color: var(--ht-danger-text) }
+.sg-msg.sg-alarm { border-color: var(--ht-danger-text); background: var(--ht-danger-bg); color: var(--ht-danger-text) }
+.sg-warn { border-color: var(--ht-warn-line); background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+.sg-hint { border-color: var(--ht-ai); background: var(--ht-ai-soft); color: var(--ht-ai-text) }
+.sg-good { border-color: var(--ht-success); background: var(--ht-success-soft); color: var(--ht-success-text) }
+.sg-ask { display: flex; gap: 6px }
+.sg-ask input { flex: 1; min-width: 0; padding: 8px 12px; border: 1px solid var(--ht-line-strong); border-radius: 10px; background: var(--ht-surface); color: var(--ht-ink) }
+.sg-ask .button-secondary { display: inline-grid; place-items: center; padding: 8px 12px }
+
+/* Debrief */
+.sg-debrief { gap: var(--ht-space-2); max-inline-size: 980px }
+.sg-debrief-head { display: flex; flex-wrap: wrap; gap: var(--ht-space-2); align-items: center }
+.sg-debrief-head > div:nth-child(2) { flex: 1; min-width: 220px }
+.sg-grade { display: inline-grid; place-items: center; inline-size: 72px; block-size: 72px; border-radius: 18px; font-size: 2.4rem; font-weight: 800; color: #fff }
+.grade-A { background: #2e8b3e } .grade-B { background: #2f6fb3 } .grade-C { background: #b9771a } .grade-D { background: #b3303a }
+.sg-final { display: grid; justify-items: end; gap: 4px; font-size: var(--ht-fs-lg) }
+.sg-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 0 }
+.sg-stats div { padding: 10px 12px; border-radius: 10px; background: var(--ht-surface-2) }
+.sg-stats dt { color: var(--ht-muted); font-size: var(--ht-fs-xs) }
+.sg-stats dd { margin: 0; font-size: var(--ht-fs-lg); font-weight: 700; font-variant-numeric: tabular-nums }
+.sg-section { display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--ht-radius); border: 1px solid var(--ht-line) }
+.sg-section ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none }
+.sg-section li { display: grid; gap: 2px; line-height: 1.5 }
+.sg-section a { color: inherit }
+.sg-bad { border-color: var(--ht-danger-line); background: var(--ht-danger-bg); color: var(--ht-danger-text) }
+.sg-bad h3, .sg-warnbox h3, .sg-goodbox h3 { color: inherit }
+.sg-warnbox { border-color: var(--ht-warn-line); background: var(--ht-warn-bg); color: var(--ht-warn-text) }
+.sg-goodbox { border-color: var(--ht-success); background: var(--ht-success-soft); color: var(--ht-success-text) }
+.sg-tag { margin-inline-start: 8px; padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .08); font-size: 11px; font-weight: 700 }
+.sg-table-score { inline-size: 100%; max-inline-size: 480px; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.sg-table-score :is(th, td) { padding: 5px 4px; border-block-end: 1px solid var(--ht-line); text-align: start; font-weight: 500 }
+.sg-table-score td { text-align: end }
+.sg-table-score td.neg { color: var(--ht-danger-text) }
+.sg-table-score td.pos { color: var(--ht-success-text) }
+.sg-table-score tr.total :is(th, td) { border-block-end: 0; font-weight: 800 }
+
+@keyframes sg-pulse { from { opacity: 1; transform: scale(.4) } to { opacity: 0; transform: scale(1.6) } }
+@keyframes sg-throb { from { transform: scale(.92) } to { transform: scale(1.08) } }
+@keyframes sg-ecg { from { transform: translateX(0) } to { transform: translateX(-200px) } }
+@keyframes sg-alarm { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 94, .7) } 100% { box-shadow: 0 0 0 6px rgba(255, 77, 94, 0) } }
+.sg-still :is(.sg-blood, .sg-ecg polyline, .sg-monitor.alarm, .sg-proc) { animation: none; transition: none }
+.sg-still .sg-effect { display: none }
+@media (prefers-reduced-motion: reduce) {
+  .surgery-game :is(.sg-blood, .sg-ecg polyline, .sg-monitor.alarm) { animation: none }
+  .surgery-game .sg-effect { display: none }
+}

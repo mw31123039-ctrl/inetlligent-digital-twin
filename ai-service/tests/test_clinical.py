@@ -183,6 +183,33 @@ async def test_instructions_inside_patient_text_do_not_change_rules(engine):
     assert history[-1].urgency.level == 'emergency'
 
 
+@pytest.mark.parametrize('text,expected', [
+    ('Dull pressure across my forehead when work is stressful', 'headache'),
+    ('There is blood in the sink every time I floss', 'gum_bleeding'),
+    ('My breath smells bad', 'bad_taste_breath'),
+    ('A burning feeling in my chest after meals', 'heartburn'),
+    ('عندي حساسية بالأسنان من البارد', 'tooth_sensitivity'),
+    ('دوای نانخواردن سووتانەوەیەک لە سنگمدا هەستپێدەکەم', 'heartburn'),
+    ('تامێکی ترش دێتە دەمم', 'bad_taste_breath'),
+    ('يوجعني كثير لما أضغط عليه بإصبعي', 'tender_on_press'),
+    ('کە گوشاری لێ دەکەم زۆر دێشێ', 'tender_on_press'),
+])
+def test_paraphrases_added_in_december_are_recognised(kb, text, expected):
+    assert expected in {f.key for f in extract(kb, text) if f.kind == 'symptom' and f.status == 'present'}
+
+
+def test_blood_pressure_wording_is_not_tenderness(kb):
+    assert 'tender_on_press' not in {f.key for f in extract(kb, 'ضغط الدم عندي مرتفع') if f.kind == 'symptom'}
+
+
+async def test_unrecognised_complaint_still_gets_a_symptom_question(engine):
+    """Cold start: with no recognised symptom the interview asks about the area's symptoms instead of only timing."""
+    history, _ = await run(engine, 'leg.calf', ['My calf keeps seizing up at night', {'codes': ['none']}], side='right')
+    question = history[-1].next_question
+    assert question is not None and question.kind == 'symptom'
+    assert history[-1].possible_explanations == []  # the question-only prior never explains or ranks
+
+
 async def test_vague_input_abstains(engine):
     history, _ = await run(engine, 'body.abdomen', ['I feel a bit off', {'codes': ['none']}])
     assert history[-1].possible_explanations == []

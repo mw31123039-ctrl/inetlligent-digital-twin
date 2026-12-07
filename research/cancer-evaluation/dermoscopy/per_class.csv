@@ -1,8 +1,8 @@
 class,support,sensitivity,specificity,precision,f1,auc_one_vs_rest
-benign_keratosis-like_lesions,217,0.1705,0.9907,0.7551,0.2782,0.8506
-basal_cell_carcinoma,93,0.1398,0.9979,0.8125,0.2385,0.939
-actinic_keratoses,43,0.5814,0.9523,0.2632,0.3623,0.9438
-vascular_lesions,35,0.4,0.9986,0.875,0.549,0.9426
-melanocytic_Nevi,909,0.8988,0.7728,0.8564,0.8771,0.9256
-melanoma,171,0.6842,0.8113,0.3162,0.4325,0.8498
-dermatofibroma,44,0.25,0.9993,0.9167,0.3929,0.9117
+benign_keratosis-like_lesions,217,0.7926,0.9676,0.8037,0.7981,0.9632
+basal_cell_carcinoma,93,0.8387,0.9859,0.7959,0.8168,0.9676
+actinic_keratoses,43,0.7209,0.9918,0.7209,0.7209,0.9742
+vascular_lesions,35,0.8857,0.9939,0.775,0.8267,0.9973
+melanocytic_Nevi,909,0.9197,0.8939,0.9289,0.9243,0.9711
+melanoma,171,0.7018,0.9605,0.6936,0.6977,0.9369
+dermatofibroma,44,0.8182,0.9946,0.8182,0.8182,0.9595

@@ -43,6 +43,11 @@ with antialiased bilinear interpolation (no centre crop), scale 1/255, per-model
 RGB with grayscale replicated. The only browser-side change is high-quality smoothing when a large
 upload is downscaled, so it behaves like the antialiased resize used in training.
 
+*Update 2026-12-07:* the dermoscopy ViT was replaced by a locally trained EfficientNetV2-S (384 x 384,
+ImageNet mean and std; see the [activation record](cancer-evaluation/candidates-2026-12-07/README.md)).
+Its parity test compares the service tensor with the PIL stretch, `ToTensor` and `Normalize` evaluation
+transform of `scripts/train-cancer-advanced.py`; the `ViTImageProcessor` test now covers breast only.
+
 ## 4. Evaluation protocol
 
 Script: `ai-service/scripts/evaluate-cancer-models.py`. Every image passes through the same path
@@ -51,7 +56,7 @@ installed ONNX file). Model files are only read.
 
 | Model | Calibration split (fitting only) | Test split (reported) | Why this data |
 |---|---|---|---|
-| Skin (dermoscopy ViT) | ISIC 2018 Task 3 validation, 193 images | ISIC 2018 Task 3 test, 1,512 images | The model was fine-tuned on HAM10000 (the challenge training set); validation and test were released separately. |
+| Skin (dermoscopy EfficientNetV2-S; the ViT until 2026-12-07) | ISIC 2018 Task 3 validation, 193 images | ISIC 2018 Task 3 test, 1,512 images | The model was fine-tuned on HAM10000 (the challenge training set); validation and test were released separately. |
 | Oral (ResNet-18) | Project validation split, 49 images | Project test split, 48 images | Fixed image-group split from training. The test split was inspected during earlier development. |
 | Lung (EfficientNet-B0) | 40% of the author's 165-image held-out split, by near-duplicate cluster | Remaining 60% (98 images) | The author's own held-out images; the public dataset's original "test" folder overlaps the training pool. |
 | Breast (ViT) | 30% of BUS-BRA, by patient | 70% of BUS-BRA (1,310 images, 752 patients) | External data (Brazil) rather than BUSI, which the model was trained on. BUS-BRA has no "normal" images. |
@@ -81,7 +86,7 @@ are rejected, flagged unfamiliar, or would still receive a finding.
 
 | Model family | Method | Notes |
 |---|---|---|
-| ResNet-18, EfficientNet-B0 (global average pooling + linear head) | Grad-CAM | For this head Grad-CAM's channel weights equal the classifier weights divided by the number of positions, so the map is `ReLU(W[c] · F)` on the last feature map (7 x 7). Computed without gradients from an extra ONNX output added in memory. At load time the head is replayed in NumPy and must reproduce the graph's logits, otherwise the method is disabled. |
+| ResNet-18, EfficientNet-B0, EfficientNetV2-S (global average pooling + linear head) | Grad-CAM | For this head Grad-CAM's channel weights equal the classifier weights divided by the number of positions, so the map is `ReLU(W[c] · F)` on the last feature map (7 x 7 at 224 px, 12 x 12 for the 384 px EfficientNetV2-S). Computed without gradients from an extra ONNX output added in memory. At load time the head is replayed in NumPy and must reproduce the graph's logits, otherwise the method is disabled. |
 | ViT-Base (CLS token) | Attention rollout | Head-averaged attention of all 12 layers with the residual identity, multiplied through; CLS-to-patch row on the 14 x 14 grid. Not class-specific. |
 | Any other graph | Occlusion sensitivity | 4 x 4 patch occlusion, the original method, kept as a fallback. |
 

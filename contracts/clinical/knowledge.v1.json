@@ -1,6 +1,6 @@
 {
  "schema_version": "humantwin-clinical-knowledge-v1",
- "version": "knowledge-2026-11-16.1",
+ "version": "knowledge-2026-12-07.1",
  "generated_by": "ai-service/scripts/build-clinical-knowledge.py — edit the generator, not this file",
  "clinical_review_status": "draft — no clinician has reviewed this content",
  "translation_review_status": {

@@ -14,19 +14,39 @@ export function newEyeSession(side:'left'|'right'='left',locale:EyeLocale='en'):
 }
 function positive(state:EyeSession,id:string){return state.symptoms[`symptom.${id}`]==='present'}
 function isVisual(state:EyeSession){return ['loss','blurred','double'].includes(String(state.reported.vision))||visualSymptoms.some(id=>positive(state,id))}
-function negative(prefix:string){return new RegExp(interview.negation_pattern,'iu').test(prefix)||/(?:not|never|no|without|denies|لا|بدون)\s*$/iu.test(prefix)}
+/** Matching form only (never shown): NFKC, no Arabic diacritics or tatweel, one spelling of kaf/yeh/alef/teh marbuta,
+ * so 'كُلُور', 'كیمیایی' and 'ماده كيمياويه' meet the same patterns. Patterns are folded the same way. */
+export function foldEyeText(value:string){
+ return value.normalize('NFKC').replace(/[ً-ٰٟـ‌‍]/gu,'').replace(/ك/gu,'ک').replace(/[يى]/gu,'ی').replace(/[أإآ]/gu,'ا').replace(/ة/gu,'ه')
+}
+const foldedNegation=new RegExp(foldEyeText(interview.negation_pattern),'iu')
+function negative(prefix:string){return foldedNegation.test(prefix)||/(?:not|never|no|without|denies|لا|بدون)\s*$/iu.test(prefix)}
+// Sorani states absence after the noun ("لەدەستدانی بینین نییە"); a whole-word check avoids letters inside other words.
+const negationAfter=new RegExp(foldEyeText(String.raw`^\s*(?:[^\s.،؟!]+\s+){0,1}(?<!\p{L})(?:نییە|نیە|نەبووە|نەبوو)(?!\p{L})`),'u')
+function negativeAfter(suffix:string){return negationAfter.test(suffix)}
+// A clause only about the distant past is not a new acute event ("Years ago I had sudden vision loss"). Safety first:
+// any present-time word in the same clause ("…years ago, and now I cannot see") keeps the finding current.
+const historical=new RegExp(foldEyeText(String.raw`\b(?:years?|months?) ago\b|\blast year\b|\bin the past\b|\bas a (?:child|kid|teenager)\b|\bused to\b|\bpreviously\b|قبل (?:سنوات|سنة|سنين|سنتين|شهور|أشهر)|من (?:سنين|زمان)|(?:في|بال)ماضي|سابقا|ساڵ (?:پێش|لەمەوبەر)|مانگ لەمەوبەر|لە ڕابردوودا|جاران`),'iu')
+const presentTime=new RegExp(foldEyeText(String.raw`\b(?:now|today|currently|tonight|this (?:morning|afternoon|evening|week)|since yesterday)\b|اليوم|الآن|هسه|حاليا|(?<!پێش )ئێستا|ئەمڕۆ|ئەمشەو`),'iu')
+const compiled=new Map<string,RegExp>()
+function folded(pattern:string){let value=compiled.get(pattern);if(!value){value=new RegExp(foldEyeText(pattern),'giu');compiled.set(pattern,value)}value.lastIndex=0;return value}
 
 /** Bounded lexical intake. Never treats silence as a negative or translates free text. */
 export function parseEyeText(state:EyeSession,input:string){
  const text=input.normalize('NFKC')
- const clauses=text.split(/[;.!?\n]|\bbut\b/iu)
+ const clauses=foldEyeText(input).split(/[;.!?؟\n]|\bbut\b/iu)
  for(const clause of clauses){
+  const past=historical.test(clause)&&!presentTime.test(clause)
   for(const item of interview.lexical){
-   const matches=[...clause.matchAll(new RegExp(item.pattern,'giu'))]
-   for(const m of matches){if(!negative(clause.slice(0,m.index)))state.reported[item.field]=item.value}
+   const matches=[...clause.matchAll(folded(item.pattern))]
+   for(const m of matches){if(!past&&!negative(clause.slice(0,m.index))&&!negativeAfter(clause.slice(m.index!+m[0].length)))state.reported[item.field]=item.value}
   }
   for(const [id,pattern] of Object.entries(interview.symptom_patterns)){
-   for(const m of clause.matchAll(new RegExp(pattern,'giu'))){state.symptoms[`symptom.${id}`]=negative(clause.slice(0,m.index))?'absent':'present'}
+   for(const m of clause.matchAll(folded(pattern))){
+    const absent=negative(clause.slice(0,m.index))||negativeAfter(clause.slice(m.index!+m[0].length))
+    if(absent)state.symptoms[`symptom.${id}`]='absent'
+    else if(!past)state.symptoms[`symptom.${id}`]='present'
+   }
   }
  }
  if(/\b(?:no pain|painless|without pain)\b|بدون ألم|بێ ئازار/iu.test(text)){state.reported.pain=0;state.reported.pain_source='self-reported';state.reported.pain_entry_mode='manual';state.symptoms['symptom.pain']='absent'}

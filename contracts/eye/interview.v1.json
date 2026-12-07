@@ -1,5 +1,5 @@
 {
-  "version": "eye-draft-2026-10-30.4",
+  "version": "eye-draft-2026-12-07.1",
   "clinical_review_status": "draft",
   "clinical_use_available": false,
   "symptoms": [
@@ -2760,7 +2760,7 @@
         "ckb": "ئێستا دەست بە شۆردن بکە بە ئاوی پاکی نیمگەرم بۆ لانیکەم ٢٠ خولەک. پلکەکان بکەرەوە و ئاوی هێواش بەکاربهێنە. تا ڕێکخستنی یارمەتی بەردەوام بە. ماددەی کیمیایی تر زیاد مەکە."
       },
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.penetrating",
@@ -2782,7 +2782,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.sudden-vision-loss",
@@ -2802,7 +2802,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.sudden-severe-pain",
@@ -2822,7 +2822,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.curtain",
@@ -2841,7 +2841,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.new-flashes-floaters",
@@ -2863,7 +2863,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.contact-vision",
@@ -2888,7 +2888,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.contact-red-pain",
@@ -2912,7 +2912,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.red-headache-nausea",
@@ -2933,7 +2933,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.pupil-neurology",
@@ -2955,7 +2955,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.neurological",
@@ -2974,7 +2974,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.orbital",
@@ -2999,7 +2999,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.postoperative",
@@ -3021,7 +3021,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.vascular",
@@ -3043,7 +3043,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.white-pupil",
@@ -3062,7 +3062,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.newborn-red-sticky",
@@ -3086,7 +3086,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.unexplained-vision-loss",
@@ -3105,7 +3105,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     },
     {
       "id": "eye.rule.severe-eye-pain",
@@ -3124,7 +3124,7 @@
       ],
       "first_aid": null,
       "clinical_review_status": "draft",
-      "version": "eye-draft-2026-10-30.4"
+      "version": "eye-draft-2026-12-07.1"
     }
   ],
   "lexical": [
@@ -3156,7 +3156,7 @@
     {
       "field": "exposure",
       "value": "chemical",
-      "pattern": "(?:chemical|bleach|acid|alkali|oven cleaner|مادة كيميائية|كلور|حامض|ماددەی کیمیایی)"
+      "pattern": "(?:chem\\w{0,4}cal|bl[ei]{1,2}a?ch|\\bacid|alkali|\\blye\\b|ammonia|caustic|solvent|detergent|disinfectant|(?:oven|drain|toilet|floor|window|household) cleaner|cleaning (?:product|fluid|liquid|spray|agent|chemical)|\\bcement\\b|wet plaster|pepper spray|مادة كيميائية|كيميا|كلور|حامض|ماء النار|منظف|كلوركس|مطهر|ماددەی کیمیایی|کیمیا|کلۆر|ئاسید|پاککەرەوە|سپیکەرەوە)"
     },
     {
       "field": "exposure",
@@ -3215,7 +3215,7 @@
     "itching": "itch|حكة|خوران",
     "grittiness": "grit|sand|رمل|هەستی لم",
     "foreign-body": "foreign.body|something in|جسم غريب|شتێکی نامۆ",
-    "redness": "\\bred(?:ness)?\\b|احمرار|سووربوون",
+    "redness": "\\bred(?:ness)?\\b|bloodshot|احمرار|حمراء|حمرا|محمرة|محمره|سووربوون|سوورە|سوور بووە",
     "watering": "water(?:ing|y)|tearing|دموع|فرمێسکی زۆر",
     "dryness": "dry|جفاف|وشکی",
     "discharge": "discharge|sticky|إفرازات|لەزج",

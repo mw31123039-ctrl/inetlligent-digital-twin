@@ -1,0 +1,63 @@
+{
+ "candidate": {
+  "schema_version": "humantwin-localizer-training-v1",
+  "modality": "breast_ultrasound",
+  "architecture": "resnet34-unet",
+  "initial_weights": "https://download.pytorch.org/models/resnet34-b627a593.pth",
+  "seed": 73,
+  "size": 256,
+  "batch_size": 16,
+  "threshold": 0.5,
+  "validation": {
+   "images": 120,
+   "dice": 0.8042946815990969,
+   "iou": 0.7371256458080422,
+   "positive_images": 101,
+   "positive_dice": 0.7773798197216992,
+   "negative_images": 19,
+   "negative_mean_foreground_fraction": 0.0025536213979518935
+  },
+  "test": {
+   "images": 120,
+   "dice": 0.7523852680682352,
+   "iou": 0.6872739966179552,
+   "positive_images": 101,
+   "positive_dice": 0.7454082392889922,
+   "negative_images": 19,
+   "negative_mean_foreground_fraction": 0.010190632387441138
+  },
+  "clinical_validation": false,
+  "independent_patient_validation": false,
+  "seconds": 582.203
+ },
+ "active_baseline": {
+  "schema_version": "humantwin-localizer-training-v1",
+  "modality": "breast_ultrasound",
+  "seed": 73,
+  "size": 192,
+  "batch_size": 16,
+  "threshold": 0.5,
+  "validation": {
+   "images": 120,
+   "dice": 0.6779940111213442,
+   "iou": 0.6082843523043217,
+   "positive_images": 101,
+   "positive_dice": 0.6372206072728842,
+   "negative_images": 19,
+   "negative_mean_foreground_fraction": 0.0010466563336259005
+  },
+  "test": {
+   "images": 120,
+   "dice": 0.6294499298419337,
+   "iou": 0.5563676790433104,
+   "positive_images": 101,
+   "positive_dice": 0.5993464512973469,
+   "negative_images": 19,
+   "negative_mean_foreground_fraction": 0.0030042063200068432
+  },
+  "clinical_validation": false,
+  "independent_patient_validation": false,
+  "seconds": 161.17200000000594
+ },
+ "note": "Same BUSI split (seed 73, 120 test images); research localizer, not clinically validated."
+}

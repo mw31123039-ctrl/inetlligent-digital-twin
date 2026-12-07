@@ -443,7 +443,7 @@ export default {
   'Breast MRI slice export': { ckb: 'هەناردەی بڕگەی MRI ی مەمک', ar: 'مقطع MRI مُصدَّر للثدي' },
   'One prepared 8-bit MRI slice for research. Volumes, sequences and contrast timing are not supported.': { ckb: 'یەک بڕگەی MRI ی 8-بیتی ئامادەکراو بۆ توێژینەوە. قەبارەکان، زنجیرەکان و کاتی ماددەی جیاکەرەوە پشتگیری ناکرێن.', ar: 'مقطع MRI واحد مُجهَّز بدقة 8 بت لأغراض البحث. لا تُدعَم الأحجام والتسلسلات وتوقيت مادة التباين.' },
   'Skin lesions seen through a dermatoscope': { ckb: 'زیانەکانی پێست کە بە دێرماتۆسکۆپ دەبینرێن', ar: 'آفات جلدية تُرى بالمنظار الجلدي' },
-  'Dermoscopy ViT (HAM10000, 7 classes)': { ckb: 'Dermoscopy ViT (HAM10000، 7 پۆل)', ar: 'Dermoscopy ViT (HAM10000، 7 فئات)' },
+  'Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)': { ckb: 'Dermoscopy EfficientNetV2-S (HAM10000، 7 پۆل)', ar: 'Dermoscopy EfficientNetV2-S (HAM10000، 7 فئات)' },
   'Visible lesions inside the mouth': { ckb: 'زیانە دیارەکانی ناو دەم', ar: 'آفات مرئية داخل الفم' },
   'Oral lesion ResNet-18 (2 classes)': { ckb: 'Oral lesion ResNet-18 (2 پۆل)', ar: 'Oral lesion ResNet-18 (فئتان)' },
   'A single chest CT slice': { ckb: 'یەک بڕگەی CT ی سنگ', ar: 'مقطع CT واحد للصدر' },

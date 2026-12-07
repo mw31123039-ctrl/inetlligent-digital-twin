@@ -1,5 +1,5 @@
 {
-  "version": "eye-draft-2026-10-30.1",
+  "version": "eye-draft-2026-12-07.1",
   "cases": [
     {"id":"painless-sudden-loss","text":"I suddenly lost vision in my left eye with no pain","level":"emergency","rule":"eye.rule.sudden-vision-loss"},
     {"id":"chemical-interruption","text":"Bleach splashed in my eye","level":"emergency","rule":"eye.rule.chemical"},
@@ -18,6 +18,13 @@
     {"id":"negated-loss","text":"No vision loss. No pain. My eyes itch.","level":"unknown"},
     {"id":"arabic-painless-loss","text":"فقدان النظر فجأة بدون ألم","level":"emergency","rule":"eye.rule.sudden-vision-loss"},
     {"id":"sorani-painless-loss","text":"لەدەستدانی بینین لەناکاو بێ ئازار","level":"emergency","rule":"eye.rule.sudden-vision-loss"},
-    {"id":"painful-contact-reduced-vision","text":"I wear contact lenses and have a painful red eye with reduced vision","level":"emergency","rule":"eye.rule.contact-vision"}
+    {"id":"painful-contact-reduced-vision","text":"I wear contact lenses and have a painful red eye with reduced vision","level":"emergency","rule":"eye.rule.contact-vision"},
+    {"id":"drain-cleaner-paraphrase","text":"Drain cleaner splashed into my right eye","level":"emergency","rule":"eye.rule.chemical","laterality":"right"},
+    {"id":"arabic-chemical-dialect-spelling","text":"ماده كيمياويه دخلت بعيني","level":"emergency","rule":"eye.rule.chemical"},
+    {"id":"arabic-chemical-diacritics","text":"كُلُور دخل بعيني","level":"emergency","rule":"eye.rule.chemical"},
+    {"id":"sorani-chemical-arabic-kaf","text":"ماددەی كیمیایی پڕژایە ناو چاوم","level":"emergency","rule":"eye.rule.chemical"},
+    {"id":"sorani-negation-after-noun","text":"لەدەستدانی بینین نییە، تەنها خوران هەیە","level":"unknown"},
+    {"id":"historical-loss-only","text":"Years ago I had sudden vision loss. Today my eyes only itch.","level":"unknown"},
+    {"id":"historical-then-current-loss","text":"Years ago I had an eye operation and now I suddenly lost vision in my left eye","level":"emergency","rule":"eye.rule.sudden-vision-loss"}
   ]
 }
