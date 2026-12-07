@@ -2,10 +2,10 @@
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { bodyParts, partLabel, type PatientSide } from '../data/bodyParts'
 import { disposeScene } from '../three/disposeScene'
+import { createGltfLoader } from '../three/gltfLoader'
 import { t } from '../i18n'
 import type { RegionId } from '../types'
 
@@ -84,7 +84,7 @@ async function load() {
     if (model) { scene.remove(model); disposeScene(model); model = undefined }
     const config = bodyParts[props.part].model
     loadingManager = new T.LoadingManager()
-    const candidate = config.kind === 'procedural' ? (await config.load())(props.side) : (await new GLTFLoader(loadingManager).loadAsync(props.variant==='vascular'&&config.alternateUrl?config.alternateUrl:config.sideUrls?.[props.side] ?? config.url)).scene
+    const candidate = config.kind === 'procedural' ? (await config.load())(props.side) : (await createGltfLoader(loadingManager).loadAsync(props.variant==='vascular'&&config.alternateUrl?config.alternateUrl:config.sideUrls?.[props.side] ?? config.url)).scene
     if (disposed || version !== generation) { disposeScene(candidate); return }
     window.clearTimeout(loadTimeout)
     model = candidate; scene.add(candidate); reset(); settle = 120; emit('ready')

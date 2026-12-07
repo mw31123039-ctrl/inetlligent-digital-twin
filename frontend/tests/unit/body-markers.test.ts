@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import * as T from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createGltfLoader } from '../../src/three/gltfLoader'
 import { computeMarkerPlacements, endCentroid, gatherLandmarkInput, markerById, markerDefs, markerGroups, markerIds, projectToSkin, type LandmarkInput } from '../../src/three/bodyMarkers'
 import { markerInfo } from '../../src/three/markerInfo'
 import { conceptFromName, organFromName } from '../../src/three/anatomyOrgans'
@@ -12,7 +12,7 @@ const anatomy = path.resolve(__dirname, '../../public/models/anatomy')
 const parts = ['head', 'chest', 'abdomen', 'arms-left', 'arms-right', 'legs-left', 'legs-right', 'extras', 'skin']
 
 async function loadReference() {
-  const loader = new GLTFLoader()
+  const loader = createGltfLoader()
   const root = new T.Group()
   let skin: T.Mesh | null = null
   for (const name of parts) {

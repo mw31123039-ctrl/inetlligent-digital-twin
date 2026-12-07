@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildHumanRig } from '../three/buildHumanRig'
+import { createGltfLoader } from '../three/gltfLoader'
 import { enhanceHumanMaterials } from '../three/humanRealism'
 import { buildSurfaceRig } from '../three/buildSurfaceRig'
 import { findBodyShell, loadAnatomyOverview } from '../three/anatomyOverview'
@@ -601,7 +601,7 @@ onMounted(async () => {
     manager.onProgress = (_url, loaded, total) => { if (!disposed && !failed) emit('progress', Math.min(99, Math.round(loaded / total * 100))) }
     // A finite timeout also covers stalled external textures in replacement GLTFs.
     loadTimeout = window.setTimeout(() => fail('The human model took too long to load. Check your connection and retry 3D.'), 45_000)
-    const gltf = props.modelConfig.kind === 'anatomy' ? { scene: await loadAnatomyOverview(manager), animations: [] } : await new GLTFLoader(manager).loadAsync(props.modelConfig.url, progress => {
+    const gltf = props.modelConfig.kind === 'anatomy' ? { scene: await loadAnatomyOverview(manager), animations: [] } : await createGltfLoader(manager, { userFile: props.modelConfig.kind === 'personal' }).loadAsync(props.modelConfig.url, progress => {
       if (!disposed && !failed) emit('progress', progress.total ? Math.min(95, Math.round(progress.loaded / progress.total * 95)) : null)
     })
     window.clearTimeout(loadTimeout)

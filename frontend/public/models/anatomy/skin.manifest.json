@@ -6,7 +6,7 @@
   "name": "skin",
   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Original whole-body skin mesh; welded duplicate vertices, recomputed smooth normals; Z-up to Y-up; display centering/scale; exported as GLB. Rendered translucent at runtime.",
+  "modifications": "Original whole-body skin mesh; welded duplicate vertices, recomputed smooth normals; Z-up to Y-up; display centering/scale; exported as GLB. Rendered translucent at runtime. Stored with lossless EXT_meshopt_compression (scripts/compress-models.mjs; no quantization, filters, reordering or decimation), so decoded vertices and triangles are identical to the uncompressed export.",
   "source_sha256": "21406d8210a3e1e6127f1bcfb97d6ebdfa16cb831c1e04de1b04e0aa7efa1148",
   "source_bounds": {
     "min": [
@@ -21,6 +21,12 @@
     ]
   },
   "triangles": 203382,
-  "bytes": 4882848,
-  "sha256": "9f737b78d6ed643e8497121f82fd1331d46bcf2e5a86b95de8c73a4a68db3f5a"
+  "bytes": 2487948,
+  "sha256": "bb858d5015d0533d02e1e04a189e2eb083ce0d398e6995a74a7c2393e688cbff",
+  "compression": {
+    "tool": "scripts/compress-models.mjs (glTF Transform 4.5.1, meshoptimizer 1.3.0)",
+    "geometry": "EXT_meshopt_compression, lossless: no quantization, no filters, no vertex/triangle reordering, no decimation. Decoded vertex values and triangles (order and winding) are identical to the uncompressed file.",
+    "uncompressed_bytes": 4882848,
+    "uncompressed_sha256": "9f737b78d6ed643e8497121f82fd1331d46bcf2e5a86b95de8c73a4a68db3f5a"
+  }
 }

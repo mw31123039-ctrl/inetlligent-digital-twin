@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import * as T from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { createGltfLoader } from '../../src/three/gltfLoader'
 import { conceptForFdi, fdiForConcept, modelledTeeth, toothInfo, twinViews, dentalMarkers } from '../../src/dental/dentalTwin'
 import { teeth } from '../../src/dental/model'
 import translations from '../../src/i18n/locales/dental-3d'
@@ -60,7 +60,7 @@ describe('FDI mapping for the realistic dental atlas', () => {
 
   it('names one GLB node per tooth by FDI number', async () => {
     const data = fs.readFileSync(path.join(dir, 'teeth.glb'))
-    const gltf = await new GLTFLoader().parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer, '')
+    const gltf = await createGltfLoader().parseAsync(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer, '')
     const names: string[] = []
     gltf.scene.traverse(o => { if (o instanceof T.Mesh) names.push(o.name) })
     for (const fdi of modelledTeeth) expect(names).toContain(`tooth-${fdi}`)

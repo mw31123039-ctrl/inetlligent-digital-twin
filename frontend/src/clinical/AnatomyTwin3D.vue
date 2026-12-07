@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import * as THREE from 'three'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { buildHumanRig } from '../three/buildHumanRig'
+import { createGltfLoader } from '../three/gltfLoader'
 import { disposeScene } from '../three/disposeScene'
 import { humanModelConfig } from '../three/humanViewerConfig'
 import { anchorPositions, type BoneKey, type Vec3 } from './anatomy'
@@ -155,7 +155,7 @@ onMounted(async () => {
     observer.observe(host.value)
     resize()
     frame = requestAnimationFrame(animate)
-    const gltf = await new GLTFLoader().loadAsync(humanModelConfig.url)
+    const gltf = await createGltfLoader().loadAsync(humanModelConfig.url)
     if (disposed) { disposeScene(gltf.scene); return }
     scene.add(gltf.scene)
     const rig = buildHumanRig(gltf.scene, gltf.animations, humanModelConfig)

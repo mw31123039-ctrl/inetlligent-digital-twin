@@ -5,8 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { STLLoader } from 'three/addons/loaders/STLLoader.js'
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { disposeScene } from '../three/disposeScene'
+import { createGltfLoader } from '../three/gltfLoader'
 import { buildDentalAtlas, loadRealisticTeeth } from './anatomy'
 import type { Appliance, DentalScan, DentalView } from './model'
 import type { DentalSimulation } from './caseModel'
@@ -35,7 +35,7 @@ async function loadScan(scan:DentalScan){
    }else if(part.format==='obj')object=new OBJLoader().parse(new TextDecoder().decode(part.bytes))
    else{
     const manager=new T.LoadingManager();manager.setURLModifier(url=>{if(url.startsWith('data:')||url.startsWith('blob:'))return url;throw new Error('Use a self-contained GLB. External resource URLs are disabled.')})
-    object=(await new GLTFLoader(manager).parseAsync(part.bytes,'')).scene
+    object=(await createGltfLoader(manager,{userFile:true}).parseAsync(part.bytes,'')).scene
    }
    object.name=part.name
    let vertices=0;object.traverse(o=>{if(o instanceof T.Mesh)vertices+=o.geometry.getAttribute('position')?.count??0})
