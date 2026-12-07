@@ -213,3 +213,10 @@ body, .app-shell, button, input, select, textarea { font-family: var(--ht-font-s
 .overview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .overview-actions > button { display: inline-flex; align-items: center; gap: 8px; margin: 0 }
 .help-tour-button { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 16px }
+
+/* Dark theme: filled buttons darken on hover. --ht-accent-hover (#2585e8) stays for hover text on dark surfaces,
+   where it reads well, but white text on it is only 3.75:1; #1a68bd keeps 5.6:1. */
+:root[data-theme="dark"] .button-primary:hover:not(:disabled),
+:root[data-theme="dark"] .cw-button.primary:enabled:hover,
+:root[data-theme="dark"] .care-primary:enabled:hover,
+:root[data-theme="dark"] .eye-answer-input button:hover:not(:disabled) { background: #1a68bd; border-color: #1a68bd }
