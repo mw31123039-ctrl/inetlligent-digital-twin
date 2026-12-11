@@ -1,6 +1,6 @@
 {
  "schema_version": "humantwin-clinical-knowledge-v1",
- "version": "knowledge-2026-12-07.1",
+ "version": "knowledge-2026-12-10.4",
  "generated_by": "ai-service/scripts/build-clinical-knowledge.py — edit the generator, not this file",
  "clinical_review_status": "draft — no clinician has reviewed this content",
  "translation_review_status": {
@@ -441,6 +441,19 @@
     "en": "Safety first: these signs need urgent care, so they are checked before anything else.",
     "ar": "السلامة أولاً: هذه العلامات تحتاج رعاية عاجلة لذا تُفحص قبل أي شيء.",
     "ckb": "سەلامەتی یەکەم: ئەم نیشانانە پێویستیان بە چاودێری خێرا هەیە، بۆیە پێش هەموو شتێک دەپشکنرێن."
+   },
+   "options": []
+  },
+  "checklist": {
+   "text": {
+    "en": "So that nothing is missed — do you have any of these? Tick all that apply.",
+    "ar": "حتى لا يفوتنا شيء — هل لديك أيٌّ من هذه؟ اختر كل ما ينطبق.",
+    "ckb": "بۆ ئەوەی هیچ شتێک لەدەست نەچێت — هیچ کام لەمانەت هەیە؟ هەموو ئەوانەی هەتە هەڵبژێرە."
+   },
+   "purpose": {
+    "en": "I may not have understood all of your words, so here are the main symptoms for this area.",
+    "ar": "ربما لم أفهم كل كلماتك، لذا هذه أهم أعراض هذه المنطقة.",
+    "ckb": "لەوانەیە لە هەموو وشەکانت تێنەگەیشتبم، بۆیە ئەمانە نیشانە سەرەکییەکانی ئەم ناوچەیەن."
    },
    "options": []
   },
@@ -4940,6 +4953,7 @@
   ],
   "body.mouth": [
    "dental-airway",
+   "anaphylaxis",
    "dental-mouth-opening",
    "knocked-out-tooth",
    "severe-bleeding"
@@ -5110,6 +5124,17 @@
    ],
    "history": [
     "contact_lens"
+   ],
+   "checklist": [
+    "redness",
+    "blurred_vision",
+    "halos",
+    "headache",
+    "nausea",
+    "contact_lens",
+    "discharge",
+    "itch",
+    "eyelid_lump"
    ]
   },
   "body.head": {
@@ -5126,7 +5151,17 @@
     "light",
     "chewing"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "headache",
+    "vomiting",
+    "nausea",
+    "blurred_vision",
+    "light_sensitivity",
+    "dizziness",
+    "jaw_pain_eating",
+    "nasal_congestion"
+   ]
   },
   "body.ears": {
    "attributes": [
@@ -5136,7 +5171,15 @@
     "severity"
    ],
    "triggers": [],
-   "history": []
+   "history": [],
+   "checklist": [
+    "ear_pain",
+    "discharge",
+    "hearing_change",
+    "fever",
+    "dizziness",
+    "itch"
+   ]
   },
   "body.mouth": {
    "attributes": [
@@ -5148,7 +5191,17 @@
     "temperature",
     "chewing"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "toothache",
+    "swelling",
+    "bad_taste_breath",
+    "fever",
+    "mouth_patch",
+    "tooth_sensitivity",
+    "gum_bleeding",
+    "mouth_ulcer"
+   ]
   },
   "body.neck": {
    "attributes": [
@@ -5159,7 +5212,16 @@
    "triggers": [
     "swallowing"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "sore_throat",
+    "swallowing_difficulty",
+    "fever",
+    "swelling",
+    "lump",
+    "cough",
+    "hoarse_voice"
+   ]
   },
   "body.chest": {
    "attributes": [
@@ -5176,7 +5238,17 @@
     "eating",
     "lying_down"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "chest_pain",
+    "shortness_of_breath",
+    "palpitations",
+    "dizziness",
+    "nausea",
+    "cough",
+    "fever",
+    "heartburn"
+   ]
   },
   "body.abdomen": {
    "attributes": [
@@ -5190,7 +5262,18 @@
     "eating",
     "movement"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "pain_moves_right_lower",
+    "fever",
+    "vomiting",
+    "nausea",
+    "diarrhoea",
+    "constipation",
+    "urinary_burning",
+    "blood_in_urine",
+    "bloating"
+   ]
   },
   "body.back": {
    "attributes": [
@@ -5203,7 +5286,16 @@
     "movement",
     "night"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "pain",
+    "numbness_tingling",
+    "weakness",
+    "fever",
+    "injury",
+    "urinary_burning",
+    "stiffness"
+   ]
   },
   "body.arms": {
    "attributes": [
@@ -5216,7 +5308,15 @@
     "movement",
     "night"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "injury",
+    "numbness_tingling",
+    "weakness",
+    "swelling",
+    "stiffness",
+    "redness"
+   ]
   },
   "body.legs": {
    "attributes": [
@@ -5230,7 +5330,17 @@
     "morning",
     "night"
    ],
-   "history": []
+   "history": [],
+   "checklist": [
+    "pain",
+    "swelling",
+    "injury",
+    "joint_locking",
+    "numbness_tingling",
+    "weakness",
+    "redness",
+    "cramp"
+   ]
   },
   "body.skin": {
    "attributes": [
@@ -5239,7 +5349,15 @@
     "course"
    ],
    "triggers": [],
-   "history": []
+   "history": [],
+   "checklist": [
+    "rash",
+    "itch",
+    "non_blanching_rash",
+    "swelling",
+    "redness",
+    "lump"
+   ]
   }
  },
  "imaging_scope": {

@@ -1,0 +1,180 @@
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "short", "text": "عيوني الثنتين حمر وتحكني، وإفرازات لزجة على الرموش من أكعد من النوم"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "long", "text": "مرحبا، أشتغل بمحل ملابس بالمنصور وما أحب أعطل عن الشغل. عيوني الثنتين حمراء وتحكني، وكل ما أكعد من النوم ألكى إفرازات لزجة على الرموش. عندي أطفال صغار بالبيت وقلقان عليهم."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "iraqi", "text": "عيوني الثنتين محمرات ودا تاكلني، وأكو إفرازات تلزگ بالرموش من أگعد من النوم"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "msa", "text": "عيناي كلتاهما محمرّتان وتسببان لي حكة، وألاحظ إفرازات لزجة على الرموش عند استيقاظي من النوم."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "phone", "text": "عيوني الثنتين حمرا وتحكنيي وفي افرازت لزجه ع الرموش لما اكعد من النوم"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ar", "style": "plain", "text": "بياض عيوني الثنتين صار أحمر وتحكني، ومن أكعد من النوم ألكى مادة لزگة ماسكة برموشي"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "short", "text": "من الصبح عيني اليسرى فجأة ما تشوف شي"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "long", "text": "مرحبا، اليوم كان عندي دوام عادي وكنت متجهز أطلع، بس من الصبح فجأة صرت ما أشوف شي بعيني اليسرى. أهلي قلقانين علي وآني خايف وما أعرف شنو أسوي."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "iraqi", "text": "من الصبح، فجأة عيني اليسرة ما دا أشوف بيها ولا شي"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "msa", "text": "منذ صباح اليوم فقدت الرؤية فجأة في عيني اليسرى، فلا أرى بها شيئًا."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "phone", "text": "فجاه ما اشوف شي بعيني اليسرى من الصبخ"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ar", "style": "plain", "text": "من الصبح وفجأة عيني اليسرى صارت كأنها مطفية، ما أشوف بيها ولا شي"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "short", "text": "صداع نابض بجهة وحدة من راسي، غثيان، والضوء يزعجني"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "long", "text": "السلام عليكم، آني معلمة وما أكدر آخذ إجازة بسهولة. عندي صداع نابض بجهة وحدة من راسي، ويجيني ويّاه غثيان، والضوء يزعجني. ما أعرف إذا لازم أراجع طبيب."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "iraqi", "text": "عندي صداع يطك بصفحة وحدة من راسي ونفسي لاعبة، والضوة تضوجني"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "msa", "text": "أعاني من صداع نابض في جانب واحد من رأسي مصحوب بالغثيان، كما أن الضوء يزعجني."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "phone", "text": "عندي صداغ ينبض بجهه وحده من راسي ومعاه غثيان والضو يزعجنيي"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ar", "style": "plain", "text": "جهة وحدة من راسي توجعني وتدك دك مثل دقات القلب، ونفسي تقلب كأني راح أرجّع، والضوء يضايقني"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "short", "text": "أسوأ صداع بحياتي، إجاني فجأة قبل دقايق"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "long", "text": "كنت قاعد ويا أهلي نشرب چاي بالحديقة، وقبل دقائق فجأة صار عندي أسوأ صداع بحياتي، عمري ما مر علي شي مثله. ابني يمي هسه وآني خايف هواية."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "iraqi", "text": "قبل كم دقيقة فجأة إجاني صداع براسي عمري ما شايف مثله، أسوأ صداع بحياتي"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "msa", "text": "أصابني قبل دقائق صداع مفاجئ هو الأسوأ في حياتي."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "phone", "text": "قبل دقايق فجاه صار عندي اسوء صدااع بحياتيي"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ar", "style": "plain", "text": "قبل دقائق، فجأة راسي صار يوجعني وجع ما مر علي مثله بكل عمري، أقوى وجع راس حسيت بيه بحياتي"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "short", "text": "ضرسي التحتاني يوجعني ويا البارد، من أسبوع"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "long", "text": "أهلًا، آني طالب جامعة وعندي امتحانات هالأيام وما عندي وقت. من أسبوع ضرسي التحتاني يوجعني كل ما أشرب شي بارد. ما أحب أروح لطبيب الأسنان بس أهلي يكولون لازم."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "iraqi", "text": "صارلي أسبوع ضرسي الجوّاني يوجعني من أشرب شي بارد"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "msa", "text": "يؤلمني ضرسي السفلي عند شرب أي شيء بارد، وذلك منذ أسبوع."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "phone", "text": "ضرسى التحتاني يوجعنيي لمن اشرب شي بارد من اسبوغ"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ar", "style": "plain", "text": "صارله أسبوع، كل ما أشرب شي بارد السن الكبير اللي بالفك التحتاني يوجعني"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "short", "text": "ضرسي يوجعني وينبض، خدي وارم، وطعم سيئ بفمي"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "long", "text": "مساء الخير، آني أشتغل سايق تكسي وما أكدر أبقى بالبيت. عندي وجع ضرس نابض وخدي متورم، وأحس بطعم سيئ بفمي. زوجتي تكول روح للطبيب وآني دا أأجل."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "iraqi", "text": "ضرسي دا يطك وجع وخدي منفّخ، وحلگي بيه طعم مو طيب"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "msa", "text": "أعاني من ألم نابض في أحد أضراسي، مع تورّم في خدي وطعم كريه في فمي."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "phone", "text": "عندي وجع ضرس ينبضض وخدي متورم وطغم سيء بفمي"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ar", "style": "plain", "text": "السن الكبير يوجعني وجع يدك دك، وخدي منفوخ، وفمي طعمه مو زين"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "short", "text": "لثتي تنزف وقت التفريش، وحمرا ومتورمة"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "long", "text": "مرحبا، آني أم لثلاث أطفال وما ألكى وقت لنفسي. لاحظت إن لثتي تنزف كل ما أفرش أسناني، وهي حمراء ومتورمة. أريد أعرف شنو السالفة قبل لا أروح للطبيب."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "iraqi", "text": "لثتي تطلّع دم من أفرّش سنوني، وهي محمرة ومنفّخة"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "msa", "text": "تنزف لثتي عند تنظيف أسناني بالفرشاة، وهي محمرّة ومتورّمة."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "phone", "text": "لثتي تنزف لما افرس سناني وهي حمرا ومتورمه"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ar", "style": "plain", "text": "اللحم اللي حوالين أسناني يطلع منه دم من أنظفها بالفرشة، وهو لونه أحمر ومنفوخ"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "short", "text": "حلقي يوجعني خصوصًا بالبلع، وكحة خفيفة"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "long", "text": "السلام عليكم، آني موظف بدائرة وعندي اجتماعات هواية هالأسبوع ولازم أحچي بيها. حلقي يوجعني، وخصوصًا لما أبلع، وويّاه كحة خفيفة. ما أحب أعطل عن شغلي."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "iraqi", "text": "زردومي يوجعني وبالذات من أبلع، وويّاه شوية گحة"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "msa", "text": "أشعر بألم في حلقي، لا سيما عند البلع، يرافقه سعال خفيف."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "phone", "text": "حلقي يوجعني خصوصا لما ابلع ومعاه كحه خفيقه"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ar", "style": "plain", "text": "حلقي يوجعني وأكثر شي لما أبلع لقمة أو ريقي، وأكح كحات خفيفة"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "short", "text": "ضغط وثقل بصدري يوصل لفكي، أتعرق، وضيق نفس"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "long", "text": "كنت بالبيت أتفرج على التلفزيون ويا أولادي، وهسه عندي ضغط وثقل في الصدر ينتشر إلى فكي، وأتعرق، وعندي ضيق تنفس. زوجتي جنبي ومرتبكة وما نعرف شنو نسوي."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "iraqi", "text": "صدري دا يكبس علي وثگيل، وهالكبسة دا توصل لحنچي، وآني عرگان وما دا أگدر آخذ نفس زين"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "msa", "text": "أشعر بضغط وثقل في صدري يمتد إلى فكي، مع تعرّق وضيق في التنفس."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "phone", "text": "عندي ضغط وثقل بالصدرر يتتشر لفكي واتعرق وعندي ضيق تنفس"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ar", "style": "plain", "text": "كأن شي ثقيل كاعد على صدري ويكبس، وهالكبسة توصل لفكي، والعرق دا ينزل مني، وما أكدر آخذ نفسي زين"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "short", "text": "الوجع بدا حول السرة وانتقل لأسفل بطني يمين، مع غثيان"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "long", "text": "مرحبا، آني موظف بشركة وهسه بالدوام. الألم بدأ حول السرة وبعدين انتقل إلى أسفل البطن من جهة اليمين، وعندي غثيان. ما أعرف أكمل دوامي لو أرجع للبيت."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "iraqi", "text": "الوجع بلّش يم صرّتي، وبعدين نزل لتحت بطني صفحة اليمين، ونفسي لاعبة"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "msa", "text": "بدأ الألم حول السُّرّة ثم انتقل إلى الجزء السفلي الأيمن من البطن، وأشعر بالغثيان."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "phone", "text": "الالم بدا حول السره وانتفل لاسفل البطن جهه اليمين وعندي غثيان"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ar", "style": "plain", "text": "بطني بلّش يوجعني حوالين سرتي أول شي، وبعدين الوجع راح لتحت على اليمين، ونفسي تقلب كأني راح أرجّع"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "short", "text": "إسهال واستفراغ من البارحة بعد أكلة مطعم"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "long", "text": "البارحة طلعت ويا أصدقائي وأكلنا بمطعم بالكرادة، ومن وقتها عندي إسهال واستفراغ. أمي دا تسأل علي كل شوية وآني ما أعرف إذا هالشي يحتاج مراجعة."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "iraqi", "text": "من البارحة، من أكلت بمطعم، بطني ماشية ودا أزوع"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "msa", "text": "أعاني من الإسهال والقيء منذ أمس، بعد أن تناولت طعامًا في أحد المطاعم."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "phone", "text": "عندي اسهال واستفراغ من البارحه بعد مااكلت بمطعن"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ar", "style": "plain", "text": "من البارحة بعد ما أكلت بمطعم، أروح للحمام وطلعتي مثل المي، وأرجّع من فمي"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "short", "text": "حرقة بالبول وأروح للحمام كل شوية"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "long", "text": "مرحبا، آني موظفة وأقضي أغلب وقتي بالمكتب، والموضوع محرج شوية. عندي حرقة عند التبول، وأحتاج أروح للحمام كل شوية، وهالشي دا يعطلني عن شغلي. ما أعرف إذا يحتاج طبيب."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "iraqi", "text": "من أبول تحرگني، وكل شوية أگوم أفوت للحمام"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "msa", "text": "أشعر بحرقة أثناء التبول، وأحتاج إلى دخول الحمام بشكل متكرر."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "phone", "text": "عندي حرقه وقت التبول واحتاج اروخ للحمام كل شويه"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ar", "style": "plain", "text": "وقت ما أسوي بول يلسعني كأنه نار، وكل شوية أحتاج أفوت للحمام"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "short", "text": "وجع حاد من أسفل ظهري ينزل لرجلي اليسرى، وتنميل"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "long", "text": "السلام عليكم، آني متقاعد وأقضي وقتي بالبيت ويا أحفادي. عندي ألم حاد يبدأ من أسفل الظهر وينزل على رجلي اليسرى، وويّاه تنميل. ابني يريد ياخذني للطبيب بس كلت أسأل أول."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "iraqi", "text": "وجع حاد يگص من تحت ظهري ونازل على رجلي اليسرة، وويّاه تنمّل"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "msa", "text": "أعاني من ألم حاد يمتد من أسفل الظهر نزولًا إلى ساقي اليسرى، مصحوبًا بتنميل."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "phone", "text": "الم حاااد من اسفل ضهري ينزل ع رجلي اليسرا مع تنميل"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ar", "style": "plain", "text": "وجع يطعن يبدي من تحت ظهري وينزل على رجلي اليسرى، وويّاه إحساس كأن نمل دا يمشي"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "short", "text": "ربلة رجلي اليسرى وارمة وحمرا وتوجعني"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "long", "text": "مرحبا، آني ربة بيت وعندي شغل هواية بالبيت ويا الأطفال. ربلة ساقي اليسرى متورمة وحمراء وتؤلمني، وما أعرف شنو السبب. أختي تكول لازم أراجع."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "iraqi", "text": "بطة رجلي اليسرة منفّخة ومحمرّة وتوجعني"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "msa", "text": "ربلة ساقي اليسرى متورّمة ومحمرّة، وأشعر فيها بألم."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "phone", "text": "ربله ساقي اليسري متورمه وحمرا وتوجغني"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ar", "style": "plain", "text": "اللحمة اللي بورا ساقي اليسرى صارت منفوخة وحمرا وتوجعني"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "short", "text": "وجهي مايل لجهة وكلامي ثقيل، صار فجأة"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "long", "text": "كنت قاعد ويا عائلتي بالبيت نتغدى، وفجأة صار وجهي مايل من جهة، وكلامي ثقيل. أهلي انتبهوا وكلهم خايفين."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "iraqi", "text": "فجأة وجهي صار عوج من صفحة، ولساني ثگل بالحچي"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "msa", "text": "فجأةً مال وجهي إلى أحد الجانبين، وأصبح كلامي ثقيلًا."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "phone", "text": "فجاهه وجهى مايل من جهه وكلامي صاير ثقيل"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ar", "style": "plain", "text": "فجأة نص وجهي نزل لتحت وما صار مثل النص الثاني، وكلامي يطلع ثقيل ومو واضح"}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "short", "text": "من ساعة ومضات ضوء ونقاط سودا كثيرة بعيني اليمين"}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "long", "text": "مرحبا، كنت قاعد أقرا كتاب بالبيت والجو هادي، ومن ساعة صرت أشوف ومضات ضوء ونقاط سوداء كثيرة بعيني اليمنى. أهلي كالوا لا تقلق بس آني قلقان."}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "iraqi", "text": "صارلي ساعة دا أشوف ضوايات تبرگ ونقط سودة هواية بعيني اليمين"}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "msa", "text": "منذ ساعة بدأت أرى ومضات ضوئية ونقاطًا سوداء كثيرة في عيني اليمنى."}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "phone", "text": "من ساعه صرت اشوف ومظات ضو ونقاط سودا كثيره بعيني اليمنى"}
+{"set": "heldout.v1.json", "case": "h-eye-new-floaters-ar", "locale": "ar", "style": "plain", "text": "من ساعة بعيني اليمين أشوف مثل الفلاش يلمع، وهواية نقط سودة كأنها ذبان صغير يطير قدامي"}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "short", "text": "أسناني حساسة للبارد والحلو من شهر"}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "long", "text": "أهلًا، آني طالبة بالكلية وما عندي وقت أراجع طبيب أسنان. من شهر عندي حساسية بالأسنان من البارد والحلو، والموضوع صار يزعجني وقت الأكل."}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "iraqi", "text": "صارلي شهر سنوني تتحسس من البارد والحلو"}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "msa", "text": "أعاني منذ شهر من حساسية في أسناني تجاه البارد والحلو."}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "phone", "text": "حساسبه بسناني من البارد و الحلو صرلي شهر"}
+{"set": "heldout.v1.json", "case": "h-mouth-sensitive-ar", "locale": "ar", "style": "plain", "text": "من شهر، أي شي بارد أو حلو يوصل لأسناني ينغزها ويلسعني"}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "short", "text": "ضغط على صدري وقت المشي أو الدرج، ويروح بالراحة"}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "long", "text": "السلام عليكم، آني ساكن بالطابق الثالث وكل يوم أصعد الدرج. يجيني ضغط على صدري لما أمشي أو أصعد الدرج، ويروح لما أرتاح. ولدي يكول لازم أفحص بس آني دا أأجل."}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "iraqi", "text": "من أمشي لو أصعد الدرج تجيني كبسة على صدري، ومن أگعد أرتاح تروح"}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "msa", "text": "أشعر بضغط على صدري عند المشي أو صعود الدرج، ويزول عندما أستريح."}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "phone", "text": "يجيني ضغط ع صدري لما امشي او اصعد الدرح ويروح لما ارتاح"}
+{"set": "heldout.v1.json", "case": "h-chest-angina-ar", "locale": "ar", "style": "plain", "text": "كأن أحد كابس على صدري وقت ما أمشي أو أطلع الدرج، ومن أوقف وأرتاح يختفي"}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "short", "text": "وجع شديد بخاصرتي اليسرى، وحرارة ورجفة"}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "long", "text": "مساء الخير، آني أشتغل بمعمل وما أحب آخذ إجازات. عندي ألم شديد بالخاصرة اليسرى، ومعه حرارة ورجفة. زوجتي قلقانة علي وآني ما أعرف شنو أسوي."}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "iraqi", "text": "خاصرتي اليسرة دا توجعني كلش، وعندي حرارة ودا أرجف"}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "msa", "text": "أعاني من ألم شديد في الخاصرة اليسرى، مصحوبًا بحمّى وارتجاف."}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "phone", "text": "عندب الم شديد بالخاصره اليسرى وحراره ورجفه"}
+{"set": "heldout.v1.json", "case": "h-abd-flank-fever-ar", "locale": "ar", "style": "plain", "text": "جنبي اليسار يوجعني وجع قوي كلش، وجسمي حار ودا أرجف"}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "short", "text": "طفح مرتفع يحكني على ظهري وذراعي"}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "long", "text": "مرحبا، آني أشتغل بمكتب وعندي دوام طويل. طلع عندي طفح جلدي مرتفع ويحكني على ظهري وذراعي، وزملائي بالشغل لاحظوه وصرت أتحرج."}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "iraqi", "text": "طالعلي طفح منفّخ على ظهري وإيدي ودا ياكلني"}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "msa", "text": "ظهر على ظهري وذراعي طفح جلدي بارز يسبب لي الحكة."}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "phone", "text": "طلعلي طفح جلدي مرتفع ويحككني ع ضهري ودراعي"}
+{"set": "heldout.v1.json", "case": "h-skin-hives-ar", "locale": "ar", "style": "plain", "text": "على ظهري وذراعي طلعت بقع منفوخة فوق الجلد، وتاكلني وأحس أريد أحكها"}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "short", "text": "ما أقدر أتبرز من ٥ أيام، وبطني منفوخة"}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "long", "text": "السلام عليكم، آني أم وعندي بيت وأطفال ومشاغل هواية. من خمس أيام ما أقدر أروح للحمام، وبطني منفوخة. مستحية أحچي بهالموضوع بس لازم أسأل."}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "iraqi", "text": "صارلي خمس تيام ما دا أگدر أطلّع بالحمام، وبطني منفّخة"}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "msa", "text": "لم أتمكن من التبرّز منذ خمسة أيام، وبطني منتفخ."}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "phone", "text": "من خمس ايام مقدر اروح للحمام وبطني منفوحه"}
+{"set": "heldout.v2.json", "case": "v2-ar-cannot-go", "locale": "ar", "style": "plain", "text": "صارلي خمس أيام أحاول وما يطلع مني شي بالحمام، وبطني منتفخة كأنها مليانة هوا"}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "short", "text": "فجأة نص وجهي مال وكلامي ثقل"}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "long", "text": "كنت بالسوك ويا بنتي نشتري أغراض، وفجأة صار وجهي مايل من جهة وكلامي ثقيل. وكفت بمكاني وآني خايفة هواية."}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "iraqi", "text": "فجأة صفحة من وجهي نزلت، وصرت أحچي ثگيل"}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "msa", "text": "فجأةً أصبح وجهي مائلًا إلى جهة واحدة، وثقُل كلامي."}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "phone", "text": "فجاه صار وجهي مايل من جهه و كلامي تقيل"}
+{"set": "heldout.v2.json", "case": "v2-ar-face-speech", "locale": "ar", "style": "plain", "text": "فجأة طرف من وجهي هبط لتحت، وحچيي صار ثقيل كأن لساني مو بإيدي"}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "short", "text": "عيوني حمر وإفرازات صفر لزگة الصبح"}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "long", "text": "صباح الخير، آني أشتغل خياط وأحتاج عيوني بشغلي. عيوني حمرا وفيها إفرازات صفرا لاصقة الصبح، وهالشي مضايقني."}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "iraqi", "text": "عيوني محمرات، والصبح ألگى بيهن وصخ أصفر لازگ"}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "msa", "text": "عيناي محمرّتان، وفيهما إفرازات صفراء لزجة في الصباح."}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "phone", "text": "عيوني حمرا وبيها افرازات صفرا لاصقه الصبخ"}
+{"set": "heldout.v2.json", "case": "v2-ar-sticky-eyes", "locale": "ar", "style": "plain", "text": "عيوني لونها أحمر، والصبح يكون بيها شي أصفر يلزگ"}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "short", "text": "سني يلسع ويا البارد، والوجع يروح بسرعة"}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "long", "text": "أهلًا، آني من البصرة والجو هنا حار، فأشرب مي باردة هواية. سني يلسعني كل ما أشرب شي بارد، بس الوجع يروح بسرعة. أريد أعرف إذا هالشي طبيعي."}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "iraqi", "text": "كل ما أشرب شي بارد سني يلسعني، بس الوجع ما يطوّل ويروح"}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "msa", "text": "أشعر بلسعة في سني كلما شربت شيئًا باردًا، لكن الألم يزول سريعًا."}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "phone", "text": "كلما اشرب شى بارد سني يلسعنيي بس الوحع يروح بسرعه"}
+{"set": "heldout.v3.json", "case": "v3-ar-tooth-cold", "locale": "ar", "style": "plain", "text": "كل ما أشرب شي بارد أحس سني انقرص قرصة، بس تروح بسرعة"}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "short", "text": "بعد الأكل نار تطلع من معدتي لزردومي، أكثر لما أتمدد"}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "long", "text": "مساء الخير، آني أعيش ويا أهلي وأمي تطبخ أكل طيب. بعد الأكل أحس بنار طالعة من معدتي لزردومي، وخصوصًا لما أتمدد. صار هالموضوع يقلقني."}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "iraqi", "text": "من أخلص أكل تصعد نار من معدتي لزردومي، وبالذات من أتمدد"}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "msa", "text": "أشعر بعد تناول الطعام بحرقة تصعد من معدتي إلى حلقي، وخصوصًا عند الاستلقاء."}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "phone", "text": "بعد الاكل احس بنار طالعه من معدتي لزردومى خصوضا لما اتمدد"}
+{"set": "heldout.v3.json", "case": "v3-ar-heartburn-night", "locale": "ar", "style": "plain", "text": "بعد ما آكل، أحس شي حار مثل النار يصعد من معدتي لحد زردومي، ويزيد لما أتمدد"}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "short", "text": "إذني اليمين تنبض وتوجعني من بعد السباحة بالمسبح"}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "long", "text": "مرحبا، آني أحب الرياضة وكل أسبوع أروح للمسبح ويا أصدقائي. إذني اليمنى تنبض وتوجعني من بعد ما سبحت بالمسبح، وما أريد أبطل السباحة."}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "iraqi", "text": "من بعد ما سبحت بالمسبح، إذني اليمين دا تطك وتوجعني"}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "msa", "text": "أذني اليمنى تنبض وتؤلمني منذ أن سبحت في المسبح."}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "phone", "text": "اذنى اليمين تنبضض وتوجعنيي من بعد ما سبحت بالمسبخ"}
+{"set": "heldout.v3.json", "case": "v3-ar-ear-swim", "locale": "ar", "style": "plain", "text": "من يوم ما سبحت بالمسبح، إذني اليمين يدك بيها شي مثل دقات القلب وتوجعني"}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "short", "text": "فجأة ما أقدر أرفع إيدي اليسرى، وخدر بنص وجهي"}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "long", "text": "كنت بالمطبخ أسوي چاي لأهلي، وفجأة صرت ما أقدر أرفع إيدي اليسرى، وحاسس خدر بنص وجهي. بيتنا بعيد عن المستشفى وآني خايف."}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "iraqi", "text": "فجأة إيدي اليسرة ما دا تنرفع، ونص وجهي مخدّر"}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "msa", "text": "فجأةً أصبحت عاجزًا عن رفع ذراعي اليسرى، وأشعر بخدر في نصف وجهي."}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "phone", "text": "فجاه مقدر ارفع ايدي اليسرا وحاسس خدر ينص وجهيي"}
+{"set": "heldout.v3.json", "case": "v3-ar-arm-face-sudden", "locale": "ar", "style": "plain", "text": "فجأة ما أكدر أشيل إيدي اليسرى لفوق، ونص وجهي كأنه نايم والإحساس بيه خفيف"}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "short", "text": "يومين حرقة بالتبول وأروح للحمام كل شوي، بدون حرارة"}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "long", "text": "السلام عليكم، آني معلمة بمدرسة ابتدائية والدوام ما يسمحلي أطلع كل شوي من الصف. صار لي يومين يحرقني وقت التبول وأروح للحمام كل شوي، والحمد لله ما عندي حرارة. بس الموضوع مزعجني بالشغل."}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "iraqi", "text": "صارلي يومين البول يحرگني وكل شوي أفوت للحمام، بس ماكو حرارة"}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "msa", "text": "منذ يومين أشعر بحرقة أثناء التبول وأدخل الحمام مرارًا، ولا أعاني من الحمّى."}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "phone", "text": "صارلي يومبن يحرقني وقت التبول واروح للحمام كل شوي وماعندي حراره"}
+{"set": "heldout.v3.json", "case": "v3-ar-urine-no-fever", "locale": "ar", "style": "plain", "text": "من يومين، كل ما أطلّع البول يلسعني مثل النار، وأحتاج أفوت للحمام كل شوية، بس جسمي مو حار"}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "short", "text": "ظهري من تحت مشدود ويوجعني من شيل كراتين ثقيلة، بلا تنميل بالرجلين"}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "long", "text": "مرحبا، كنت أساعد أخوي ينقل لبيته الجديد وشلت كراتين ثقيلة. من ذاك اليوم أسفل ظهري مشدود ويوجعني، وما في تنميل برجليني. ما أريد أعطل شغلي هالأسبوع."}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "iraqi", "text": "من يوم شلت كراتين ثگيلة وتحت ظهري مشدود ويوجعني، بس رجليني ماكو بيهن تنمّل"}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "msa", "text": "منذ أن حملت صناديق ثقيلة وأنا أشعر بشدّ وألم في أسفل ظهري، ولا يوجد أي تنميل في ساقيّ."}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "phone", "text": "اسفل ضهري مشدود ويوجعني من يوم شلت كراتبن ثقيله وما في تنميل برجلينيي"}
+{"set": "heldout.v3.json", "case": "v3-ar-back-boxes", "locale": "ar", "style": "plain", "text": "من اليوم اللي رفعت بيه كراتين ثقيلة، أسفل ظهري مشدود ومتخشب ويوجعني، وما أحس بنمل يمشي برجليني"}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "short", "text": "أكلت فستق عبيد، شفايفي ولساني انتفخوا، وزردومي دا ينسد"}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "long", "text": "كنت بعزيمة عند بيت خالتي وأكلت فستق عبيد ويا الأطفال، وهسه شفايفي ولساني انتفخوا وحاسس زردومي ينسد. أمي جنبي ومرعوبة."}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "iraqi", "text": "أكلت فستق عبيد، وشفايفي ولساني نفخن، وأحس زردومي دا يتسكر"}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "msa", "text": "تناولت الفول السوداني، فتورّمت شفتاي ولساني، وأشعر بأن حلقي ينغلق."}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "phone", "text": "اكلت فستق عبيد وشفايقي ولساني انتفخو وحاسس زردومي ينسد"}
+{"set": "heldout.v3.json", "case": "v3-ar-peanut-swelling", "locale": "ar", "style": "plain", "text": "بعد ما أكلت فستق عبيد، شفايفي ولساني صاروا منفوخين، وأحس زردومي دا يضيق ويتسد علي"}

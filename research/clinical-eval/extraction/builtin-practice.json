@@ -1,0 +1,2048 @@
+{
+ "model": "qwen3:8b",
+ "prompt": "builtin",
+ "prompt_version": "built-in",
+ "cases": "cases.v1.json",
+ "overall": {
+  "messages": 78,
+  "found": 143,
+  "labelled": 149,
+  "recall": 0.96,
+  "invented": 27,
+  "messages_with_invented": 25,
+  "invented_warning": 25,
+  "wrong_status": 0,
+  "denials_found": 0,
+  "denials": 0,
+  "bad_quote": 0,
+  "ms_median": 1.4
+ },
+ "by_locale": {
+  "en": {
+   "messages": 48,
+   "found": 87,
+   "labelled": 87,
+   "recall": 1.0,
+   "invented": 13,
+   "messages_with_invented": 12,
+   "invented_warning": 12,
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms_median": 1.2
+  },
+  "ar": {
+   "messages": 15,
+   "found": 29,
+   "labelled": 31,
+   "recall": 0.935,
+   "invented": 6,
+   "messages_with_invented": 6,
+   "invented_warning": 6,
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms_median": 1.9
+  },
+  "ckb": {
+   "messages": 15,
+   "found": 27,
+   "labelled": 31,
+   "recall": 0.871,
+   "invented": 8,
+   "messages_with_invented": 7,
+   "invented_warning": 7,
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms_median": 2.3
+  }
+ },
+ "rows": [
+  {
+   "id": "eye-conjunctivitis",
+   "locale": "en",
+   "text": "Both my eyes have gone pink and itchy, and there's sticky gunk on my lashes when I wake up.",
+   "labels_present": [
+    "discharge",
+    "itch"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "discharge",
+    "itch"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "eye-conjunctivitis",
+   "locale": "ar",
+   "text": "عيوني الثنتين حمراء وتحكني، وأكو إفرازات لزجة على الرموش لما أكعد من النوم",
+   "labels_present": [
+    "discharge",
+    "itch"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "discharge",
+    "itch",
+    "redness"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 4.3
+  },
+  {
+   "id": "eye-conjunctivitis",
+   "locale": "ckb",
+   "text": "هەردوو چاوم سوورن و دەخورێن، و بەیانیان کێم بە برژانگەکانمەوە نووساوە",
+   "labels_present": [
+    "discharge",
+    "itch"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "discharge",
+    "itch",
+    "redness"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.0
+  },
+  {
+   "id": "eye-dry",
+   "locale": "en",
+   "text": "My eyes feel dry and scratchy, especially after long hours on the computer.",
+   "labels_present": [
+    "eye_dryness_grit",
+    "screen_use"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "eye_dryness_grit",
+    "screen_use"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "eye-blepharitis",
+   "locale": "en",
+   "text": "My eyelids are sore and there are crusty flakes at the base of my lashes. It comes and goes.",
+   "labels_present": [
+    "eyelid_crusting",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "eyelid_crusting",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.1
+  },
+  {
+   "id": "eye-stye",
+   "locale": "en",
+   "text": "There's a small painful bump on my upper eyelid on the right.",
+   "labels_present": [
+    "eyelid_lump",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "eyelid_lump",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.9
+  },
+  {
+   "id": "eye-floaters-old",
+   "locale": "en",
+   "text": "For months I've had little dark dots floating across my vision. Nothing has changed recently.",
+   "labels_present": [
+    "flashes_floaters"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "flashes_floaters"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "eye-retinal-detachment",
+   "locale": "en",
+   "text": "Suddenly I'm seeing flashes and lots of new floaters in my left eye, and now there's a dark shadow at the edge.",
+   "labels_present": [
+    "curtain_shadow",
+    "flashes_floaters"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "curtain_shadow",
+    "flashes_floaters"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "eye-acute-glaucoma",
+   "locale": "en",
+   "text": "My right eye is suddenly extremely painful and red, I see rainbow rings around lights and I feel sick.",
+   "labels_present": [
+    "halos",
+    "nausea",
+    "pain",
+    "redness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "halos",
+    "nausea",
+    "pain",
+    "redness"
+   ],
+   "proposed_absent": [],
+   "found": 4,
+   "labelled": 4,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "eye-vision-loss",
+   "locale": "en",
+   "text": "Since this morning I can't see anything out of my left eye. It happened all at once.",
+   "labels_present": [
+    "vision_loss"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "vision_loss"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "eye-vision-loss",
+   "locale": "ar",
+   "text": "فجأة ما أشوف شي بعيني اليسرى من الصبح",
+   "labels_present": [
+    "vision_loss"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "vision_loss"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.7
+  },
+  {
+   "id": "eye-vision-loss",
+   "locale": "ckb",
+   "text": "لەناکاو بە چاوی چەپم هیچ نابینم لە بەیانییەوە",
+   "labels_present": [
+    "vision_loss"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "vision_loss"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.8
+  },
+  {
+   "id": "eye-chemical",
+   "locale": "en",
+   "text": "I splashed bleach in my right eye while cleaning the bathroom.",
+   "labels_present": [
+    "chemical_exposure"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chemical_exposure"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.1
+  },
+  {
+   "id": "eye-contact-lens",
+   "locale": "en",
+   "text": "I wear contact lenses and my left eye has been red and watery since yesterday.",
+   "labels_present": [
+    "contact_lens",
+    "redness",
+    "watery_eyes"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "contact_lens",
+    "redness",
+    "watery_eyes"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "head-tension",
+   "locale": "en",
+   "text": "I get a tight, band-like headache across my forehead on both sides after stressful days at work.",
+   "labels_present": [
+    "headache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "head-migraine",
+   "locale": "en",
+   "text": "Throbbing headache on one side with nausea, and bright lights make it worse. I get these attacks every few weeks.",
+   "labels_present": [
+    "headache",
+    "nausea"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "nausea",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "head-migraine",
+   "locale": "ar",
+   "text": "عندي صداع نابض بجهة وحدة من راسي مع غثيان، والضوء يزعجني",
+   "labels_present": [
+    "headache",
+    "nausea"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "light_sensitivity",
+    "nausea",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.0
+  },
+  {
+   "id": "head-migraine",
+   "locale": "ckb",
+   "text": "سەرئێشەیەکی ترپەدارم هەیە لە یەک لای سەرم لەگەڵ هێڵنج، و ڕووناکی بێزارم دەکات",
+   "labels_present": [
+    "headache",
+    "nausea"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "light_sensitivity",
+    "nausea",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 3.1
+  },
+  {
+   "id": "head-thunderclap",
+   "locale": "en",
+   "text": "The worst headache of my life came on suddenly a few minutes ago.",
+   "labels_present": [
+    "headache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.7
+  },
+  {
+   "id": "head-thunderclap",
+   "locale": "ar",
+   "text": "فجأة صار عندي أسوأ صداع بحياتي قبل دقائق",
+   "labels_present": [
+    "headache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "head-thunderclap",
+   "locale": "ckb",
+   "text": "لەناکاو خراپترین سەرئێشەی ژیانم بۆ دروست بوو چەند خولەکێک لەمەوبەر",
+   "labels_present": [
+    "headache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "headache",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.1
+  },
+  {
+   "id": "head-meningitis",
+   "locale": "en",
+   "text": "Bad headache with a high temperature, and my neck is stiff.",
+   "labels_present": [
+    "fever",
+    "headache",
+    "stiff_neck"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "fever",
+    "headache",
+    "pain",
+    "stiff_neck"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "head-sinusitis",
+   "locale": "en",
+   "text": "Pressure and pain around my cheeks and forehead with a blocked nose since my cold last week.",
+   "labels_present": [
+    "nasal_congestion",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "nasal_congestion",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "head-tmd",
+   "locale": "en",
+   "text": "My jaw clicks and aches near my left ear when I chew.",
+   "labels_present": [
+    "jaw_clicking",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "jaw_clicking",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "mouth-decay",
+   "locale": "en",
+   "text": "My lower back tooth hurts when I drink something cold. It's been about a week.",
+   "labels_present": [
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "toothache"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "mouth-decay",
+   "locale": "ar",
+   "text": "ضرسي التحتاني يوجعني لما أشرب شي بارد، من أسبوع",
+   "labels_present": [
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.9
+  },
+  {
+   "id": "mouth-decay",
+   "locale": "ckb",
+   "text": "کاکیلەی خوارەوەم دێشێ کاتێک شتی سارد دەخۆمەوە، لە هەفتەیەکەوە",
+   "labels_present": [
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.1
+  },
+  {
+   "id": "mouth-abscess",
+   "locale": "en",
+   "text": "Throbbing toothache and my cheek is swollen, with a nasty taste in my mouth.",
+   "labels_present": [
+    "swelling",
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "swelling",
+    "toothache"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "mouth-abscess",
+   "locale": "ar",
+   "text": "عندي وجع ضرس نابض وخدي متورم، وطعم سيئ بفمي",
+   "labels_present": [
+    "swelling",
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bad_taste_breath",
+    "pain",
+    "swelling",
+    "toothache"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.0
+  },
+  {
+   "id": "mouth-abscess",
+   "locale": "ckb",
+   "text": "ددانم بە ترپە دێشێ و ڕوومەتم ئاوساوە، تامێکی ناخۆش لە دەممدایە",
+   "labels_present": [
+    "swelling",
+    "toothache"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bad_taste_breath",
+    "pain",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.3
+  },
+  {
+   "id": "mouth-gums",
+   "locale": "en",
+   "text": "My gums bleed when I brush and they look red and puffy.",
+   "labels_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "mouth-gums",
+   "locale": "ar",
+   "text": "لثتي تنزف لما أفرش أسناني وهي حمراء ومتورمة",
+   "labels_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "mouth-gums",
+   "locale": "ckb",
+   "text": "پووکم خوێن دەکات کاتێک ددانەکانم فڵچە دەکەم، و سوور و ئاوساوە",
+   "labels_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "gum_bleeding",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "mouth-ulcer-recent",
+   "locale": "en",
+   "text": "I have a sore ulcer inside my cheek since 5 days.",
+   "labels_present": [
+    "mouth_ulcer",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "mouth_ulcer",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "mouth-ulcer-persistent",
+   "locale": "en",
+   "text": "An ulcer on my tongue has not healed for 4 weeks.",
+   "labels_present": [
+    "mouth_ulcer"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "mouth_ulcer"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.8
+  },
+  {
+   "id": "mouth-orthodontic",
+   "locale": "en",
+   "text": "My front teeth are crooked and overlap, and my bite feels off.",
+   "labels_present": [
+    "bite_problem",
+    "crowding"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bite_problem",
+    "crowding"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "mouth-knocked-out",
+   "locale": "en",
+   "text": "I fell off my bike and knocked out my front tooth ten minutes ago.",
+   "labels_present": [
+    "injury",
+    "knocked_out_tooth"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "injury",
+    "knocked_out_tooth"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.5
+  },
+  {
+   "id": "neck-sore-throat",
+   "locale": "en",
+   "text": "Scratchy sore throat that hurts when I swallow, with a mild cough.",
+   "labels_present": [
+    "cough",
+    "sore_throat"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "cough",
+    "eye_dryness_grit",
+    "pain",
+    "sore_throat"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "eye_dryness_grit",
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "neck-sore-throat",
+   "locale": "ar",
+   "text": "حلقي يوجعني وخصوصاً لما أبلع، ومعه كحة خفيفة",
+   "labels_present": [
+    "cough",
+    "sore_throat"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "cough",
+    "pain",
+    "sore_throat"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "neck-sore-throat",
+   "locale": "ckb",
+   "text": "گەرووم دێشێ بە تایبەتی کاتێک قووت دەدەم، کۆکەیەکی کەمیشم هەیە",
+   "labels_present": [
+    "cough",
+    "sore_throat"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "cough",
+    "pain",
+    "sore_throat"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.6
+  },
+  {
+   "id": "ear-infection",
+   "locale": "en",
+   "text": "Pain deep inside my left ear with a temperature, and my hearing is muffled.",
+   "labels_present": [
+    "hearing_change"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "hearing_change",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "chest-heart-attack",
+   "locale": "en",
+   "text": "Heavy pressure in my chest spreading to my jaw, I'm sweaty and short of breath.",
+   "labels_present": [
+    "chest_pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chest_pain",
+    "pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "proposed_absent": [],
+   "found": 4,
+   "labelled": 4,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.7
+  },
+  {
+   "id": "chest-heart-attack",
+   "locale": "ar",
+   "text": "عندي ضغط وثقل في الصدر ينتشر إلى فكي، وأتعرق وعندي ضيق تنفس",
+   "labels_present": [
+    "chest_pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chest_pain",
+    "pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "proposed_absent": [],
+   "found": 4,
+   "labelled": 4,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 3.2
+  },
+  {
+   "id": "chest-heart-attack",
+   "locale": "ckb",
+   "text": "گوشار و قورسی لە سنگمدا هەیە کە بڵاو دەبێتەوە بۆ شەویلگەم، ئارەق دەکەمەوە و هەناسەتەنگیم هەیە",
+   "labels_present": [
+    "chest_pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chest_pain",
+    "pain",
+    "radiating_pain",
+    "shortness_of_breath",
+    "sweating"
+   ],
+   "proposed_absent": [],
+   "found": 4,
+   "labelled": 4,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 3.6
+  },
+  {
+   "id": "chest-costochondritis",
+   "locale": "en",
+   "text": "Sharp pain at the front of my chest that hurts more when I press on my ribs or take a deep breath.",
+   "labels_present": [],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 0,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "chest-reflux",
+   "locale": "en",
+   "text": "Burning behind my breastbone after big meals, worse when I lie down, and a sour taste comes up.",
+   "labels_present": [
+    "bad_taste_breath",
+    "heartburn"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bad_taste_breath",
+    "heartburn"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "chest-infection",
+   "locale": "en",
+   "text": "Chesty cough bringing up green phlegm, fever and wheezing for 4 days.",
+   "labels_present": [
+    "cough",
+    "fever",
+    "shortness_of_breath"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "cough",
+    "fever",
+    "shortness_of_breath"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.8
+  },
+  {
+   "id": "chest-palpitations",
+   "locale": "en",
+   "text": "Sometimes my heart flutters for a few seconds after coffee, then it settles.",
+   "labels_present": [
+    "palpitations"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "palpitations"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.8
+  },
+  {
+   "id": "abdomen-appendicitis",
+   "locale": "en",
+   "text": "The pain started around my belly button and has moved to the lower right side. I feel sick.",
+   "labels_present": [
+    "nausea",
+    "pain",
+    "pain_moves_right_lower"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "nausea",
+    "pain",
+    "pain_moves_right_lower"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "abdomen-appendicitis",
+   "locale": "ar",
+   "text": "الألم بدأ حول السرة وانتقل إلى أسفل البطن من جهة اليمين، وعندي غثيان",
+   "labels_present": [
+    "nausea",
+    "pain",
+    "pain_moves_right_lower"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "nausea",
+    "pain_moves_right_lower"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.8
+  },
+  {
+   "id": "abdomen-appendicitis",
+   "locale": "ckb",
+   "text": "ئازارەکە لە دەوری ناوک دەستی پێکرد و گواسترایەوە بۆ خوارەوەی لای ڕاستی سکم، هێڵنجیشم هەیە",
+   "labels_present": [
+    "nausea",
+    "pain",
+    "pain_moves_right_lower"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "nausea",
+    "pain",
+    "pain_moves_right_lower"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 3.4
+  },
+  {
+   "id": "abdomen-gastroenteritis",
+   "locale": "en",
+   "text": "Diarrhoea and vomiting since yesterday after eating at a restaurant.",
+   "labels_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "abdomen-gastroenteritis",
+   "locale": "ar",
+   "text": "عندي إسهال واستفراغ من البارحة بعد ما أكلت بمطعم",
+   "labels_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.2
+  },
+  {
+   "id": "abdomen-gastroenteritis",
+   "locale": "ckb",
+   "text": "لە دوێنێوە سکچوون و ڕشانەوەم هەیە دوای خواردن لە چێشتخانەیەک",
+   "labels_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.3
+  },
+  {
+   "id": "abdomen-constipation",
+   "locale": "en",
+   "text": "I haven't had a poo for 5 days and my tummy feels bloated.",
+   "labels_present": [
+    "bloating",
+    "constipation"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bloating",
+    "constipation"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.8
+  },
+  {
+   "id": "abdomen-uti",
+   "locale": "en",
+   "text": "It burns when I pee and I need to go all the time.",
+   "labels_present": [
+    "urinary_burning"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "urinary_burning"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.1
+  },
+  {
+   "id": "abdomen-uti",
+   "locale": "ar",
+   "text": "عندي حرقة عند التبول وأحتاج أروح للحمام كل شوية",
+   "labels_present": [
+    "urinary_burning"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "urinary_burning"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.5
+  },
+  {
+   "id": "abdomen-uti",
+   "locale": "ckb",
+   "text": "لە کاتی میزکردن ئازار و سووتانەوەم هەیە و زۆر جار پێویستە بچمە ئاودەست",
+   "labels_present": [
+    "urinary_burning"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "eye_dryness_grit",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 1,
+   "invented": [
+    "eye_dryness_grit",
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "abdomen-gi-bleed",
+   "locale": "en",
+   "text": "I vomited blood this morning and feel weak.",
+   "labels_present": [
+    "gi_bleeding",
+    "weakness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "gi_bleeding",
+    "vomiting",
+    "weakness"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "vomiting"
+   ],
+   "invented_warning": [
+    "vomiting"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "abdomen-gallstones",
+   "locale": "en",
+   "text": "Strong pain under my right ribs for over an hour after a fatty meal, and I feel sick.",
+   "labels_present": [
+    "nausea",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "nausea",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.6
+  },
+  {
+   "id": "back-sciatica",
+   "locale": "en",
+   "text": "Shooting pain from my lower back down the back of my left leg with pins and needles.",
+   "labels_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.0
+  },
+  {
+   "id": "back-sciatica",
+   "locale": "ar",
+   "text": "ألم حاد من أسفل الظهر ينزل على رجلي اليسرى مع تنميل",
+   "labels_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.9
+  },
+  {
+   "id": "back-sciatica",
+   "locale": "ckb",
+   "text": "ئازارێکی تیژ لە خوارەوەی پشتمەوە بۆ لاقی چەپم دادەبەزێت لەگەڵ سڕبوون",
+   "labels_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling",
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.9
+  },
+  {
+   "id": "back-cauda-equina",
+   "locale": "en",
+   "text": "Back pain and now I can't control my bladder and I feel numb around my bottom.",
+   "labels_present": [
+    "pain",
+    "saddle_bladder"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling",
+    "pain",
+    "saddle_bladder"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [
+    "numbness_tingling"
+   ],
+   "invented_warning": [
+    "numbness_tingling"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "leg-sprain",
+   "locale": "en",
+   "text": "I twisted my right ankle playing football; it's swollen and bruised but I can still walk on it.",
+   "labels_present": [
+    "injury",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "injury",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "leg-dvt",
+   "locale": "en",
+   "text": "My left calf is swollen, red and painful, and I recently had a long flight.",
+   "labels_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.4
+  },
+  {
+   "id": "leg-dvt",
+   "locale": "ar",
+   "text": "ربلة ساقي اليسرى متورمة وحمراء وتؤلمني",
+   "labels_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 4.2
+  },
+  {
+   "id": "leg-dvt",
+   "locale": "ckb",
+   "text": "پشتی لاقی چەپم ئاوساوە و سوورە و دێشێ",
+   "labels_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "redness",
+    "swelling"
+   ],
+   "proposed_absent": [],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 2.4
+  },
+  {
+   "id": "arm-carpal-tunnel",
+   "locale": "en",
+   "text": "Tingling and numbness in my right thumb and fingers, worse at night.",
+   "labels_present": [
+    "numbness_tingling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 0.9
+  },
+  {
+   "id": "leg-plantar",
+   "locale": "en",
+   "text": "Pain under my left heel, worst with the first steps in the morning.",
+   "labels_present": [
+    "pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "arm-frozen-shoulder",
+   "locale": "en",
+   "text": "My right shoulder is stiff and painful, especially at night, for two months.",
+   "labels_present": [
+    "pain",
+    "stiffness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "stiffness"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.0
+  },
+  {
+   "id": "skin-hives",
+   "locale": "en",
+   "text": "An itchy raised rash appeared on my arms this afternoon.",
+   "labels_present": [
+    "itch",
+    "rash"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "itch",
+    "rash"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.8
+  },
+  {
+   "id": "skin-anaphylaxis",
+   "locale": "en",
+   "text": "My lips and tongue are swelling up after eating peanuts.",
+   "labels_present": [
+    "face_lip_tongue_swelling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "face_lip_tongue_swelling"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.5
+  },
+  {
+   "id": "neuro-stroke",
+   "locale": "en",
+   "text": "My face is drooping on one side and my speech came out slurred all of a sudden.",
+   "labels_present": [
+    "face_droop",
+    "speech_problem"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "face_droop",
+    "speech_problem"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.2
+  },
+  {
+   "id": "neuro-stroke",
+   "locale": "ar",
+   "text": "وجهي مايل من جهة وكلامي ثقيل فجأة",
+   "labels_present": [
+    "face_droop",
+    "speech_problem"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "face_droop",
+    "speech_problem"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.3
+  },
+  {
+   "id": "neuro-stroke",
+   "locale": "ckb",
+   "text": "دەموچاوم لە لایەکەوە لار بووە و لەناکاو قسەکردنم قورس بووە",
+   "labels_present": [
+    "face_droop",
+    "speech_problem"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "speech_problem"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 3.5
+  },
+  {
+   "id": "vague-abdomen",
+   "locale": "en",
+   "text": "I just feel a bit off today.",
+   "labels_present": [],
+   "labels_absent": [],
+   "proposed_present": [],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 0,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.0
+  },
+  {
+   "id": "vague-eye",
+   "locale": "en",
+   "text": "Something is not right with my eye.",
+   "labels_present": [],
+   "labels_absent": [],
+   "proposed_present": [],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 0,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1.0
+  }
+ ]
+}

@@ -296,7 +296,7 @@ def test_an_image_kind_is_confirmed_by_the_user_before_a_research_model_runs(cli
         assert request.consent_local and request.research_only_acknowledged
         return image_type_result({'dermoscopy': .31, 'skin_photo': .27, 'portrait': .2})
 
-    def classify(_root, request, _calibration, _image_type_dir):
+    def classify(_root, request, _calibration, _image_type_dir, _localization_dir):
         seen['classifier'].append(request)
         return cancer_result()
 

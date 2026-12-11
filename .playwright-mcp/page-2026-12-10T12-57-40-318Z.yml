@@ -1,0 +1,167 @@
+- generic [ref=e3]:
+  - link "الانتقال إلى المحتوى الرئيسي" [ref=e248] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - link "نظرة عامة على HumanTwin" [ref=e249] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: HumanTwin
+    - generic [ref=e9]:
+      - button "استخدام المظهر الفاتح" [pressed] [ref=e250] [cursor=pointer]
+      - button "تكبير حجم النص" [ref=e251] [cursor=pointer]
+      - generic "اللغة" [ref=e252] [cursor=pointer]:
+        - combobox "اللغة" [ref=e253]:
+          - option "English"
+          - option "کوردی (سۆرانی)"
+          - option "العربية" [selected]
+      - button "المساعدة ومعلومات العرض التوضيحي" [ref=e255] [cursor=pointer]
+      - button "عضو, قائمة الحساب" [ref=e347] [cursor=pointer]:
+        - generic [ref=e39]: عضو
+  - complementary "التنقل الرئيسي" [ref=e257]:
+    - generic [ref=e43]: مساحة عملك
+    - navigation [ref=e44]:
+      - button "نظرة عامة" [ref=e258] [cursor=pointer]
+      - button "مستكشف الجسم" [ref=e259] [cursor=pointer]
+      - button "المساعد السريري" [ref=e260] [cursor=pointer]
+      - button "فريق الرعاية" [ref=e261] [cursor=pointer]
+      - button "استوديو الأسنان" [ref=e262] [cursor=pointer]
+      - button "توأم المريض" [ref=e263] [cursor=pointer]
+      - button "لوحة المؤشرات الصحية" [ref=e264] [cursor=pointer]
+      - button "أبحاث السرطان" [ref=e265] [cursor=pointer]
+      - button "لعبة الفرز" [ref=e266] [cursor=pointer]
+      - button "لعبة الجراحة" [ref=e267] [cursor=pointer]
+      - button "التقييمات" [ref=e268] [cursor=pointer]
+      - button "السجل" [ref=e269] [cursor=pointer]
+      - button "الإعدادات" [ref=e270] [cursor=pointer]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - strong [ref=e127]: مساحة موجَّهة للاستكشاف
+        - paragraph [ref=e128]: مقابلة مُدركة للتشريح مع أدلة مرتبطة بالمصادر. القواعد مسودات؛ تلزم مراجعة سريرية.
+        - generic [ref=e129]: يعمل محليًا؛ يتطلب الحفظ موافقة
+      - generic [ref=e131]:
+        - generic [ref=e132]: HumanTwin
+        - generic [ref=e133]: عرض توضيحي v1.0
+  - main [ref=e134]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - text: مساحة العمل
+        - generic [ref=e140]: المساعد السريري
+      - heading "أخبرني بما تشعر به. واطّلع على السبب." [level=1] [ref=e271]
+      - paragraph [ref=e142]: اختر الموضع التشريحي، وأجب عن أسئلة تكيفية، واطّلع على الأدلة وراء كل اقتراح.
+    - generic [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - heading "المساعد السريري" [level=2] [ref=e351]
+          - paragraph [ref=e355]: مقابلة مرتبطة بالتشريح مع أدلة من مصادر موثوقة
+        - generic [ref=e356]:
+          - generic [ref=e357]: دعم أولي للقرار · غير مُعتمد سريرياً · ليس تشخيصاً
+          - generic [ref=e358]:
+            - text: اللغة
+            - combobox "اللغة" [ref=e359]:
+              - option "English"
+              - option "کوردی (سۆرانی)"
+              - option "العربية" [selected]
+      - note [ref=e360]: عند صعوبة شديدة في التنفس أو ضغط في الصدر أو فقدان مفاجئ للبصر أو ضعف جديد أو نزيف شديد، اتصل بالطوارئ فوراً. لا تنتظر هذا المساعد.
+      - paragraph [ref=e363]: قد يساعد نموذج لغوي خارجي في التعرف على كلمات الأعراض فقط؛ ولا يحدد الاستعجال أو التفسيرات أبداً.
+      - tablist "المساعد السريري" [ref=e364]:
+        - tab "التقييم" [selected] [ref=e365] [cursor=pointer]
+        - tab "الخط الزمني" [ref=e366] [cursor=pointer]
+        - tab "سجلي" [ref=e367] [cursor=pointer]
+        - tab "التغطية" [ref=e368] [cursor=pointer]
+      - generic [ref=e369]:
+        - generic [ref=e370]:
+          - region "اختر المنطقة" [ref=e371]:
+            - heading "اختر المنطقة" [level=2] [ref=e373]
+            - generic [ref=e374]:
+              - generic [ref=e375]: ابحث في التشريح
+              - searchbox "ابحث في التشريح" [ref=e376]
+            - group "اختر المنطقة" [ref=e377]:
+              - button "الرأس" [ref=e378] [cursor=pointer]
+              - button "العينان" [ref=e379] [cursor=pointer]
+              - button "الأذنان" [ref=e380] [cursor=pointer]
+              - button "الفم والأسنان" [pressed] [ref=e381] [cursor=pointer]
+              - button "الرقبة والحلق" [ref=e382] [cursor=pointer]
+              - button "الصدر" [ref=e383] [cursor=pointer]
+              - button "البطن" [ref=e384] [cursor=pointer]
+              - button "الظهر" [ref=e385] [cursor=pointer]
+              - button "الذراعان واليدان" [ref=e386] [cursor=pointer]
+              - button "الساقان والقدمان" [ref=e387] [cursor=pointer]
+              - button "الجلد" [ref=e388] [cursor=pointer]
+            - generic [ref=e389]:
+              - heading "الأجزاء · الفم والأسنان" [level=3] [ref=e457]
+              - generic [ref=e391]:
+                - button "الشفتان" [ref=e458] [cursor=pointer]
+                - button "اللثة" [ref=e459] [cursor=pointer]
+                - button "اللسان" [ref=e460] [cursor=pointer]
+                - button "بطانة الفم" [ref=e461] [cursor=pointer]
+                - button "الأسنان" [ref=e462] [cursor=pointer]
+                - button "العضة (تطابق الأسنان)" [ref=e463] [cursor=pointer]
+            - group "مخطط الأسنان (ترقيم FDI)" [ref=e464]:
+              - heading "مخطط الأسنان (ترقيم FDI)" [level=3] [ref=e465]
+              - generic [ref=e466]:
+                - generic [ref=e467]: العلوي
+                - button "رحى ثالثة (ضرس العقل) العلوي الأيمن (FDI 18)" [ref=e468] [cursor=pointer]: "18"
+                - button "رحى ثانية العلوي الأيمن (FDI 17)" [ref=e469] [cursor=pointer]: "17"
+                - button "رحى أولى العلوي الأيمن (FDI 16)" [ref=e470] [cursor=pointer]: "16"
+                - button "ضاحك ثانٍ العلوي الأيمن (FDI 15)" [ref=e471] [cursor=pointer]: "15"
+                - button "ضاحك أول العلوي الأيمن (FDI 14)" [ref=e472] [cursor=pointer]: "14"
+                - button "ناب العلوي الأيمن (FDI 13)" [ref=e473] [cursor=pointer]: "13"
+                - button "قاطع جانبي العلوي الأيمن (FDI 12)" [ref=e474] [cursor=pointer]: "12"
+                - button "قاطع مركزي العلوي الأيمن (FDI 11)" [ref=e475] [cursor=pointer]: "11"
+                - button "قاطع مركزي العلوي الأيسر (FDI 21)" [ref=e476] [cursor=pointer]: "21"
+                - button "قاطع جانبي العلوي الأيسر (FDI 22)" [ref=e477] [cursor=pointer]: "22"
+                - button "ناب العلوي الأيسر (FDI 23)" [ref=e478] [cursor=pointer]: "23"
+                - button "ضاحك أول العلوي الأيسر (FDI 24)" [ref=e479] [cursor=pointer]: "24"
+                - button "ضاحك ثانٍ العلوي الأيسر (FDI 25)" [ref=e480] [cursor=pointer]: "25"
+                - button "رحى أولى العلوي الأيسر (FDI 26)" [ref=e481] [cursor=pointer]: "26"
+                - button "رحى ثانية العلوي الأيسر (FDI 27)" [ref=e482] [cursor=pointer]: "27"
+                - button "رحى ثالثة (ضرس العقل) العلوي الأيسر (FDI 28)" [ref=e483] [cursor=pointer]: "28"
+              - generic [ref=e484]:
+                - generic [ref=e485]: السفلي
+                - button "رحى ثالثة (ضرس العقل) السفلي الأيمن (FDI 48)" [ref=e486] [cursor=pointer]: "48"
+                - button "رحى ثانية السفلي الأيمن (FDI 47)" [ref=e487] [cursor=pointer]: "47"
+                - button "رحى أولى السفلي الأيمن (FDI 46)" [ref=e488] [cursor=pointer]: "46"
+                - button "ضاحك ثانٍ السفلي الأيمن (FDI 45)" [ref=e489] [cursor=pointer]: "45"
+                - button "ضاحك أول السفلي الأيمن (FDI 44)" [ref=e490] [cursor=pointer]: "44"
+                - button "ناب السفلي الأيمن (FDI 43)" [ref=e491] [cursor=pointer]: "43"
+                - button "قاطع جانبي السفلي الأيمن (FDI 42)" [ref=e492] [cursor=pointer]: "42"
+                - button "قاطع مركزي السفلي الأيمن (FDI 41)" [ref=e493] [cursor=pointer]: "41"
+                - button "قاطع مركزي السفلي الأيسر (FDI 31)" [ref=e494] [cursor=pointer]: "31"
+                - button "قاطع جانبي السفلي الأيسر (FDI 32)" [ref=e495] [cursor=pointer]: "32"
+                - button "ناب السفلي الأيسر (FDI 33)" [ref=e496] [cursor=pointer]: "33"
+                - button "ضاحك أول السفلي الأيسر (FDI 34)" [ref=e497] [cursor=pointer]: "34"
+                - button "ضاحك ثانٍ السفلي الأيسر (FDI 35)" [ref=e498] [cursor=pointer]: "35"
+                - button "رحى أولى السفلي الأيسر (FDI 36)" [ref=e499] [cursor=pointer]: "36"
+                - button "رحى ثانية السفلي الأيسر (FDI 37)" [ref=e500] [cursor=pointer]: "37"
+                - button "رحى ثالثة (ضرس العقل) السفلي الأيسر (FDI 38)" [ref=e501] [cursor=pointer]: "38"
+              - paragraph [ref=e502]: اليسار واليمين هما جهتاك أنت، لا جهتا الشاشة.
+            - group [ref=e419]:
+              - generic "ما يمكن للصورة إظهاره وما لا يمكنها" [ref=e420] [cursor=pointer]
+          - region "عرض ثلاثي الأبعاد" [ref=e421]:
+            - generic [ref=e422]:
+              - group "عرض ثلاثي الأبعاد" [ref=e423]:
+                - button "عرض ثلاثي الأبعاد" [pressed] [ref=e424] [cursor=pointer]
+                - button "قائمة" [ref=e425] [cursor=pointer]
+              - list [aria-hidden] [ref=e426]:
+                - listitem [ref=e427]: المختار
+                - listitem [ref=e429]: ذكرتَه
+                - listitem [ref=e431]: مرتبط بتفسير محتمل
+                - listitem [ref=e433]: جزء مرتبط
+            - img "علامات تشريحية توضيحية — ليست نتائج مقاسة. الفم والأسنان" [ref=e503]:
+              - paragraph: علامات تشريحية توضيحية — ليست نتائج مقاسة
+            - list [ref=e437]:
+              - listitem [ref=e504]:
+                - button "الفم والأسنان المختار" [pressed] [ref=e505] [cursor=pointer]:
+                  - generic [ref=e507]: الفم والأسنان
+                  - generic [ref=e508]: المختار
+        - generic [ref=e444]:
+          - heading "الفم والأسنان" [level=2] [ref=e509]
+          - generic [ref=e446]:
+            - checkbox "أفهم أن إجاباتي تُعالج بهذا التطبيق لدعم الرعاية السريرية لا لاستبدالها. سأتجنب الأسماء والتفاصيل المعرِّفة." [checked] [ref=e447]
+            - text: أفهم أن إجاباتي تُعالج بهذا التطبيق لدعم الرعاية السريرية لا لاستبدالها. سأتجنب الأسماء والتفاصيل المعرِّفة.
+          - button "جارٍ البدء…" [disabled] [ref=e510]
+    - generic [ref=e243]:
+      - generic [ref=e244]: التوأم الرقمي الذكي لجسم الإنسان
+      - generic [ref=e246]:
+        - text: مسودة دعم القرار السريري · تلزم مراجعة سريرية
+        - generic [ref=e247]: ·
+        - text: ليس تشخيصًا طبيًا

@@ -1,0 +1,193 @@
+- generic [ref=f2e3]:
+  - link "Skip to main content" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e5]:
+    - link "HumanTwin overview" [ref=f2e7] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=f2e8]: HumanTwin
+    - generic [ref=f2e10]: Intelligent health workspace
+    - generic [ref=f2e13]:
+      - button "Use dark theme" [ref=f2e14] [cursor=pointer]:
+        - generic [ref=f2e17]: Dark
+      - button "Increase text size" [ref=f2e18] [cursor=pointer]:
+        - generic [ref=f2e22]: Text size
+      - generic "Language" [ref=f2e23] [cursor=pointer]:
+        - combobox "Language" [ref=f2e29]:
+          - option "English" [selected]
+          - option "کوردی (سۆرانی)"
+          - option "العربية"
+      - button "Help and demo information" [ref=f2e31] [cursor=pointer]
+      - button "Member, Account menu" [ref=f2e367] [cursor=pointer]:
+        - generic [ref=f2e41]: Member
+  - complementary "Main navigation" [ref=f2e44]:
+    - generic [ref=f2e45]: YOUR WORKSPACE
+    - navigation [ref=f2e46]:
+      - button "Overview" [ref=f2e47] [cursor=pointer]
+      - button "Body explorer" [ref=f2e54] [cursor=pointer]
+      - button "Clinical assistant" [ref=f2e63] [cursor=pointer]
+      - button "Care team" [ref=f2e68] [cursor=pointer]
+      - button "Dental studio" [ref=f2e75] [cursor=pointer]
+      - button "Patient twin" [ref=f2e80] [cursor=pointer]
+      - button "Health dashboard" [ref=f2e84] [cursor=pointer]
+      - button "Cancer research" [ref=f2e88] [cursor=pointer]
+      - button "Triage game" [ref=f2e95] [cursor=pointer]
+      - button "Surgery game" [ref=f2e99] [cursor=pointer]
+      - button "Assessments" [ref=f2e107] [cursor=pointer]
+      - button "History" [ref=f2e112] [cursor=pointer]
+      - button "Settings" [ref=f2e118] [cursor=pointer]
+    - generic [ref=f2e123]:
+      - generic [ref=f2e124]:
+        - strong [ref=f2e129]: A guided space to explore
+        - paragraph [ref=f2e130]: Skin, oral, lung and breast research. Models require independent evaluation.
+        - generic [ref=f2e131]: Image processing requires permission
+      - generic [ref=f2e133]:
+        - generic [ref=f2e134]: HumanTwin
+        - generic [ref=f2e135]: v1.0 demo
+  - main [ref=f2e136]:
+    - generic [ref=f2e138]:
+      - generic [ref=f2e139]:
+        - text: WORKSPACE
+        - generic [ref=f2e142]: Cancer research
+      - heading "Cancer care intelligence" [level=1] [ref=f2e381]
+      - paragraph [ref=f2e144]: Image analysis, trusted knowledge and a clear path to clinical review.
+    - region "Cancer research workspace" [ref=f2e382]:
+      - generic [ref=f2e383]:
+        - paragraph [ref=f2e384]:
+          - text: A clearer picture,
+          - emphasis [ref=f2e385]: a better next step.
+        - list "About this workspace" [ref=f2e386]:
+          - listitem [ref=f2e387]: 4 local image models
+          - listitem [ref=f2e393]: 16 cancer guides
+          - listitem [ref=f2e396]: Permission before processing
+      - tablist "Cancer workspace sections" [ref=f2e400]:
+        - tab "Analyze an image" [selected] [ref=f2e401] [cursor=pointer]
+        - tab "Locate lesions & cells" [ref=f2e407] [cursor=pointer]
+        - tab "Cancer knowledge" [ref=f2e413] [cursor=pointer]
+        - tab "Care & next steps" [ref=f2e416] [cursor=pointer]
+      - tabpanel "Analyze an image" [ref=f2e420]:
+        - list "Progress" [ref=f2e421]:
+          - listitem [ref=f2e422]:
+            - generic [ref=f2e423]: "1"
+            - text: Choose area
+          - listitem [ref=f2e424]:
+            - generic [ref=f2e425]: "2"
+            - text: Upload image
+          - listitem [ref=f2e426]:
+            - generic [ref=f2e427]: "3"
+            - text: Review result
+        - generic [ref=f2e428]:
+          - region "Choose the body area" [ref=f2e429]:
+            - generic [ref=f2e430]:
+              - generic [aria-hidden] [ref=f2e431]: "1"
+              - heading "Choose the body area" [level=2] [ref=f2e432]
+            - generic [ref=f2e433]:
+              - generic [ref=f2e434]:
+                - radiogroup "Choose a body area on the reference figure" [ref=f2e435]:
+                  - radio "Oral" [ref=f2e441] [cursor=pointer]
+                  - radio "Lung" [checked] [ref=f2e447] [cursor=pointer]
+                  - radio "Breast" [ref=f2e453] [cursor=pointer]
+                  - radio "Skin" [ref=f2e459] [cursor=pointer]
+                - paragraph [ref=f2e465]: Select an area on the figure or in the list. The figure is a reference drawing, not your anatomy.
+              - radiogroup "Choose the body area" [ref=f2e466]:
+                - radio "Skin Model ready Dermoscopy photo of one skin lesion Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)" [ref=f2e467] [cursor=pointer]:
+                  - generic [ref=f2e474]:
+                    - generic [ref=f2e475]:
+                      - strong [ref=f2e476]: Skin
+                      - generic [ref=f2e477]: Model ready
+                    - generic [ref=f2e479]: Dermoscopy photo of one skin lesion
+                    - generic [ref=f2e480]: Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)
+                - radio "Oral Model ready Close-up photo inside the mouth Oral lesion ResNet-18 (2 classes)" [ref=f2e481] [cursor=pointer]:
+                  - generic [ref=f2e486]:
+                    - generic [ref=f2e487]:
+                      - strong [ref=f2e488]: Oral
+                      - generic [ref=f2e489]: Model ready
+                    - generic [ref=f2e491]: Close-up photo inside the mouth
+                    - generic [ref=f2e492]: Oral lesion ResNet-18 (2 classes)
+                - radio "Lung Model ready One chest CT slice, exported as JPEG or PNG Lung CT EfficientNet-B0 (4 classes)" [checked] [ref=f2e493] [cursor=pointer]:
+                  - generic [ref=f2e497]:
+                    - generic [ref=f2e498]:
+                      - strong [ref=f2e499]: Lung
+                      - generic [ref=f2e500]: Model ready
+                    - generic [ref=f2e502]: One chest CT slice, exported as JPEG or PNG
+                    - generic [ref=f2e503]: Lung CT EfficientNet-B0 (4 classes)
+                - radio "Breast Model ready One breast ultrasound image Breast ultrasound EfficientNetV2-S (3 classes)" [ref=f2e504] [cursor=pointer]:
+                  - generic [ref=f2e510]:
+                    - generic [ref=f2e511]:
+                      - strong [ref=f2e512]: Breast
+                      - generic [ref=f2e513]: Model ready
+                    - generic [ref=f2e515]: One breast ultrasound image
+                    - generic [ref=f2e516]: Breast ultrasound EfficientNetV2-S (3 classes)
+          - region "Upload a lung image" [ref=f2e829]:
+            - generic [ref=f2e518]:
+              - generic [aria-hidden] [ref=f2e519]: "2"
+              - heading "Upload a lung image" [level=2] [ref=f2e830]
+            - generic [ref=f2e969]:
+              - img "Preview of the image to analyse for the lung model" [ref=f2e970]
+              - generic [ref=f2e971]:
+                - strong [ref=f2e972]: lung-test-normal.png
+                - generic [ref=f2e973]: 453 × 425 px
+                - generic [ref=f2e974]:
+                  - button "Replace" [ref=f2e975] [cursor=pointer]
+                  - button "Remove" [ref=f2e976] [cursor=pointer]
+                - button "Choose an image file" [ref=f2e977]
+            - group "Before analysing" [ref=f2e532]:
+              - generic [ref=f2e534] [cursor=pointer]:
+                - checkbox "This is a lung ct slice export, the type this model expects." [checked] [ref=f2e842]
+                - text: This is a lung ct slice export, the type this model expects.
+              - generic [ref=f2e536] [cursor=pointer]:
+                - checkbox "I understand this is a research tool and cannot diagnose cancer." [checked] [active] [ref=f2e537]
+                - text: I understand this is a research tool and cannot diagnose cancer.
+              - generic [ref=f2e538] [cursor=pointer]:
+                - checkbox "I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored)." [ref=f2e539]
+                - text: I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored).
+            - region "Automatic image type suggestion" [ref=f2e978]:
+              - 'button "AI: recognize image type" [disabled] [ref=f2e980]'
+              - paragraph [ref=f2e986]: Allow local processing and acknowledge research use above, then let the AI suggest an image type. Confirm its suggestion before analysis. It recognizes image kinds, not cancer or its stage.
+            - generic [ref=f2e871]:
+              - button "Analyse image" [disabled] [ref=f2e987]
+              - paragraph [ref=f2e878]: Tick the three confirmations to continue.
+            - paragraph [ref=f2e548]:
+              - text: No image at hand?
+              - button "Try a public oral example" [ref=f2e549] [cursor=pointer]
+              - text: or
+              - button "a second one" [ref=f2e550] [cursor=pointer]
+              - text: .
+        - region "Review the result" [ref=f2e551]:
+          - generic [ref=f2e552]:
+            - generic [aria-hidden] [ref=f2e553]: "3"
+            - heading "Review the result" [level=2] [ref=f2e554]
+          - paragraph [ref=f2e555]:
+            - text: The classifier heatmap does not locate cancer.
+            - button "Open trained region localization" [ref=f2e556] [cursor=pointer]
+            - text: to check whether an outline model is available for your image type.
+          - generic [ref=f2e993]:
+            - paragraph [ref=f2e994]:
+              - strong [ref=f2e995]: Your report will appear here.
+            - paragraph [ref=f2e996]: You will see the finding, the model’s confidence, a heatmap, what it means in plain language and a suggested next step. A model result alone cannot diagnose or rule out cancer.
+        - group [ref=f2e566]:
+          - generic "Research case details (optional) Case code, symptoms for a reviewer and urgent warning signs" [ref=f2e567] [cursor=pointer]:
+            - generic [ref=f2e568]:
+              - strong [ref=f2e569]: Research case details (optional)
+              - generic [ref=f2e570]: Case code, symptoms for a reviewer and urgent warning signs
+          - option "Not recorded" [selected]
+          - option "Yes, reported"
+          - option "No, reported"
+          - option "Not recorded" [selected]
+          - option "Yes, reported"
+          - option "No, reported"
+          - option "Not recorded" [selected]
+          - option "A few spots or streaks"
+          - option "More than a few spots or streaks"
+      - paragraph [ref=f2e573]:
+        - generic [ref=f2e576]:
+          - text: HumanTwin combines experimental image models with a curated reference library. It does not replace an examination, pathology, a confirmed diagnosis or a treatment decision.
+          - link "How cancer is diagnosed (NCI) (opens in a new tab)" [ref=f2e577] [cursor=pointer]:
+            - /url: https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis
+            - text: How cancer is diagnosed (NCI)
+            - generic [ref=f2e578]: (opens in a new tab)
+    - generic [ref=f2e227]:
+      - generic [ref=f2e228]: Intelligent Digital Twin of the Human Body
+      - generic [ref=f2e230]:
+        - text: Experimental cancer research
+        - generic [ref=f2e231]: ·
+        - text: Not a medical diagnosis

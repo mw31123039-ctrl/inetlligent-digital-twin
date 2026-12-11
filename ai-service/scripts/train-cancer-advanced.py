@@ -162,7 +162,26 @@ def prepare_dermoscopy(data: Path, seed: int):
               'url': 'https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task3_Training_Input.zip',
               'archive_sha256': digest(archive), 'grouping': 'HAM10000 lesion_id (one lesion never spans train/validation)',
               'attribution': 'Tschandl P, Rosendahl C, Kittler H. The HAM10000 dataset. Sci Data 2018; Codella N et al. 2019 (ISIC 2018).'}
+    if USE_ISIC2019[0]:
+        added = isic2019_records()
+        records += added
+        source = {**source, 'additional_source': 'ISIC 2019 training images not in HAM10000 (BCN20000, MSK, other ISIC; CC BY-NC 4.0); '
+                  'split of scripts/prepare-isic2019-dermoscopy.py, its test split never read',
+                  'additional_images': dict(Counter(r['split'] for r in added))}
     return records, DERM_LABELS, source
+
+
+USE_ISIC2019 = [False]  # set from --isic2019
+ISIC2019 = ROOT / 'training-data/skin-isic2019'
+
+
+def isic2019_records() -> list[dict]:
+    """Train and validation images of training-data/skin-isic2019/split.json (prepare-isic2019-dermoscopy.py)."""
+    split = json.loads((ISIC2019 / 'split.json').read_text(encoding='utf-8'))
+    if split.get('schema_version') != 'humantwin-isic2019-split-v1':
+        raise SystemExit('Run scripts/prepare-isic2019-dermoscopy.py first.')
+    return [{'path': str(ISIC2019 / item['path']), 'label': DERM_CODES[item['label']], 'group': item['group'], 'split': item['split'],
+             'source_member': f"ISIC_2019_Training_Input/{item['image']}.jpg"} for item in split['records'] if item['split'] in ('train', 'validation')]
 
 
 def prepare_breast(data: Path, seed: int):
@@ -191,6 +210,8 @@ def prepare_breast(data: Path, seed: int):
     grouped_split(records, .2, seed)
     if BUSBRA_FRACTIONS[0] > 0:
         records += busbra_development_records(data, seed)
+    if BUS_UCLM_VALIDATION[0] > 0:
+        records += bus_uclm_records(seed)
     source = {'name': 'BUSI breast ultrasound (Al-Dhabyani et al., Data in Brief 2020)', 'license': 'CC0 1.0 (Kaggle release); cite the paper',
               'archive_sha256': digest(archive), 'grouping': 'exact + perceptual (dHash <= 3 bits) near-duplicate groups',
               'near_duplicate_groups': len(set(groups)), 'images': len(paths), 'groups_with_conflicting_labels': conflicts,
@@ -199,6 +220,32 @@ def prepare_breast(data: Path, seed: int):
 
 
 BUSBRA_FRACTIONS = [0.0, 0.0]  # (train, validation) shares of BUS-BRA *calibration-split* patients; set from --busbra
+BUS_UCLM_VALIDATION = [0.0]  # share of BUS-UCLM patients for validation (the rest train); 0 = not used; set from --bus-uclm
+BUS_UCLM = ROOT / 'training-data/breast-bus-uclm'
+
+
+def bus_uclm_label(mask: np.ndarray) -> str:
+    """BUS-UCLM masks are RGB: green = benign lesion, red = malignant lesion, black = background or normal tissue."""
+    red = int(((mask[..., 0] > 127) & (mask[..., 1] < 128)).sum())
+    green = int(((mask[..., 1] > 127) & (mask[..., 0] < 128)).sum())
+    if red and green:
+        raise ValueError('A BUS-UCLM mask marks both a benign and a malignant lesion.')
+    return 'malignant' if red else 'benign' if green else 'normal'
+
+
+def bus_uclm_records(seed: int) -> list[dict]:
+    """Third training source: BUS-UCLM (Vallez et al., Mendeley Data 10.17632/7fvgj4jsp7.3, CC BY 4.0), 683 images of
+    38 patients from a Siemens ACUSON S2000, including 419 normal images, so 'normal' is not learned from one device.
+    The patient is the file-name prefix (e.g. ALWI_000.png); whole patients go to validation (BUS_UCLM_VALIDATION) or train."""
+    records = []
+    for path in sorted((BUS_UCLM / 'images').glob('*.png')):
+        label = bus_uclm_label(np.asarray(Image.open(BUS_UCLM / 'masks' / path.name).convert('RGB')))
+        records.append({'path': str(path), 'label': BREAST_LABELS.index(label), 'group': 'bus-uclm-' + path.stem.split('_')[0],
+                        'source_member': f'BUS-UCLM/images/{path.name}'})
+    if len(records) != 683:
+        raise SystemExit('BUS-UCLM is incomplete: expected 683 images.')
+    grouped_split(records, BUS_UCLM_VALIDATION[0], seed + 2)
+    return records
 
 
 def busbra_development_records(data: Path, seed: int) -> list[dict]:
@@ -434,6 +481,11 @@ def train(args):
                                                           'note': 'Used for training/validation; pass to evaluate-cancer-models.py --exclude-from-calibration.'})
         source = {**source, 'additional_source': 'BUS-BRA (Gomez-Flores et al. 2024, CC BY 4.0) patients from the evaluation calibration split only',
                   'additional_images': len(exclusions), 'additional_fractions_of_calibration_patients': {'train': BUSBRA_FRACTIONS[0], 'validation': BUSBRA_FRACTIONS[1]}}
+    uclm = [r for r in records if r['group'].startswith('bus-uclm-')]
+    if uclm:
+        source = {**source, 'third_source': 'BUS-UCLM (Vallez et al., Mendeley Data 10.17632/7fvgj4jsp7.3, CC BY 4.0), Siemens ACUSON S2000',
+                  'third_source_images': {name: sum(r['split'] == name for r in uclm) for name in ('train', 'validation')},
+                  'third_source_patients': len({r['group'] for r in uclm}), 'third_source_validation_share_of_patients': BUS_UCLM_VALIDATION[0]}
     classes = len(labels)
     split = {name: [r for r in records if r['split'] == name] for name in ('train', 'validation')}
     leaks = {r['group'] for r in split['train']} & {r['group'] for r in split['validation']}
@@ -608,7 +660,15 @@ if __name__ == '__main__':
     parser.add_argument('--device', choices=('auto', 'cpu'), default='auto')
     parser.add_argument('--run', default='', help='experiment directory name under models/cancer-experiments')
     parser.add_argument('--busbra', default='0,0', help='breast only: TRAIN,VALIDATION shares of BUS-BRA calibration-split patients (e.g. 0.6,0.15)')
+    parser.add_argument('--bus-uclm', type=float, default=0.0, help='breast only: add BUS-UCLM, this share of its patients for validation (e.g. 0.25)')
+    parser.add_argument('--isic2019', action='store_true', help='dermoscopy only: add the ISIC 2019 images not in HAM10000 (train/validation split)')
     arguments = parser.parse_args()
+    USE_ISIC2019[0] = arguments.isic2019
+    if arguments.isic2019 and arguments.modality != 'dermoscopy':
+        parser.error('--isic2019 applies to dermoscopy.')
+    BUS_UCLM_VALIDATION[0] = arguments.bus_uclm
+    if arguments.bus_uclm and (arguments.modality != 'breast_ultrasound' or not 0 < arguments.bus_uclm < 1):
+        parser.error('--bus-uclm applies to breast_ultrasound and must be between 0 and 1.')
     BUSBRA_FRACTIONS[:] = [float(value) for value in arguments.busbra.split(',')]
     if BUSBRA_FRACTIONS[0] > 0 and arguments.modality != 'breast_ultrasound' or sum(BUSBRA_FRACTIONS) >= .95:
         parser.error('--busbra applies to breast_ultrasound and must leave calibration patients untouched.')

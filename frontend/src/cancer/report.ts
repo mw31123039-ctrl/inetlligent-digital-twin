@@ -3,7 +3,7 @@ import { cancerTopics } from './knowledge'
 import { modalities, pathways } from './model'
 import type { CancerResult, CancerTrack, Heatmap, OutcomeReason } from './model'
 import type { LocalizationResult } from './localization'
-import { paintLocalization } from './localization'
+import { regionPath } from './localization'
 
 export const stagingSource = 'https://www.cancer.gov/about-cancer/diagnosis-staging/staging'
 export const gradingSource = 'https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-grade'
@@ -35,8 +35,14 @@ export async function compositeLocalization(src: string, localization: Localizat
   canvas.width = Math.round(image.naturalWidth * factor); canvas.height = Math.round(image.naturalHeight * factor)
   const context = canvas.getContext('2d')!
   context.drawImage(image, 0, 0, canvas.width, canvas.height)
-  const overlay = document.createElement('canvas'); paintLocalization(overlay, localization.mask, .9, true)
-  context.drawImage(overlay, 0, 0, canvas.width, canvas.height)
+  // The same smooth region as on screen: surroundings dimmed, region outlined (dark halo under a green line).
+  const region = new Path2D(), width = canvas.width / localization.mask.width, height = canvas.height / localization.mask.height
+  region.addPath(new Path2D(regionPath(localization.mask)), new DOMMatrix([width, 0, 0, height, 0, 0]))
+  const outside = new Path2D(); outside.rect(0, 0, canvas.width, canvas.height); outside.addPath(region)
+  context.fillStyle = 'rgba(5, 9, 11, .55)'; context.fill(outside, 'evenodd')
+  context.lineJoin = 'round'; const line = Math.max(2, canvas.width / 400)
+  context.strokeStyle = 'rgba(4, 20, 15, .75)'; context.lineWidth = 2.2 * line; context.stroke(region)
+  context.strokeStyle = '#30f5b7'; context.lineWidth = line; context.stroke(region)
   return canvas.toDataURL('image/jpeg', .9)
 }
 
@@ -82,6 +88,7 @@ export const reasonText: Record<OutcomeReason, string> = {
   'input-quality': 'The image quality limits what the model can see (see the image checks).',
   'low-confidence': 'The model did not reach its minimum confidence for a clear answer.',
   'unfamiliar-image': 'The image looks unlike the images this model was evaluated on.',
+  'lesion-outlined': 'The model\'s top answer was "normal", but the separate outline model marked a possible lesion. Treat this image as not cleared.',
 }
 
 export interface ReportSummary {

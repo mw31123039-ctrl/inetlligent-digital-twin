@@ -186,7 +186,7 @@ class Option(Strict):
 
 class Question(Strict):
     id: str
-    kind: Literal['complaint', 'safety', 'attribute', 'symptom', 'structure', 'side', 'clarify', 'history', 'memory', 'laterality', 'triggers']
+    kind: Literal['complaint', 'safety', 'attribute', 'symptom', 'structure', 'side', 'clarify', 'history', 'memory', 'laterality', 'triggers', 'checklist']
     text: str
     purpose: str
     options: list[Option]

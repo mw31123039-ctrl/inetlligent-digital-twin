@@ -23,6 +23,18 @@ def L(en, ar, ckb):
     return {'en': en, 'ar': ar, 'ckb': ckb}
 
 
+# Arabic ما after a time word is a conjunction, not "not": "بعد ما أكلت" (after I ate), "قبل ما" (before), "كل ما" (whenever).
+AR_MA = '(?<!بعد )(?<!قبل )(?<!كل )(?<!مثل )(?<!زي )(?<!يوم )(?<!اول )(?<!وقت )ما'
+NOT_WORDS = {'en': r"\b(?:not|no|never)\b|n't\b", 'ar': rf'(?<![؀-ۿ])و?(?:{AR_MA}|مو|مش|لا|بلا|ماكو|ليس|غير|لم|بدون)(?![؀-ۿ])',
+             'ckb': r'(?<![؀-ۿ])(?:نەخێر|هیچ|بێ|بەبێ)(?![؀-ۿ])'}
+
+
+def near(lang, most):
+    """A short gap inside one clause that does not cross a negation word, so "my throat is not closing" or
+    "شفايفي ما انتفخت" never match a two-part pattern."""
+    return rf'(?:(?!{NOT_WORDS[lang]})[^.,;:!?،؟؛\n]){{0,{most}}}'
+
+
 # =====================================================================================================
 # Symptom concepts. terms: regex per language (matched on normalised text; Arabic-script patterns are
 # substring matches because prefixes/suffixes attach to words). evidence is not needed here: bindings live
@@ -49,9 +61,16 @@ symptom('headache', L('Headache', 'صداع', 'سەرئێشە'),
         implies='body.head', group='head')
 symptom('fever', L('High temperature (fever)', 'حرارة مرتفعة (حمى)', 'پلەی گەرمی بەرز (تا)'),
         [r'\b(fever|feverish|high temperature|temperature of 3[89]|hot and cold|shivery|shivering|chills)\b'],
-        ['حمى', 'حمّى', 'حرارة', 'سخونة', 'سخونيه', 'رجفة'], ['تام هەیە', 'تای هەیە', 'تاو لەرز', 'گەرمی لەش', 'پلەی گەرمی', 'لەرز'])
+        ['حمى', 'حمّى', 'حرارة', 'سخونة', 'سخونيه', 'رجفة'],
+        ['تام هەیە', 'تای هەیە', 'تاو لەرز', 'گەرمی لەش', 'پلەی گەرمی', 'لەرز',
+         # تا (fever) before "I have / I don't have", so "تام نییە" (no fever) is a denial; "تامی دەمم" (taste) is not fever.
+         r'(?<![؀-ۿ])تا[میە]?(?=\s+(هەیە|هەبوو|نییە|نیە|نەبووە|نەبوو)(?![؀-ۿ]))'])
 symptom('nausea', L('Feeling sick (nausea)', 'غثيان', 'هێڵنج'),
-        [r'\b(nause\w*|feel(ing)? sick|queasy)\b'], ['غثيان', 'لعيان', 'نفسي تلعب', 'دوار المعدة'], ['هێڵنج', 'دڵتێکچوون', 'دڵم تێکدەچێ'])
+        [r'\b(nause\w*|feel(ing)? sick|queasy)\b',
+         # Paraphrase testing (2026-12-10): "I feel like I could throw up" / "حەزم لە ڕشانەوەیە" are nausea, not vomiting.
+         r"\bfeel(ing)? (like|as if) (i('m| am)? )?((could|might|will|would|gonna|about to|going to) )?(throw(ing)? up|be(ing)? sick|vomit\w*|puk\w*)\b"],
+        ['غثيان', 'لعيان', 'نفسي تلعب', 'دوار المعدة', r'(أحس|احس|حاسس|حاسة|كأني|كاني)\s+((راح|رح|بدي|أريد|اريد)\s+)?(أستفرغ|استفرغ|أرجع|ارجع|أزوع|ازوع|أتقيأ|اتقيأ)'],
+        ['هێڵنج', 'دڵتێکچوون', 'دڵم تێکدەچێ', r'(?<![؀-ۿ])حەز\S*\s+(لە\s+)?ڕشانەوە\S*'])
 symptom('vomiting', L('Vomiting', 'تقيؤ', 'ڕشانەوە'),
         [r'\b(vomit\w*|being sick|throwing up|threw up|thrown up)\b'], ['استفراغ', 'تقيؤ', 'تقيّؤ', 'ترجيع', 'قيء', 'أستفرغ', 'استفرغ', 'يزوع', 'زواع'],
         ['ڕشانەوە', 'دەڕشێمەوە', 'ڕشامەوە'])
@@ -254,11 +273,24 @@ symptom('rash', L('Rash', 'طفح جلدي', 'پەڵەی پێست'), [r'\b(rash\
 symptom('non_blanching_rash', L('Rash that does not fade when pressed', 'طفح لا يختفي عند الضغط', 'پەڵەیەک کە بە گوشار ون نابێت'),
         [r"\brash (that )?(does not|doesn'?t|won'?t) fade\b", r'\bnon.?blanching\b', r'\bglass test\b'], ['طفح لا يختفي', 'طفح ما يروح بالضغط'], ['پەڵە بە گوشار ون نابێت'], group='skin')
 symptom('face_lip_tongue_swelling', L('Swelling of the lips, tongue, face or throat', 'تورم الشفاه أو اللسان أو الوجه أو الحلق', 'ئاوسانی لێو، زمان، دەموچاو یان گەروو'),
-        [r'\b(lips?|tongue|throat|face) (is |are |feels? |looks? )?(swell\w*|swollen|puff\w*)\b', r'\bswell\w* (of |in )?(my )?(lips?|tongue|throat|face)\b'],
-        ['تورم الشفايف', 'تورم الشفاه', 'تورم اللسان', 'تورم الحلق', 'تورم الوجه', 'لساني متورم', 'شفايفي متورمة', 'وجهي متورم'],
-        ['ئاوسانی لێو', 'ئاوسانی زمان', 'زمانم ئاوساوە', 'لێوم ئاوساوە', 'دەموچاوم ئاوساوە'], group='allergy')
+        # Paraphrase testing (2026-12-10): "the lumps at the back of my throat look puffy" (tonsillitis) was an anaphylaxis
+        # emergency. A swollen throat is also said of tonsillitis; the neck safety screen asks about anaphylaxis directly.
+        [r'\b(lips?|tongue|face) (is |are |feels? |looks? )?(swell\w*|swollen|puff\w*)\b', r'\bswell\w* (of |in )?(my )?(lips?|tongue|face)\b'],
+        ['تورم الشفايف', 'تورم الشفاه', 'تورم اللسان', 'تورم الحلق', 'تورم الوجه', 'لساني متورم', 'شفايفي متورمة', 'وجهي متورم',
+         # Held-out v3 (2026-12-07): "شفايفي ولساني انتفخوا" (my lips and tongue swelled) was not recognised. Lips and tongue
+         # only: a swollen throat or face is also said of tonsillitis or a dental abscess.
+         rf'(شفايف|شفاه|شفتي|شفتا|لسان){near("ar", 15)}(انتفخ|منتفخ|منفوخ|نفخت|نفخوا|ورمت|ورموا|وارم|تورم|يتورم|تتورم|متورم)',
+         rf'(انتفخ|نفخت|ورمت|تورم|يتورم|تتورم)\S*{near("ar", 8)}(شفايف|شفاه|شفتي|شفتا|لسان)'],
+        ['ئاوسانی لێو', 'ئاوسانی زمان', 'زمانم ئاوساوە', 'لێوم ئاوساوە', 'دەموچاوم ئاوساوە',
+         rf'(?<![؀-ۿ])(لێو|زمان){near("ckb", 18)}(?<!نە)(هەڵ)?ئاوس'], group='allergy')
 symptom('throat_tight', L('Tight throat or struggling to swallow', 'ضيق في الحلق', 'تەنگبوونی گەروو'),
-        [r'\bthroat (feels? |is )?(tight|closing)\b', r'\btight throat\b'], ['ضيق في الحلق', 'حلقي ضايق', 'الحلق يتسكر'], ['تەنگبوونی گەروو', 'گەرووم تەنگ'], group='allergy')
+        [r'\bthroat (feels? |is )?(tight|closing)\b', r'\btight throat\b',
+         # "my throat feels like it is closing" (held-out v3 wording)
+         rf'\bthroat\b{near("en", 25)}\b(closing|closes up|closed up|shutting|swelling shut|tightening)\b'],
+        ['ضيق في الحلق', 'حلقي ضايق', 'الحلق يتسكر',
+         # Held-out v3: "حاسس زردومي ينسد" (I feel my throat closing); زردوم is the Iraqi word for throat.
+         rf'(حلق|زردوم|بلعوم){near("ar", 10)}(ينسد|انسد|يتسد|يتسكر|تسكر|مسكر|مسدود|ينغلق|انغلق|يضيق|ضايق|مشدود|يخنق|خانق)'],
+        ['تەنگبوونی گەروو', 'گەرووم تەنگ', rf'(?<![؀-ۿ])(گەروو|قوڕگ){near("ckb", 12)}(دادەخرێ|تەنگ|تەسک)'], group='allergy')
 symptom('cramp', L('Cramp or spasm', 'شد عضلي', 'گرژبوون'), [r'\b(cramp\w*|spasm\w*)\b'], ['شد عضلي', 'تشنج عضلي', 'شدة عضلية', 'شد في'], ['گرژبوون', 'گرژی', 'ماسولکەم گرژ'], group='msk')
 symptom('joint_locking', L('Joint locking or giving way', 'انقفال المفصل أو خذلانه', 'گیرانی جومگە یان چەمانەوەی لەناکاو'),
         [r'\b(locks?|locking|gives? way|giving way|buckl\w*|unstable)\b'], ['ينقفل', 'تنقفل', 'يخون', 'يرتخي فجأة'], ['گیر دەخوات', 'دەچەمێتەوە'], group='msk')
@@ -348,8 +380,9 @@ SEVERITY_WORDS = {
     'ckb': [('خراپترین', 10), ('بەرگەناگیرێ|تاقەتپڕووکێن', 9), ('زۆر توند|(?<![\u0600-\u06FF])توند|بەهێز|زۆر خراپ', 8), ('مامناوەند', 5), ('(?<![\u0600-\u06FF])(سووک|کەمێک|کەم)(?![\u0600-\u06FF])', 2)],
 }
 NEGATION = {
-    'en': {'before': r"\b(no|not|without|denies|deny|never|don'?t have|do not have|haven'?t (had|noticed|got)|have not (had|noticed)|nor|none|neither|free of)\b[^.,;:!?]{0,30}$", 'after': r"^[^.,;:!?]{0,12}\b(is|are|has|have)? ?(gone|absent|resolved)\b"},
-    'ar': {'before': r'(^|\s)(لا|ما|ماكو|مو|مش|بدون|ليس|ليست|غير|لم|ولا|ما عندي|ماعندي|ما كو|ما بي|ما بيه)\s[^.,;:!?،؟]{0,25}$', 'after': r'^[^.,;:!?،؟]{0,10}(?<![\u0600-\u06FF])(ماكو|لا يوجد|ما موجود|غير موجود|ما عندي|اختفى|راح)(?![\u0600-\u06FF])'},
+    'en': {'before': r"\b(no|not|without|denies|deny|never|don'?t have|do not have|haven'?t (had|noticed|got)|have not (had|noticed)|nor|none|neither|free of)\b[^.,;:!?]{0,30}$", 'after': r"^[^.,;:!?]{0,12}\b(is|are|has|have)? ?(gone(?=\s*$|\s*[,;:!?]|\s+(away|now|completely|totally|entirely|already|and|since|for|after|by|today)\b)|absent|resolved)\b"},
+    # و ("and") attaches to the negation word: "وما في تنميل" (and there is no numbness), held-out v3.
+    'ar': {'before': rf'(^|\s)و?(لا|بلا|{AR_MA}|ماكو|مو|مش|بدون|ليس|ليست|غير|لم|ولا|ما عندي|ماعندي|ما كو|ما بي|ما بيه)\s[^.,;:!?،؟]{{0,25}}$', 'after': r'^[^.,;:!?،؟]{0,10}(?<![\u0600-\u06FF])(ماكو|لا يوجد|ما موجود|غير موجود|ما عندي|اختفى|راح)(?![\u0600-\u06FF])'},
     'ckb': {'before': r'(^|\s)(نەخێر|هیچ|بێ|بەبێ)\s[^.,;:!?،؟]{0,25}$', 'after': r'^[^.,;:!?،؟]{0,14}(?<![\u0600-\u06FF])(نیە|نییە|نەبووە|نیم|نیمە|نەبوو|نەماوە|نیه)(?![\u0600-\u06FF])'},
 }
 UNCERTAIN = {'en': r"\b(not sure|unsure|don'?t know|do not know|maybe|i think|possibly|might be)\b", 'ar': r'(مو متأكد|مش متأكد|غير متأكد|ما أدري|ما ادري|ما اعرف|ما أعرف|يمكن|ربما)', 'ckb': r'(دڵنیا نیم|نازانم|لەوانەیە|ڕەنگە)'}
@@ -412,6 +445,10 @@ QUESTIONS = {
                 'options': [('none', L('None', 'لا شيء', 'هیچ')), ('unknown', L('Not sure', 'لست متأكداً', 'دڵنیا نیم'))]},
     'safety': {'text': L('Before we continue — do you have any of these right now?', 'قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟', 'پێش ئەوەی بەردەوام بین — ئێستا هیچ کام لەمانەت هەیە؟'),
                'purpose': L('Safety first: these signs need urgent care, so they are checked before anything else.', 'السلامة أولاً: هذه العلامات تحتاج رعاية عاجلة لذا تُفحص قبل أي شيء.', 'سەلامەتی یەکەم: ئەم نیشانانە پێویستیان بە چاودێری خێرا هەیە، بۆیە پێش هەموو شتێک دەپشکنرێن.'), 'options': []},
+    'checklist': {'text': L('So that nothing is missed — do you have any of these? Tick all that apply.', 'حتى لا يفوتنا شيء — هل لديك أيٌّ من هذه؟ اختر كل ما ينطبق.',
+                            'بۆ ئەوەی هیچ شتێک لەدەست نەچێت — هیچ کام لەمانەت هەیە؟ هەموو ئەوانەی هەتە هەڵبژێرە.'),
+                  'purpose': L('I may not have understood all of your words, so here are the main symptoms for this area.', 'ربما لم أفهم كل كلماتك، لذا هذه أهم أعراض هذه المنطقة.',
+                               'لەوانەیە لە هەموو وشەکانت تێنەگەیشتبم، بۆیە ئەمانە نیشانە سەرەکییەکانی ئەم ناوچەیەن.'), 'options': []},
     'symptom': {'text': L('Have you also noticed this: {label}?', 'هل لاحظت هذا أيضاً: {label}؟', 'ئایا ئەمەشت هەستپێکردووە: {label}؟'),
                 'purpose': L('This helps tell apart {a} and {b}.', 'يساعد هذا على التمييز بين {a} و{b}.', 'ئەمە یارمەتی جیاکردنەوەی {a} و {b} دەدات.'),
                 'purpose_single': L('This checks a typical feature of {a}.', 'يتحقق هذا من علامة نموذجية لـ{a}.', 'ئەمە نیشانەیەکی ئاسایی {a} دەپشکنێت.'),
@@ -851,7 +888,8 @@ flag('severe-bleeding', 'emergency', 'emergency', ['sym:bleeding'], 'nhs-wisdom-
 SCREENS = {
     'body.eyes': ['vision-loss', 'sudden-severe-eye-pain', 'curtain-shadow', 'new-floaters', 'eye-injury', 'eye-light-sensitivity'],
     'body.head': ['thunderclap-headache', 'stroke-face-speech', 'meningitis-signs', 'headache-head-injury', 'fainting'],
-    'body.mouth': ['dental-airway', 'dental-mouth-opening', 'knocked-out-tooth', 'severe-bleeding'],
+    # Swollen lips or tongue belong to the mouth, so its screen asks about anaphylaxis too (held-out v3).
+    'body.mouth': ['dental-airway', 'anaphylaxis', 'dental-mouth-opening', 'knocked-out-tooth', 'severe-bleeding'],
     'body.neck': ['throat-airway', 'anaphylaxis', 'severe-breathing'],
     'body.ears': ['stroke-face-speech', 'meningitis-signs', 'fainting'],
     'body.chest': ['chest-pain-spreading', 'chest-pain-with-symptoms', 'severe-breathing', 'coughing-blood', 'fainting'],
@@ -875,18 +913,21 @@ SCREEN_FACTS = {
 }
 
 # Region-specific trigger options and interview attributes (in addition to onset/duration/severity).
+# checklist: the area's main symptoms, offered as one tick-list after the safety screen when fewer than two symptoms
+# were recognised in what the patient wrote (paraphrase testing 2026-12-10: unknown words became "no other symptoms").
+# Warning-sign symptoms first; tests/test_clinical.py checks every warning sign of the area stays reachable.
 REGION_PROFILE = {
-    'body.eyes': {'attributes': ['side', 'onset', 'duration', 'course'], 'triggers': ['screen', 'light'], 'history': ['contact_lens']},
-    'body.head': {'attributes': ['onset', 'severity', 'character', 'side', 'pattern', 'duration'], 'triggers': ['stress', 'light', 'chewing'], 'history': []},
-    'body.ears': {'attributes': ['side', 'onset', 'duration', 'severity'], 'triggers': [], 'history': []},
-    'body.mouth': {'attributes': ['severity', 'duration', 'pattern'], 'triggers': ['temperature', 'chewing'], 'history': []},
-    'body.neck': {'attributes': ['onset', 'duration', 'severity'], 'triggers': ['swallowing'], 'history': []},
-    'body.chest': {'attributes': ['onset', 'character', 'severity', 'pattern', 'duration'], 'triggers': ['exertion', 'breathing', 'movement', 'eating', 'lying_down'], 'history': []},
-    'body.abdomen': {'attributes': ['onset', 'severity', 'pattern', 'duration', 'course'], 'triggers': ['eating', 'movement'], 'history': []},
-    'body.back': {'attributes': ['onset', 'severity', 'duration', 'course'], 'triggers': ['movement', 'night'], 'history': []},
-    'body.arms': {'attributes': ['side', 'onset', 'severity', 'duration'], 'triggers': ['movement', 'night'], 'history': []},
-    'body.legs': {'attributes': ['side', 'onset', 'severity', 'duration'], 'triggers': ['movement', 'morning', 'night'], 'history': []},
-    'body.skin': {'attributes': ['onset', 'duration', 'course'], 'triggers': [], 'history': []},
+    'body.eyes': {'attributes': ['side', 'onset', 'duration', 'course'], 'triggers': ['screen', 'light'], 'history': ['contact_lens'], 'checklist': ['redness', 'blurred_vision', 'halos', 'headache', 'nausea', 'contact_lens', 'discharge', 'itch', 'eyelid_lump']},
+    'body.head': {'attributes': ['onset', 'severity', 'character', 'side', 'pattern', 'duration'], 'triggers': ['stress', 'light', 'chewing'], 'history': [], 'checklist': ['headache', 'vomiting', 'nausea', 'blurred_vision', 'light_sensitivity', 'dizziness', 'jaw_pain_eating', 'nasal_congestion']},
+    'body.ears': {'attributes': ['side', 'onset', 'duration', 'severity'], 'triggers': [], 'history': [], 'checklist': ['ear_pain', 'discharge', 'hearing_change', 'fever', 'dizziness', 'itch']},
+    'body.mouth': {'attributes': ['severity', 'duration', 'pattern'], 'triggers': ['temperature', 'chewing'], 'history': [], 'checklist': ['toothache', 'swelling', 'bad_taste_breath', 'fever', 'mouth_patch', 'tooth_sensitivity', 'gum_bleeding', 'mouth_ulcer']},
+    'body.neck': {'attributes': ['onset', 'duration', 'severity'], 'triggers': ['swallowing'], 'history': [], 'checklist': ['sore_throat', 'swallowing_difficulty', 'fever', 'swelling', 'lump', 'cough', 'hoarse_voice']},
+    'body.chest': {'attributes': ['onset', 'character', 'severity', 'pattern', 'duration'], 'triggers': ['exertion', 'breathing', 'movement', 'eating', 'lying_down'], 'history': [], 'checklist': ['chest_pain', 'shortness_of_breath', 'palpitations', 'dizziness', 'nausea', 'cough', 'fever', 'heartburn']},
+    'body.abdomen': {'attributes': ['onset', 'severity', 'pattern', 'duration', 'course'], 'triggers': ['eating', 'movement'], 'history': [], 'checklist': ['pain_moves_right_lower', 'fever', 'vomiting', 'nausea', 'diarrhoea', 'constipation', 'urinary_burning', 'blood_in_urine', 'bloating']},
+    'body.back': {'attributes': ['onset', 'severity', 'duration', 'course'], 'triggers': ['movement', 'night'], 'history': [], 'checklist': ['pain', 'numbness_tingling', 'weakness', 'fever', 'injury', 'urinary_burning', 'stiffness']},
+    'body.arms': {'attributes': ['side', 'onset', 'severity', 'duration'], 'triggers': ['movement', 'night'], 'history': [], 'checklist': ['injury', 'numbness_tingling', 'weakness', 'swelling', 'stiffness', 'redness']},
+    'body.legs': {'attributes': ['side', 'onset', 'severity', 'duration'], 'triggers': ['movement', 'morning', 'night'], 'history': [], 'checklist': ['pain', 'swelling', 'injury', 'joint_locking', 'numbness_tingling', 'weakness', 'redness', 'cramp']},
+    'body.skin': {'attributes': ['onset', 'duration', 'course'], 'triggers': [], 'history': [], 'checklist': ['rash', 'itch', 'non_blanching_rash', 'swelling', 'redness', 'lump']},
 }
 
 IMAGING_SCOPE = {
@@ -948,7 +989,7 @@ symptoms_doc = {'schema_version': 'humantwin-symptoms-v1', 'version': 'symptoms-
                 'triggers': {key: {'label': value[0], 'terms': {'en': value[1], 'ar': value[2], 'ckb': value[3]}} for key, value in TRIGGERS.items()},
                 'trigger_cues': TRIGGER_CUES, 'severity_words': SEVERITY_WORDS, 'negation': NEGATION, 'uncertain': UNCERTAIN, 'historical': HISTORICAL, 'yes': YES, 'no': NO,
                 'number_words': NUMBER_WORDS, 'duration_units': DURATION_UNITS, 'duration_special': DURATION_SPECIAL}
-knowledge_doc = {'schema_version': 'humantwin-clinical-knowledge-v1', 'version': 'knowledge-2026-12-07.1', **header,
+knowledge_doc = {'schema_version': 'humantwin-clinical-knowledge-v1', 'version': 'knowledge-2026-12-10.4', **header,
                  'weights': {'typical': 3, 'common': 2, 'possible': 1, 'strong': -4, 'moderate': -2, 'note': 'Ordering weights, not probabilities.'},
                  'questions': QUESTIONS, 'pathways': PATHWAYS, 'conditions': CONDITIONS, 'red_flags': RED_FLAGS, 'screens': SCREENS, 'screen_facts': SCREEN_FACTS,
                  'region_profiles': REGION_PROFILE, 'imaging_scope': IMAGING_SCOPE, 'coverage_gaps': COVERAGE_GAPS}

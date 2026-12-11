@@ -1,0 +1,34 @@
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: دموع زائدة؟", "text": "اي، تدمع كلما اطلع للشمس", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "تدمع كلما اطلع للشمس"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: حرارة مرتفعة (حمى)؟", "text": "لا", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: دوخة؟", "text": "شوية", "items": []}
+{"lang": "ar", "question": "هل بدأ فجأة (خلال ثوانٍ أو دقائق) أم تدريجياً؟", "text": "شوية شوية، وهسة صرت ادوخ هم", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "صرت ادوخ"}]}
+{"lang": "ar", "question": "منذ متى لديك هذا؟", "text": "من اربع ايام، ومن البارحة حلقي هم يوجعني", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "حلقي هم يوجعني"}]}
+{"lang": "ar", "question": "ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟", "text": "٨", "items": []}
+{"lang": "ar", "question": "ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟", "text": "تسعة، لدرجة استفرغت", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "استفرغت"}]}
+{"lang": "ar", "question": "هل هناك شيء يسببه أو يزيده سوءاً؟", "text": "يزيد من امشي، ولاحظت بطة رجلي وارمة", "items": [{"symptom_id": "swelling", "status": "present", "quote": "بطة رجلي وارمة"}]}
+{"lang": "ar", "question": "هل هو موجود طوال الوقت أم يأتي ويذهب؟", "text": "يجي ويروح", "items": []}
+{"lang": "ar", "question": "أي جهة متأثرة؟", "text": "اليسار", "items": []}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "كأن اكو ثقل على صدري يعصرني", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "ثقل على صدري يعصرني"}]}
+{"lang": "ar", "question": "هل تتناول أي أدوية، بما فيها دواء جديد أو تغيّر مؤخراً؟", "text": "اخذ حبوب الضغط من سنتين", "items": []}
+{"lang": "ar", "question": "هل لديك حساسية من أدوية أو أشياء أخرى؟", "text": "البنسلين يطلعلي حبوب بجسمي", "items": []}
+{"lang": "ar", "question": "هل لديك أمراض مزمنة أو مشاكل سابقة قد تكون ذات صلة؟", "text": "عندي سكر وربو من زمان", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ضيق في التنفس؟", "text": "مو كلش", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: غثيان؟", "text": "استفرغت مرتين الصبح", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "استفرغت مرتين"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: خدر أو تنميل؟", "text": "اي، اطراف اصابعي تخدر", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "اطراف اصابعي تخدر"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: سعال؟", "text": "ما اكح بس صدري يعصرني", "items": [{"symptom_id": "cough", "status": "absent", "quote": "ما اكح"}, {"symptom_id": "chest_pain", "status": "present", "quote": "صدري يعصرني"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الجلد؟", "text": "بقع ناشفة تحك على اكواعي وتتشقق", "items": [{"symptom_id": "rash", "status": "present", "quote": "بقع ناشفة"}, {"symptom_id": "itch", "status": "present", "quote": "تحك"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الأذنان؟", "text": "طنين بأذني اليمنى وحاسها مسدودة", "items": [{"symptom_id": "hearing_change", "status": "present", "quote": "طنين بأذني اليمنى"}]}
+{"lang": "ar", "question": "منذ أن بدأ، هل يتحسن أم يسوء أم يبقى كما هو؟", "text": "يسوء، الورم وصل لكل ايدي", "items": [{"symptom_id": "swelling", "status": "present", "quote": "الورم وصل لكل ايدي"}]}
+{"lang": "ar", "question": "أي جزء بالتحديد؟", "text": "تحت ضلوعي يمين، ويوجع من اضغط عليه", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "يوجع من اضغط عليه"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تورّم؟", "text": "اي", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: إغماء؟", "text": "چنت راح يغمى عليه من گمت من الگنفة", "items": [{"symptom_id": "faint", "status": "present", "quote": "راح يغمى عليه"}]}
+{"lang": "ar", "question": "قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟", "text": "ولا وحدة", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: رؤية ضبابية أو متغيرة؟", "text": "لا نظري زين، بس الصداع", "items": [{"symptom_id": "blurred_vision", "status": "absent", "quote": "نظري زين"}, {"symptom_id": "headache", "status": "present", "quote": "الصداع"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الفم والأسنان؟", "text": "ريحة حلگي مو حلوة ولثتي تنزف من استعمل الخيط", "items": [{"symptom_id": "bad_taste_breath", "status": "present", "quote": "ريحة حلگي مو حلوة"}, {"symptom_id": "gum_bleeding", "status": "present", "quote": "لثتي تنزف"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تيبّس الرقبة؟", "text": "رقبتي زينة، ظهري هو المتيبس", "items": [{"symptom_id": "stiff_neck", "status": "absent", "quote": "رقبتي زينة"}, {"symptom_id": "stiffness", "status": "present", "quote": "ظهري هو المتيبس"}]}
+{"lang": "ar", "question": "منذ متى لديك هذا؟", "text": "من الثلاثاء", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: حساسية للضوء؟", "text": "يمكن؟ مو متأكد", "items": []}
+{"lang": "ar", "question": "هل هو موجود طوال الوقت أم يأتي ويذهب؟", "text": "طول الوقت، وهسة ركبتي صارت تنقفل", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي صارت تنقفل"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: طفح جلدي؟", "text": "ماكو طفح بس جلدي يحكني هواية", "items": [{"symptom_id": "rash", "status": "absent", "quote": "ماكو طفح"}, {"symptom_id": "itch", "status": "present", "quote": "جلدي يحكني"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الصدر؟", "text": "أشعر بخفقان في قلبي عندما أستلقي، وأحياناً ضيق بسيط في التنفس", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "خفقان في قلبي"}, {"symptom_id": "shortness_of_breath", "status": "present", "quote": "ضيق بسيط في التنفس"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تقيؤ؟", "text": "لا ما استفرغت، بس نفسي تلعب", "items": [{"symptom_id": "vomiting", "status": "absent", "quote": "ما استفرغت"}, {"symptom_id": "nausea", "status": "present", "quote": "نفسي تلعب"}]}

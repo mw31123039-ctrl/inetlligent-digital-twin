@@ -61,6 +61,9 @@ class Simulator:
         if qid.startswith('safety:'):
             ticked = [f'rf:{flag}' for flag in t.get('red_flags', []) if f'rf:{flag}' in codes]
             return {'codes': ticked or ['none'], 'text': 'selected' if ticked else 'none of these'}
+        if qid.startswith('symptoms:'):
+            ticked = [f'sym:{key}' for key in t.get('present', []) if f'sym:{key}' in codes]
+            return {'codes': ticked or ['none'], 'text': 'selected' if ticked else 'none of these'}
         if qid.startswith('sym:'):
             key = qid[4:]
             return {'codes': ['yes' if key in t.get('present', []) else 'no'], 'text': 'yes' if key in t.get('present', []) else 'no'}
@@ -166,10 +169,20 @@ async def main():
     parser.add_argument('--local-lm', default='', metavar='MODEL',
                         help='also use the free local Ollama model (e.g. qwen3:8b) for closed-vocabulary extraction and the v1 provider; '
                              'Ollama must be running on 127.0.0.1:11434. Nothing leaves this computer.')
+    parser.add_argument('--lm-prompt', default='v1', choices=['v1', 'guided', 'trained'],
+                        help='with --local-lm: v1 = the original prompt (also runs the v1 provider); guided = glossary prompt; '
+                             'trained = a model fine-tuned on research/clinical-lm (short prompt). guided/trained skip the v1 provider.')
     args = parser.parse_args()
     data = json.loads(Path(args.cases).read_text(encoding='utf-8'))
     kb = load_kb()
-    if args.local_lm:
+    if args.local_lm and args.lm_prompt != 'v1':
+        from app.clinical.language_model import GuidedExtractionModel
+        from app.local_llm import LocalModel
+        llm = LocalModel('http://127.0.0.1:11434', args.local_lm, timeout=120)
+        await llm.warm()
+        engine = Engine(language_model=GuidedExtractionModel(llm, kb, trained=args.lm_prompt == 'trained'))
+        v1 = AssessmentEngine(DisabledProvider(), None)
+    elif args.local_lm:
         from app.clinical.language_model import LocalExtractionModel
         from app.local_llm import LocalModel
         from app.provider import LocalProvider

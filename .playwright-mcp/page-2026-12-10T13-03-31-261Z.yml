@@ -1,0 +1,259 @@
+- generic [ref=e3]:
+  - link "Skip to main content" [ref=e875] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - link "HumanTwin overview" [ref=e876] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: HumanTwin
+    - generic [ref=e723]: Intelligent health workspace
+    - generic [ref=e9]:
+      - button "Use light theme" [pressed] [ref=e877] [cursor=pointer]:
+        - generic [ref=e724]: Light
+      - button "Increase text size" [ref=e878] [cursor=pointer]:
+        - generic [ref=e725]: Text size
+      - generic "Language" [ref=e879] [cursor=pointer]:
+        - combobox "Language" [ref=e880]:
+          - option "English" [selected]
+          - option "کوردی (سۆرانی)"
+          - option "العربية"
+      - button "Help and demo information" [ref=e881] [cursor=pointer]
+      - button "Member, Account menu" [ref=e882] [cursor=pointer]:
+        - generic [ref=e39]: Member
+  - complementary "Main navigation" [ref=e883]:
+    - generic [ref=e43]: YOUR WORKSPACE
+    - navigation [ref=e44]:
+      - button "Overview" [ref=e884] [cursor=pointer]
+      - button "Body explorer" [ref=e885] [cursor=pointer]
+      - button "Clinical assistant" [ref=e886] [cursor=pointer]
+      - button "Care team" [ref=e887] [cursor=pointer]
+      - button "Dental studio" [ref=e888] [cursor=pointer]
+      - button "Patient twin" [ref=e889] [cursor=pointer]
+      - button "Health dashboard" [ref=e890] [cursor=pointer]
+      - button "Cancer research" [ref=e891] [cursor=pointer]
+      - button "Triage game" [ref=e892] [cursor=pointer]
+      - button "Surgery game" [ref=e893] [cursor=pointer]
+      - button "Assessments" [ref=e894] [cursor=pointer]
+      - button "History" [ref=e895] [cursor=pointer]
+      - button "Settings" [ref=e896] [cursor=pointer]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - strong [ref=e127]: A guided space to explore
+        - paragraph [ref=e128]: Skin, oral, lung and breast research. Models require independent evaluation.
+        - generic [ref=e129]: Image processing requires permission
+      - generic [ref=e131]:
+        - generic [ref=e132]: HumanTwin
+        - generic [ref=e133]: v1.0 demo
+  - main [ref=e134]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - text: WORKSPACE
+        - generic [ref=e140]: Cancer research
+      - heading "Cancer care intelligence" [level=1] [ref=e1034]
+      - paragraph [ref=e142]: Image analysis, trusted knowledge and a clear path to clinical review.
+    - region "Cancer research workspace" [ref=e1035]:
+      - generic [ref=e1036]:
+        - paragraph [ref=e1037]:
+          - text: A clearer picture,
+          - emphasis [ref=e1038]: a better next step.
+        - list "About this workspace" [ref=e1039]:
+          - listitem [ref=e1040]: 4 local image models
+          - listitem [ref=e1046]: 16 cancer guides
+          - listitem [ref=e1049]: Permission before processing
+      - tablist "Cancer workspace sections" [ref=e1053]:
+        - tab "Analyze an image" [selected] [ref=e1054] [cursor=pointer]
+        - tab "Locate lesions & cells" [ref=e1060] [cursor=pointer]
+        - tab "Cancer knowledge" [ref=e1066] [cursor=pointer]
+        - tab "Care & next steps" [ref=e1069] [cursor=pointer]
+      - tabpanel "Analyze an image" [ref=e1073]:
+        - list "Progress" [ref=e1074]:
+          - listitem [ref=e1075]:
+            - generic [ref=e1076]: "1"
+            - text: Choose area
+          - listitem [ref=e1077]:
+            - generic [ref=e1078]: "2"
+            - text: Upload image
+          - listitem [ref=e1079]:
+            - generic [ref=e1080]: "3"
+            - text: Review result
+        - generic [ref=e1081]:
+          - region "Choose the body area" [ref=e1082]:
+            - generic [ref=e1083]:
+              - generic [aria-hidden] [ref=e1084]: "1"
+              - heading "Choose the body area" [level=2] [ref=e1085]
+            - generic [ref=e1086]:
+              - generic [ref=e1087]:
+                - radiogroup "Choose a body area on the reference figure" [ref=e1088]:
+                  - radio "Oral" [ref=e1094] [cursor=pointer]
+                  - radio "Lung" [ref=e1100] [cursor=pointer]
+                  - radio "Breast" [ref=e1106] [cursor=pointer]
+                  - radio "Skin" [checked] [ref=e1112] [cursor=pointer]
+                - paragraph [ref=e1118]: Select an area on the figure or in the list. The figure is a reference drawing, not your anatomy.
+              - radiogroup "Choose the body area" [ref=e1119]:
+                - radio "Skin Model ready Dermoscopy photo of one skin lesion Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)" [checked] [ref=e1120] [cursor=pointer]:
+                  - generic [ref=e1127]:
+                    - generic [ref=e1128]:
+                      - strong [ref=e1129]: Skin
+                      - generic [ref=e1130]: Model ready
+                    - generic [ref=e1132]: Dermoscopy photo of one skin lesion
+                    - generic [ref=e1133]: Dermoscopy EfficientNetV2-S (HAM10000, 7 classes)
+                - radio "Oral Model ready Close-up photo inside the mouth Oral lesion ResNet-18 (2 classes)" [ref=e1134] [cursor=pointer]:
+                  - generic [ref=e1139]:
+                    - generic [ref=e1140]:
+                      - strong [ref=e1141]: Oral
+                      - generic [ref=e1142]: Model ready
+                    - generic [ref=e1144]: Close-up photo inside the mouth
+                    - generic [ref=e1145]: Oral lesion ResNet-18 (2 classes)
+                - radio "Lung Model ready One chest CT slice, exported as JPEG or PNG Lung CT EfficientNet-B0 (4 classes)" [ref=e1146] [cursor=pointer]:
+                  - generic [ref=e1150]:
+                    - generic [ref=e1151]:
+                      - strong [ref=e1152]: Lung
+                      - generic [ref=e1153]: Model ready
+                    - generic [ref=e1155]: One chest CT slice, exported as JPEG or PNG
+                    - generic [ref=e1156]: Lung CT EfficientNet-B0 (4 classes)
+                - radio "Breast Model ready One breast ultrasound image Breast ultrasound EfficientNetV2-S (3 classes)" [ref=e1157] [cursor=pointer]:
+                  - generic [ref=e1163]:
+                    - generic [ref=e1164]:
+                      - strong [ref=e1165]: Breast
+                      - generic [ref=e1166]: Model ready
+                    - generic [ref=e1168]: One breast ultrasound image
+                    - generic [ref=e1169]: Breast ultrasound EfficientNetV2-S (3 classes)
+          - region "Upload a skin image" [ref=e1170]:
+            - generic [ref=e1171]:
+              - generic [aria-hidden] [ref=e1172]: "2"
+              - heading "Upload a skin image" [level=2] [ref=e1173]
+            - generic [ref=e1232]:
+              - img "Preview of the image to analyse for the skin model" [ref=e1233]
+              - generic [ref=e1234]:
+                - strong [ref=e1235]: ISIC_0024306.jpg
+                - generic [ref=e1236]: 600 × 450 px
+                - generic [ref=e1237]:
+                  - button "Replace" [ref=e1238] [cursor=pointer]
+                  - button "Remove" [ref=e1239] [cursor=pointer]
+                - button "Choose an image file" [ref=e1240]
+            - group "Before analysing" [ref=e1185]:
+              - generic [ref=e1187] [cursor=pointer]:
+                - checkbox "This is a dermoscopic image, the type this model expects." [checked] [ref=e1188]
+                - text: This is a dermoscopic image, the type this model expects.
+              - generic [ref=e1189] [cursor=pointer]:
+                - checkbox "I understand this is a research tool and cannot diagnose cancer." [checked] [ref=e1190]
+                - text: I understand this is a research tool and cannot diagnose cancer.
+              - generic [ref=e1191] [cursor=pointer]:
+                - checkbox "I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored)." [checked] [ref=e1192]
+                - text: I allow the local research models to process this image for image-type recognition, classification and an available lesion outline (it is not stored).
+            - region "Automatic image type suggestion" [ref=e1241]:
+              - 'button "AI: recognize image type" [ref=e1243] [cursor=pointer]'
+              - paragraph [ref=e1249]: Allow local processing and acknowledge research use above, then let the AI suggest an image type. Confirm its suggestion before analysis. It recognizes image kinds, not cancer or its stage.
+            - generic [ref=e1250]:
+              - button "Analyse again" [ref=e1251] [cursor=pointer]
+              - paragraph [ref=e1257]: Ready. The image is analysed locally and is not stored.
+            - paragraph [ref=e1201]:
+              - text: No image at hand?
+              - button "Try a public oral example" [ref=e1202] [cursor=pointer]
+              - text: or
+              - button "a second one" [ref=e1203] [cursor=pointer]
+              - text: .
+        - region "Review the result" [ref=e1204]:
+          - generic [ref=e1205]:
+            - generic [aria-hidden] [ref=e1206]: "3"
+            - heading "Review the result" [level=2] [ref=e1207]
+          - paragraph [ref=e1208]:
+            - text: The classifier heatmap does not locate cancer.
+            - button "Open trained region localization" [ref=e1209] [cursor=pointer]
+            - text: to check whether an outline model is available for your image type.
+          - article [ref=e1258]:
+            - note [ref=e1259]:
+              - generic [ref=e1263]:
+                - strong [ref=e1264]: Not a medical diagnosis.
+                - text: An experimental research model looked at one image. It cannot confirm or rule out cancer.
+            - generic [ref=e1266]:
+              - generic [ref=e1267]: Model finding
+              - heading "Common mole (melanocytic nevus)" [active] [level=3] [ref=e1268]
+              - paragraph [ref=e1269]: Skin · Dermoscopic image
+            - generic [ref=e1270]:
+              - figure "Green marks the separately trained model’s lesion proposal, including possible benign lesions. It does not confirm where cancer is. Review the original image with a clinician." [ref=e1271]:
+                - group "Proposed lesion image view" [ref=e1272]:
+                  - button "Original" [ref=e1273] [cursor=pointer]
+                  - button "Lesion outline" [pressed] [ref=e1274] [cursor=pointer]
+                  - button "Filled mask" [ref=e1275] [cursor=pointer]
+                - img "Image with an optional supervised lesion proposal" [ref=e1277]
+              - generic [ref=e1280]:
+                - region "Model confidence" [ref=e1281]:
+                  - heading "Model confidence" [level=4] [ref=e1282]
+                  - meter "Model confidence" [ref=e1283]:
+                    - 'generic "Minimum for a finding: 85%" [ref=e1285]'
+                  - paragraph [ref=e1286]:
+                    - strong [ref=e1287]: 93%
+                    - text: High model confidence, calibrated on held-out images.
+                  - paragraph [ref=e1288]: The marker shows the minimum (85%) needed for a finding. Confidence describes the model, not your personal chance of having cancer.
+                - generic [ref=e1289]:
+                  - heading "What this means" [level=4] [ref=e1290]
+                  - paragraph [ref=e1291]: Most moles are harmless. A mole that is new, changing in size, shape or colour, bleeding or itching should still be checked by a clinician.
+                - generic [ref=e1292]:
+                  - heading "Suggested next step" [level=4] [ref=e1293]
+                  - paragraph [ref=e1294]: No cancer pattern was the top match, but this cannot rule cancer out. If the area is new, changing, bleeding or painful, see your GP or a dermatologist (skin specialist).
+                  - generic [ref=e1295]:
+                    - generic [ref=e1296]: Discuss with a dermatologist
+                    - button "Read the Skin & melanoma guide" [ref=e1300] [cursor=pointer]
+            - region "Cancer type location stage and grade" [ref=e1303]:
+              - generic [ref=e1304]:
+                - heading "Cancer type" [level=4] [ref=e1305]
+                - paragraph [ref=e1306]: An unconfirmed image-model category. This does not establish a cancer diagnosis or its histological subtype.
+              - generic [ref=e1307]:
+                - heading "Where is it?" [level=4] [ref=e1308]
+                - paragraph [ref=e1309]: A separate supervised model proposes the green lesion region. It may include benign tissue or miss the lesion; this is not a confirmed cancer location.
+              - generic [ref=e1310]:
+                - 'heading "Cancer stage: not determined" [level=4] [ref=e1311]'
+                - paragraph [ref=e1312]:
+                  - text: Cancer stage is not determined. Staging needs cancer-specific clinical evidence about tumour extent, lymph nodes and spread; this image model does not assess it.
+                  - link "How staging works (NCI)" [ref=e1313] [cursor=pointer]:
+                    - /url: https://www.cancer.gov/about-cancer/diagnosis-staging/staging
+              - generic [ref=e1314]:
+                - 'heading "Tumour grade: not determined" [level=4] [ref=e1315]'
+                - paragraph [ref=e1316]:
+                  - text: Tumour grade is not determined. It requires assessment of tumour tissue, usually from a biopsy, by a pathologist. No grading model is installed.
+                  - link "How grading works (NCI)" [ref=e1317] [cursor=pointer]:
+                    - /url: https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis/tumor-grade
+              - paragraph [ref=e1318]: Model confidence and the size of a coloured region are not a cancer stage or grade.
+            - group [ref=e1319]:
+              - generic "Classifier attention (separate from the lesion outline)" [ref=e1320] [cursor=pointer]
+            - group [ref=e1321]:
+              - generic "All categories the model considered" [ref=e1322] [cursor=pointer]
+            - group [ref=e1325]:
+              - generic "Image checks and technical details" [ref=e1326] [cursor=pointer]
+            - generic [ref=e1329]:
+              - generic [ref=e1330]:
+                - paragraph [ref=e1331]: History stores the classifier report. Export the current PDF or JSON to include this separate lesion proposal.
+                - generic [ref=e1332] [cursor=pointer]:
+                  - checkbox "Save this report to my account history (encrypted). I can delete it at any time." [ref=e1333]
+                  - text: Save this report to my account history (encrypted). I can delete it at any time.
+                - button "Save to history" [disabled] [ref=e1334]
+              - generic [ref=e1338]:
+                - button "Export PDF" [ref=e1339] [cursor=pointer]
+                - button "Research data (JSON)" [ref=e1343] [cursor=pointer]
+        - group [ref=e1219]:
+          - generic "Research case details (optional) Case code, symptoms for a reviewer and urgent warning signs" [ref=e1220] [cursor=pointer]:
+            - generic [ref=e1221]:
+              - strong [ref=e1222]: Research case details (optional)
+              - generic [ref=e1223]: Case code, symptoms for a reviewer and urgent warning signs
+          - option "Not recorded" [selected]
+          - option "Yes, reported"
+          - option "No, reported"
+          - option "Not recorded" [selected]
+          - option "Yes, reported"
+          - option "No, reported"
+          - option "Not recorded" [selected]
+          - option "A few spots or streaks"
+          - option "More than a few spots or streaks"
+      - paragraph [ref=e1226]:
+        - generic [ref=e1229]:
+          - text: HumanTwin combines experimental image models with a curated reference library. It does not replace an examination, pathology, a confirmed diagnosis or a treatment decision.
+          - link "How cancer is diagnosed (NCI) (opens in a new tab)" [ref=e1230] [cursor=pointer]:
+            - /url: https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis
+            - text: How cancer is diagnosed (NCI)
+            - generic [ref=e1231]: (opens in a new tab)
+    - generic [ref=e243]:
+      - generic [ref=e244]: Intelligent Digital Twin of the Human Body
+      - generic [ref=e246]:
+        - text: Experimental cancer research
+        - generic [ref=e247]: ·
+        - text: Not a medical diagnosis

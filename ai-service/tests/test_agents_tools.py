@@ -497,8 +497,8 @@ async def test_image_tools_need_an_image_consent_and_an_installed_model(registry
 async def test_classifier_runs_only_on_a_confirmed_supported_kind(registry, settings, monkeypatch):
     seen = []
 
-    def fake(root, request, calibration, image_type_dir):
-        seen.append((root, request, calibration, image_type_dir))
+    def fake(root, request, calibration, image_type_dir, localization_dir):
+        seen.append((root, request, calibration, image_type_dir, localization_dir))
         return cancer_result()
     monkeypatch.setattr('app.cancer.infer_cancer', fake)
     unconfirmed = await call(registry, 'image_classify', make_context(settings, consents=IMAGE_CONSENT, image={'image_data_url': IMAGE}))
@@ -506,9 +506,10 @@ async def test_classifier_runs_only_on_a_confirmed_supported_kind(registry, sett
     assert seen == [] and unconfirmed.data['reason'] == 'not_confirmed' and histology.data['reason'] == 'unsupported_modality'
     ctx = make_context(settings, consents=IMAGE_CONSENT, image={'image_data_url': IMAGE, 'confirmed_modality': 'dermoscopy'})
     output = await call(registry, 'image_classify', ctx)
-    root, request, calibration, image_type_dir = seen[0]
+    root, request, calibration, image_type_dir, localization_dir = seen[0]
     assert (root, calibration) == (Path(settings.cancer_model_dir), Path(settings.cancer_calibration_path))
     assert image_type_dir == Path(settings.cancer_image_type_model_dir)  # the image-kind gate gets the encoder
+    assert localization_dir == Path(settings.cancer_localization_model_dir)  # a 'normal' answer is checked against the outline model
     assert (request.track, request.modality, request.explain, request.image_data_url) == ('skin', 'dermoscopy', False, IMAGE)
     assert request.consent_local and request.modality_confirmed and request.research_only_acknowledged
     finding = output.findings[0]

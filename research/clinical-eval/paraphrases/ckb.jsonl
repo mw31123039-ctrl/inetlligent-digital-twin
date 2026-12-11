@@ -1,0 +1,174 @@
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "short", "text": "هەردوو چاوم سوورن و دەخورێن، بەیانیان برژانگەکانم کێماوین"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "long", "text": "سڵاو، ببورە کە زۆر دەنووسم. من مامۆستام و هەموو ڕۆژێک لەگەڵ قوتابییەکان کار دەکەم، بۆیە نیگەرانم. هەردوو چاوم سوور بوون و دەخورێن، و بەیانیان کاتێک لە خەو هەڵدەستم کێم بە برژانگەکانمەوە نووساوە. خێزانەکەم وتی با لێرە بپرسم."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "casual", "text": "وەڵا هەردوو چاوم سوور هەڵگەڕاون و ئەخورێن، بەیانیانیش کە هەڵئەستم کێم بە برژانگەکانمەوە نووساوە"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "reordered", "text": "بەیانیان کێم بە برژانگەکانمەوە نووساوە، هەروەها هەردوو چاوم دەخورێن و سوورن"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "phone", "text": "هەردووچاوم سورن و دەخورێن بەیانیان کێم بەبرژانگەکانمەوە نووساوە"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "ckb", "style": "plain", "text": "هەردوو چاوم ڕەنگیان سوور بووە و حەز دەکەم بیانخورێنم، بەیانیانیش شتێکی چەسپناک بە برژانگەکانمەوە نووساوە"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "short", "text": "لەناکاو چاوی چەپم هیچ نابینێت، لە بەیانییەوە"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "long", "text": "سڵاو، ئەمڕۆ بەیانی خەریک بووم خۆم بۆ ئیش ئامادە دەکرد، لەناکاو بە چاوی چەپم هیچم نەبینی و لەو کاتەوە هەر وایە، هیچی پێ نابینم. زۆر ترساوم و نازانم چی بکەم."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "casual", "text": "کاکە لە بەیانییەوە لەپڕ چاوی چەپم هیچی پێ نابینم"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "reordered", "text": "هیچ شتێک بە چاوی چەپم نابینم، لە بەیانییەوە لەناکاو وای لێهات"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "phone", "text": "لەناکاو بەچاوی چەپم هیچ نابینم لەبەیانیەوە"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "ckb", "style": "plain", "text": "لەپڕێکدا وەک ئەوەی چاوی چەپم کوژابێتەوە، لە بەیانییەوە هیچی پێ نابینم"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "short", "text": "سەرئێشەی ترپەدار لە یەک لای سەرم، هێڵنج، ڕووناکیش بێزارم دەکات"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "long", "text": "سڵاو، من خوێندکارم و ئەم هەفتەیە تاقیکردنەوەم هەیە، بۆیە نیگەرانم. سەرئێشەیەکم هەیە کە ترپە دەکات و تەنها لە یەک لای سەرمە، لەگەڵیدا هێڵنجیشم هەیە، و ڕووناکی بێزارم دەکات بۆیە گڵۆپەکانم کوژاندووەتەوە."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "casual", "text": "وەڵا لایەکی سەرم ئەیەشێ و ترپەی دێ، هێڵنجیشم دێ و ڕووناکیش بێزارم ئەکات"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "reordered", "text": "ڕووناکی بێزارم دەکات و هێڵنجم هەیە، سەریشم لە یەک لاوە دێشێت و ترپە دەکات"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "phone", "text": "سەرئێشەیەکی ترپدارم هەیە لەیەکلای سەرم لەگەڵ هێڵنج ڕووناکی بێزارم دەکات"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "ckb", "style": "plain", "text": "لایەکی سەرم دەئێشێت و وەک دڵ لێدەدات، دڵم تێکدەچێت، ڕووناکیشم پێ ناخۆشە"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "short", "text": "چەند خولەکێک لەمەوبەر لەناکاو خراپترین سەرئێشەی ژیانم گرت"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "long", "text": "سڵاو، لە ماڵەوە بووم و لەگەڵ منداڵەکانم دانیشتبووین تەلەفزیۆنمان سەیر دەکرد. چەند خولەکێک لەمەوبەر لەناکاو سەرئێشەیەکم بۆ دروست بوو کە لە ژیانمدا شتی وا خراپم نەبینیوە، خراپترین سەرئێشەی ژیانمە. زۆر ترساوم."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "casual", "text": "وەڵا چەند دەقەیەک لەمەوبەر لەپڕ سەرێشەیەکم گرت، لە عومرمدا سەرێشەی وا خراپم نەبووە"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "reordered", "text": "خراپترین سەرئێشەی ژیانمە، چەند خولەکێک لەمەوبەر لەناکاو دەستی پێکرد"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "phone", "text": "خراپترین سەرئێشەی ژیانم لەناکاو بۆ دروستبوو چەندخولەکێک لەموبەر"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "ckb", "style": "plain", "text": "چەند خولەکێک لەمەوبەر لەپڕ سەرم دەستی کرد بە ئێشان، ئێشانێک کە لە هەموو ژیانمدا هیچ کات ئاوا خراپم نەدیوە"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "short", "text": "هەفتەیەکە کاکیلەی خوارەوەم بە خواردنەوەی سارد دێشێ"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "long", "text": "سڵاو، من لە بازاڕ کار دەکەم و زۆر شتی سارد دەخۆمەوە. لە هەفتەیەکەوە هەر کاتێک شتێکی سارد دەخۆمەوە کاکیلەی خوارەوەم دێشێت. دایکم دەڵێت بچۆ بۆ لای دکتۆری ددان، بەڵام ویستم سەرەتا لێرە بپرسم."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "casual", "text": "کاکە هەفتەیەکە کە شتی سارد ئەخۆمەوە کاکیلەکەی خوارەوەم ئەیەشێ"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "reordered", "text": "لە هەفتەیەکەوە هەر کە شتێکی سارد دەخۆمەوە، ئازار دەکەوێتە کاکیلەی خوارەوەم"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "phone", "text": "کاکیلەی خوارەوم دێشێ کاتێ شتی سارد دەخۆمەوە لەهەفتەیەکەوە"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "ckb", "style": "plain", "text": "ددانە پانەکەی دواوەی خوارەوەم هەر کە شتی سارد دەخۆمەوە ئازارم پێ دەگەیەنێت، هەفتەیەکە وایە"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "short", "text": "ددانم بە ترپە دێشێ، ڕوومەتم ئاوساوە، تامی دەمم ناخۆشە"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "long", "text": "سڵاو، ئێستا لە سەرکارم و نیگەرانم چونکە سبەی کۆبوونەوەیەکی گرنگم هەیە. ددانم بە ترپە دێشێت و ڕوومەتم ئاوساوە، هەروەها تامێکی ناخۆشیش لە دەممدایە. نازانم چی بکەم."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "casual", "text": "وەڵا ددانم ترپەی دێ و ئەیەشێ، ڕوومەتیشم ئاوساوە و دەمم تامێکی پیسی هەیە"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "reordered", "text": "تامێکی ناخۆش لە دەممدایە، ڕوومەتم ئاوساوە و ددانیشم بە ترپە دێشێت"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "phone", "text": "ددانم بەترپە دێشێ وڕومەتم ئاوساوە تامێکی ناخۆش لەدەممدایە"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "ckb", "style": "plain", "text": "ددانم وەک ئەوەی دڵێکی تێدا لێبدات دەئێشێت، ڕوومەتم بای کردووە و گەورە دیارە، دەمیشم تامێکی خراپی هەیە"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "short", "text": "پووکم بە فڵچەکردن خوێن دەکات، سوور و ئاوساوە"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "long", "text": "سڵاو، من هەموو شەوێک پێش خەوتن ددانەکانم فڵچە دەکەم، بەڵام تێبینیم کرد کە پووکم خوێن دەکات کاتێک فڵچەیان دەکەم، و پووکەکەم سوور و ئاوساوە. هاوسەرەکەم وتی با پرسیار بکەم."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "casual", "text": "کاکە کە ددانەکانم فڵچە ئەکەم پووکم خوێنی لێ دێ، سووریشە و ئاوساوە"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "reordered", "text": "پووکم سوور و ئاوساوە، و هەر کە ددانەکانم فڵچە دەکەم خوێن دەکات"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "phone", "text": "پوکم خوێن دەکات کاتێ ددانەکانم فڵچە دەکەم سوورو ئاوساوە"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "ckb", "style": "plain", "text": "کاتێک ددانەکانم دەشۆم ئەو گۆشتەی دەوری ددانەکانم خوێنی لێ دێت، ڕەنگی سوور بووە و بای کردووە"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "short", "text": "گەرووم دێشێ بە تایبەت لە قووتداندا، کەمێکیش دەکۆکم"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "long", "text": "سڵاو، من لە دوکانێک کار دەکەم و هەموو ڕۆژ لەگەڵ خەڵک قسە دەکەم. گەرووم دێشێت، بە تایبەتی کاتێک شت قووت دەدەم، و کۆکەیەکی کەمیشم هەیە. نیگەرانم چونکە نامەوێت لە ئیش دابڕێم."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "casual", "text": "وەڵا گەرووم ئەیەشێ، بەتایبەت کە شت قووت ئەدەم، تۆزێکیش کۆکەم هەس"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "reordered", "text": "کۆکەیەکی کەمم هەیە، گەرووشم دێشێت و ئازارەکەی لە کاتی قووتداندا زیاترە"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "phone", "text": "گەروم دێشێ بەتایبەتی کاتێ قوت دەدەم کۆکەیەکی کەمیشم هەیە"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "ckb", "style": "plain", "text": "ناو قوڕگم دەئێشێت، زیاتر کاتێک خواردن یان ئاو دەبەمە خوارەوە، کەمێکیش دەکۆکم"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "short", "text": "گوشار و قورسی لە سنگمدایە و دەچێتە شەویلگەم، ئارەق دەکەمەوە و هەناسەم تەنگە"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "long", "text": "سڵاو، ببورە بە پەلە دەنووسم. لە ماڵەوە لەگەڵ خێزانەکەم بووم، گوشار و قورسییەک لە سنگمدا هەیە کە بڵاو دەبێتەوە بۆ شەویلگەم، ئارەق دەکەمەوە و هەناسەتەنگیشم هەیە. کوڕەکەم لە تەنیشتمە و زۆر ترساوین."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "casual", "text": "کاکە سنگم قورس بووە وەک ئەوەی بیگوشن، ئەڕوات بۆ شەویلگەم، ئارەقم کردووەتەوە و هەناسەم سوار نابێ"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "reordered", "text": "هەناسەتەنگیم هەیە و ئارەق دەکەمەوە، لە سنگیشمدا گوشار و قورسییەک هەیە کە بۆ شەویلگەم بڵاو دەبێتەوە"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "phone", "text": "گوشارو قورسی لەسنگمدا هەیە بڵاودەبێتەوە بۆ شەویلگەم ئارەق دەکەمەوە و هەناسەتنگیم هەیە"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "ckb", "style": "plain", "text": "وەک ئەوەی شتێکی قورس لەسەر سنگم دانرابێت و بیگوشێت، ئەم هەستە دەڕوات بۆ شەویلگەم، ئارەقم کردووەتەوە و ناتوانم بە ئاسانی هەناسە بدەم"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "short", "text": "ئازار لە دەوری ناوکمەوە دەستی پێکرد، ئێستا چووەتە خوارەوەی لای ڕاستی سکم، هێڵنجیشم هەیە"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "long", "text": "سڵاو، من خوێندکارم و لە بەشی ناوخۆیی دەژیم. ئازارەکەم لە دەوری ناوکمەوە دەستی پێکرد و دواتر گواسترایەوە بۆ خوارەوەی لای ڕاستی سکم، هەروەها هێڵنجیشم هەیە. هاوڕێکانم وتیان لێرە بپرسم."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "casual", "text": "وەڵا ئازارەکە سەرەتا لە دەوری ناوکم بوو، دواتر هات بۆ خوارەوەی لای ڕاستی سکم، دڵیشم تێکچووە"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "reordered", "text": "هێڵنجم هەیە، و ئێستا ئازارێک لە خوارەوەی لای ڕاستی سکمدایە کە سەرەتا لە دەوری ناوکمەوە دەستی پێکردبوو"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "phone", "text": "ئازارەکە لەدەوری ناوک دەستی پێکرد و گواسترایوە بۆ خوارەوەی لای ڕاستی سکم هێڵنجیشم هەیە"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "ckb", "style": "plain", "text": "سەرەتا دەوروبەری ناوکم دەئێشا، دواتر ئێشەکە هات بۆ لای ڕاستی بەشی خوارەوەی سکم، و حەزم لە ڕشانەوەیە"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "short", "text": "لە دوێنێوە دوای خواردنی چێشتخانە سکچوون و ڕشانەوەم هەیە"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "long", "text": "سڵاو، لەگەڵ هاوڕێکانم چووینە چێشتخانەیەک بۆ ئاهەنگی لەدایکبوونی یەکێکیان. دوای ئەو خواردنە، لە دوێنێوە سکچوون و ڕشانەوەم هەیە. نازانم هاوڕێکانیشم وان یان نا."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "casual", "text": "وەڵا لە دوێنێوە کە لە چێشتخانەیەک نانم خوارد سکم ئەچێ و ئەڕشێمەوە"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "reordered", "text": "دوای ئەوەی لە چێشتخانەیەک نانم خوارد، لە دوێنێوە ڕشانەوە و سکچوونم هەیە"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "phone", "text": "لەدوێنێوە سکچوون و ڕشانەوم هەیە دوای خواردن لە چێشتخانەیک"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "ckb", "style": "plain", "text": "لە دوێنێوە، دوای ئەوەی لە چێشتخانەیەک نانم خوارد، خواردن دەهێنمەوە و سکیشم شل بووە"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "short", "text": "میزکردن ئازار و سووتانەوەی هەیە، زۆر جار پێویستە بچمە ئاودەست"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "long", "text": "سڵاو، ببورە کە ئەم پرسیارە دەکەم، شەرم دەکەم. لە کاتی میزکردندا ئازار و سووتانەوەم هەیە، و زۆر جار پێویستە بچمە ئاودەست، ئەمەش لە سەرکار زۆر ناخۆشە چونکە زۆربەی کات لە کۆبوونەوەدام."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "casual", "text": "وەڵا کە میز ئەکەم ئەسووتێتەوە و ئەیەشێ، زوو زوویش ئەبێ بچمە سەرئاو"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "reordered", "text": "زۆر جار پێویستم بە چوونە ئاودەستە، و هەر کە میز دەکەم ئازار و سووتانەوەم هەیە"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "phone", "text": "لەکاتی میزکردن ئازارو سوتانەوەم هەیە زۆرجار پێویستە بچمە ئاودەست"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "ckb", "style": "plain", "text": "کاتێک دەچمە ئاودەست و میز دەکەم دەسووتێت و دەئێشێت، زۆر جاریش هەست دەکەم دەبێت دیسان بچمەوە"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "short", "text": "ئازاری تیژ لە خوارەوەی پشتمەوە دەچێتە لاقی چەپم، لەگەڵ سڕبوون"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "long", "text": "سڵاو، من فەرمانبەرم و سێ منداڵم هەیە، بۆیە زۆر خەمی ئەوەمە کە نەتوانم کار بکەم. ئازارێکی تیژ هەیە لە خوارەوەی پشتمەوە بۆ لاقی چەپم دادەبەزێت، لەگەڵیشیدا سڕبوون هەیە."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "casual", "text": "کاکە ئازارێکی تیژ لە خوارەوەی پشتمەوە دێتە خوار بۆ لاقی چەپم، لەگەڵیشیا سڕ ئەبێ"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "reordered", "text": "سڕبوون و ئازارێکی تیژم هەیە، ئازارەکە لە خوارەوەی پشتمەوە دەست پێدەکات و دادەبەزێت بۆ لاقی چەپم"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "phone", "text": "ئازارێکی تیژ لەخوارەوەی پشتمەوە بۆ لاقی چەپم دادەبزێت لەگەڵ سڕبون"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "ckb", "style": "plain", "text": "ئێشێکی وەک چەقۆ لە بەشی خوارەوەی پشتمەوە دەست پێدەکات و بەرەو خوار دەڕوات بۆ لاقی چەپم، لەگەڵیشیدا وەک ئەوەی هەستی تێدا نەمابێت"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "short", "text": "پشتی لاقی چەپم ئاوساو و سوور و بە ئازارە"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "long", "text": "سڵاو، من مامۆستام و ئەم هەفتەیە کارم زۆرە، بۆیە نیگەرانم. پشتی لاقی چەپم ئاوساوە، سوور بووە و دێشێت. هاوسەرەکەم نیگەرانە و وتی با لێرە بپرسم."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "casual", "text": "وەڵا پشتی لاقی چەپم ئاوساوە، سووریش هەڵگەڕاوە و ئەیەشێ"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "reordered", "text": "ئازارم هەیە لە پشتی لاقی چەپم، سوور بووە و ئاوساویشە"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "phone", "text": "پشتی لاقی چەپم ئاوساوەو سورەو دێشێ"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "ckb", "style": "plain", "text": "پشتەوەی لاقی چەپم بای کردووە و گەورە بووە، ڕەنگی سوور بووە و دەئێشێت"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "short", "text": "لایەکی دەموچاوم لار بووە، لەناکاویش قسەکردنم قورس بووە"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "long", "text": "سڵاو، لە ماڵەوە بووم و چام دەخواردەوە. دەموچاوم لە لایەکەوە لار بووە، و لەناکاو قسەکردنم قورس بووە. زۆر ترساوم و خێزانەکەم لە تەنیشتمە."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "casual", "text": "کاکە دەموچاوم لایەکی خوار بووەتەوە، لەپڕیش قسەکردنم قورس بووە"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "reordered", "text": "لەناکاو قسەکردنم قورس بووە، و دەموچاویشم لە لایەکەوە لار بووە"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "phone", "text": "دەموچاوم لەلایەکەوە لاربووە و لەناکاو قسکردنم قورسبووە"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "ckb", "style": "plain", "text": "لایەکی دەموچاوم شۆڕ بووەتەوە و وەک جاران نییە، لەپڕیش ناتوانم بە ڕوونی قسە بکەم"}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "short", "text": "چاوەکانم وشکن و وەک لمیان تێدا بێت، بە تایبەت دوای کۆمپیوتەر"}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "long", "text": "سڵاو، من ژمێریارم و ڕۆژانە زۆر لەسەر کۆمپیوتەر کار دەکەم. چاوەکانم وشکن و هەست دەکەم لمیان تێدایە، بە تایبەتی دوای ئەوەی ماوەیەک لەسەر کۆمپیوتەر کار دەکەم. هاوکارەکانم دەڵێن ئەوانیش هەمان شتیان هەیە."}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "casual", "text": "وەڵا چاوەکانم وشکن و وەک لمیان تێدا بێ وایە، بەتایبەت کە لە کۆمپیوتەر هەڵئەستم"}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "reordered", "text": "بە تایبەتی دوای کارکردن لەسەر کۆمپیوتەر، هەست دەکەم لم لە چاوەکانمدایە، چاوەکانیشم وشکن"}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "phone", "text": "چاوەکانم وشکن هەستی لم دەکەم بەتایبەتی دوای کارکردن لەسەر کۆمپیتەر"}
+{"set": "heldout.v1.json", "case": "h-eye-gritty-ckb", "locale": "ckb", "style": "plain", "text": "چاوەکانم وەک ئەوەی ئاویان تێدا نەمابێت، وەک ئەوەی لم کەوتبێتە ناویان، زیاتریش دوای ئەوەی لەسەر کۆمپیوتەر کار دەکەم"}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "short", "text": "لەناکاو سەرم زۆر بە توندی ئێشا، وەک تەقینەوە لە ناو سەرمدا"}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "long", "text": "سڵاو، لە چێشتخانەی ماڵەوە خەریکی چێشت لێنان بووم بۆ منداڵەکانم، لەناکاو سەرم زۆر بە توندی ئێشا، وەک ئەوەی شتێک لە ناو سەرمدا تەقیبێتەوە. زۆر ترساوم و نازانم چی بکەم."}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "casual", "text": "وەڵا لەپڕێکا سەرم زۆر توند ئێشا، وەک ئەوە وابوو شتێک لە ناو سەرمدا تەقییەوە"}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "reordered", "text": "وەک ئەوەی شتێک لە ناو سەرمدا تەقیبێتەوە، لەناکاو ئێشێکی زۆر توند کەوتە سەرم"}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "phone", "text": "لەناکاو سەرم زۆر بەتوندی ئێشا وەک ئەوەی شتێک لەناو سەرمدا تەقیبێتوە"}
+{"set": "heldout.v1.json", "case": "h-head-sudden-ckb", "locale": "ckb", "style": "plain", "text": "لەپڕ ئێشێکی زۆر بەهێز کەوتە ناو سەرمەوە، هەستم کرد وەک ئەوەی شتێک لە ناو سەرمدا بتەقێتەوە"}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "short", "text": "ددانم بە توندی دێشێ، دەموچاوم ئاوساوە، تایشم هەیە"}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "long", "text": "سڵاو، من کارمەندی بانکم و سبەی دەبێت بچمەوە سەر کار. ددانئێشەیەکی توندم هەیە و دەموچاوم ئاوساوە، هەروەها تایشم هەیە. نیگەرانم کە نەتوانم بچم بۆ ئیش."}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "casual", "text": "وەڵا ددانم زۆر خراپ ئەیەشێ، دەموچاوم ئاوساوە و تایشم لێ هاتووە"}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "reordered", "text": "تام هەیە، دەموچاوم ئاوساوە و ددانئێشەیەکی توندیشم هەیە"}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "phone", "text": "ددانئێشەیەکی تووندم هەیەو دەمو چاوم ئاوساوە تام هەیە"}
+{"set": "heldout.v1.json", "case": "h-mouth-swollen-face-ckb", "locale": "ckb", "style": "plain", "text": "ددانم ئێشێکی زۆر بەهێزی هەیە، دەموچاوم بای کردووە و گەورە بووە، لەشیشم گەرمە"}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "short", "text": "دوای نان سنگم دەسووتێتەوە و تامی ترش دێتە دەمم"}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "long", "text": "سڵاو، من حەزم لە خواردنی چەور و بەبەهاراتە، و هەمیشە لەگەڵ خێزانەکەم پێکەوە نان دەخۆین. دوای نانخواردن سووتانەوەیەک لە سنگمدا هەست پێدەکەم و تامێکی ترش دێتە دەمم. نیگەرانم و حەز دەکەم بپرسم."}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "casual", "text": "وەڵا کە نانم خوارد ئیتر سنگم ئەسووتێتەوە و تامی ترش دێتەوە دەمم"}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "reordered", "text": "تامێکی ترش دێتە دەمم و لە سنگیشمدا سووتانەوەیەک هەست پێدەکەم، ئەمە دوای نانخواردن ڕوودەدات"}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "phone", "text": "دوای نانخواردن سوتانەوەیەک لەسنگمدا هەستپێدەکەم وتامێکی ترش دێتە دەمم"}
+{"set": "heldout.v1.json", "case": "h-chest-heartburn-ckb", "locale": "ckb", "style": "plain", "text": "کە نانم خوارد ناو سنگم گەرم دادێت و دەسووتێت، و تامێکی ترش دێتەوە ناو دەمم"}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "short", "text": "پشتی لاقی ڕاستم ئاوساو و بە ئازارە، لەناکاویش هەناسەم توند بووە"}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "long", "text": "سڵاو، من لە ماڵەوەم و منداڵەکانم لە قوتابخانەن. پشتی لاقی ڕاستم ئاوساوە و دێشێت، و ئێستا لەناکاو هەناسەم توند بووە. زۆر دەترسم و نازانم چی بکەم."}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "casual", "text": "کاکە پشتی لاقی ڕاستم ئاوساوە و ئەیەشێ، لەپڕیش هەناسەم توند بووە"}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "reordered", "text": "لەناکاو هەناسەم توند بووە، هەروەها پشتی لاقی ڕاستم ئاوساوە و دێشێت"}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "phone", "text": "پشتی لاقی ڕاستم ئاوساوەو دێشێ لەناکاو هەناسەم تووند بوە"}
+{"set": "heldout.v1.json", "case": "h-leg-clot-ckb", "locale": "ckb", "style": "plain", "text": "پشتەوەی لاقی ڕاستم بای کردووە و دەئێشێت، لەپڕیش هەناسەدانم قورس بووە و هەوام بەش ناکات"}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "short", "text": "ناوقەدم دێشێ، شتێکی قورسم هەڵگرت"}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "long", "text": "سڵاو، ئێمە خەریکی گواستنەوەی ماڵین بۆ ماڵێکی نوێ و منیش یارمەتی براکەم دەدا. دوای ئەوەی شتێکی قورسم هەڵگرت، ناوقەدم دەستی کرد بە ئێشان و هێشتا دێشێت. نیگەرانم چونکە هێشتا زۆر کارمان ماوە."}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "casual", "text": "وەڵا شتێکی قورسم هەڵگرت، لەو کاتەوە کەمەرم ئەیەشێ"}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "reordered", "text": "دوای ئەوەی شتێکی قورسم هەڵگرت، ئازارێک کەوتە ناوقەدمەوە"}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "phone", "text": "ناو قەدم دێشێ دوای هەڵگرتی شتێکی قورس"}
+{"set": "heldout.v2.json", "case": "v2-ckb-lifting-back", "locale": "ckb", "style": "plain", "text": "پشتم لە بەشی خوارەوە، لای ناوقەدم، دەئێشێت لەوەتەی شتێکی قورسم بەرز کردەوە"}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "short", "text": "چەند ڕۆژە کۆکەی بەڵغەمدار و تام هەیە"}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "long", "text": "سڵاو، من لەگەڵ دایک و باوکم دەژیم و نامەوێت ئەوانیش نەخۆش بکەون. چەند ڕۆژێکە کۆکەیەکی بەڵغەمدارم هەیە و تایشم هەیە. لە سەرکاریش مۆڵەتم وەرگرتووە."}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "casual", "text": "وەڵا چەند ڕۆژێکە ئەکۆکم و بەڵغەمم لێ دێت، تایشم هەس"}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "reordered", "text": "تام هەیە، و چەند ڕۆژێکیشە کۆکەیەکی بەڵغەمدارم هەیە"}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "phone", "text": "چەندڕۆژێکە کۆکەیکی بەڵغەمدارم هەیەو تام هەیە"}
+{"set": "heldout.v2.json", "case": "v2-ckb-cough-fever", "locale": "ckb", "style": "plain", "text": "چەند ڕۆژێکە دەکۆکم و لەگەڵ کۆکەکەدا شتێکی خەست دێتە دەرەوە، لەشیشم گەرمە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "short", "text": "چاوەکانم سوورن، بەیانیان پێڵووەکانم دەنووسێن بە یەکەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "long", "text": "سڵاو، منداڵێکی بچووکم هەیە و نامەوێت ئەویش تووشی هەمان شت بێت. چاوەکانم سوور بوون و هەموو بەیانییەک کە لە خەو هەڵدەستم پێڵووەکانم پێکەوە نووساون. نازانم چی بکەم."}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "casual", "text": "وەڵا چاوەکانم سوور هەڵگەڕاون، بەیانیانیش کە هەڵئەستم پێڵووەکانم ئەنووسێن بە یەکەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "reordered", "text": "بەیانیان پێڵووەکانم بە یەکەوە دەنووسێن، چاوەکانیشم سوور بوون"}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "phone", "text": "چاوەکانم سور بوون و بەیانیان پێڵوەکانم پێکەوە دەنووسێن"}
+{"set": "heldout.v3.json", "case": "v3-ckb-eyes-stuck", "locale": "ckb", "style": "plain", "text": "چاوەکانم ڕەنگیان سوور بووە، بەیانیانیش کە لە خەو هەڵدەستم پێڵووی سەرەوە و خوارەوەی چاوم بە یەکەوە لکاون"}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "short", "text": "لایەکی سەرم ترپە دەکات، ڕووناکی بێزارم دەکات، دڵم تێکدەچێت"}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "long", "text": "سڵاو، من دایکی سێ منداڵم و دەبوو ئەمڕۆ بچم بۆ ماڵی خوشکەکەم. لایەکی سەرم وەک دڵ لێدەدات، ڕووناکی بێزارم دەکات و دڵیشم تێکدەچێت. نیگەرانم چونکە منداڵەکان پێویستیان پێمە."}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "casual", "text": "وەڵا لایەکی سەرم وەک دڵ ترپە ترپ لێئەدا، ڕووناکیش بێزارم ئەکا و دڵم تێکئەچێ"}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "reordered", "text": "دڵم تێکدەچێت و ڕووناکی بێزارم دەکات، هەروەها لایەکی سەرم وەک دڵ لێدەدات"}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "phone", "text": "لایەکی سەرم وەک دڵ لێدەدات ڕوناکی بێزارم دەکات و دڵم تێکدەچێ"}
+{"set": "heldout.v3.json", "case": "v3-ckb-one-side-throb", "locale": "ckb", "style": "plain", "text": "لایەکی سەرم وەک ئەوەی دڵێکی تێدا بێت لێدەدات، ڕووناکیم پێ ناخۆشە، حەزیشم لە ڕشانەوەیە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "short", "text": "ئەژنۆی چەپم بەیانیان ڕەقە، لە سەرکەوتنی پەیژەدا دێشێ"}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "long", "text": "سڵاو، من لە نهۆمی سێیەم دەژیم و بیناکەمان ئاسانسۆری نییە، بۆیە ڕۆژانە چەند جار پەیژە سەردەکەوم. ئەژنۆی چەپم بەیانیان ڕەق دەبێت و کاتێک بە پەیژەدا سەردەکەوم دێشێت. نیگەرانم چونکە ناتوانم لێی دوور بکەومەوە."}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "casual", "text": "وەڵا ئەژنۆی چەپم بەیانیان ڕەق ئەبێ، کە پەیژەش سەرئەکەوم ئەیەشێ"}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "reordered", "text": "کاتێک بە پەیژەدا سەردەکەوم ئەژنۆی چەپم دێشێت، بەیانیانیش ڕەق دەبێت"}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "phone", "text": "ئەژنۆی چەپم بەیانیان ڕەقدەبێت کاتێ بەپەیژەدا سەردەکوم دێشێت"}
+{"set": "heldout.v3.json", "case": "v3-ckb-knee-stairs", "locale": "ckb", "style": "plain", "text": "ئەژنۆی چەپم بەیانیان کە هەڵدەستم وەک دار وشک دەبێت و بە ئاسانی ناچەمێتەوە، کاتێکیش بە پلیکانەدا دەچمە سەرەوە دەئێشێت"}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "short", "text": "سنگم قورسە، ئازارەکەی دەچێتە باڵی چەپم، ئارەقەی سارد دەکەمەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "long", "text": "سڵاو، لە ماڵەوە دانیشتبووم و سەیری هەواڵم دەکرد. سنگم قورس بووە و ئازارەکە دەچێتە باڵی چەپم، ئارەقەی ساردیش دەکەمەوە. هاوسەرەکەم لە تەنیشتمە و زۆر ترساوە."}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "casual", "text": "کاکە سنگم قورس بووە، ئازارەکەی ئەڕوا بۆ قۆڵی چەپم، ئارەقی ساردیشم کردووەتەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "reordered", "text": "ئارەقەی سارد دەکەمەوە، سنگم قورس بووە و ئازارەکەی بۆ باڵی چەپم دەڕوات"}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "phone", "text": "سنگم قورسبووە و ئازارەکە دەچێتە باڵی چەپم ئارقەی سارد دەکەمەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-chest-left-arm", "locale": "ckb", "style": "plain", "text": "وەک ئەوەی شتێکی قورس لەسەر سنگم دانرابێت، ئێشەکەی دەڕوات بۆ باڵی چەپم، لەشیشم ئارەقێکی سارد دەکاتەوە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "short", "text": "لە دوێنێوە سکچوونی ئاوەکیم هەیە، خوێنی تێدا نییە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "long", "text": "سڵاو، من لە ماڵەوە کار دەکەم و منداڵێکی ساوام هەیە بۆیە نیگەرانم. لە دوێنێوە سکم دەچێت و ئاوەکییە، بەڵام خوێنی تێدا نییە. هاوسەرەکەم وتی با بپرسم."}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "casual", "text": "وەڵا لە دوێنێوە سکم ئەچێ، وەک ئاو وایە، بەس خوێنی تیا نیە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "reordered", "text": "سکچوونەکەم ئاوەکییە و خوێنی تێدا نییە، لە دوێنێوە دەستی پێکردووە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "phone", "text": "لەدوێنێوە سکم دەچێت و ئاوەکیە بەڵام خوێنی تێدانییە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-watery-no-blood", "locale": "ckb", "style": "plain", "text": "لە دوێنێوە سکم شل بووە و ئەوەی دەچێتە دەرەوە وەک ئاوە، بەڵام هیچ خوێنی تێدا نییە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "short", "text": "ددانێکی خوارەوەم زۆر دێشێ، ڕوومەتم کەمێک ئاوساوە، هەناسەم ئاساییە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "long", "text": "سڵاو، من خوێندکاری زانکۆم و ئەم هەفتەیە تاقیکردنەوەم هەیە. ددانێکی خوارەوەم زۆر دێشێت و ڕوومەتم کەمێک ئاوساوە، بەڵام هەناسەدانم ئاساییە. دایکم وتی با پرسیار بکەم."}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "casual", "text": "وەڵا ددانێکی خوارەوەم زۆر ئەیەشێ، ڕوومەتیشم تۆزێ ئاوساوە، بەس هەناسەم ئاساییە هیچی نیە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "reordered", "text": "هەناسەدانم ئاساییە، بەڵام ڕوومەتم کەمێک ئاوساوە و ددانێکی خوارەوەشم زۆر دێشێت"}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "phone", "text": "ددانێکی خوارەوەم زۆر دێشێت وڕوومەتم کەمێک ئاوساوە هەناسەدانم ئاسایە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-tooth-cheek", "locale": "ckb", "style": "plain", "text": "یەکێک لە ددانەکانی خوارەوەم زۆر دەئێشێت، ڕوومەتیشم کەمێک بای کردووە، بەڵام بە ئاسانی هەناسە دەدەم و هیچ کێشەیەکم لە هەناسەدا نییە"}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "short", "text": "شەوان دەستی ڕاستم سڕ دەبێ، پەنجەکانم مێروولە دەکەن"}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "long", "text": "سڵاو، من لە دوکانێکی جلوبەرگ کار دەکەم و هاوسەرەکەم وتی با لێرە بپرسم. شەوان دەستی ڕاستم سڕ دەبێت و پەنجەکانم وەک مێروولە دەکەن. نازانم ئەمە لە چییەوەیە و هەندێک نیگەرانم."}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "casual", "text": "وەڵا شەوان دەستی ڕاستم سڕ ئەبێ، پەنجەکانیشم مێروولە مێروولە ئەکەن"}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "reordered", "text": "پەنجەکانم وەک مێروولە دەکەن و دەستی ڕاستم سڕ دەبێت، ئەمە شەوان ڕوودەدات"}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "phone", "text": "شەوان دەستی ڕاستم سڕدەبێت و پەنجەکانم وەک مێرولە دەکەن"}
+{"set": "heldout.v3.json", "case": "v3-ckb-hand-ants-night", "locale": "ckb", "style": "plain", "text": "شەوان دەستی ڕاستم وەک ئەوەی هەستی تێدا نەمابێت، پەنجەکانیشم هەست دەکەم وەک ئەوەی مێروولە بە سەریاندا بڕوات"}

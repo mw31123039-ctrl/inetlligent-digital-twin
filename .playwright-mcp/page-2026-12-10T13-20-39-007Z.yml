@@ -1,0 +1,236 @@
+- generic [ref=f2e3]:
+  - link "Skip to main content" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e5]:
+    - link "HumanTwin overview" [ref=f2e7] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=f2e8]: HumanTwin
+    - generic [ref=f2e10]: Intelligent health workspace
+    - generic [ref=f2e11]: Eye prototype
+    - generic [ref=f2e13]:
+      - button "Use dark theme" [ref=f2e14] [cursor=pointer]:
+        - generic [ref=f2e17]: Dark
+      - button "Increase text size" [ref=f2e18] [cursor=pointer]:
+        - generic [ref=f2e22]: Text size
+      - generic "Language" [ref=f2e23] [cursor=pointer]:
+        - combobox "Language" [ref=f2e29]:
+          - option "English" [selected]
+          - option "کوردی (سۆرانی)"
+          - option "العربية"
+      - button "Help and demo information" [ref=f2e31] [cursor=pointer]
+      - button "Member, Account menu" [ref=f2e367] [cursor=pointer]:
+        - generic [ref=f2e41]: Member
+  - complementary "Main navigation" [ref=f2e44]:
+    - generic [ref=f2e45]: YOUR WORKSPACE
+    - navigation [ref=f2e46]:
+      - button "Overview" [ref=f2e47] [cursor=pointer]
+      - button "Body explorer" [ref=f2e54] [cursor=pointer]
+      - button "Clinical assistant" [ref=f2e63] [cursor=pointer]
+      - button "Care team" [ref=f2e68] [cursor=pointer]
+      - button "Dental studio" [ref=f2e75] [cursor=pointer]
+      - button "Patient twin" [ref=f2e80] [cursor=pointer]
+      - button "Health dashboard" [ref=f2e84] [cursor=pointer]
+      - button "Cancer research" [ref=f2e88] [cursor=pointer]
+      - button "Triage game" [ref=f2e95] [cursor=pointer]
+      - button "Surgery game" [ref=f2e99] [cursor=pointer]
+      - button "Assessments" [ref=f2e107] [cursor=pointer]
+      - button "History" [ref=f2e112] [cursor=pointer]
+      - button "Settings" [ref=f2e118] [cursor=pointer]
+    - generic [ref=f2e123]:
+      - generic [ref=f2e124]:
+        - strong [ref=f2e129]: A guided space to explore
+        - paragraph [ref=f2e130]: Explore the scripted questionnaire with mock inputs.
+        - generic [ref=f2e131]: Demo data stays in this browser
+      - generic [ref=f2e133]:
+        - generic [ref=f2e134]: HumanTwin
+        - generic [ref=f2e135]: v1.0 demo
+  - main [ref=f2e136]:
+    - generic [ref=f2e137]:
+      - generic [ref=f2e138]:
+        - generic [ref=f2e139]:
+          - text: WORKSPACE
+          - generic [ref=f2e142]: Body explorer
+        - heading "Where does it hurt?" [level=1] [ref=f2e143]
+        - paragraph [ref=f2e144]: Select an area to explore anatomy or start a focused assessment.
+      - button "New assessment" [ref=f2e145] [cursor=pointer]
+    - generic [ref=f2e147]:
+      - generic "Chat mode" [ref=f2e148]:
+        - button "AI assistant" [ref=f2e149] [cursor=pointer]
+        - button "Scripted demo" [pressed] [ref=f2e150] [cursor=pointer]
+      - generic [ref=f2e151]: Adaptive eye interview and learning library; clinical review pending
+    - button "Open detailed eye explorer · 63 structures" [ref=f2e152] [cursor=pointer]:
+      - text: Open detailed eye explorer · 63 structures
+      - generic [aria-hidden] [ref=f2e153]: →
+    - generic [ref=f2e154]:
+      - region "Interactive body explorer" [ref=f2e155]:
+        - generic [ref=f2e156]:
+          - generic "Body display mode" [ref=f2e157]:
+            - button "2D" [ref=f2e158] [cursor=pointer]
+            - button "3D" [pressed] [ref=f2e159] [cursor=pointer]
+          - generic [ref=f2e164]: INTERACTIVE MODEL
+        - generic [ref=f2e166]:
+          - generic [ref=f2e167]:
+            - strong [ref=f2e168]: Your body view
+            - generic [ref=f2e169]: Preference for this account on this browser
+          - group "Choose body representation" [ref=f2e170]:
+            - button "Reference person" [ref=f2e171] [cursor=pointer]
+            - button "Organs & bones" [pressed] [ref=f2e172] [cursor=pointer]
+            - button "My 3D model" [ref=f2e173] [cursor=pointer]
+        - generic [ref=f2e174]:
+          - generic [ref=f2e175]:
+            - 'application "Reference organs and bones. Selected: Eyes. Drag to rotate, pinch or scroll to zoom. Arrow keys rotate, plus and minus zoom. Click or tap an organ to learn about it, or use the organ buttons. Choose anatomical points from the Body points list. Use the region buttons for keyboard selection." [ref=f2e368]'
+            - generic:
+              - button "Body points 45" [ref=f2e370] [cursor=pointer]:
+                - text: Body points
+                - generic [ref=f2e371]: "45"
+              - status
+            - generic: ANTERIOR VIEW
+          - status [ref=f2e181]: Full body view
+        - generic [ref=f2e182]:
+          - generic [ref=f2e183]:
+            - button "Zoom in" [ref=f2e184] [cursor=pointer]
+            - button "Zoom out" [ref=f2e186] [cursor=pointer]
+            - button "Reset" [ref=f2e188] [cursor=pointer]
+          - generic "Body orientation" [ref=f2e193]:
+            - button "Front" [pressed] [ref=f2e194] [cursor=pointer]
+            - button "Back" [ref=f2e195] [cursor=pointer]
+            - button "Left side" [ref=f2e196] [cursor=pointer]
+            - button "Right side" [ref=f2e197] [cursor=pointer]
+        - generic [ref=f2e198]:
+          - generic [ref=f2e199]: SELECT AN AREA
+          - generic [ref=f2e200]:
+            - button "Eyes" [pressed] [ref=f2e201] [cursor=pointer]
+            - button "Head" [ref=f2e205] [cursor=pointer]
+            - button "Chest" [ref=f2e211] [cursor=pointer]
+            - button "Abdomen" [ref=f2e214] [cursor=pointer]
+            - button "Dental pain" [ref=f2e217] [cursor=pointer]
+            - button "Braces & bite" [ref=f2e221] [cursor=pointer]
+        - paragraph [ref=f2e226]: Selected reference organs and bones from BodyParts3D. This is educational anatomy, not a scan of the user.
+      - generic [ref=f2e236]:
+        - generic [ref=f2e237]:
+          - generic [ref=f2e238]: Left eye model · reported side not set
+          - button "3D anatomy & saved summary ↗" [ref=f2e239] [cursor=pointer]
+        - region "Adaptive eye symptom interview" [ref=f2e241]:
+          - generic [ref=f2e242]:
+            - generic [ref=f2e243]:
+              - text: ADAPTIVE EYE INTERVIEW · DRAFT
+              - heading "Symptom assistant" [level=3] [ref=f2e244]
+            - button "Start over" [ref=f2e245] [cursor=pointer]
+          - paragraph [ref=f2e246]: A selected structure is learning context, not a diagnosis or the origin of a symptom. Free text stays in its original language. Lexical recognition is limited; use the explicit safety buttons for these events.
+          - generic [ref=f2e247]:
+            - checkbox "I am using synthetic examples to evaluate this unreviewed educational prototype, not real patient triage." [ref=f2e248]
+            - generic [ref=f2e249]: I am using synthetic examples to evaluate this unreviewed educational prototype, not real patient triage.
+          - generic [ref=f2e250]:
+            - generic [ref=f2e251]: Interrupt for a safety event
+            - button "Sudden vision loss" [disabled] [ref=f2e252]
+            - button "Chemical splash" [disabled] [ref=f2e253]
+            - button "Penetrating injury" [disabled] [ref=f2e254]
+            - button "Flashes / curtain" [disabled] [ref=f2e255]
+          - log "Eye interview conversation"
+          - generic [ref=f2e256]:
+            - text: CONCERN
+            - heading "What is the main eye concern in this synthetic example?" [level=4] [ref=f2e257]
+            - group "What is the main eye concern in this synthetic example?" [ref=f2e258]:
+              - button "Pain" [disabled] [ref=f2e259]
+              - button "Burning" [disabled] [ref=f2e260]
+              - button "Itching" [disabled] [ref=f2e261]
+              - button "Grittiness" [disabled] [ref=f2e262]
+              - button "Foreign-body sensation" [disabled] [ref=f2e263]
+              - button "Redness" [disabled] [ref=f2e264]
+              - button "Watering" [disabled] [ref=f2e265]
+              - button "Dryness" [disabled] [ref=f2e266]
+              - button "Discharge" [disabled] [ref=f2e267]
+              - button "Crusting" [disabled] [ref=f2e268]
+              - button "Swelling" [disabled] [ref=f2e269]
+              - button "Eyelid lump" [disabled] [ref=f2e270]
+              - button "Drooping eyelid" [disabled] [ref=f2e271]
+              - button "Eyelid twitching" [disabled] [ref=f2e272]
+              - button "Blurred vision" [disabled] [ref=f2e273]
+              - button "Double vision" [disabled] [ref=f2e274]
+              - button "Loss of vision" [disabled] [ref=f2e275]
+              - button "Flashes" [disabled] [ref=f2e276]
+              - button "Floaters" [disabled] [ref=f2e277]
+              - button "Curtain or shadow" [disabled] [ref=f2e278]
+              - button "Halos" [disabled] [ref=f2e279]
+              - button "Glare" [disabled] [ref=f2e280]
+              - button "Light sensitivity" [disabled] [ref=f2e281]
+              - button "Distorted lines" [disabled] [ref=f2e282]
+              - button "Blind spots" [disabled] [ref=f2e283]
+              - button "Colour changes" [disabled] [ref=f2e284]
+              - button "Poor night vision" [disabled] [ref=f2e285]
+              - button "Protrusion" [disabled] [ref=f2e286]
+              - button "Pain on eye movement" [disabled] [ref=f2e287]
+              - button "White pupil or reflection" [disabled] [ref=f2e288]
+              - button "New unequal pupils" [disabled] [ref=f2e289]
+            - text: Answer in your own words
+            - generic [ref=f2e290]:
+              - textbox "Answer in your own words" [disabled] [ref=f2e291]
+              - button "Send answer →" [disabled] [ref=f2e292]
+            - button "Not sure / skip · stays unknown" [disabled] [ref=f2e293]
+          - region "Assistant pain assessment" [ref=f2e294]:
+            - generic [ref=f2e295]:
+              - generic [ref=f2e296]:
+                - text: PAIN CHECK-IN
+                - heading "Let’s understand your pain" [level=4] [ref=f2e297]
+              - status [ref=f2e298]:
+                - text: —
+                - generic [ref=f2e299]: / 10
+            - paragraph [ref=f2e300]: Pain has not been rated yet. Choose 0–10, including 0 for no pain.
+            - button "Let the assistant choose" [disabled] [pressed] [ref=f2e301]
+            - generic [ref=f2e302]:
+              - text: Assistant-suggested pain level
+              - paragraph [ref=f2e303]: Describe how the pain feels and how it affects activities. I will suggest a score for you to confirm.
+              - button "Keep it unrated and continue" [disabled] [ref=f2e304]
+            - button "I will choose my own score" [disabled] [ref=f2e305]
+            - generic [ref=f2e306]:
+              - generic [ref=f2e307]: 0 · No pain
+              - generic [ref=f2e308]: 10 · Worst imaginable
+            - paragraph [ref=f2e309]: Suggested, confirmed and self-reported scores stay separate. Pain severity never cancels a warning about vision loss or injury.
+          - group [ref=f2e310]:
+            - generic "Ask and learn · 195 topics" [ref=f2e311] [cursor=pointer]
+    - region "Eye assessment summary" [ref=f2e312]:
+      - heading "Reported summary" [level=3] [ref=f2e313]
+      - paragraph [ref=f2e314]: Draft educational preview · synthetic examples only · live clinical triage disabled
+      - paragraph [ref=f2e315]: Pain has not been rated yet. Choose 0–10, including 0 for no pain.
+      - generic [ref=f2e316]:
+        - generic [ref=f2e317]:
+          - term [ref=f2e318]: Reported side
+          - definition [ref=f2e319]: Unknown
+        - generic [ref=f2e320]:
+          - term [ref=f2e321]: Reported location
+          - definition [ref=f2e322]: Not sure
+        - generic [ref=f2e323]:
+          - term [ref=f2e324]: Model side (learning only)
+          - definition [ref=f2e325]: Patient’s left
+        - generic [ref=f2e326]:
+          - term [ref=f2e327]: Pain / 10
+          - definition [ref=f2e328]: Unknown
+      - group [ref=f2e329]:
+        - generic "Reported symptoms & answers" [ref=f2e330] [cursor=pointer]
+        - generic [ref=f2e331]:
+          - generic [ref=f2e332]:
+            - term [ref=f2e333]: Which eye is affected, from the patient’s perspective?
+            - definition [ref=f2e334]: Not sure
+          - generic [ref=f2e335]:
+            - term [ref=f2e336]: Where does the problem seem to be?
+            - definition [ref=f2e337]: Not sure
+          - generic [ref=f2e338]:
+            - term [ref=f2e339]: pain entry mode
+            - definition [ref=f2e340]: assistant
+      - group [ref=f2e341]:
+        - generic "Anatomy explored · separate from symptom location" [ref=f2e342] [cursor=pointer]
+      - group [ref=f2e343]:
+        - 'generic "Warning sign states: present / absent / unknown" [ref=f2e344] [cursor=pointer]'
+      - group [ref=f2e345]:
+        - generic "Information still missing" [ref=f2e346] [cursor=pointer]
+      - paragraph [ref=f2e347]: Urgency is not established. An eye professional needs to assess the cause; incomplete answers or no pain do not rule out a serious problem.
+      - paragraph [ref=f2e349]: eye-draft-2026-12-07.1 · DRAFT · Urgency not established · 2026-12-10T13:20:19.266Z
+    - generic [ref=f2e227]:
+      - generic [ref=f2e228]: Intelligent Digital Twin of the Human Body
+      - generic [ref=f2e230]:
+        - text: Scripted demonstration
+        - generic [ref=f2e231]: ·
+        - text: Not a medical diagnosis
+  - status [ref=f2e372]:
+    - text: Signed in. Your workspace is ready.
+    - button "Dismiss notification" [ref=f2e376] [cursor=pointer]

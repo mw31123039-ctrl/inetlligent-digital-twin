@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { acceptResult, blankHistory, emptyStatus, parseStatus, pathways, preferredModality, researchRecord, validateResult } from '../../src/cancer/model'
 import type { CancerResult, ModelStatus, ResearchImage } from '../../src/cancer/model'
-import { classMeaning, clinicalReview, guideFor, heatColor, reportHtml, sampleGrid, summarize } from '../../src/cancer/report'
+import { classMeaning, clinicalReview, guideFor, heatColor, reasonText, reportHtml, sampleGrid, summarize } from '../../src/cancer/report'
 
 const image: ResearchImage = { dataUrl: 'private-image-bytes', sha256: 'a'.repeat(64), width: 64, height: 48 }
 const model: ModelStatus = { modality: 'skin_photo', configured: true, state: 'configured-unvalidated', model_version: 'software-test-v1', target: 'Synthetic software fixture', weights_sha256: 'b'.repeat(64) }
@@ -47,6 +47,9 @@ describe('cancer research boundaries', () => {
     expect(acceptResult(rejected(), 'skin', 'skin_photo', image.sha256, model).outcome).toBe('input-rejected')
     const inconclusive = { ...fixture(), outcome: 'inconclusive', outcome_reasons: ['low-confidence'], finding_label: null, confidence: confidence('melanoma', .55, 'low'), scores: [{ label: 'melanoma', value: .55 }, { label: 'melanocytic_Nevi', value: .45 }] }
     expect(validateResult(inconclusive).outcome).toBe('inconclusive')
+    const outlined = { ...fixture(), outcome: 'inconclusive', outcome_reasons: ['lesion-outlined'], finding_label: null, confidence: confidence('normal', .8, 'moderate'), scores: [{ label: 'normal', value: .8 }, { label: 'malignant', value: .2 }] }
+    expect(validateResult(outlined).outcome_reasons).toEqual(['lesion-outlined'])
+    expect(reasonText['lesion-outlined']).toMatch(/outline model/)
     for (const broken of [
       { ...rejected(), scores: [{ label: 'a', value: 1 }, { label: 'b', value: 0 }] },
       { ...rejected(), image_checks: checks() },

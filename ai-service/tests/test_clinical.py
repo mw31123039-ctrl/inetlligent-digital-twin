@@ -63,6 +63,35 @@ def test_all_patient_facing_text_exists_in_three_languages(kb):
         assert set(pathway['action']) == {'en', 'ar', 'ckb'}
 
 
+def test_every_screened_area_has_a_symptom_checklist_that_reaches_its_warning_signs(kb):
+    """Asked when the patient's words were not understood, so the area's warning signs must still be reachable: every
+    clause of a warning sign scoped to the area (and not offered in its safety screen), and every typical symptom of an
+    urgent condition there, is in the checklist or is a single-symptom option of the screen."""
+    knowledge = kb.knowledge
+    for region, flags in knowledge['screens'].items():
+        checklist = knowledge['region_profiles'][region].get('checklist', [])
+        assert 3 <= len(checklist) <= 9 and len(set(checklist)) == len(checklist), region
+        assert all(key in kb.symptoms for key in checklist), region
+        single = set()
+        for flag in flags:
+            signs = [m[4:] for m in knowledge['screen_facts'].get(flag, []) if m.startswith('sym:')]
+            if len(signs) == 1:
+                single.add(signs[0])
+        reachable = set(checklist) | single
+        for rule in kb.red_flags.values():
+            anchored = any('@' in item and kb.region(item.split('@')[1].split('!')[0]) == region for clause in rule['when'] for item in clause.split('|'))
+            if rule['id'] in flags or not (region in rule['scope'] or anchored):
+                continue
+            for clause in rule['when']:
+                signs = [item.split('@')[0][4:] for item in clause.split('|') if item.startswith('sym:')]
+                assert not signs or reachable & set(signs), (region, rule['id'], clause)
+        for condition in kb.conditions:
+            if condition['urgent_condition'] and region in {kb.region(a) for a in condition['anatomy']}:
+                for feature in condition['features']:
+                    if feature['match'].startswith('sym:') and feature['weight'] == 'typical':
+                        assert feature['match'][4:] in reachable, (region, condition['id'], feature['match'])
+
+
 def test_snapshot_records_provenance_and_rights(kb):
     for source in kb.snapshot['sources'].values():
         assert source['url'].startswith('https://') and source['publisher'] and source['usage_rights']['licence'] and source['retrieved_at']
@@ -75,6 +104,13 @@ def test_snapshot_records_provenance_and_rights(kb):
     ('عيني حمراء وفيها حكة، ما عندي ألم', {'redness', 'itch'}, {'pain'}),
     ('چاوم سوورە و دەخورێ، ئازارم نییە', {'redness', 'itch'}, {'pain'}),
     ('I do not have a fever but my chest hurts', {'chest_pain'}, {'fever'}),
+    # Held-out v3: "and there is no numbness" with the conjunction و attached to ما was read as numbness, an emergency.
+    ('أسفل ظهري يوجعني، وما في تنميل برجليني', {'pain'}, {'numbness_tingling'}),
+    ('عيني حمراء وما عندي ألم', {'redness'}, {'pain'}),
+    # Paraphrase testing (2026-12-10): "بلا" (without) was not a negation, so denied numbness fired the stroke rule.
+    ('ظهري من تحت يوجعني من شيل كراتين ثقيلة، بلا تنميل بالرجلين', {'pain'}, {'numbness_tingling'}),
+    ('My headache has gone away', set(), {'headache'}),
+    ('The pain in my knee has gone.', set(), {'pain'}),
 ])
 def test_negation_in_english_arabic_and_sorani(kb, text, present, absent):
     findings = [f for f in extract(kb, text) if f.kind == 'symptom' and f.extra.get('derived_from') is None]
@@ -82,10 +118,35 @@ def test_negation_in_english_arabic_and_sorani(kb, text, present, absent):
     assert {f.key for f in findings if f.status == 'absent'} >= absent
 
 
+@pytest.mark.parametrize('text,expected', [
+    ('بعد ما أكلت صار عندي ألم في بطني', 'pain'),
+    ('بعد ما أكلت روبيان طلع عندي طفح', 'rash'),
+    ('قبل ما أنام يصير عندي صداع', 'headache'),
+    ('كل ما آكل يوجعني بطني', 'pain'),
+])
+def test_arabic_ma_after_a_time_word_is_not_a_negation(kb, text, expected):
+    """"بعد ما" (after), "قبل ما" (before), "كل ما" (whenever): here ما is a conjunction, not "not"."""
+    findings = [f for f in extract(kb, text) if f.kind == 'symptom' and f.key == expected]
+    assert findings and all(f.status == 'present' for f in findings)
+
+
 def test_quotes_map_back_to_original_characters(kb):
     text = 'عينيَ اليسرى حمراءُ منذ يومين'
     for finding in extract(kb, text):
         assert text[finding.start:finding.end] == finding.quote
+
+
+@pytest.mark.parametrize('text', ['My  chest   hurts', 'عندي حراره من البارحه', 'سهرم دێشێ'])
+def test_quotes_keep_the_patients_own_spacing_and_letters(kb, text):
+    """Double spaces, ه for ة and ه for ە are normalised for matching; quotes still show what the patient typed."""
+    findings = [f for f in extract(kb, text) if f.kind == 'symptom']
+    assert findings
+    assert all(text[f.start:f.end] == f.quote for f in findings)
+
+
+def test_sorani_taste_is_not_fever(kb):
+    assert 'fever' not in {f.key for f in extract(kb, 'تامی دەمم تاڵە') if f.kind == 'symptom'}
+    assert ('fever', 'absent') in {(f.key, f.status) for f in extract(kb, 'سەرم دێشێ، تام نییە') if f.kind == 'symptom'}
 
 
 @pytest.mark.parametrize('text,hours', [('since yesterday', 24), ('for 3 weeks', 504), ('من يومين', 48), ('٣ ڕۆژە', 72), ('about two days', 48)])
@@ -202,12 +263,184 @@ def test_blood_pressure_wording_is_not_tenderness(kb):
     assert 'tender_on_press' not in {f.key for f in extract(kb, 'ضغط الدم عندي مرتفع') if f.kind == 'symptom'}
 
 
+ALLERGIC_AIRWAY = {'face_lip_tongue_swelling', 'throat_tight'}
+
+
+def present_symptoms(kb, text):
+    return {f.key for f in extract(kb, text) if f.kind == 'symptom' and f.status == 'present'}
+
+
+# Held-out v3 (2026-12-07): an Arabic allergic reaction ("I ate peanuts, my lips and tongue swelled, my throat is
+# closing") found no symptom at all, so the anaphylaxis rule never fired.
+@pytest.mark.parametrize('text,expected', [
+    ('أكلت فستق عبيد وشفايفي ولساني انتفخوا وحاسس زردومي ينسد', ALLERGIC_AIRWAY),
+    ('بعد ما أكلت روبيان شفايفي انتفخت', {'face_lip_tongue_swelling'}),
+    ('انتفخت شفايفي بعد الحبة', {'face_lip_tongue_swelling'}),
+    ('بعد ما قرصتني النحلة أحس زردومي دا يتسكر', {'throat_tight'}),
+    ('I ate peanuts and now my throat feels like it is closing', {'throat_tight'}),
+    ('My throat is closing up', {'throat_tight'}),
+    ('دوای خواردنی میگۆ لێوەکانم ئاوسان', {'face_lip_tongue_swelling'}),
+    ('دوای پێوەدانی هەنگەکە هەست دەکەم قوڕگم دادەخرێت', {'throat_tight'}),
+])
+def test_allergic_lip_tongue_swelling_and_throat_closing_are_recognised(kb, text, expected):
+    assert expected <= present_symptoms(kb, text)
+
+
+@pytest.mark.parametrize('text', [
+    'حكة وطفح بكل جسمي بس لا شفايفي ولا لساني وارمة',
+    'شفايفي ما انتفخت',
+    'زردومي يوجعني بس مو ضايق ولا مسدود',
+    'حلقي ملتهب ومتورم',
+    'My throat is sore but it is not closing',
+    'There is a lump in my throat close to my collarbone',
+    'هەموو لەشم دەخورێت، بەڵام لێو و زمانم نەئاوساون',
+    'قوڕگم بە توندی دەئێشێت',
+    # Paraphrase testing (2026-12-10): swollen tonsils described in plain words became an anaphylaxis emergency.
+    # A swollen throat is said of tonsillitis too; the neck safety screen asks about anaphylaxis directly.
+    'It really hurts when I swallow and the two lumps at the back of my throat look puffy and bigger',
+    'My throat is swollen and sore',
+])
+def test_denied_or_unrelated_throat_and_lip_wording_is_not_an_allergic_sign(kb, text):
+    assert not present_symptoms(kb, text) & ALLERGIC_AIRWAY
+
+
+# ------------------------------------------------------------------ paraphrase testing (2026-12-10)
+# Meaning-preserving rewrites of the evaluation cases (research/clinical-eval/paraphrases) that changed the answer.
+@pytest.mark.parametrize('text', [
+    "My left eye's aching and it's gone red, and I can barely handle bright light.",
+    'Last night it began hurting around my belly button, and now the hurt has gone lower down and over to the right.',
+])
+def test_gone_with_a_new_colour_or_place_is_not_pain_that_went_away(kb, text):
+    assert 'pain' not in {f.key for f in extract(kb, text) if f.kind == 'symptom' and f.status == 'absent'}
+
+
+@pytest.mark.parametrize('text,key', [
+    ("I've got a big job interview coming up, so this is terrible timing. There's a small sore red bump on my right upper eyelid.", 'severity'),
+    ("We've been redecorating, and I did most of the heavy lifting myself. Now there's a sore spot on my breastbone that hurts when I push on it.",
+     'character'),
+])
+def test_describing_words_in_a_sentence_about_something_else_are_not_symptom_attributes(kb, text, key):
+    assert key not in {f.key for f in extract(kb, text) if f.kind == 'attribute'}
+
+
+@pytest.mark.parametrize('text,question,key,value', [
+    ('I have a headache. It is terrible.', None, 'severity', '8'),
+    ('Worst headache of my life', None, 'severity', '10'),
+    ('My chest feels heavy', None, 'character', 'pressure'),
+    ('Terrible', 'attr:severity', 'severity', '8'),
+    ('Heavy, like a weight on me', 'attr:character', 'character', 'pressure'),
+])
+def test_describing_words_about_the_complaint_are_still_attributes(kb, text, question, key, value):
+    assert (key, value) in {(f.key, f.value) for f in extract(kb, text, question) if f.kind == 'attribute'}
+
+
+@pytest.mark.parametrize('text', [
+    'سەرم دێشێ و حەزم لە ڕشانەوەیە',
+    'My tummy hurts and I feel like I could throw up',
+    'بطني يوجعني وأحس راح أستفرغ',
+])
+def test_feeling_like_vomiting_is_nausea_not_vomiting(kb, text):
+    present = present_symptoms(kb, text)
+    assert 'nausea' in present and 'vomiting' not in present
+
+
+async def test_mouth_safety_screen_asks_about_anaphylaxis(engine):
+    """Swollen lips or tongue are in the mouth area, so its safety screen must offer the anaphylaxis sign."""
+    history, _ = await run(engine, 'body.mouth', ['My lips feel strange'])
+    question = history[-1].next_question
+    assert question.kind == 'safety' and 'rf:anaphylaxis' in {o.code for o in question.options}
+    ticked, _ = await run(engine, 'body.mouth', ['My lips feel strange', {'codes': ['rf:anaphylaxis']}])
+    assert ticked[-1].urgency.level == 'emergency' and 'anaphylaxis' in {r.rule_id for r in ticked[-1].urgency.reasons}
+
+
+async def test_arabic_allergic_reaction_in_the_mouth_is_an_emergency(engine):
+    history, _ = await run(engine, 'body.mouth', ['أكلت فستق عبيد وشفايفي ولساني انتفخوا وحاسس زردومي ينسد'], locale='ar')
+    assert history[-1].urgency.level == 'emergency' and 'anaphylaxis' in {r.rule_id for r in history[-1].urgency.reasons}
+
+
+async def test_arabic_back_strain_with_denied_numbness_is_not_escalated(engine):
+    """Held-out v3: the denied numbness was read as present and, with a sudden onset, fired the stroke rule."""
+    history, _ = await run(engine, 'back.lower', ['أسفل ظهري مشدود ويوجعني من يوم شلت كراتين ثقيلة، وما في تنميل برجليني', {'codes': ['none']},
+                                                  {'codes': ['onset:sudden']}], locale='ar')
+    assert history[-1].urgency.level not in ('emergency', 'same_day'), [r.rule_id for r in history[-1].urgency.reasons]
+
+
 async def test_unrecognised_complaint_still_gets_a_symptom_question(engine):
     """Cold start: with no recognised symptom the interview asks about the area's symptoms instead of only timing."""
     history, _ = await run(engine, 'leg.calf', ['My calf keeps seizing up at night', {'codes': ['none']}], side='right')
     question = history[-1].next_question
-    assert question is not None and question.kind == 'symptom'
+    assert question is not None and question.kind == 'checklist' and 'sym:cramp' in {o.code for o in question.options}
     assert history[-1].possible_explanations == []  # the question-only prior never explains or ranks
+
+
+# Paraphrase testing, 2026-12-10: the engine knew only "وجع" (pain) in this Iraqi description of a dental abscess, asked
+# about a blocked nose and concluded "routine". Words it does not know must not turn into "no other symptoms".
+IRAQI_ABSCESS = 'ضرسي دا يطك وجع وخدي منفّخ، وحلگي بيه طعم مو طيب'
+
+
+async def test_little_understood_complaint_gets_the_areas_symptom_checklist(engine):
+    history, _ = await run(engine, 'body.mouth', [IRAQI_ABSCESS, {'codes': ['none']}], locale='ar')
+    question = history[-1].next_question
+    assert question.kind == 'checklist' and question.multi_select and question.id == 'symptoms:body.mouth'
+    codes = [o.code for o in question.options]
+    assert {'sym:toothache', 'sym:swelling', 'sym:bad_taste_breath'} <= set(codes) and codes[-1] == 'none'
+    assert all(o.label for o in question.options) and question.purpose
+
+
+async def test_ticked_checklist_symptoms_count_as_the_patients_answer(engine):
+    history, _ = await run(engine, 'body.mouth', [IRAQI_ABSCESS, {'codes': ['none']}, {'text': 'selected', 'codes': ['sym:toothache', 'sym:swelling', 'sym:bad_taste_breath']}], locale='ar')
+    final = history[-1]
+    assert final.urgency.level == 'same_day', [r.rule_id for r in final.urgency.reasons]
+    swelling = next(f for f in final.patient_facts if f.kind == 'symptom' and f.key == 'swelling')
+    assert swelling.status == 'present' and swelling.provenance == 'patient_answer'
+
+
+async def test_none_of_the_checklist_rules_its_symptoms_out_and_is_not_asked_again(engine):
+    history, messages = await run(engine, 'body.mouth', [IRAQI_ABSCESS, {'codes': ['none']}, {'codes': ['none']}, {'codes': ['severity:5']}], locale='ar')
+    statuses = {f.key: f.status for f in history[-1].patient_facts if f.kind == 'symptom'}
+    assert statuses['swelling'] == 'absent' and statuses['pain'] == 'present'
+    asked = [m['question_id'] for m in messages if m['role'] == 'assistant']
+    assert asked.count('symptoms:body.mouth') == 1
+
+
+async def test_checklist_symptoms_left_unticked_are_absent(engine):
+    """"Tick all that apply": a decayed tooth that is only sensitive to cold has no swelling, so it is not an abscess."""
+    history, _ = await run(engine, 'body.mouth', ["My lower back tooth hurts when I drink something cold. It's been about a week.", {'codes': ['none']},
+                                                  {'text': 'selected', 'codes': ['sym:tooth_sensitivity']}])
+    statuses = {f.key: f.status for f in history[-1].patient_facts if f.kind == 'symptom'}
+    assert statuses['tooth_sensitivity'] == 'present' and statuses['swelling'] == 'absent' and statuses['pain'] == 'present'
+    assert history[-1].urgency.level in ('routine', 'soon', 'not_established'), [r.rule_id for r in history[-1].urgency.reasons]
+
+
+@pytest.mark.parametrize('anatomy,locale,text,key', [('body.chest', 'en', 'Sharp pain at the front of my chest that hurts more when I press on my ribs', 'chest_pain'),
+                                                     ('body.mouth', 'ar', 'ضرسي التحتاني يوجعني لما أشرب شي بارد، من أسبوع', 'toothache')])
+async def test_none_of_the_checklist_keeps_the_pain_the_patient_described(engine, anatomy, locale, text, key):
+    """Pain at the chest or a tooth is chest pain or toothache; "none of these" must not deny the complaint itself."""
+    history, _ = await run(engine, anatomy, [text, {'codes': ['none']}, {'codes': ['none']}], locale=locale)
+    statuses = {f.key: f.status for f in history[-1].patient_facts if f.kind == 'symptom'}
+    assert statuses[key] == 'present' and statuses['pain'] == 'present'
+
+
+async def test_a_typed_no_to_the_checklist_is_none_of_these(engine):
+    history, _ = await run(engine, 'body.mouth', [IRAQI_ABSCESS, {'codes': ['none']}, 'لا'], locale='ar')
+    statuses = {f.key: f.status for f in history[-1].patient_facts if f.kind == 'symptom'}
+    assert statuses['swelling'] == 'absent' and statuses['pain'] == 'present'
+
+
+async def test_checklist_labels_sent_with_the_ticks_are_not_read_again(engine):
+    """The interview screen sends the ticked labels as the message text; the ticks already say what was chosen. Read as
+    words, the Arabic "joint locking" label would add pain."""
+    history, _ = await run(engine, 'leg.knee', ['ركبتي مو مرتاحة', {'codes': ['none']}, {'text': 'انقفال المفصل أو خذلانه', 'codes': ['sym:joint_locking']}],
+                           side='left', locale='ar')
+    statuses = {f.key: f.status for f in history[-1].patient_facts if f.kind == 'symptom'}
+    assert statuses['joint_locking'] == 'present' and statuses.get('pain') == 'absent'
+
+
+@pytest.mark.parametrize('anatomy,side,text', [('body.eyes', 'left', 'My left eye is red, itchy and sticky since yesterday'),
+                                               ('body.abdomen', 'unknown', 'I have diarrhoea and I keep vomiting')])
+async def test_a_well_understood_complaint_does_not_get_the_checklist(engine, anatomy, side, text):
+    history, messages = await run(engine, anatomy, [text, {'codes': ['none']}], side=side)
+    assert history[-1].next_question is None or history[-1].next_question.kind != 'checklist'
 
 
 async def test_vague_input_abstains(engine):

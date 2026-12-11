@@ -10,13 +10,15 @@ export interface Recognised { id: string; status: 'present' | 'absent' | 'uncert
 type Lang = 'en' | 'ar' | 'ckb'
 interface SymptomEntry { id: string; label: Record<Lang, string>; kind: string; group: string; terms: Partial<Record<Lang, string[]>> }
 
+// ه also stands for Arabic ة typed without its dots and for Sorani ە typed on an Arabic keyboard (as in text.py).
 const MAP: Record<string, string> = {
-  'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ۀ': 'ە',
+  'ي': 'ی', 'ى': 'ی', 'ك': 'ک', 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ة': 'ه', 'ە': 'ه', 'ۀ': 'ه', 'ھ': 'ه',
   '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4', '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
   '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4', '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
   '’': "'", '‘': "'", '`': "'", '“': '"', '”': '"', '–': '-', '—': '-',
 }
 const isDropped = (ch: string) => /[ـ‌‍‎‏ً-ْٰ]/u.test(ch)
+const isSpace = (ch: string) => /[ \t  ]/u.test(ch)  // a run of these becomes one space
 const mapChar = (ch: string) => MAP[ch] ?? ch
 const WORD = String.raw`[\p{L}\p{N}_]`
 // Python's \b is Unicode-aware; JavaScript's is ASCII-only even with the u flag, so it is spelled out.
@@ -43,7 +45,9 @@ class Normalised {
     const chars: string[] = [], index: number[] = []
     let position = 0
     for (const ch of original) {
-      if (!isDropped(ch)) {
+      if (isSpace(ch)) {
+        if (!chars.length || chars[chars.length - 1] !== ' ') { chars.push(' '); index.push(position) }
+      } else if (!isDropped(ch)) {
         for (const out of ch.normalize('NFC')) {
           const mapped = mapChar(out), lowered = mapped.toLowerCase()
           const value = [...lowered].length === 1 ? lowered : mapped
@@ -69,7 +73,7 @@ function languagesFor(text: string): Lang[] {
   return langs.length ? langs : ['en']
 }
 
-const CLAUSE_SPLIT = compilePattern(String.raw`[.!?;\n،؛؟]|\bbut\b|\bhowever\b|\bلكن\b|\bبس\b|بەڵام`, 'giu')
+const CLAUSE_SPLIT = compilePattern(normalisePattern(String.raw`[.!?;\n،؛؟]|\bbut\b|\bhowever\b|\bلكن\b|\bبس\b|بەڵام`), 'giu')  // matched on normalised text
 function clauseBounds(text: string, position: number): [number, number] {
   let start = 0, end = text.length
   for (const match of text.matchAll(CLAUSE_SPLIT)) {
@@ -82,6 +86,8 @@ function clauseBounds(text: string, position: number): [number, number] {
 
 const GENERIC = new Set(['pain', 'swelling', 'redness', 'lump', 'weakness', 'discharge', 'eye_dryness_grit', 'injury', 'stiffness', 'screen_use'])
 const SPECIFIC_PAIN = new Set(['headache', 'chest_pain', 'toothache', 'ear_pain', 'sore_throat'])
+/** A symptom word inside a longer phrase that means something else ("I feel like vomiting" is nausea). */
+const SWALLOWS: Record<string, string[]> = { nausea: ['vomiting'] }
 
 const doc = contract as unknown as {
   version: string; symptoms: SymptomEntry[]
@@ -125,6 +131,7 @@ export function recogniseSymptoms(text: string): Recognised[] {
   const overlaps = (x: Recognised, y: Recognised) => x.start < y.end && y.start < x.end
   const specific = findings.filter(f => !GENERIC.has(f.id) && f.id !== 'radiating_pain')
   findings = findings.filter(f => !(GENERIC.has(f.id) && specific.some(s => overlaps(f, s) && s.id !== f.id && s.end - s.start >= f.end - f.start)))
+  findings = findings.filter(f => !findings.some(s => (SWALLOWS[s.id] ?? []).includes(f.id) && s.start <= f.start && f.end <= s.end))
   for (const item of [...findings]) if (SPECIFIC_PAIN.has(item.id)) findings.push({ ...item, id: 'pain' })
   const seen = new Set<string>()
   return findings.filter(f => { const key = `${f.id}|${f.status}|${f.temporal}|${f.start}|${f.end}`; if (seen.has(key)) return false; seen.add(key); return true })

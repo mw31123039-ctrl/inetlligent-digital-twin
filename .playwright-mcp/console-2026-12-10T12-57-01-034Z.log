@@ -1,0 +1,39 @@
+[     706ms] [ERROR] Failed to load resource: the server responded with a status of 401 (Unauthorized) @ http://127.0.0.1:5173/api/me:1
+[ 1156529ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908577500' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1156536ms] [ERROR] [vite] Failed to reload /src/cancer/HeatmapImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1156537ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908577500' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1156537ms] [ERROR] [vite] Failed to reload /src/cancer/CancerLocalization.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1156730ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908577500' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1156730ms] [ERROR] [vite] Failed to reload /src/cancer/CancerResultCard.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1156731ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908577500' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1156731ms] [ERROR] [vite] Failed to reload /src/cancer/CancerWorkspace.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1156731ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908577500' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1156731ms] [ERROR] [vite] Failed to reload /src/cancer/RegionImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1170208ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908591186' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1170208ms] [ERROR] [vite] Failed to reload /src/cancer/CancerLocalization.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1170208ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908591186' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1170208ms] [ERROR] [vite] Failed to reload /src/cancer/HeatmapImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1170214ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908591186' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1170215ms] [ERROR] [vite] Failed to reload /src/cancer/CancerResultCard.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1170215ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908591186' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1170215ms] [ERROR] [vite] Failed to reload /src/cancer/CancerWorkspace.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1170215ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908591186' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1170215ms] [ERROR] [vite] Failed to reload /src/cancer/RegionImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1172210ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1172210ms] [ERROR] [vite] Failed to reload /src/cancer/HeatmapImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1172210ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1172210ms] [ERROR] [vite] Failed to reload /src/cancer/CancerLocalization.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1172364ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1172365ms] [ERROR] [vite] Failed to reload /src/cancer/RegionImage.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1172399ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1172399ms] [ERROR] [vite] Failed to reload /src/cancer/CancerWorkspace.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1172400ms] [ERROR] [vite] SyntaxError: The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization' @ http://127.0.0.1:5173/@vite/client:809
+[ 1172400ms] [ERROR] [vite] Failed to reload /src/cancer/CancerResultCard.vue. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:5173/@vite/client:809
+[ 1238579ms] [WARNING] [Vue warn]: Unhandled error during execution of async component loader 
+  at <AsyncComponentWrapper key=0 user=null twin-subject=undefined  ... > 
+  at <App> @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-POBAEZZK.js?v=b4efd7c0:2306
+[ 1238584ms] The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization'
+[ 1238989ms] [WARNING] [Vue warn]: Unhandled error during execution of async component loader 
+  at <AsyncComponentWrapper key=1 user= {id: 53, email: checklist-demo@example.test} twin-subject=undefined  ... > 
+  at <App> @ http://127.0.0.1:5173/node_modules/.vite/deps/chunk-POBAEZZK.js?v=b4efd7c0:2306
+[ 1238990ms] The requested module '/src/cancer/localization.ts?t=1796908593195' does not provide an export named 'paintLocalization'

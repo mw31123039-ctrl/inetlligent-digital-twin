@@ -1,10 +1,10 @@
 {
  "schema_version": "humantwin-triage-game-v1",
- "version": "triage-game-2026-12-07.1",
+ "version": "triage-game-2026-12-10.1",
  "generated_by": "ai-service/scripts/build-triage-game.py",
  "status": "Educational game. Synthetic developer-written stories; the answer key comes from the draft knowledge base (NHS-sourced rules, not clinician-reviewed). Not medical advice.",
- "engine_version": "clinical-engine-2026-12-07.1",
- "knowledge_version": "knowledge-2026-12-07.1",
+ "engine_version": "clinical-engine-2026-12-10.4",
+ "knowledge_version": "knowledge-2026-12-10.4",
  "symptoms_version": "symptoms-2026-11-16.1",
  "cases_version": "clinical-eval-cases-2026-11-17.1",
  "levels": [
@@ -386,7 +386,7 @@
       "explanations": [
        "Floaters and flashes (often harmless)"
       ],
-      "questions": 8,
+      "questions": 9,
       "flagged_from_story": false
      }
     }
@@ -1953,7 +1953,7 @@
       ],
       "pathway_label": "See a dentist soon",
       "explanations": [],
-      "questions": 3,
+      "questions": 6,
       "flagged_from_story": false
      }
     }
@@ -3224,7 +3224,7 @@
       "explanations": [
        "هەوکردنی ڕێڕەوی میز"
       ],
-      "questions": 13,
+      "questions": 10,
       "flagged_from_story": false
      }
     }
@@ -3881,7 +3881,7 @@
       "explanations": [
        "Carpal tunnel syndrome"
       ],
-      "questions": 7,
+      "questions": 8,
       "flagged_from_story": false
      }
     }
@@ -3939,7 +3939,7 @@
       "explanations": [
        "Plantar fasciitis (heel pain)"
       ],
-      "questions": 9,
+      "questions": 8,
       "flagged_from_story": false
      }
     }

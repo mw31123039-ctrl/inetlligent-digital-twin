@@ -191,6 +191,15 @@ class CancerResearchTest extends TestCase
             ->assertJsonPath('outcome_reasons', ['low-confidence'])->assertJsonPath('finding_label', null);
     }
 
+    public function test_a_normal_answer_contradicted_by_the_outline_model_reaches_the_user_as_inconclusive(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $outlined = [...$this->resultFixture(), 'outcome' => 'inconclusive', 'outcome_reasons' => ['lesion-outlined'], 'finding_label' => null];
+        Http::fake([config('ai.url').'/v1/cancer/analyze' => Http::response($outlined)]);
+        $this->postJson('/api/cancer/analyze', $this->payload())->assertOk()->assertJsonPath('outcome', 'inconclusive')
+            ->assertJsonPath('outcome_reasons', ['lesion-outlined'])->assertJsonPath('finding_label', null);
+    }
+
     public function test_service_failure_never_returns_a_placeholder_score(): void
     {
         $this->actingAs(User::factory()->create());

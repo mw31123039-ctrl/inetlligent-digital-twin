@@ -39,7 +39,8 @@ OUTLINE_CAVEATS = ('An outline marks where a supervised research model sees a pa
                    'No stage, grade or cell-level diagnosis can be read from an outline.',
                    'Not clinically validated; mask overlap was measured only on the model\'s own reference images.')
 INCONCLUSIVE = {'input-quality': 'the image quality limits the analysis', 'low-confidence': 'the model did not prefer any category strongly enough',
-                'unfamiliar-image': 'the image differs from the images the model was evaluated on'}
+                'unfamiliar-image': 'the image differs from the images the model was evaluated on',
+                'lesion-outlined': 'the classifier preferred "normal", but the separate outline model marked a possible lesion, so the image is not cleared'}
 
 
 class ImageTypeInput(BaseModel):
@@ -221,7 +222,7 @@ async def image_classify(arguments, ctx: ToolContext) -> ToolOutput:
         payload = CancerRequest(track=track, modality=modality, image_data_url=request.image.image_data_url, consent_local=request.consents.image_processing,
                                 modality_confirmed=request.image.confirmed_modality == modality, research_only_acknowledged=request.consents.research_use, explain=False)
         result = await asyncio.to_thread(infer_cancer, Path(ctx.settings.cancer_model_dir), payload, Path(ctx.settings.cancer_calibration_path),
-                                         Path(ctx.settings.cancer_image_type_model_dir))
+                                         Path(ctx.settings.cancer_image_type_model_dir), Path(ctx.settings.cancer_localization_model_dir))
     except FileNotFoundError:
         return _stop(IMAGE_CLASSIFY, 'not-installed', 'No research classifier installed for this image kind',
                      'No research classifier is installed for the confirmed image kind. No result was generated.', reason='not_installed', extra={'modality': modality, 'track': track})

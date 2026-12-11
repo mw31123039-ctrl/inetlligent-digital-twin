@@ -97,6 +97,103 @@ are rejected, flagged unfamiliar, or would still receive a finding.
 
 Heatmaps show model behaviour, not tumour boundaries; the result card and PDF say so.
 
+### Lesion location (separate supervised models)
+
+Only skin dermoscopy and breast ultrasound have an installed location model. Oral photographs have
+a trained candidate that is deliberately not installed (below); lung CT slices are in progress.
+
+Oral candidate, 2026-12-11 (`scripts/prepare-oral-localization.py`, OralTriD, Zenodo 15702341,
+CC BY 4.0): 764 clinical photos of oral lichen planus (OLP), leukoplakia (OLK) and benign ulcers
+(OBU) outlined by dental specialists. The release has 42 pairs of pixel-identical photos outlined
+twice; 41 agree (same diagnosis, median Dice .91) and are merged into one photo with both outlines,
+and one pair with different diagnoses and areas (OLK-n286 / OLP-n17) is dropped. The official val
+photos are the test set. ResNet-34 U-Net, 384 px, threshold .7 from validation. Test at the shipped
+512 px output: OLP .747 (62 photos, 5 below .5), OLK .737 (58, 8), OBU .621 (47, 14); published
+oral lesion segmentation is about .80. OralTriD has no cancer class. On the oral classifier's own
+held-out cancer photos (Mendeley, no outlines) the candidate outlined a plausible area on 4 of 6
+but missed the main tumour on 2 (a large ulcerated lesion and a gingival mass). Because the app
+would show the outline as "where to look" next to a cancer result, it is not installed; it is
+kept in `models/cancer-localization-candidates/oral_photo-oraltrid-20261211/`. An oral cancer
+outline set (Piyarathne et al., Zenodo 10664056, CC BY-NC-ND, on request) would be needed.
+
+Update 2026-12-10, `app/cancer_localization.region_mask`: the region used to be the model's 192/256 px
+grid, stretched to the photo, so its edge showed 5-10 px stair steps. It is now made at the photo's
+own resolution (longest side at most 512 px): the model output (logits) is resized smoothly before
+the threshold, separate specks under 10% of the largest region are dropped and holes inside a region
+are filled. The page draws it as a vector path (marching squares, two rounds of corner cutting), with
+a new default "Highlight" view: surroundings dimmed, region tinted, smooth outline.
+
+Measured against the expert reference masks, at the same 512 px resolution (validation was used to
+choose among 5 variants; test was run once):
+
+| Set | Images | Dice before | Dice after | Mean HD95 before | after |
+|---|---|---|---|---|---|
+| ISIC 2016 dermoscopy, validation | 131 | .9185 | .9201 | 29.7 px | 28.7 px |
+| ISIC 2016 dermoscopy, test | 379 | .8967 | .8983 | 33.8 px | 32.4 px |
+| BUSI breast ultrasound, validation | 120 | .8033 | .8043 | not recorded | not recorded |
+| BUSI breast ultrasound, test | 120 | .7514 | .7521 | 89.4 px | 88.9 px |
+
+The accuracy gain is small; the change is mainly a truthful edge instead of a grid artefact.
+Per-image test Dice after the change: dermoscopy median .934, 10th percentile .808, 8/379 below .5;
+breast ultrasound median .895, 22/120 below .5 (missed lesions and regions proposed on normal
+images). The outline marks the lesion, benign or malignant; it does not say where cancer is.
+
+Update 2026-12-11, breast ultrasound location model retrained on BUSI plus BUS-BRA
+(`scripts/prepare-breast-localization.py`; BUS-BRA from Zenodo record 8231412, 1,875 images from
+1,064 patients with expert lesion outlines). BUS-BRA is split by patient with the dataset's own
+5-fold assignment (fold 1 test, fold 2 validation, folds 3-5 training); BUSI keeps its earlier
+split, which has no near-copies across splits (perceptual hash within 4 bits). Same architecture
+(ResNet-34 U-Net, 256 px); threshold 0.3 chosen on validation. Test, at the shipped 512 px output:
+
+| Test set | Lesion images | Mean Dice before | after | Median after | Below .5 before | after | Mean HD95 before | after |
+|---|---|---|---|---|---|---|---|---|
+| BUS-BRA (patients never seen) | 376 | .630 | .891 | .925 | 104 | 7 | 124.3 px | 16.5 px |
+| BUSI | 101 | .746 | .731 | .884 | 18 | 21 | 88.8 px | 74.6 px |
+
+On BUSI normal images both models leave 15 of 19 empty. The BUSI change is not significant: paired
+bootstrap of the per-image Dice difference −.015, 95% interval −.049 to +.014 (12 images better,
+14 worse). The old model failed on images from another hospital's scanner (BUS-BRA); the new one
+does not, at no measurable cost on BUSI. The previous model is kept in
+`models/cancer-localization-archive/breast_ultrasound-20261207/`.
+
+External test, never used for training or threshold choice: BrEaST-Lesions_USG (The Cancer
+Imaging Archive, CC BY 4.0; Pawłowska et al., Sci Data 2024), 256 images of 256 patients from
+Poland, 197 biopsy-confirmed (`scripts/prepare-breast-external-test.py`; only the tumour outline is
+the reference).
+
+| BrEaST | Lesion images | Mean Dice | Median | Below .5 | Mean HD95 | Normal images left empty |
+|---|---|---|---|---|---|---|
+| Previous model | 252 | .561 | .818 | 91 | 217.0 px | 4/4 |
+| New model | 252 | .689 | .873 | 57 | 110.8 px | 3/4 |
+
+Published cross-hospital breast ultrasound segmentation Dice is about .49-.66, so .69 is in line
+with, not beyond, the state of the art; one image in five is still outlined poorly on a new device.
+
+### Breast classifier on the external BrEaST set
+
+The installed breast classifier (EfficientNetV2-S, BUSI + 30% of BUS-BRA) was run on the same
+external images through the app's own path (browser JPEG, input checks, calibration, familiarity).
+By raw top category it does poorly away from its training devices: cancer AUC .797 (95% CI .738-.851;
+biopsy-confirmed only .769), and it ranks "normal" first for 114 of 252 lesions, including 32 of 98
+cancers. "Normal" was learned from a single source (BUSI). The app's existing checks hold this back:
+
+| BrEaST, as the app reports it | Malignant (98) | Benign (154) | Normal (4) |
+|---|---|---|---|
+| Finding "malignant" | 35 | 6 | 0 |
+| Finding "benign" | 7 | 39 | 0 |
+| Finding "normal" | 0 | 0 | 0 |
+| Inconclusive | 56 | 109 | 4 |
+
+So no cancer is reported as normal, but on a new device the classifier answers for only 35% of
+images; when it does answer it is right for 74 of 87 (85%), and 7 of 42 answered cancers are
+called benign. Since 2026-12-12 a "normal" answer is also withheld when the breast outline model
+marks a possible lesion (`app/cancer.py`, reason `lesion-outlined`). On BrEaST this changes no
+outcome (those images were already inconclusive) but gives the clearer reason for 30 cancers and
+51 benign lesions; it is a second, independent safeguard for images the familiarity check accepts.
+A better fix is training data with normal images from other devices: BUS-UCLM (Spain, CC BY 4.0,
+419 normal images) was identified, but its host returned a browser check instead of the files, so
+it was not used.
+
 ## 6. Input checks
 
 Rule-based measurements in `ai-service/app/cancer_quality.py` (no model): contrast, brightness,
@@ -111,6 +208,12 @@ checks (see "Input checks and familiarity" in each `metrics.md`).
 
 - These are research evaluations on public datasets, not clinical validation.
 - Oral and lung test sets are small (48 and 98 images); intervals are wide.
+- Lung near-copy check (2026-12-11): the public dataset's original folders repeat many training
+  images in "test", which is why the author's de-duplicated split is used. Within that split, 21 of
+  the 165 held-out slices still have a training slice within 4 bits of perceptual hash. Accuracy on
+  the 98 reported test slices is 96.9%; on the 86 with no training slice within 4 bits it is 96.5%,
+  and on the 46 with none within 8 bits 95.7%. Near-copies therefore do not explain the result, but
+  the dataset has no patient IDs, so neighbouring slices of one patient may still sit on both sides.
 - The breast model finds 75.6% of cancers on external test patients but labels about a quarter of benign lesions as
   malignant (specificity 75.0%). The earlier ViT found only about 44% (domain shift).
 - Skin results are for dermoscopy images from the ISIC archive; phone photographs and darker skin

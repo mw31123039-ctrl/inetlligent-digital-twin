@@ -34,7 +34,7 @@ export interface Heatmap {
 }
 export interface Familiarity { method: 'class-centroid-cosine'; similarity: number; minimum_similarity: number; familiar: boolean }
 export type Outcome = 'finding' | 'inconclusive' | 'input-rejected'
-export type OutcomeReason = 'input-rejected' | 'input-quality' | 'low-confidence' | 'unfamiliar-image'
+export type OutcomeReason = 'input-rejected' | 'input-quality' | 'low-confidence' | 'unfamiliar-image' | 'lesion-outlined'
 export interface CancerResult {
   schema_version: 'humantwin-cancer-result-v2'
   track: CancerTrack
@@ -125,7 +125,7 @@ export function parseStatus(value: unknown): CancerStatus {
 }
 
 const RESULT_KEYS = ['schema_version', 'track', 'modality', 'model_version', 'target', 'weights_sha256', 'input_sha256', 'outcome', 'outcome_reasons', 'finding_label', 'scores', 'confidence', 'familiarity', 'heatmap', 'image_checks', 'clinical_validation', 'calibrated_cancer_probability', 'scope', 'external_requests', 'inference_ms', 'runtime', 'model_info']
-const REASONS = ['input-rejected', 'input-quality', 'low-confidence', 'unfamiliar-image']
+const REASONS = ['input-rejected', 'input-quality', 'low-confidence', 'unfamiliar-image', 'lesion-outlined']
 
 function parseChecks(value: unknown): ImageChecks {
   const checks = object(value)

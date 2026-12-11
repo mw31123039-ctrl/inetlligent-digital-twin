@@ -25,6 +25,38 @@ describe('browser symptom recognition matches the Python engine', () => {
     expect(recogniseSymptoms('I have no headache').map(f => `${f.id}:${f.status}`)).toContain('headache:absent')
     expect(recogniseSymptoms('Years ago I had a cough').every(f => f.temporal === 'past')).toBe(true)
   })
+  // Same cases as ai-service/tests/test_clinical.py (held-out v3 fixes, 2026-12-10).
+  const statuses = (text: string) => recogniseSymptoms(text).map(f => `${f.id}:${f.status}`)
+  it('recognises allergic lip, tongue and throat wording in three languages', () => {
+    expect(statuses('أكلت فستق عبيد وشفايفي ولساني انتفخوا وحاسس زردومي ينسد')).toEqual(expect.arrayContaining(['face_lip_tongue_swelling:present', 'throat_tight:present']))
+    expect(statuses('I ate peanuts and now my throat feels like it is closing')).toContain('throat_tight:present')
+    expect(statuses('دوای خواردنی میگۆ لێوەکانم ئاوسان')).toContain('face_lip_tongue_swelling:present')
+    for (const text of ['شفايفي ما انتفخت', 'My throat is sore but it is not closing', 'هەموو لەشم دەخورێت، بەڵام لێو و زمانم نەئاوساون']) {
+      expect(statuses(text).filter(s => /^(face_lip_tongue_swelling|throat_tight):present$/.test(s))).toEqual([])
+    }
+  })
+  it('normalises double spaces, ه for ة and Sorani typed on an Arabic keyboard, as Python does', () => {
+    expect(statuses('My  chest   hurts')).toContain('chest_pain:present')
+    expect(statuses('عندي حراره من البارحه')).toContain('fever:present')
+    expect(statuses('سهرم دێشێ')).toContain('headache:present')
+    expect(statuses('سەرم دێشێ، تام نییە')).toContain('fever:absent')
+    expect(statuses('چاوم سوورە و دەخورێ، بەڵام ئازارم نییە')).toEqual(expect.arrayContaining(['redness:present', 'pain:absent']))
+  })
+  it('reads Arabic "وما" as a negation but "بعد ما" (after) as a conjunction', () => {
+    expect(statuses('أسفل ظهري يوجعني، وما في تنميل برجليني')).toContain('numbness_tingling:absent')
+    expect(statuses('بعد ما أكلت صار عندي ألم في بطني')).toContain('pain:present')
+  })
+  // Paraphrase testing (2026-12-10), same cases as ai-service/tests/test_clinical.py.
+  it('reads "بلا" as a negation, "gone red" as not resolved, a puffy throat as not allergic and "feel like vomiting" as nausea', () => {
+    expect(statuses('ظهري من تحت يوجعني من شيل كراتين ثقيلة، بلا تنميل بالرجلين')).toContain('numbness_tingling:absent')
+    expect(statuses("My left eye's aching and it's gone red")).not.toContain('pain:absent')
+    expect(statuses('My headache has gone away')).toContain('headache:absent')
+    expect(statuses('The two lumps at the back of my throat look puffy and bigger')).not.toContain('face_lip_tongue_swelling:present')
+    for (const text of ['سەرم دێشێ و حەزم لە ڕشانەوەیە', 'My tummy hurts and I feel like throwing up', 'بطني يوجعني وأحس راح أستفرغ']) {
+      expect(statuses(text)).toContain('nausea:present')
+      expect(statuses(text)).not.toContain('vomiting:present')
+    }
+  })
 })
 
 describe('triage scoring', () => {

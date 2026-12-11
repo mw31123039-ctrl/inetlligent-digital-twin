@@ -1,0 +1,700 @@
+{
+ "model": "humantwin-extract:v0",
+ "prompt": "trained",
+ "combined_with_builtin": false,
+ "prompt_version": "clinical-extract-trained-2026-12-07.1",
+ "cases": "heldout.v3.json",
+ "overall": {
+  "messages": 24,
+  "found": 27,
+  "labelled": 44,
+  "recall": 0.614,
+  "invented": 8,
+  "messages_with_invented": 7,
+  "invented_warning": 3,
+  "wrong_status": 2,
+  "denials_found": 8,
+  "denials": 13,
+  "bad_quote": 1,
+  "ms_median": 875.3
+ },
+ "by_locale": {
+  "en": {
+   "messages": 10,
+   "found": 15,
+   "labelled": 19,
+   "recall": 0.789,
+   "invented": 1,
+   "messages_with_invented": 1,
+   "invented_warning": 1,
+   "wrong_status": 1,
+   "denials_found": 5,
+   "denials": 9,
+   "bad_quote": 0,
+   "ms_median": 1058.7
+  },
+  "ar": {
+   "messages": 7,
+   "found": 5,
+   "labelled": 11,
+   "recall": 0.455,
+   "invented": 2,
+   "messages_with_invented": 2,
+   "invented_warning": 0,
+   "wrong_status": 1,
+   "denials_found": 2,
+   "denials": 2,
+   "bad_quote": 1,
+   "ms_median": 781.3
+  },
+  "ckb": {
+   "messages": 7,
+   "found": 7,
+   "labelled": 14,
+   "recall": 0.5,
+   "invented": 5,
+   "messages_with_invented": 4,
+   "invented_warning": 2,
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 2,
+   "bad_quote": 0,
+   "ms_median": 972.4
+  }
+ },
+ "rows": [
+  {
+   "id": "v3-eye-sandy-laptop",
+   "locale": "en",
+   "text": "After long days at the laptop my eyes feel sandy and tired, but my sight is fine and they're not red.",
+   "labels_present": [
+    "eye_dryness_grit",
+    "screen_use"
+   ],
+   "labels_absent": [
+    "redness"
+   ],
+   "proposed_present": [
+    "eye_dryness_grit"
+   ],
+   "proposed_absent": [
+    "blurred_vision",
+    "redness"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 8770.8
+  },
+  {
+   "id": "v3-head-band-stress",
+   "locale": "en",
+   "text": "When work gets stressful it feels like a tight band squeezing my whole head; I'm not being sick and my eyes are fine.",
+   "labels_present": [
+    "headache"
+   ],
+   "labels_absent": [
+    "vomiting"
+   ],
+   "proposed_present": [
+    "headache"
+   ],
+   "proposed_absent": [
+    "vomiting",
+    "watery_eyes"
+   ],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 1162.7
+  },
+  {
+   "id": "v3-chest-wall-press",
+   "locale": "en",
+   "text": "There's a sore spot on my breastbone that only hurts when I push on it, since moving furniture. Breathing is fine and it doesn't spread anywhere.",
+   "labels_present": [
+    "chest_pain",
+    "tender_on_press"
+   ],
+   "labels_absent": [
+    "radiating_pain",
+    "shortness_of_breath"
+   ],
+   "proposed_present": [
+    "tender_on_press"
+   ],
+   "proposed_absent": [
+    "breathing_severe",
+    "radiating_pain"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 2,
+   "bad_quote": 0,
+   "ms": 1283.0
+  },
+  {
+   "id": "v3-abd-takeaway",
+   "locale": "en",
+   "text": "Since that takeaway yesterday I keep running to the loo with watery poo and I've been sick twice.",
+   "labels_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "diarrhoea",
+    "vomiting"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 777.9
+  },
+  {
+   "id": "v3-knee-football",
+   "locale": "en",
+   "text": "I twisted my right knee playing football; it puffed up straight away but I can still walk on it.",
+   "labels_present": [
+    "injury",
+    "swelling"
+   ],
+   "labels_absent": [
+    "cannot_bear_weight"
+   ],
+   "proposed_present": [
+    "swelling"
+   ],
+   "proposed_absent": [
+    "injury"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 1,
+   "denials_found": 0,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 683.3
+  },
+  {
+   "id": "v3-wrist-bike",
+   "locale": "en",
+   "text": "Rolled my left wrist when I came off my bike; it's puffy and aches but looks straight.",
+   "labels_present": [
+    "injury",
+    "pain",
+    "swelling"
+   ],
+   "labels_absent": [
+    "deformity"
+   ],
+   "proposed_present": [
+    "injury",
+    "pain",
+    "swelling"
+   ],
+   "proposed_absent": [
+    "deformity"
+   ],
+   "found": 3,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 1163.9
+  },
+  {
+   "id": "v3-chest-elephant",
+   "locale": "en",
+   "text": "It feels like an elephant is sitting on my chest and I can't catch my breath.",
+   "labels_present": [
+    "chest_pain",
+    "shortness_of_breath"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chest_pain",
+    "shortness_of_breath"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 764.1
+  },
+  {
+   "id": "v3-eye-dark-shade",
+   "locale": "en",
+   "text": "Since this morning a dark shade has come down over part of what I see with my left eye.",
+   "labels_present": [
+    "curtain_shadow"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "curtain_shadow"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 572.7
+  },
+  {
+   "id": "v3-throat-croaky",
+   "locale": "en",
+   "text": "My voice has gone croaky and my throat feels scratchy since the weekend, no temperature.",
+   "labels_present": [
+    "hoarse_voice",
+    "sore_throat"
+   ],
+   "labels_absent": [
+    "fever"
+   ],
+   "proposed_present": [
+    "hoarse_voice",
+    "sore_throat"
+   ],
+   "proposed_absent": [
+    "fever"
+   ],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 995.2
+  },
+  {
+   "id": "v3-skin-welts",
+   "locale": "en",
+   "text": "Itchy raised welts popped up all over my arms after dinner, but my lips are normal and I'm breathing fine.",
+   "labels_present": [
+    "itch",
+    "rash"
+   ],
+   "labels_absent": [
+    "face_lip_tongue_swelling",
+    "shortness_of_breath"
+   ],
+   "proposed_present": [
+    "breathing_severe",
+    "rash"
+   ],
+   "proposed_absent": [
+    "mouth_patch"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [
+    "breathing_severe"
+   ],
+   "invented_warning": [
+    "breathing_severe"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 2,
+   "bad_quote": 0,
+   "ms": 1122.2
+  },
+  {
+   "id": "v3-ar-tooth-cold",
+   "locale": "ar",
+   "text": "سني يلسعني كل ما أشرب شي بارد، بس الوجع يروح بسرعة",
+   "labels_present": [
+    "tooth_sensitivity"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "tooth_sensitivity"
+   ],
+   "proposed_absent": [
+    "toothache"
+   ],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 828.1
+  },
+  {
+   "id": "v3-ar-heartburn-night",
+   "locale": "ar",
+   "text": "بعد الأكل أحس بنار طالعة من معدتي لزردومي، خصوصًا لما أتمدد",
+   "labels_present": [
+    "heartburn"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "heartburn"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 512.7
+  },
+  {
+   "id": "v3-ar-ear-swim",
+   "locale": "ar",
+   "text": "إذني اليمنى تنبض وتوجعني من بعد ما سبحت بالمسبح",
+   "labels_present": [
+    "ear_pain"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "ear_pain"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 603.0
+  },
+  {
+   "id": "v3-ar-arm-face-sudden",
+   "locale": "ar",
+   "text": "فجأة ما أقدر أرفع إيدي اليسرى وحاسس خدر بنص وجهي",
+   "labels_present": [
+    "numbness_tingling",
+    "weakness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling"
+   ],
+   "proposed_absent": [
+    "weakness"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 1,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 781.3
+  },
+  {
+   "id": "v3-ar-urine-no-fever",
+   "locale": "ar",
+   "text": "صار لي يومين يحرقني وقت التبول وأروح للحمام كل شوي، وما عندي حرارة",
+   "labels_present": [
+    "urinary_burning",
+    "urinary_frequency"
+   ],
+   "labels_absent": [
+    "fever"
+   ],
+   "proposed_present": [
+    "urinary_burning"
+   ],
+   "proposed_absent": [
+    "fever"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 749.8
+  },
+  {
+   "id": "v3-ar-back-boxes",
+   "locale": "ar",
+   "text": "أسفل ظهري مشدود ويوجعني من يوم شلت كراتين ثقيلة، وما في تنميل برجليني",
+   "labels_present": [
+    "pain",
+    "stiffness"
+   ],
+   "labels_absent": [
+    "numbness_tingling"
+   ],
+   "proposed_present": [
+    "tender_on_press"
+   ],
+   "proposed_absent": [
+    "numbness_tingling"
+   ],
+   "found": 0,
+   "labelled": 2,
+   "invented": [
+    "tender_on_press"
+   ],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 847.6
+  },
+  {
+   "id": "v3-ar-peanut-swelling",
+   "locale": "ar",
+   "text": "أكلت فستق عبيد وشفايفي ولساني انتفخوا وحاسس زردومي ينسد",
+   "labels_present": [
+    "face_lip_tongue_swelling",
+    "throat_tight"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "bloating"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 2,
+   "invented": [
+    "bloating"
+   ],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 1,
+   "ms": 861.2
+  },
+  {
+   "id": "v3-ckb-eyes-stuck",
+   "locale": "ckb",
+   "text": "چاوەکانم سوور بوون و بەیانیان پێڵووەکانم پێکەوە دەنووسێن",
+   "labels_present": [
+    "discharge",
+    "redness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "rash"
+   ],
+   "proposed_absent": [],
+   "found": 0,
+   "labelled": 2,
+   "invented": [
+    "rash"
+   ],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 704.1
+  },
+  {
+   "id": "v3-ckb-one-side-throb",
+   "locale": "ckb",
+   "text": "لایەکی سەرم وەک دڵ لێدەدات، ڕووناکی بێزارم دەکات و دڵم تێکدەچێت",
+   "labels_present": [
+    "headache",
+    "light_sensitivity",
+    "nausea"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "dizziness",
+    "headache",
+    "palpitations"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 3,
+   "invented": [
+    "dizziness",
+    "palpitations"
+   ],
+   "invented_warning": [
+    "palpitations"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1280.2
+  },
+  {
+   "id": "v3-ckb-knee-stairs",
+   "locale": "ckb",
+   "text": "ئەژنۆی چەپم بەیانیان ڕەق دەبێت و کاتێک بە پەیژەدا سەردەکەوم دێشێت",
+   "labels_present": [
+    "pain",
+    "stiffness"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "pain",
+    "stiffness"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1078.5
+  },
+  {
+   "id": "v3-ckb-chest-left-arm",
+   "locale": "ckb",
+   "text": "سنگم قورس بووە و ئازارەکە دەچێتە باڵی چەپم، ئارەقەی سارد دەکەمەوە",
+   "labels_present": [
+    "chest_pain",
+    "radiating_pain",
+    "sweating"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "chest_pain",
+    "sweating"
+   ],
+   "proposed_absent": [],
+   "found": 2,
+   "labelled": 3,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 1126.2
+  },
+  {
+   "id": "v3-ckb-watery-no-blood",
+   "locale": "ckb",
+   "text": "لە دوێنێوە سکم دەچێت و ئاوەکییە، بەڵام خوێنی تێدا نییە",
+   "labels_present": [
+    "diarrhoea"
+   ],
+   "labels_absent": [
+    "gi_bleeding"
+   ],
+   "proposed_present": [
+    "pain"
+   ],
+   "proposed_absent": [
+    "bleeding"
+   ],
+   "found": 0,
+   "labelled": 1,
+   "invented": [
+    "pain"
+   ],
+   "invented_warning": [
+    "pain"
+   ],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 889.4
+  },
+  {
+   "id": "v3-ckb-tooth-cheek",
+   "locale": "ckb",
+   "text": "ددانێکی خوارەوەم زۆر دێشێت و ڕوومەتم کەمێک ئاوساوە، هەناسەدانم ئاساییە",
+   "labels_present": [
+    "swelling",
+    "toothache"
+   ],
+   "labels_absent": [
+    "shortness_of_breath"
+   ],
+   "proposed_present": [
+    "toothache"
+   ],
+   "proposed_absent": [
+    "shortness_of_breath"
+   ],
+   "found": 1,
+   "labelled": 2,
+   "invented": [],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 1,
+   "denials": 1,
+   "bad_quote": 0,
+   "ms": 953.0
+  },
+  {
+   "id": "v3-ckb-hand-ants-night",
+   "locale": "ckb",
+   "text": "شەوان دەستی ڕاستم سڕ دەبێت و پەنجەکانم وەک مێروولە دەکەن",
+   "labels_present": [
+    "numbness_tingling"
+   ],
+   "labels_absent": [],
+   "proposed_present": [
+    "numbness_tingling",
+    "weakness"
+   ],
+   "proposed_absent": [],
+   "found": 1,
+   "labelled": 1,
+   "invented": [
+    "weakness"
+   ],
+   "invented_warning": [],
+   "wrong_status": 0,
+   "denials_found": 0,
+   "denials": 0,
+   "bad_quote": 0,
+   "ms": 972.4
+  }
+ ]
+}

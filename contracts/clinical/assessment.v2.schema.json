@@ -797,7 +797,8 @@
             "history",
             "memory",
             "laterality",
-            "triggers"
+            "triggers",
+            "checklist"
           ],
           "title": "Kind",
           "type": "string"

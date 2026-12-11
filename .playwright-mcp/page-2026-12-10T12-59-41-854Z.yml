@@ -1,0 +1,436 @@
+- generic [ref=e3]:
+  - link "الانتقال إلى المحتوى الرئيسي" [ref=e248] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - link "نظرة عامة على HumanTwin" [ref=e249] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: HumanTwin
+    - generic [ref=e723]: مساحة العمل الصحية الذكية
+    - generic [ref=e9]:
+      - button "استخدام المظهر الفاتح" [pressed] [ref=e250] [cursor=pointer]:
+        - generic [ref=e724]: فاتح
+      - button "تكبير حجم النص" [ref=e251] [cursor=pointer]:
+        - generic [ref=e725]: حجم النص
+      - generic "اللغة" [ref=e252] [cursor=pointer]:
+        - combobox "اللغة" [ref=e253]:
+          - option "English"
+          - option "کوردی (سۆرانی)"
+          - option "العربية" [selected]
+      - button "المساعدة ومعلومات العرض التوضيحي" [ref=e255] [cursor=pointer]
+      - button "عضو, قائمة الحساب" [ref=e347] [cursor=pointer]:
+        - generic [ref=e39]: عضو
+  - complementary "التنقل الرئيسي" [ref=e257]:
+    - generic [ref=e43]: مساحة عملك
+    - navigation [ref=e44]:
+      - button "نظرة عامة" [ref=e258] [cursor=pointer]
+      - button "مستكشف الجسم" [ref=e259] [cursor=pointer]
+      - button "المساعد السريري" [ref=e260] [cursor=pointer]
+      - button "فريق الرعاية" [ref=e261] [cursor=pointer]
+      - button "استوديو الأسنان" [ref=e262] [cursor=pointer]
+      - button "توأم المريض" [ref=e263] [cursor=pointer]
+      - button "لوحة المؤشرات الصحية" [ref=e264] [cursor=pointer]
+      - button "أبحاث السرطان" [ref=e265] [cursor=pointer]
+      - button "لعبة الفرز" [ref=e266] [cursor=pointer]
+      - button "لعبة الجراحة" [ref=e267] [cursor=pointer]
+      - button "التقييمات" [ref=e268] [cursor=pointer]
+      - button "السجل" [ref=e269] [cursor=pointer]
+      - button "الإعدادات" [ref=e270] [cursor=pointer]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - strong [ref=e127]: مساحة موجَّهة للاستكشاف
+        - paragraph [ref=e128]: مقابلة مُدركة للتشريح مع أدلة مرتبطة بالمصادر. القواعد مسودات؛ تلزم مراجعة سريرية.
+        - generic [ref=e129]: يعمل محليًا؛ يتطلب الحفظ موافقة
+      - generic [ref=e131]:
+        - generic [ref=e132]: HumanTwin
+        - generic [ref=e133]: عرض توضيحي v1.0
+  - main [ref=e134]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - text: مساحة العمل
+        - generic [ref=e140]: المساعد السريري
+      - heading "أخبرني بما تشعر به. واطّلع على السبب." [level=1] [ref=e271]
+      - paragraph [ref=e142]: اختر الموضع التشريحي، وأجب عن أسئلة تكيفية، واطّلع على الأدلة وراء كل اقتراح.
+    - generic [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - heading "المساعد السريري" [level=2] [ref=e351]
+          - paragraph [ref=e355]: مقابلة مرتبطة بالتشريح مع أدلة من مصادر موثوقة
+        - generic [ref=e356]:
+          - generic [ref=e357]: دعم أولي للقرار · غير مُعتمد سريرياً · ليس تشخيصاً
+          - generic [ref=e358]:
+            - text: اللغة
+            - combobox "اللغة" [ref=e359]:
+              - option "English"
+              - option "کوردی (سۆرانی)"
+              - option "العربية" [selected]
+      - note [ref=e360]: عند صعوبة شديدة في التنفس أو ضغط في الصدر أو فقدان مفاجئ للبصر أو ضعف جديد أو نزيف شديد، اتصل بالطوارئ فوراً. لا تنتظر هذا المساعد.
+      - paragraph [ref=e363]: قد يساعد نموذج لغوي خارجي في التعرف على كلمات الأعراض فقط؛ ولا يحدد الاستعجال أو التفسيرات أبداً.
+      - tablist "المساعد السريري" [ref=e364]:
+        - tab "التقييم" [selected] [ref=e365] [cursor=pointer]
+        - tab "الخط الزمني" [ref=e366] [cursor=pointer]
+        - tab "سجلي" [ref=e367] [cursor=pointer]
+        - tab "التغطية" [ref=e368] [cursor=pointer]
+      - generic [ref=e369]:
+        - generic [ref=e370]:
+          - region "اختر المنطقة" [ref=e371]:
+            - heading "اختر المنطقة" [level=2] [ref=e373]
+            - generic [ref=e374]:
+              - generic [ref=e375]: ابحث في التشريح
+              - searchbox "ابحث في التشريح" [disabled] [ref=e376]
+            - group "اختر المنطقة" [ref=e377]:
+              - button "الرأس" [disabled] [ref=e378]
+              - button "العينان" [disabled] [ref=e379]
+              - button "الأذنان" [disabled] [ref=e380]
+              - button "الفم والأسنان" [disabled] [pressed] [ref=e381]
+              - button "الرقبة والحلق" [disabled] [ref=e382]
+              - button "الصدر" [disabled] [ref=e383]
+              - button "البطن" [disabled] [ref=e384]
+              - button "الظهر" [disabled] [ref=e385]
+              - button "الذراعان واليدان" [disabled] [ref=e386]
+              - button "الساقان والقدمان" [disabled] [ref=e387]
+              - button "الجلد" [disabled] [ref=e388]
+            - generic [ref=e389]:
+              - heading "الأجزاء · الفم والأسنان" [level=3] [ref=e457]
+              - generic [ref=e391]:
+                - button "الشفتان" [disabled] [ref=e458]
+                - button "اللثة" [disabled] [ref=e459]
+                - button "اللسان" [disabled] [ref=e460]
+                - button "بطانة الفم" [disabled] [ref=e461]
+                - button "الأسنان" [disabled] [ref=e462]
+                - button "العضة (تطابق الأسنان)" [disabled] [ref=e463]
+            - group "مخطط الأسنان (ترقيم FDI)" [ref=e464]:
+              - heading "مخطط الأسنان (ترقيم FDI)" [level=3] [ref=e465]
+              - generic [ref=e466]:
+                - generic [ref=e467]: العلوي
+                - button "رحى ثالثة (ضرس العقل) العلوي الأيمن (FDI 18)" [disabled] [ref=e468]: "18"
+                - button "رحى ثانية العلوي الأيمن (FDI 17)" [disabled] [ref=e469]: "17"
+                - button "رحى أولى العلوي الأيمن (FDI 16)" [disabled] [ref=e470]: "16"
+                - button "ضاحك ثانٍ العلوي الأيمن (FDI 15)" [disabled] [ref=e471]: "15"
+                - button "ضاحك أول العلوي الأيمن (FDI 14)" [disabled] [ref=e472]: "14"
+                - button "ناب العلوي الأيمن (FDI 13)" [disabled] [ref=e473]: "13"
+                - button "قاطع جانبي العلوي الأيمن (FDI 12)" [disabled] [ref=e474]: "12"
+                - button "قاطع مركزي العلوي الأيمن (FDI 11)" [disabled] [ref=e475]: "11"
+                - button "قاطع مركزي العلوي الأيسر (FDI 21)" [disabled] [ref=e476]: "21"
+                - button "قاطع جانبي العلوي الأيسر (FDI 22)" [disabled] [ref=e477]: "22"
+                - button "ناب العلوي الأيسر (FDI 23)" [disabled] [ref=e478]: "23"
+                - button "ضاحك أول العلوي الأيسر (FDI 24)" [disabled] [ref=e479]: "24"
+                - button "ضاحك ثانٍ العلوي الأيسر (FDI 25)" [disabled] [ref=e480]: "25"
+                - button "رحى أولى العلوي الأيسر (FDI 26)" [disabled] [ref=e481]: "26"
+                - button "رحى ثانية العلوي الأيسر (FDI 27)" [disabled] [ref=e482]: "27"
+                - button "رحى ثالثة (ضرس العقل) العلوي الأيسر (FDI 28)" [disabled] [ref=e483]: "28"
+              - generic [ref=e484]:
+                - generic [ref=e485]: السفلي
+                - button "رحى ثالثة (ضرس العقل) السفلي الأيمن (FDI 48)" [disabled] [ref=e486]: "48"
+                - button "رحى ثانية السفلي الأيمن (FDI 47)" [disabled] [ref=e487]: "47"
+                - button "رحى أولى السفلي الأيمن (FDI 46)" [disabled] [ref=e488]: "46"
+                - button "ضاحك ثانٍ السفلي الأيمن (FDI 45)" [disabled] [ref=e489]: "45"
+                - button "ضاحك أول السفلي الأيمن (FDI 44)" [disabled] [ref=e490]: "44"
+                - button "ناب السفلي الأيمن (FDI 43)" [disabled] [ref=e491]: "43"
+                - button "قاطع جانبي السفلي الأيمن (FDI 42)" [disabled] [ref=e492]: "42"
+                - button "قاطع مركزي السفلي الأيمن (FDI 41)" [disabled] [ref=e493]: "41"
+                - button "قاطع مركزي السفلي الأيسر (FDI 31)" [disabled] [ref=e494]: "31"
+                - button "قاطع جانبي السفلي الأيسر (FDI 32)" [disabled] [ref=e495]: "32"
+                - button "ناب السفلي الأيسر (FDI 33)" [disabled] [ref=e496]: "33"
+                - button "ضاحك أول السفلي الأيسر (FDI 34)" [disabled] [ref=e497]: "34"
+                - button "ضاحك ثانٍ السفلي الأيسر (FDI 35)" [disabled] [ref=e498]: "35"
+                - button "رحى أولى السفلي الأيسر (FDI 36)" [disabled] [ref=e499]: "36"
+                - button "رحى ثانية السفلي الأيسر (FDI 37)" [disabled] [ref=e500]: "37"
+                - button "رحى ثالثة (ضرس العقل) السفلي الأيسر (FDI 38)" [disabled] [ref=e501]: "38"
+              - paragraph [ref=e502]: اليسار واليمين هما جهتاك أنت، لا جهتا الشاشة.
+            - group [ref=e419]:
+              - generic "ما يمكن للصورة إظهاره وما لا يمكنها" [ref=e420] [cursor=pointer]
+          - region "عرض ثلاثي الأبعاد" [ref=e421]:
+            - generic [ref=e422]:
+              - group "عرض ثلاثي الأبعاد" [ref=e423]:
+                - button "عرض ثلاثي الأبعاد" [pressed] [ref=e424] [cursor=pointer]
+                - button "قائمة" [ref=e425] [cursor=pointer]
+              - list [aria-hidden] [ref=e426]:
+                - listitem [ref=e427]: المختار
+                - listitem [ref=e429]: ذكرتَه
+                - listitem [ref=e431]: مرتبط بتفسير محتمل
+                - listitem [ref=e433]: جزء مرتبط
+            - img "علامات تشريحية توضيحية — ليست نتائج مقاسة. الأسنان, الجيوب الأنفية والخدان, اللثة, الجبهة" [ref=e726]:
+              - paragraph: علامات تشريحية توضيحية — ليست نتائج مقاسة
+            - list [ref=e437]:
+              - listitem [ref=e547]:
+                - button "الأسنان المختار" [ref=e548] [cursor=pointer]:
+                  - generic [ref=e550]: الأسنان
+                  - generic [ref=e551]: المختار
+              - listitem [ref=e552]:
+                - button "الجيوب الأنفية والخدان ذكرتَه" [ref=e553] [cursor=pointer]:
+                  - generic [ref=e555]: الجيوب الأنفية والخدان
+                  - generic [ref=e556]: ذكرتَه
+              - listitem [ref=e727]:
+                - button "اللثة مرتبط بتفسير محتمل" [ref=e728] [cursor=pointer]:
+                  - generic [ref=e730]: اللثة
+                  - generic [ref=e731]: مرتبط بتفسير محتمل
+              - listitem [ref=e732]:
+                - button "الجبهة مرتبط بتفسير محتمل" [ref=e733] [cursor=pointer]:
+                  - generic [ref=e735]: الجبهة
+                  - generic [ref=e736]: مرتبط بتفسير محتمل
+        - generic [ref=e443]:
+          - region "المقابلة" [ref=e517]:
+            - heading "المقابلة" [level=2] [ref=e519]
+            - log "المقابلة" [ref=e522]:
+              - listitem [ref=e523]:
+                - generic [ref=e528]: بكلماتك الخاصة، ما الذي يزعجك في الفم والأسنان؟
+              - listitem [ref=e557]:
+                - generic [ref=e562]:
+                  - generic [ref=e563]: ضرسي دا يطك وجع وخدي منفّخ، وحلگي بيه طعم مو طيب
+                  - button "تصحيح" [disabled] [ref=e564]
+              - listitem [ref=e565]:
+                - generic [ref=e570]: قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟
+              - listitem [ref=e679]:
+                - generic [ref=e684]:
+                  - generic [ref=e685]: لا شيء من هذه
+                  - button "تصحيح" [disabled] [ref=e686]
+              - listitem [ref=e687]:
+                - generic [ref=e692]: "هل لاحظت هذا أيضاً: ألم الأسنان؟"
+              - listitem [ref=e737]:
+                - generic [ref=e742]:
+                  - generic [ref=e743]: نعم
+                  - button "تصحيح" [disabled] [ref=e744]
+              - listitem [ref=e745]:
+                - generic [ref=e750]: "هل لاحظت هذا أيضاً: طعم سيئ أو رائحة فم كريهة؟"
+            - status [ref=e752]:
+              - generic [ref=e753]: تم استلام الإجابة
+              - generic [ref=e756]: قراءة إجابتك
+              - generic [ref=e759]: جارٍ التحميل…
+            - generic [ref=e530]:
+              - paragraph [ref=e531]: "هل لاحظت هذا أيضاً: طعم سيئ أو رائحة فم كريهة؟"
+              - group [ref=e532]:
+                - generic "لماذا أسأل" [ref=e533] [cursor=pointer]
+                - paragraph [ref=e534]: ربما وصفتَ هذا بكلماتك. يرجى تأكيده، لأنه قد يكون علامة تحذيرية.
+              - 'group "هل لاحظت هذا أيضاً: طعم سيئ أو رائحة فم كريهة؟" [ref=e761]':
+                - button "نعم" [disabled] [ref=e704]
+                - button "لا" [disabled] [ref=e705]
+                - button "لست متأكداً" [disabled] [ref=e706]
+            - generic [ref=e535]:
+              - generic [ref=e536]: اكتب إجابتك…
+              - textbox "اكتب إجابتك…" [disabled] [ref=e537]
+              - button "إرسال" [disabled] [ref=e538]
+          - button "ابدأ من جديد" [disabled] [ref=e542]
+        - generic [ref=e580]:
+          - region "ما الذي تغيّر؟" [ref=e581]:
+            - generic [ref=e582]:
+              - heading "ما الذي تغيّر؟" [level=3] [ref=e583]
+              - generic [ref=e584]: منذ إجابتك السابقة
+            - list [ref=e585]:
+              - listitem [ref=e762]:
+                - strong [ref=e763]: "تغيّر الاستعجال:"
+                - text: لم يُحدَّد بعد → روتيني
+              - listitem [ref=e764]:
+                - strong [ref=e765]: "أُضيف:"
+                - text: ألم الأسنان
+              - listitem [ref=e766]:
+                - strong [ref=e767]: "تفسير محتمل جديد:"
+                - text: خراج سني (يحتاج طبيب أسنان عاجلاً) (يتوافق جزئياً)
+              - listitem [ref=e768]:
+                - strong [ref=e769]: "تفسير محتمل جديد:"
+                - text: ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة) (يتوافق جزئياً)
+              - listitem [ref=e770]:
+                - strong [ref=e771]: "تفسير محتمل جديد:"
+                - text: التهاب الجيوب الأنفية (يتوافق جزئياً)
+              - listitem [ref=e772]:
+                - strong [ref=e773]: "ناقص حديثاً:"
+                - text: تورّم
+              - listitem [ref=e774]:
+                - strong [ref=e775]: "ناقص حديثاً:"
+                - text: حساسية للحار أو البارد أو الحلو
+              - listitem [ref=e776]:
+                - strong [ref=e777]: "ناقص حديثاً:"
+                - text: طعم سيئ أو رائحة فم كريهة
+              - listitem [ref=e778]:
+                - strong [ref=e779]: "ناقص حديثاً:"
+                - text: صعوبة فتح الفم
+              - listitem [ref=e780]:
+                - strong [ref=e781]: "ناقص حديثاً:"
+                - text: سن مكسور أو متشقق
+              - listitem [ref=e782]:
+                - strong [ref=e783]: "ناقص حديثاً:"
+                - text: ألم عند العض أو المضغ
+          - region "التقييم" [ref=e594]:
+            - generic [ref=e595]:
+              - generic [ref=e596]:
+                - heading "الملخص" [level=2] [ref=e597]
+                - generic [ref=e598]: collecting
+              - paragraph [ref=e599]: "الأسنان: ذكرتَ ألم، ألم الأسنان. الخطوة التالية المقترحة: موعد اعتيادي مع الطبيب إذا استمر."
+              - paragraph [ref=e600]: تُعرض النتيجة المُتحقق منها تدريجياً.
+            - generic [ref=e601]:
+              - generic [ref=e602]:
+                - heading "الاستعجال والخطوة التالية" [level=3] [ref=e603]
+                - generic [ref=e604]: روتيني
+              - paragraph [ref=e605]:
+                - strong [ref=e606]: موعد اعتيادي مع الطبيب إذا استمر
+              - paragraph [ref=e607]: إذا لم يتحسن، احجز موعداً اعتيادياً مع طبيب. اطلب المساعدة أبكر إذا ساء.
+              - list "السبب" [ref=e784]:
+                - listitem [ref=e785]: لم تُذكر أيٌّ من علامات الخطر المدرجة في فحص السلامة.
+              - paragraph [ref=e608]:
+                - generic [ref=e609]: اكتمل فحص السلامة
+            - generic [ref=e610]:
+              - heading "التفسيرات المحتملة" [level=3] [ref=e611]
+              - paragraph [ref=e612]: احتمالات من مصادر معتمدة وليست تشخيصاً. لا تُعرض نسب مئوية لأنها غير معايَرة.
+              - article [ref=e786]:
+                - generic [ref=e787]:
+                  - strong [ref=e788]: خراج سني (يحتاج طبيب أسنان عاجلاً)
+                  - generic [ref=e789]: يتوافق جزئياً
+                  - generic [ref=e790]: يحتاج تقييماً سريعاً
+                - paragraph [ref=e791]: بعض إجاباتك تتوافق مع خراج سني (يحتاج طبيب أسنان عاجلاً)، لكن علامات مهمة غائبة أو لا تتوافق. يبقى احتمالاً واحداً بين احتمالات أخرى.
+                - paragraph [ref=e792]: موعد عاجل لدى طبيب الأسنان
+                - tablist "خراج سني (يحتاج طبيب أسنان عاجلاً)" [ref=e795]:
+                  - tab "داعم 1" [selected] [ref=e796] [cursor=pointer]:
+                    - text: داعم
+                    - generic [ref=e797]: "1"
+                  - tab "متعارض 0" [ref=e798] [cursor=pointer]:
+                    - text: متعارض
+                    - generic [ref=e799]: "0"
+                  - tab "ناقص 4" [ref=e800] [cursor=pointer]:
+                    - text: ناقص
+                    - generic [ref=e801]: "4"
+                - tabpanel [ref=e802]:
+                  - list [ref=e803]:
+                    - listitem [ref=e804]:
+                      - text: ذكرتَ ألم الأسنان؛ ويذكر NHS website (NHS England) ذلك ضمن خراج سني (يحتاج طبيب أسنان عاجلاً). (ألم الأسنان)
+                      - button "c1" [ref=e805] [cursor=pointer]
+                - generic [ref=e806]:
+                  - button "الأسنان" [ref=e807] [cursor=pointer]
+                  - button "اللثة" [ref=e808] [cursor=pointer]
+              - article [ref=e809]:
+                - generic [ref=e810]:
+                  - strong [ref=e811]: ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة)
+                  - generic [ref=e812]: يتوافق جزئياً
+                - paragraph [ref=e813]: بعض إجاباتك تتوافق مع ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة)، لكن علامات مهمة غائبة أو لا تتوافق. يبقى احتمالاً واحداً بين احتمالات أخرى.
+                - paragraph [ref=e814]: راجع طبيب الأسنان قريباً
+                - tablist "ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة)" [ref=e817]:
+                  - tab "داعم 1" [selected] [ref=e818] [cursor=pointer]:
+                    - text: داعم
+                    - generic [ref=e819]: "1"
+                  - tab "متعارض 0" [ref=e820] [cursor=pointer]:
+                    - text: متعارض
+                    - generic [ref=e821]: "0"
+                  - tab "ناقص 4" [ref=e822] [cursor=pointer]:
+                    - text: ناقص
+                    - generic [ref=e823]: "4"
+                - tabpanel [ref=e824]:
+                  - list [ref=e825]:
+                    - listitem [ref=e826]:
+                      - text: ذكرتَ ألم الأسنان؛ ويذكر NHS website (NHS England) ذلك ضمن ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة). (ألم الأسنان)
+                      - button "c2" [ref=e827] [cursor=pointer]
+                - button "الأسنان" [ref=e829] [cursor=pointer]
+              - article [ref=e830]:
+                - generic [ref=e831]:
+                  - strong [ref=e832]: التهاب الجيوب الأنفية
+                  - generic [ref=e833]: يتوافق جزئياً
+                - paragraph [ref=e834]: بعض إجاباتك تتوافق مع التهاب الجيوب الأنفية، لكن علامات مهمة غائبة أو لا تتوافق. يبقى احتمالاً واحداً بين احتمالات أخرى.
+                - paragraph [ref=e835]: استشارة الصيدلي
+                - tablist "التهاب الجيوب الأنفية" [ref=e838]:
+                  - tab "داعم 1" [selected] [ref=e839] [cursor=pointer]:
+                    - text: داعم
+                    - generic [ref=e840]: "1"
+                  - tab "متعارض 0" [ref=e841] [cursor=pointer]:
+                    - text: متعارض
+                    - generic [ref=e842]: "0"
+                  - tab "ناقص 3" [ref=e843] [cursor=pointer]:
+                    - text: ناقص
+                    - generic [ref=e844]: "3"
+                - tabpanel [ref=e845]:
+                  - list [ref=e846]:
+                    - listitem [ref=e847]:
+                      - text: ذكرتَ ألم؛ ويذكر NHS website (NHS England) ذلك ضمن التهاب الجيوب الأنفية. (ألم)
+                      - button "c3" [ref=e848] [cursor=pointer]
+                - generic [ref=e849]:
+                  - button "الجيوب الأنفية والخدان" [ref=e850] [cursor=pointer]
+                  - button "الجبهة" [ref=e851] [cursor=pointer]
+            - generic [ref=e614]:
+              - heading "ما أخبرتني به" [level=3] [ref=e615]
+              - list [ref=e616]:
+                - listitem [ref=e617]:
+                  - text: ألم
+                  - generic [ref=e618]: كلماتك
+                  - text: وجع
+                  - button "الجيوب الأنفية والخدان" [ref=e619] [cursor=pointer]
+                - listitem [ref=e852]:
+                  - text: ألم الأسنان
+                  - generic [ref=e853]: إجابتك
+                  - button "الأسنان" [ref=e854] [cursor=pointer]
+              - group [ref=e719]:
+                - generic "اكتمل فحص السلامة (5)" [ref=e720] [cursor=pointer]
+            - generic [ref=e620]:
+              - heading "ملاحظات (مُبلّغ عنها، غير مفحوصة)" [level=3] [ref=e621]
+              - list [ref=e622]:
+                - listitem [ref=e623]: "تم الإبلاغ عن: ألم — “وجع”"
+                - listitem [ref=e855]: "تم الإبلاغ عن: ألم الأسنان"
+            - group [ref=e624]:
+              - generic "ما زال ناقصاً (14)" [ref=e856] [cursor=pointer]
+              - list [ref=e626]:
+                - listitem [ref=e629]:
+                  - strong [ref=e630]: ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e631]:
+                  - strong [ref=e632]: منذ متى لديك هذا؟
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e633]:
+                  - strong [ref=e634]: النمط
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e857]:
+                  - strong [ref=e858]: تورّم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e859]:
+                  - strong [ref=e860]: حساسية للحار أو البارد أو الحلو
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e861]:
+                  - strong [ref=e862]: طعم سيئ أو رائحة فم كريهة
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e863]:
+                  - strong [ref=e864]: صعوبة فتح الفم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e865]:
+                  - strong [ref=e866]: سن مكسور أو متشقق
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e867]:
+                  - strong [ref=e868]: ألم عند العض أو المضغ
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e635]:
+                  - strong [ref=e636]: انسداد أو سيلان الأنف
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e637]:
+                  - strong [ref=e638]: ضعف حاسة الشم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e639]:
+                  - strong [ref=e640]: إفرازات أو قيح
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e641]:
+                  - strong [ref=e642]: هل تتناول أي أدوية، بما فيها دواء جديد أو تغيّر مؤخراً؟
+                  - text: — مطلوب لنصيحة آمنة ولملخص الطبيب.
+                - listitem [ref=e643]:
+                  - strong [ref=e644]: هل لديك حساسية من أدوية أو أشياء أخرى؟
+                  - text: — مطلوب لنصيحة آمنة ولملخص الطبيب.
+            - generic [ref=e645]:
+              - heading "قراءات ذات صلة" [level=3] [ref=e646]
+              - list [ref=e647]:
+                - listitem [ref=e869]:
+                  - button "Wisdom tooth removal · NHS website (NHS England)" [ref=e870] [cursor=pointer]
+                - listitem [ref=e871]:
+                  - button "Dental abscess · NHS website (NHS England)" [ref=e872] [cursor=pointer]
+                - listitem [ref=e873]:
+                  - button "Chipped, broken or cracked tooth · NHS website (NHS England)" [ref=e874] [cursor=pointer]
+            - group [ref=e654]:
+              - generic "القيود" [ref=e655] [cursor=pointer]
+            - group [ref=e656]:
+              - generic "إصدارات النموذج والمعرفة" [ref=e657] [cursor=pointer]
+            - paragraph [ref=e658]: دعم تعليمي للقرار، وليس تشخيصاً. لا يغني عن فحص الطبيب.
+          - group [ref=e659]:
+            - heading "ملخص للطبيب" [level=3] [ref=e661] [cursor=pointer]
+          - generic [ref=e662]:
+            - heading "احفظ هذا التقييم" [level=3] [ref=e663]
+            - generic [ref=e664]:
+              - checkbox "أوافق على حفظ هذه المحادثة والتقييم مشفرين في حسابي حتى أحذفهما." [ref=e665]
+              - text: أوافق على حفظ هذه المحادثة والتقييم مشفرين في حسابي حتى أحذفهما.
+            - button "احفظ بموافقتي" [disabled] [ref=e666]
+            - paragraph [ref=e667]: تُعاد حساب النسخة المحفوظة على الخادم من إجاباتك.
+    - generic [ref=e243]:
+      - generic [ref=e244]: التوأم الرقمي الذكي لجسم الإنسان
+      - generic [ref=e246]:
+        - text: مسودة دعم القرار السريري · تلزم مراجعة سريرية
+        - generic [ref=e247]: ·
+        - text: ليس تشخيصًا طبيًا

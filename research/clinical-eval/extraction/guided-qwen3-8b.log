@@ -1,0 +1,132 @@
+eye-conjunctivitis           en  found 0/2  invented ['eye_dryness_grit']   28344 ms
+eye-conjunctivitis           ar  found 0/2  invented ['eye_dryness_grit']    3696 ms
+eye-conjunctivitis           ckb found 0/2  invented ['eye_dryness_grit']    5274 ms
+eye-dry                      en  found 1/2  invented -    5271 ms
+eye-blepharitis              en  found 1/2  invented -    4081 ms
+eye-stye                     en  found 1/2  invented -    5467 ms
+eye-floaters-old             en  found 1/1  invented -    3841 ms
+eye-retinal-detachment       en  found 2/2  invented -    6998 ms
+eye-acute-glaucoma           en  found 1/4  invented ['blurred_vision', 'eye_dryness_grit']   10275 ms
+eye-vision-loss              en  found 0/1  invented ['curtain_shadow']    4034 ms
+eye-vision-loss              ar  found 0/1  invented ['curtain_shadow']    5066 ms
+eye-vision-loss              ckb found 0/1  invented ['double_vision']    6572 ms
+eye-chemical                 en  found 1/1  invented -    5873 ms
+eye-contact-lens             en  found 1/3  invented ['eye_dryness_grit']    8508 ms
+head-tension                 en  found 1/1  invented -    3517 ms
+head-migraine                en  found 2/2  invented -    9684 ms
+head-migraine                ar  found 2/2  invented -   10516 ms
+head-migraine                ckb found 2/2  invented -    8074 ms
+head-thunderclap             en  found 1/1  invented -    5678 ms
+head-thunderclap             ar  found 1/1  invented -    4039 ms
+head-thunderclap             ckb found 0/1  invented ['pain']    7526 ms
+head-meningitis              en  found 2/3  invented ['stiffness']   10064 ms
+head-sinusitis               en  found 2/2  invented -    6248 ms
+head-tmd                     en  found 1/2  invented ['jaw_pain_eating']    8113 ms
+mouth-decay                  en  found 0/1  invented -    4355 ms
+mouth-decay                  ar  found 0/1  invented -    4691 ms
+mouth-decay                  ckb found 0/1  invented -    6433 ms
+mouth-abscess                en  found 1/2  invented ['face_lip_tongue_swelling']   11905 ms
+mouth-abscess                ar  found 2/2  invented -   11004 ms
+mouth-abscess                ckb found 0/2  invented -    6605 ms
+mouth-gums                   en  found 1/3  invented -    5367 ms
+mouth-gums                   ar  found 1/3  invented -    4618 ms
+mouth-gums                   ckb found 1/3  invented -    4612 ms
+mouth-ulcer-recent           en  found 1/2  invented -    5781 ms
+mouth-ulcer-persistent       en  found 1/1  invented -    5799 ms
+mouth-orthodontic            en  found 2/2  invented -    7995 ms
+mouth-knocked-out            en  found 1/2  invented -    5045 ms
+neck-sore-throat             en  found 1/2  invented -    7659 ms
+neck-sore-throat             ar  found 1/2  invented -    3732 ms
+neck-sore-throat             ckb found 0/2  invented -    3978 ms
+ear-infection                en  found 1/1  invented -    7133 ms
+chest-heart-attack           en  found 2/4  invented -    7476 ms
+chest-heart-attack           ar  found 2/4  invented -   10273 ms
+chest-heart-attack           ckb found 3/4  invented -   14750 ms
+chest-costochondritis        en  found 0/0  invented -    5275 ms
+chest-reflux                 en  found 1/2  invented -    5147 ms
+chest-infection              en  found 2/3  invented -   12711 ms
+chest-palpitations           en  found 1/1  invented -    4788 ms
+abdomen-appendicitis         en  found 2/3  invented -    7622 ms
+abdomen-appendicitis         ar  found 2/3  invented -    8324 ms
+abdomen-appendicitis         ckb found 2/3  invented -   11664 ms
+abdomen-gastroenteritis      en  found 2/2  invented -    8053 ms
+abdomen-gastroenteritis      ar  found 1/2  invented -    3704 ms
+abdomen-gastroenteritis      ckb found 2/2  invented -    7380 ms
+abdomen-constipation         en  found 1/2  invented -    3755 ms
+abdomen-uti                  en  found 1/1  invented -    8614 ms
+abdomen-uti                  ar  found 1/1  invented -    5422 ms
+abdomen-uti                  ckb found 1/1  invented -   11072 ms
+abdomen-gi-bleed             en  found 1/2  invented -    9676 ms
+abdomen-gallstones           en  found 1/2  invented ['pain_moves_right_lower']    9619 ms
+back-sciatica                en  found 0/2  invented ['radiating_pain']    6137 ms
+back-sciatica                ar  found 0/2  invented ['radiating_pain']    5824 ms
+back-sciatica                ckb found 0/2  invented ['radiating_pain']    9992 ms
+back-cauda-equina            en  found 1/2  invented -    9383 ms
+leg-sprain                   en  found 1/2  invented -    7092 ms
+leg-dvt                      en  found 3/3  invented -   10646 ms
+leg-dvt                      ar  found 2/3  invented -    7484 ms
+leg-dvt                      ckb found 1/3  invented -   14835 ms
+arm-carpal-tunnel            en  found 1/1  invented -    6072 ms
+leg-plantar                  en  found 1/1  invented -    6872 ms
+arm-frozen-shoulder          en  found 1/2  invented -    5849 ms
+skin-hives                   en  found 1/2  invented -    6202 ms
+skin-anaphylaxis             en  found 1/1  invented -    6728 ms
+neuro-stroke                 en  found 2/2  invented -    8217 ms
+neuro-stroke                 ar  found 1/2  invented -    5561 ms
+neuro-stroke                 ckb found 1/2  invented -    5718 ms
+vague-abdomen                en  found 0/0  invented -    1890 ms
+vague-eye                    en  found 0/0  invented ['blurred_vision']    5578 ms
+{
+ "model": "qwen3:8b",
+ "prompt": "guided",
+ "overall": {
+  "messages": 78,
+  "found": 82,
+  "labelled": 149,
+  "recall": 0.55,
+  "invented": 18,
+  "messages_with_invented": 17,
+  "invented_warning": 8,
+  "wrong_status": 0,
+  "bad_quote": 5,
+  "ms_median": 6502.4
+ },
+ "by_locale": {
+  "en": {
+   "messages": 48,
+   "found": 53,
+   "labelled": 87,
+   "recall": 0.609,
+   "invented": 11,
+   "messages_with_invented": 10,
+   "invented_warning": 4,
+   "wrong_status": 0,
+   "bad_quote": 2,
+   "ms_median": 6488.1
+  },
+  "ar": {
+   "messages": 15,
+   "found": 16,
+   "labelled": 31,
+   "recall": 0.516,
+   "invented": 3,
+   "messages_with_invented": 3,
+   "invented_warning": 2,
+   "wrong_status": 0,
+   "bad_quote": 1,
+   "ms_median": 5422.4
+  },
+  "ckb": {
+   "messages": 15,
+   "found": 13,
+   "labelled": 31,
+   "recall": 0.419,
+   "invented": 4,
+   "messages_with_invented": 4,
+   "invented_warning": 2,
+   "wrong_status": 0,
+   "bad_quote": 2,
+   "ms_median": 7379.8
+  }
+ }
+}

@@ -40,11 +40,23 @@ def install(root, modality='skin_photo'):
     return directory, metadata
 
 
+def background(height=160, width=320, seed=16):
+    rng = np.random.default_rng(seed)
+    return np.clip(rng.normal(0, 12, (height, width, 1)) + np.array([60, 160, 110]), 0, 255).astype(np.uint8)
+
+
+RED = (45, 75, 240)  # BGR: the fixture model marks red pixels
+
+
 def request(red=True):
-    rng = np.random.default_rng(16)
-    image = np.clip(rng.normal(0, 12, (160, 320, 1)) + np.array([60, 160, 110]), 0, 255).astype(np.uint8)
+    image = background()
     if red:
-        image[40:120, 80:240] = np.clip(rng.normal(0, 8, (80, 160, 1)) + np.array([45, 75, 240]), 0, 255)
+        rng = np.random.default_rng(17)
+        image[40:120, 80:240] = np.clip(rng.normal(0, 8, (80, 160, 1)) + np.array(RED), 0, 255)
+    return request_for(image)
+
+
+def request_for(image):
     raw = cv2.imencode('.jpg', image, [cv2.IMWRITE_JPEG_QUALITY, 95])[1].tobytes()
     return LocalizationRequest(modality='skin_photo', image_data_url='data:image/jpeg;base64,' + base64.b64encode(raw).decode(),
                                consent_local=True, modality_confirmed=True, research_only_acknowledged=True)
@@ -68,10 +80,10 @@ def test_non_square_geometry_matches_training_and_removes_padding(tmp_path):
     install(tmp_path)
     result = infer_localization(tmp_path, request())
     assert result.outcome == 'regions-proposed'
-    assert (result.mask.width, result.mask.height) == (64, 32)
+    assert (result.mask.width, result.mask.height) == (320, 160)  # the photo's own pixels, not the 64-px model grid
     pixels = decode(result.mask)
-    assert pixels[16, 32] == 1
-    assert pixels[0, 32] == pixels[16, 0] == pixels[31, 63] == 0
+    assert pixels[80, 160] == 1
+    assert pixels[0, 160] == pixels[80, 0] == pixels[159, 319] == 0
     assert .23 < result.area_fraction < .28
     assert not result.cancer_confirmed and not result.individual_cell_diagnosis
     rgb = np.zeros((160, 320, 3), np.uint8)
@@ -79,6 +91,40 @@ def test_non_square_geometry_matches_training_and_removes_padding(tmp_path):
     train_tensor, _, train_geometry = letterbox(rgb, 64, np.zeros((160, 320), bool))
     assert geometry == train_geometry == (0, 16, 64, 32)
     np.testing.assert_array_equal(tensor[0], train_tensor)
+
+
+def test_large_photos_get_a_region_at_512_px_on_the_longest_side(tmp_path):
+    install(tmp_path)
+    image = background(600, 1000)
+    image[150:450, 250:750] = RED
+    result = infer_localization(tmp_path, request_for(image))
+    assert (result.mask.width, result.mask.height) == (512, 307)
+    pixels = decode(result.mask)
+    assert pixels[153, 256] == 1 and pixels[10, 10] == pixels[153, 30] == 0
+
+
+def test_region_edge_follows_a_round_lesion_without_model_grid_steps(tmp_path):
+    install(tmp_path)
+    image = background()
+    yy, xx = np.mgrid[:160, :320]
+    disk = (yy - 80) ** 2 + (xx - 160) ** 2 <= 60 ** 2
+    image[disk] = RED
+    pixels = decode(infer_localization(tmp_path, request_for(image)).mask).astype(bool)
+    assert 2 * (pixels & disk).sum() / (pixels.sum() + disk.sum()) > .985
+    edge = pixels & ~cv2.erode(pixels.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+    distance = np.abs(np.hypot(yy - 80, xx - 160)[edge] - 60)
+    assert distance.max() <= 3  # the 64-px grid stretched to 320 px is up to 4.8 px off (stair steps)
+
+
+def test_specks_much_smaller_than_the_lesion_are_dropped_and_holes_filled(tmp_path):
+    install(tmp_path)
+    image = background()
+    image[40:120, 80:240] = RED
+    image[65:95, 145:175] = background(30, 30, seed=3)  # a hole inside the lesion
+    image[10:30, 280:300] = RED  # a speck under 10% of the lesion's area
+    pixels = decode(infer_localization(tmp_path, request_for(image)).mask)
+    assert pixels[80, 160] == 1
+    assert not pixels[:, 260:].any()
 
 
 def test_no_region_does_not_create_a_diagnosis(tmp_path):
@@ -189,6 +235,22 @@ def test_training_checks_real_pixel_identity_and_patient_separation_before_fitti
     path.write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match='duplicate image/group crosses'):
         trainer.read_cohort(path, 64)
+
+
+def test_training_keeps_8_bit_pixels_in_memory_and_feeds_the_model_the_same_tensors(tmp_path, trainer):
+    import torch
+    from PIL import Image
+    path, metadata = cohort(tmp_path)
+    _, prepared, _ = trainer.read_cohort(path, 64)
+    assert all(image.dtype == target.dtype == np.uint8 for image, target, _, _ in prepared)  # a quarter of float32 memory
+    record = metadata['records'][20]  # the first test example
+    rgb = np.asarray(Image.open(tmp_path / record['image']).convert('RGB'))
+    mask = np.asarray(Image.open(tmp_path / record['mask'])) > 0
+    expected_image, expected_target, _ = trainer.letterbox(rgb, 64, mask)
+    image, target, _ = trainer.Pairs(prepared, 'test')[0]
+    assert image.dtype == target.dtype == torch.float32
+    np.testing.assert_array_equal(image.numpy(), expected_image)
+    np.testing.assert_array_equal(target.numpy(), expected_target)
 
 
 def test_training_does_not_invent_patient_separation_when_identifiers_are_missing(tmp_path, trainer):

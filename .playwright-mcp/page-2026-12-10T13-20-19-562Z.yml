@@ -1,0 +1,112 @@
+- generic [ref=f2e3]:
+  - link "Skip to main content" [ref=f2e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e5]:
+    - link "HumanTwin overview" [ref=f2e7] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=f2e8]: HumanTwin
+    - generic [ref=f2e10]: Intelligent health workspace
+    - generic [ref=f2e11]: Eye prototype
+    - generic [ref=f2e13]:
+      - button "Use dark theme" [ref=f2e14] [cursor=pointer]:
+        - generic [ref=f2e17]: Dark
+      - button "Increase text size" [ref=f2e18] [cursor=pointer]:
+        - generic [ref=f2e22]: Text size
+      - generic "Language" [ref=f2e23] [cursor=pointer]:
+        - combobox "Language" [ref=f2e29]:
+          - option "English" [selected]
+          - option "کوردی (سۆرانی)"
+          - option "العربية"
+      - button "Sign in" [ref=f2e30] [cursor=pointer]
+      - button "Help and demo information" [ref=f2e31] [cursor=pointer]
+      - button "Guest, Account menu" [ref=f2e36] [cursor=pointer]:
+        - generic [ref=f2e41]: Guest
+  - complementary "Main navigation" [ref=f2e44]:
+    - generic [ref=f2e45]: YOUR WORKSPACE
+    - navigation [ref=f2e46]:
+      - button "Overview" [ref=f2e47] [cursor=pointer]
+      - button "Body explorer" [ref=f2e54] [cursor=pointer]
+      - button "Clinical assistant" [ref=f2e63] [cursor=pointer]
+      - button "Care team" [ref=f2e68] [cursor=pointer]
+      - button "Dental studio" [ref=f2e75] [cursor=pointer]
+      - button "Patient twin" [ref=f2e80] [cursor=pointer]
+      - button "Health dashboard" [ref=f2e84] [cursor=pointer]
+      - button "Cancer research" [ref=f2e88] [cursor=pointer]
+      - button "Triage game" [ref=f2e95] [cursor=pointer]
+      - button "Surgery game" [ref=f2e99] [cursor=pointer]
+      - button "Assessments" [ref=f2e107] [cursor=pointer]
+      - button "History" [ref=f2e112] [cursor=pointer]
+      - button "Settings" [ref=f2e118] [cursor=pointer]
+    - generic [ref=f2e123]:
+      - generic [ref=f2e124]:
+        - strong [ref=f2e129]: A guided space to explore
+        - paragraph [ref=f2e130]: Explore the scripted questionnaire with mock inputs.
+        - generic [ref=f2e131]: Demo data stays in this browser
+      - generic [ref=f2e133]:
+        - generic [ref=f2e134]: HumanTwin
+        - generic [ref=f2e135]: v1.0 demo
+  - main [ref=f2e136]:
+    - generic [ref=f2e137]:
+      - generic [ref=f2e138]:
+        - generic [ref=f2e139]:
+          - text: WORKSPACE
+          - generic [ref=f2e142]: Body explorer
+        - heading "Where does it hurt?" [level=1] [ref=f2e143]
+        - paragraph [ref=f2e144]: Select an area to explore anatomy or start a focused assessment.
+      - button "New assessment" [ref=f2e145] [cursor=pointer]
+    - generic [ref=f2e147]:
+      - generic "Chat mode" [ref=f2e148]:
+        - button "AI assistant" [ref=f2e149] [cursor=pointer]
+        - button "Scripted demo" [pressed] [ref=f2e150] [cursor=pointer]
+      - generic [ref=f2e151]: Adaptive eye interview and learning library; clinical review pending
+    - button "Open detailed eye explorer · 63 structures" [ref=f2e152] [cursor=pointer]:
+      - text: Open detailed eye explorer · 63 structures
+      - generic [aria-hidden] [ref=f2e153]: →
+    - region "Interactive body explorer" [ref=f2e155]:
+      - generic [ref=f2e156]:
+        - generic "Body display mode" [ref=f2e157]:
+          - button "2D" [ref=f2e158] [cursor=pointer]
+          - button "3D" [pressed] [ref=f2e159] [cursor=pointer]
+        - generic [ref=f2e164]: INTERACTIVE MODEL
+      - generic [ref=f2e166]:
+        - generic [ref=f2e167]:
+          - strong [ref=f2e168]: Your body view
+          - generic [ref=f2e169]: Guest preference on this browser
+        - group "Choose body representation" [ref=f2e170]:
+          - button "Reference person" [ref=f2e171] [cursor=pointer]
+          - button "Organs & bones" [pressed] [ref=f2e172] [cursor=pointer]
+          - button "My 3D model" [ref=f2e173] [cursor=pointer]
+      - generic [ref=f2e174]:
+        - generic [ref=f2e175]:
+          - status [ref=f2e176]:
+            - strong [ref=f2e178]: Preparing your digital twin
+            - generic [ref=f2e179]: Loading the textured human model…
+            - progressbar "Human model loading progress" [ref=f2e180]
+          - generic: ANTERIOR VIEW
+        - status [ref=f2e181]: Full body view
+      - generic [ref=f2e182]:
+        - generic [ref=f2e183]:
+          - button "Zoom in" [ref=f2e184] [cursor=pointer]
+          - button "Zoom out" [ref=f2e186] [cursor=pointer]
+          - button "Reset" [ref=f2e188] [cursor=pointer]
+        - generic "Body orientation" [ref=f2e193]:
+          - button "Front" [pressed] [ref=f2e194] [cursor=pointer]
+          - button "Back" [ref=f2e195] [cursor=pointer]
+          - button "Left side" [ref=f2e196] [cursor=pointer]
+          - button "Right side" [ref=f2e197] [cursor=pointer]
+      - generic [ref=f2e198]:
+        - generic [ref=f2e199]: SELECT AN AREA
+        - generic [ref=f2e200]:
+          - button "Eyes" [pressed] [ref=f2e201] [cursor=pointer]
+          - button "Head" [ref=f2e205] [cursor=pointer]
+          - button "Chest" [ref=f2e211] [cursor=pointer]
+          - button "Abdomen" [ref=f2e214] [cursor=pointer]
+          - button "Dental pain" [ref=f2e217] [cursor=pointer]
+          - button "Braces & bite" [ref=f2e221] [cursor=pointer]
+      - paragraph [ref=f2e226]: Selected reference organs and bones from BodyParts3D. This is educational anatomy, not a scan of the user.
+    - generic [ref=f2e227]:
+      - generic [ref=f2e228]: Intelligent Digital Twin of the Human Body
+      - generic [ref=f2e230]:
+        - text: Scripted demonstration
+        - generic [ref=f2e231]: ·
+        - text: Not a medical diagnosis

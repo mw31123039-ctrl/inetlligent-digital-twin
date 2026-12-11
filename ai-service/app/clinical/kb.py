@@ -22,6 +22,18 @@ _cache: dict = {}
 PLAIN_WORD = re.compile(r'^[؀-ۿ ]+$')
 
 
+def red_flag_symptoms(knowledge) -> set[str]:
+    """Every symptom a red-flag rule mentions, alternatives ("sym:a|sym:b") and negated items ("!sym:a") included."""
+    out = set()
+    for rule in knowledge['red_flags']:
+        for clause in rule.get('when', []):
+            for item in clause.split('|'):
+                kind, _, rest = item.lstrip('!').partition(':')
+                if kind == 'sym':
+                    out.add(rest.split('@')[0])
+    return out
+
+
 def compile_terms(patterns, lang='en'):
     """Arabic-script terms are substring matches (prefixes/suffixes attach), but very short plain words must start
     a word so that, for example, Sorani 'لم' (sand) cannot match inside Arabic 'ألم' (pain)."""

@@ -25,7 +25,8 @@ from .cancer_localization import LocalizationRequest, LocalizationResult, locali
 from .cancer_image_type import ImageTypeRequest, ImageTypeResult, image_type_status, identify_image_type
 from .cancer_knowledge import KnowledgeQuestion, KnowledgeAnswer, knowledge_status, retrieve_knowledge
 from .clinical import api as clinical_api
-from .clinical.language_model import DisabledLanguageModel, OpenAIExtractionModel, LocalExtractionModel
+from .clinical.kb import load_kb
+from .clinical.language_model import DisabledLanguageModel, GuidedExtractionModel, OpenAIExtractionModel, LocalExtractionModel, is_trained_extraction_model
 from .agents import api as agents_api
 
 class Settings(BaseSettings):
@@ -66,7 +67,12 @@ else:
     configured, provider = False, DisabledProvider()
 engine = AssessmentEngine(provider, EvidenceRetriever(settings.retrieval_timeout_seconds), settings.ai_timeout_seconds)
 learning = LocalDentalLearning(Path(settings.dental_learning_dir))
-if settings.clinical_lm_provider == 'local' and local_llm:
+extraction_llm = None
+if settings.clinical_lm_provider == 'local' and is_trained_extraction_model(settings.clinical_lm_model):
+    # A model fine-tuned for extraction (research/clinical-lm): its own short prompt and a small context.
+    extraction_llm = LocalModel(settings.local_llm_url, settings.clinical_lm_model, settings.ai_timeout_seconds, 4096)
+    clinical_lm_configured, clinical_language_model = True, GuidedExtractionModel(extraction_llm, load_kb(), trained=True)
+elif settings.clinical_lm_provider == 'local' and local_llm:
     clinical_lm_configured, clinical_language_model = True, LocalExtractionModel(local_llm)
 elif settings.clinical_lm_provider == 'openai' and settings.openai_api_key and settings.clinical_lm_model and settings.allow_external_ai:
     clinical_lm_configured = True
@@ -77,12 +83,13 @@ clinical_api.configure(clinical_language_model)
 
 @asynccontextmanager
 async def lifespan(_app):
-    warming = asyncio.create_task(local_llm.warm()) if local_llm else None
+    warming = [asyncio.create_task(llm.warm()) for llm in (local_llm, extraction_llm) if llm]
     yield
-    if warming:
-        warming.cancel()
-    if local_llm:
-        await local_llm.close()
+    for task in warming:
+        task.cancel()
+    for llm in (local_llm, extraction_llm):
+        if llm:
+            await llm.close()
     if isinstance(provider, OpenAIProvider):
         await provider.client.close()
     if isinstance(clinical_language_model, OpenAIExtractionModel):
@@ -165,7 +172,8 @@ def cancer_localization_analyze(request: LocalizationRequest):
 def cancer_analyze(request: CancerRequest):
     try:
         current = Settings()
-        return infer_cancer(Path(current.cancer_model_dir), request, Path(current.cancer_calibration_path), Path(current.cancer_image_type_model_dir))
+        return infer_cancer(Path(current.cancer_model_dir), request, Path(current.cancer_calibration_path), Path(current.cancer_image_type_model_dir),
+                            Path(current.cancer_localization_model_dir))
     except Exception:
         return JSONResponse(status_code=503, content={'detail': 'No research result was generated. Check the model installation and the supported JPEG input.'})
 

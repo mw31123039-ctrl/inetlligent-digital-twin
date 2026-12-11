@@ -1,0 +1,116 @@
+{"lang": "ar", "text": "من أصعد الدرج نفسي ينقطع وأوگف بنص الطريق", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "نفسي ينقطع"}]}
+{"lang": "ar", "text": "صرت ألهث من أمشي شوية، ورجلي منفوخة", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "ألهث من أمشي شوية"}, {"symptom_id": "swelling", "status": "present", "quote": "رجلي منفوخة"}]}
+{"lang": "ar", "text": "نفسي قصير هالأيام حتى من أحچي هواية", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "نفسي قصير"}]}
+{"lang": "ar", "text": "عندي ضيق نفس من أنام على ظهري", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "ضيق نفس"}]}
+{"lang": "ar", "text": "أحس بضيق في التنفس وكحة ناشفة", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "ضيق في التنفس"}, {"symptom_id": "cough", "status": "present", "quote": "كحة ناشفة"}]}
+{"lang": "ar", "text": "نفسي مقطوع وأگح ليل ونهار", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "نفسي مقطوع"}, {"symptom_id": "cough", "status": "present", "quote": "أگح ليل ونهار"}]}
+{"lang": "ar", "text": "الحقوني ما دا يدخل هوا لصدري أبد", "items": [{"symptom_id": "breathing_severe", "status": "present", "quote": "ما دا يدخل هوا لصدري أبد"}]}
+{"lang": "ar", "text": "دا أختنق، ما أكدر أكمل جملة", "items": [{"symptom_id": "breathing_severe", "status": "present", "quote": "دا أختنق"}]}
+{"lang": "ar", "text": "صدري مسدود وألهث ومو قادر أتكلم", "items": [{"symptom_id": "breathing_severe", "status": "present", "quote": "ألهث ومو قادر أتكلم"}]}
+{"lang": "ar", "text": "ما اكدر اتنفس والصدر يعصرني", "items": [{"symptom_id": "breathing_severe", "status": "present", "quote": "ما اكدر اتنفس"}, {"symptom_id": "chest_pain", "status": "present", "quote": "الصدر يعصرني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: صعوبة شديدة في التنفس؟", "text": "اي، النفس ما يطلع ولا ينزل، دا أموت", "items": [{"symptom_id": "breathing_severe", "status": "present", "quote": "النفس ما يطلع ولا ينزل"}]}
+{"lang": "ar", "text": "صدري يوجعني بس نفسي زين ما بيه شي", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري يوجعني"}, {"symptom_id": "shortness_of_breath", "status": "absent", "quote": "نفسي زين"}]}
+{"lang": "ar", "text": "ينقطع نفسي من أمشي بس هسه گاعد وأتنفس عادي", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "ينقطع نفسي من أمشي"}, {"symptom_id": "breathing_severe", "status": "absent", "quote": "أتنفس عادي"}]}
+{"lang": "ar", "text": "من أصعد للطابق الثاني ينقطع نفسي شوية، بس أرتاح وأرجع زين", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "ينقطع نفسي شوية"}]}
+{"lang": "ar", "text": "خنقني الشغل والمدير، روحي طلعت", "items": []}
+{"lang": "ar", "text": "خشمي مسدود وأتنفس من حلگي", "items": [{"symptom_id": "nasal_congestion", "status": "present", "quote": "خشمي مسدود"}]}
+{"lang": "ar", "text": "أبوي عنده ضيق نفس من سنين، هل هو وراثي؟", "items": []}
+{"lang": "ar", "text": "كأن أكو طابوگة على صدري", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "كأن أكو طابوگة على صدري"}]}
+{"lang": "ar", "text": "صدري يعصرني وعرقان كلش", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري يعصرني"}, {"symptom_id": "sweating", "status": "present", "quote": "عرقان كلش"}]}
+{"lang": "ar", "text": "وجع بنص صدري مثل الضغط، صارله ساعة", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "وجع بنص صدري"}]}
+{"lang": "ar", "text": "ألم في الصدر ينتشر إلى الذراع الأيسر", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "ألم في الصدر"}, {"symptom_id": "radiating_pain", "status": "present", "quote": "ينتشر إلى الذراع الأيسر"}]}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "مثل حزام يشد على صدري", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "حزام يشد على صدري"}]}
+{"lang": "ar", "text": "صدري ينغزني والوجع يروح لفكي ورقبتي", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري ينغزني"}, {"symptom_id": "radiating_pain", "status": "present", "quote": "يروح لفكي ورقبتي"}]}
+{"lang": "ar", "text": "الضغط اللي بصدري يضرب لظهري بين الچتوف", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "الضغط اللي بصدري"}, {"symptom_id": "radiating_pain", "status": "present", "quote": "يضرب لظهري"}]}
+{"lang": "ar", "text": "وجع صدري ينزل لإيدي اليسرى ويخدرها", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "وجع صدري"}, {"symptom_id": "radiating_pain", "status": "present", "quote": "ينزل لإيدي اليسرى"}, {"symptom_id": "numbness_tingling", "status": "present", "quote": "يخدرها"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ألم ينتشر إلى الذراع أو الفك أو الرقبة أو الظهر؟", "text": "اي يسحب لكتفي وذراعي اليسار", "items": [{"symptom_id": "radiating_pain", "status": "present", "quote": "يسحب لكتفي وذراعي اليسار"}]}
+{"lang": "ar", "text": "الوجع بس بصدري، ما يروح لا لإيدي ولا لرقبتي", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "الوجع بس بصدري"}, {"symptom_id": "radiating_pain", "status": "absent", "quote": "ما يروح لا لإيدي ولا لرقبتي"}]}
+{"lang": "ar", "text": "قلبي مكسور من وراه، ما أنام الليل", "items": []}
+{"lang": "ar", "text": "بعد الأكل تصعد نار من معدتي لزردومي", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "تصعد نار من معدتي لزردومي"}]}
+{"lang": "ar", "text": "إيدي توجعني من الإبرة اللي أخذتها، صدري ماكو بيه شي", "items": [{"symptom_id": "pain", "status": "present", "quote": "إيدي توجعني"}, {"symptom_id": "chest_pain", "status": "absent", "quote": "صدري ماكو بيه شي"}]}
+{"lang": "ar", "text": "هل الوجع اللي ينزل للإيد يعني جلطة؟", "items": []}
+{"lang": "ar", "text": "وجع ينزل من ظهري لرجلي اليمنى مثل الكهربا", "items": [{"symptom_id": "pain", "status": "present", "quote": "وجع ينزل من ظهري لرجلي"}]}
+{"lang": "ar", "text": "قلبي يدگ بسرعة كأني راكض ماراثون", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "قلبي يدگ بسرعة"}]}
+{"lang": "ar", "text": "أحس قلبي راح يطلع من مكانه", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "قلبي راح يطلع من مكانه"}]}
+{"lang": "ar", "text": "قلبي يرفرف مثل الطير، يوگف ثانية ويرجع", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "قلبي يرفرف مثل الطير"}]}
+{"lang": "ar", "text": "عندي خفقان ودوخة من الصبح", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "خفقان"}, {"symptom_id": "dizziness", "status": "present", "quote": "دوخة"}]}
+{"lang": "ar", "text": "قلبي عم يدق كتير قوي وإيديي عم يعرقوا", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "قلبي عم يدق كتير قوي"}, {"symptom_id": "sweating", "status": "present", "quote": "إيديي عم يعرقوا"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الصدر؟", "text": "ضربات قلبي سريعة ومو منتظمة", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "ضربات قلبي سريعة"}]}
+{"lang": "ar", "text": "دقات قلبي طبيعية، بس عندي حموضة", "items": [{"symptom_id": "palpitations", "status": "absent", "quote": "دقات قلبي طبيعية"}, {"symptom_id": "heartburn", "status": "present", "quote": "حموضة"}]}
+{"lang": "ar", "text": "قلبي يضرب بقوة بس ماكو وجع بصدري", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "قلبي يضرب بقوة"}, {"symptom_id": "chest_pain", "status": "absent", "quote": "ماكو وجع بصدري"}]}
+{"lang": "ar", "text": "قلبي طار من الفرحة من شفت النتيجة، بس راسي يوجعني", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي يوجعني"}]}
+{"lang": "ar", "text": "الساعة تكول نبضي ٧٥، هذا طبيعي؟", "items": []}
+{"lang": "ar", "text": "دا أگح طول الليل وما أخلي أحد ينام", "items": [{"symptom_id": "cough", "status": "present", "quote": "دا أگح طول الليل"}]}
+{"lang": "ar", "text": "قحة ناشفة ما بدها توقف من جمعة", "items": [{"symptom_id": "cough", "status": "present", "quote": "قحة ناشفة"}]}
+{"lang": "ar", "text": "صدري مليان بلغم وأكح وأطلّع أخضر", "items": [{"symptom_id": "cough", "status": "present", "quote": "أكح وأطلّع أخضر"}]}
+{"lang": "ar", "text": "كحة وحرارة من يومين", "items": [{"symptom_id": "cough", "status": "present", "quote": "كحة"}, {"symptom_id": "fever", "status": "present", "quote": "حرارة"}]}
+{"lang": "ar", "text": "سعال مستمر منذ ثلاثة أسابيع مع تعرق ليلي", "items": [{"symptom_id": "cough", "status": "present", "quote": "سعال مستمر"}, {"symptom_id": "sweating", "status": "present", "quote": "تعرق ليلي"}]}
+{"lang": "ar", "text": "ما عندي كحة، بس زردومي يحرگني وخشمي يسيل", "items": [{"symptom_id": "cough", "status": "absent", "quote": "ما عندي كحة"}, {"symptom_id": "sore_throat", "status": "present", "quote": "زردومي يحرگني"}, {"symptom_id": "nasal_congestion", "status": "present", "quote": "خشمي يسيل"}]}
+{"lang": "ar", "text": "بنتي عدها كحة من البارحة", "items": []}
+{"lang": "ar", "text": "هل الكحة من أعراض دوا الضغط؟", "items": []}
+{"lang": "ar", "text": "البلغم بيه خيوط دم", "items": [{"symptom_id": "coughing_blood", "status": "present", "quote": "البلغم بيه خيوط دم"}]}
+{"lang": "ar", "text": "من أكح يطلع ويا البلغم دم أحمر فاتح", "items": [{"symptom_id": "coughing_blood", "status": "present", "quote": "يطلع ويا البلغم دم"}, {"symptom_id": "cough", "status": "present", "quote": "من أكح"}]}
+{"lang": "ar", "text": "تفلت دم الصبح بعد نوبة كحة قوية، وخايف", "items": [{"symptom_id": "coughing_blood", "status": "present", "quote": "تفلت دم"}, {"symptom_id": "cough", "status": "present", "quote": "نوبة كحة قوية"}]}
+{"lang": "ar", "text": "أكح دم من البارحة", "items": [{"symptom_id": "coughing_blood", "status": "present", "quote": "أكح دم"}]}
+{"lang": "ar", "text": "أشوف بالنخامة دم، ووزني نازل بدون رجيم", "items": [{"symptom_id": "coughing_blood", "status": "present", "quote": "بالنخامة دم"}, {"symptom_id": "weight_loss", "status": "present", "quote": "وزني نازل بدون رجيم"}]}
+{"lang": "ar", "text": "أكح هواية بس ماكو دم بالبلغم", "items": [{"symptom_id": "cough", "status": "present", "quote": "أكح هواية"}, {"symptom_id": "coughing_blood", "status": "absent", "quote": "ماكو دم بالبلغم"}]}
+{"lang": "ar", "text": "لثتي تنزف من أفرش أسناني وتفلتي تطلع وردية", "items": [{"symptom_id": "gum_bleeding", "status": "present", "quote": "لثتي تنزف"}]}
+{"lang": "ar", "text": "رعاف من خشمي الصبح ووگف بسرعة، وعندي كحة خفيفة", "items": [{"symptom_id": "cough", "status": "present", "quote": "كحة خفيفة"}]}
+{"lang": "ar", "text": "طلعتلي بقع حمر على بطني تحكني", "items": [{"symptom_id": "rash", "status": "present", "quote": "بقع حمر على بطني"}, {"symptom_id": "itch", "status": "present", "quote": "تحكني"}]}
+{"lang": "ar", "text": "جلدي كله صاير منقط أحمر من غيرت مسحوق الغسيل", "items": [{"symptom_id": "rash", "status": "present", "quote": "جلدي كله صاير منقط أحمر"}]}
+{"lang": "ar", "text": "طلع بكل جسمي شي مثل قرصات البگ", "items": [{"symptom_id": "rash", "status": "present", "quote": "شي مثل قرصات البگ"}]}
+{"lang": "ar", "text": "عندي حبوب حمرة بظهري ورقبتي", "items": [{"symptom_id": "rash", "status": "present", "quote": "حبوب حمرة"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الجلد؟", "text": "طفح أحمر بالإيدين يحك كلش", "items": [{"symptom_id": "rash", "status": "present", "quote": "طفح أحمر"}, {"symptom_id": "itch", "status": "present", "quote": "يحك كلش"}]}
+{"lang": "ar", "text": "شفايفي منفوخة بس جلدي سليم ما بيه شي", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "شفايفي منفوخة"}, {"symptom_id": "rash", "status": "absent", "quote": "جلدي سليم ما بيه شي"}]}
+{"lang": "ar", "text": "طلعت نقط بنفسجية برجلي وضغطت عليها بالگلاص وبقت مثل ما هي", "items": [{"symptom_id": "non_blanching_rash", "status": "present", "quote": "ضغطت عليها بالگلاص وبقت مثل ما هي"}]}
+{"lang": "ar", "text": "بقع حمرة غامقة ما تختفي من أضغط عليها بإصبعي، وعندي حرارة", "items": [{"symptom_id": "non_blanching_rash", "status": "present", "quote": "ما تختفي من أضغط عليها"}, {"symptom_id": "fever", "status": "present", "quote": "عندي حرارة"}]}
+{"lang": "ar", "text": "البقع اللي برقبتي جربت عليها الكاسة وما راحت، ورقبتي متيبسة", "items": [{"symptom_id": "non_blanching_rash", "status": "present", "quote": "جربت عليها الكاسة وما راحت"}, {"symptom_id": "stiff_neck", "status": "present", "quote": "رقبتي متيبسة"}]}
+{"lang": "ar", "text": "عندي طفح لا يختفي عند الضغط", "items": [{"symptom_id": "non_blanching_rash", "status": "present", "quote": "طفح لا يختفي عند الضغط"}]}
+{"lang": "ar", "text": "النقاط الحمر تبقى واضحة حتى لو ضغطت عليها بكأس زجاج", "items": [{"symptom_id": "non_blanching_rash", "status": "present", "quote": "تبقى واضحة حتى لو ضغطت عليها"}]}
+{"lang": "ar", "text": "عندي بقع حمر بس من أضغط عليها تبيض وتروح", "items": [{"symptom_id": "rash", "status": "present", "quote": "بقع حمر"}, {"symptom_id": "non_blanching_rash", "status": "absent", "quote": "من أضغط عليها تبيض وتروح"}]}
+{"lang": "ar", "text": "طلع عندي طفح بصدري، بعدني ما جربت الكاسة", "items": [{"symptom_id": "rash", "status": "present", "quote": "طفح بصدري"}]}
+{"lang": "ar", "text": "شلون أسوي اختبار الكاسة؟ ابني طالعتله حبوب", "items": []}
+{"lang": "ar", "text": "شفايفي صارت مثل البالون بعد ما أكلت جوز", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "شفايفي صارت مثل البالون"}]}
+{"lang": "ar", "text": "لساني صاير ثخين وما أعرف أحچي زين", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "لساني صاير ثخين"}, {"symptom_id": "speech_problem", "status": "present", "quote": "ما أعرف أحچي زين"}]}
+{"lang": "ar", "text": "وجهي كله منتفخ وعيوني مسكرة من الورم", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "وجهي كله منتفخ"}]}
+{"lang": "ar", "text": "عندي تورم الشفايف وحكة", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "تورم الشفايف"}, {"symptom_id": "itch", "status": "present", "quote": "حكة"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تورم الشفاه أو اللسان أو الوجه أو الحلق؟", "text": "اي شفتي العليا ورمت", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "شفتي العليا ورمت"}]}
+{"lang": "ar", "text": "حكة وطفح بكل جسمي بس لا شفايفي ولا لساني وارمة", "items": [{"symptom_id": "itch", "status": "present", "quote": "حكة"}, {"symptom_id": "rash", "status": "present", "quote": "طفح بكل جسمي"}, {"symptom_id": "face_lip_tongue_swelling", "status": "absent", "quote": "لا شفايفي ولا لساني وارمة"}]}
+{"lang": "ar", "text": "بعد ما قرصتني النحلة أحس زردومي دا يتسكر", "items": [{"symptom_id": "throat_tight", "status": "present", "quote": "زردومي دا يتسكر"}]}
+{"lang": "ar", "text": "كأن واحد ماسكني من رقبتي وخانقني، صار من أخذت الحبة", "items": [{"symptom_id": "throat_tight", "status": "present", "quote": "ماسكني من رقبتي وخانقني"}]}
+{"lang": "ar", "text": "زردومي مشدود وصعب أبلع", "items": [{"symptom_id": "throat_tight", "status": "present", "quote": "زردومي مشدود"}, {"symptom_id": "swallowing_difficulty", "status": "present", "quote": "صعب أبلع"}]}
+{"lang": "ar", "text": "حلقي ضايق وشفايفي تنمل", "items": [{"symptom_id": "throat_tight", "status": "present", "quote": "حلقي ضايق"}, {"symptom_id": "numbness_tingling", "status": "present", "quote": "شفايفي تنمل"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ضيق في الحلق؟", "text": "اي، كأنه دا ينسد شوية شوية", "items": [{"symptom_id": "throat_tight", "status": "present", "quote": "كأنه دا ينسد"}]}
+{"lang": "ar", "text": "زردومي يوجعني بس مو ضايق ولا مسدود", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "زردومي يوجعني"}, {"symptom_id": "throat_tight", "status": "absent", "quote": "مو ضايق ولا مسدود"}]}
+{"lang": "ar", "text": "يرجع شي حامض لحلگي من أنام", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "يرجع شي حامض لحلگي"}]}
+{"lang": "ar", "text": "معدتي تحرگني وتصعد الحرگة لصدري بعد الدولمة", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "تصعد الحرگة لصدري"}]}
+{"lang": "ar", "text": "عندي حموضة كل ليلة", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "حموضة"}]}
+{"lang": "ar", "text": "أحس بحرقة في صدري بعد القهوة", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "حرقة في صدري"}]}
+{"lang": "ar", "question": "هل هناك شيء يسببه أو يزيده سوءاً؟", "text": "من أنام بعد الأكل يصعد الحامض لزردومي", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "يصعد الحامض لزردومي"}]}
+{"lang": "ar", "text": "ماكو حموضة ولا حرگة، بس صدري مضغوط", "items": [{"symptom_id": "heartburn", "status": "absent", "quote": "ماكو حموضة ولا حرگة"}, {"symptom_id": "chest_pain", "status": "present", "quote": "صدري مضغوط"}]}
+{"lang": "ar", "text": "الأكل يوگف بنص بلعومي ولازم أشرب ماي حتى ينزل", "items": [{"symptom_id": "swallowing_difficulty", "status": "present", "quote": "الأكل يوگف بنص بلعومي"}]}
+{"lang": "ar", "text": "من أبلع يعورني كلش حتى الماي", "items": [{"symptom_id": "swallowing_difficulty", "status": "present", "quote": "من أبلع يعورني"}]}
+{"lang": "ar", "text": "اللقمة ما تنزل، صرت آكل بس شوربة", "items": [{"symptom_id": "swallowing_difficulty", "status": "present", "quote": "اللقمة ما تنزل"}]}
+{"lang": "ar", "text": "عندي صعوبة في البلع وبحة بصوتي", "items": [{"symptom_id": "swallowing_difficulty", "status": "present", "quote": "صعوبة في البلع"}, {"symptom_id": "hoarse_voice", "status": "present", "quote": "بحة بصوتي"}]}
+{"lang": "ar", "text": "صوتي مبحوح بس البلع عادي ماكو مشكلة", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي مبحوح"}, {"symptom_id": "swallowing_difficulty", "status": "absent", "quote": "البلع عادي"}]}
+{"lang": "ar", "text": "صوتي راح من البارحة، بس أوشوش", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي راح"}]}
+{"lang": "ar", "text": "صوتي صاير خشن وما يطلع زين", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي صاير خشن"}]}
+{"lang": "ar", "text": "انبح صوتي من كثر الصياح بالملعب وزردومي يوجعني", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "انبح صوتي"}, {"symptom_id": "sore_throat", "status": "present", "quote": "زردومي يوجعني"}]}
+{"lang": "ar", "text": "صوتي متكسر وما عم يطلع منيح", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي متكسر"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: بحّة في الصوت؟", "text": "اي صوتي صاير مثل صوت الضفدع", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي صاير مثل صوت الضفدع"}]}
+{"lang": "ar", "text": "صوتي طبيعي، بس الأكل يعلق بزردومي", "items": [{"symptom_id": "hoarse_voice", "status": "absent", "quote": "صوتي طبيعي"}, {"symptom_id": "swallowing_difficulty", "status": "present", "quote": "الأكل يعلق بزردومي"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الرقبة والحلق؟", "text": "صوتي مبحوح وما أكدر أبلع الأكل اليابس", "items": [{"symptom_id": "hoarse_voice", "status": "present", "quote": "صوتي مبحوح"}, {"symptom_id": "swallowing_difficulty", "status": "present", "quote": "ما أكدر أبلع الأكل اليابس"}]}
+{"lang": "ar", "text": "ريگي يطلع من حلگي غصباً عني", "items": [{"symptom_id": "drooling", "status": "present", "quote": "ريگي يطلع من حلگي"}]}
+{"lang": "ar", "text": "المخدة الصبح مبلولة من ريالتي وطرف حلگي مايل", "items": [{"symptom_id": "drooling", "status": "present", "quote": "المخدة الصبح مبلولة من ريالتي"}, {"symptom_id": "face_droop", "status": "present", "quote": "طرف حلگي مايل"}]}
+{"lang": "ar", "text": "ما أكدر أبلع ريگي فيسيل على ذگني وزردومي نار", "items": [{"symptom_id": "drooling", "status": "present", "quote": "فيسيل على ذگني"}, {"symptom_id": "swallowing_difficulty", "status": "present", "quote": "ما أكدر أبلع ريگي"}, {"symptom_id": "sore_throat", "status": "present", "quote": "زردومي نار"}]}
+{"lang": "ar", "text": "عندي سيلان اللعاب من يومين", "items": [{"symptom_id": "drooling", "status": "present", "quote": "سيلان اللعاب"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: سيلان اللعاب؟", "text": "اي، أضل أمسح ريگي من على ذگني", "items": [{"symptom_id": "drooling", "status": "present", "quote": "أمسح ريگي من على ذگني"}]}
+{"lang": "ar", "text": "زردومي يوجعني هواية بس ريگي ما دا يسيل", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "زردومي يوجعني هواية"}, {"symptom_id": "drooling", "status": "absent", "quote": "ريگي ما دا يسيل"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: سعال؟", "text": "اي", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: خفقان؟", "text": "لا والله", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: سعال مع دم؟", "text": "لا", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: طفح لا يختفي عند الضغط؟", "text": "ما أدري، ما جربت", "items": []}
+{"lang": "ar", "text": "عمري ٦٢ سنة، من ساعة حسيت صدري ثقيل كأن واحد گاعد عليه، عرقان وأحس راح أرجّع، والوجع نازل لإيدي اليسرى", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري ثقيل كأن واحد گاعد عليه"}, {"symptom_id": "sweating", "status": "present", "quote": "عرقان"}, {"symptom_id": "nausea", "status": "present", "quote": "أحس راح أرجّع"}, {"symptom_id": "radiating_pain", "status": "present", "quote": "الوجع نازل لإيدي اليسرى"}]}
+{"lang": "ar", "text": "طلعت عندي حساسية من البنسلين: وجهي وارم، زردومي يتسكر، وبكل جسمي بقع حمرة", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "وجهي وارم"}, {"symptom_id": "throat_tight", "status": "present", "quote": "زردومي يتسكر"}, {"symptom_id": "rash", "status": "present", "quote": "بقع حمرة"}]}
+{"lang": "ar", "text": "صدري يوجعني من أگح", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري يوجعني"}, {"symptom_id": "cough", "status": "present", "quote": "أگح"}]}
+{"lang": "ar", "text": "أشعر بثقل في صدري وضيق في النفس عند المشي", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "ثقل في صدري"}, {"symptom_id": "shortness_of_breath", "status": "present", "quote": "ضيق في النفس"}]}

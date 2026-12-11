@@ -1,0 +1,288 @@
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "short", "text": "Both eyes pink and itchy, sticky gunk on my lashes when I wake up."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "long", "text": "I've had a busy week at work and I'm a bit worried about this. Both of my eyes have gone pink and itchy, and when I wake up there's sticky gunk on my eyelashes. My partner noticed it too."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "casual", "text": "Both my eyes have gone all pink and itchy, and there's this sticky crud on my lashes when I get up in the morning."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "reordered", "text": "When I wake up there's sticky gunk on my lashes, and both of my eyes have turned pink and itchy."}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "phone", "text": "both my eyes r pink n itchy and theres sticky gunk on my lashs when i wake up"}
+{"set": "cases.v1.json", "case": "eye-conjunctivitis", "locale": "en", "style": "plain", "text": "Both of my eyes look pink and they itch, and when I wake up there's sticky goo stuck to my eyelashes."}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "short", "text": "Dry, scratchy eyes, worse after long hours on the computer."}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "long", "text": "I've got a big project due at work, so I've been sitting at my desk a lot. My eyes feel dry and scratchy, especially after long hours on the computer. I'm hoping it's nothing serious, I just want to know what's going on."}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "casual", "text": "My eyes feel all dry and scratchy, mostly after I've been glued to the computer for hours."}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "reordered", "text": "Especially after long hours on the computer, my eyes end up feeling scratchy and dry."}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "phone", "text": "my eyes feel dry n scratchy esp after long hrs on the computr"}
+{"set": "cases.v1.json", "case": "eye-dry", "locale": "en", "style": "plain", "text": "My eyes feel like they've got no moisture and like there's sand rubbing in them, mostly after I've spent long hours looking at the computer."}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "short", "text": "Sore eyelids with crusty flakes at the base of my lashes, comes and goes."}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "long", "text": "This has been bugging me on and off, so I thought I'd finally ask. My eyelids are sore and I keep finding crusty flakes at the base of my lashes. It comes and goes, so some days it's fine and other days it's back. I'm a bit fed up with it."}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "casual", "text": "My eyelids are sore and I get these crusty bits right where my lashes come out. It's on and off."}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "reordered", "text": "It comes and goes, but there are crusty flakes at the base of my lashes and my eyelids are sore."}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "phone", "text": "my eyelids r sore and theres crusty flakes at the base of my lahses. it comes n goes"}
+{"set": "cases.v1.json", "case": "eye-blepharitis", "locale": "en", "style": "plain", "text": "My eyelids hurt, and there are dry crusty bits where my eyelashes grow out. It comes and goes."}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "short", "text": "Small painful bump on my right upper eyelid."}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "long", "text": "My partner told me I should check this. There's a small bump on the upper eyelid of my right eye, and it's painful. I've got a family wedding coming up so I'm a bit worried about how it looks."}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "casual", "text": "Got a little sore lump on my top eyelid on the right side."}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "reordered", "text": "On the right side, my upper eyelid has a small bump that's painful."}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "phone", "text": "theres a small painfull bump on my right upper eyelid"}
+{"set": "cases.v1.json", "case": "eye-stye", "locale": "en", "style": "plain", "text": "There's a little lump on the top lid of my right eye and it hurts."}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "short", "text": "Little dark dots floating across my vision for months, no recent change."}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "long", "text": "My sister suggested I mention this. For months now I've been seeing little dark dots floating across my vision. Nothing has changed recently, it's been the same the whole time. I just want to know if it's something to keep an eye on."}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "casual", "text": "I've had these tiny dark specks drifting around in my vision for months now. Nothing's changed lately though."}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "reordered", "text": "Nothing has changed recently, but I've had little dark dots floating across my vision for months."}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "phone", "text": "ive had lil dark dots floating across my vision for months, nothing changed recntly"}
+{"set": "cases.v1.json", "case": "eye-floaters-old", "locale": "en", "style": "plain", "text": "For months I've seen small dark spots drifting across whatever I look at. Nothing about it has been different lately."}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "short", "text": "Sudden flashes and lots of new floaters in my left eye, now a dark shadow at the edge."}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "long", "text": "I was just sitting at home reading a book when it started. Suddenly I'm seeing flashes and lots of new floaters in my left eye, and now there's a dark shadow at the edge. I'm really frightened because I need my eyes for my job."}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "casual", "text": "All of a sudden my left eye's getting flashes and loads of new floaters, and now there's a dark shadow at the edge."}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "reordered", "text": "In my left eye there's now a dark shadow at the edge, after I suddenly started seeing flashes and lots of new floaters."}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "phone", "text": "suddnly seeing flashes n loads of new floaters in my left eye and now theres a dark shadow at the edge"}
+{"set": "cases.v1.json", "case": "eye-retinal-detachment", "locale": "en", "style": "plain", "text": "All of a sudden I'm seeing bright flickers of light and lots of new specks drifting in my left eye, and now there's a dark shadow at the edge of what I can see."}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "short", "text": "Right eye suddenly extremely painful and red, rainbow rings around lights, feeling sick."}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "long", "text": "I was watching TV with my family when this started. My right eye is suddenly extremely painful and red, I'm seeing rainbow rings around the lights, and I feel sick. I don't know what's going on and I'm scared."}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "casual", "text": "My right eye's suddenly gone red and it hurts like crazy, I'm seeing rainbow circles round lights and I feel like I'm gonna throw up."}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "reordered", "text": "I feel sick, I'm seeing rainbow rings around lights, and suddenly my right eye has become red and extremely painful."}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "phone", "text": "my right eye is suddenly super painful and red, seeing rainbw rings round lights n i feel sick"}
+{"set": "cases.v1.json", "case": "eye-acute-glaucoma", "locale": "en", "style": "plain", "text": "All of a sudden my right eye hurts extremely badly and looks red, lights have rainbow-coloured circles around them, and I feel like I might throw up."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "short", "text": "Can't see anything out of my left eye since this morning, it went all at once."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "long", "text": "I've had to call in to work because of this and my husband is with me now. Since this morning I can't see anything at all out of my left eye. It happened all at once, not bit by bit. We're both really worried."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "casual", "text": "Since this morning my left eye's just not seeing anything, it all went in one go."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "reordered", "text": "It happened all at once: since this morning, I can't see anything out of my left eye."}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "phone", "text": "since this morning i cant see anything outta my left eye, happend all at once"}
+{"set": "cases.v1.json", "case": "eye-vision-loss", "locale": "en", "style": "plain", "text": "Since this morning I can't see a thing through my left eye. It went from one moment to the next."}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "short", "text": "Got bleach in my right eye cleaning the bathroom."}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "long", "text": "I was doing a big clean before my in-laws visit, and while I was scrubbing the bathroom I splashed bleach into my right eye. I feel so silly."}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "casual", "text": "Ugh, I was cleaning the bathroom and managed to splash bleach in my right eye."}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "reordered", "text": "While I was cleaning the bathroom, some bleach splashed into my right eye."}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "phone", "text": "splashed bleach in my right eye while cleaning the bathrom"}
+{"set": "cases.v1.json", "case": "eye-chemical", "locale": "en", "style": "plain", "text": "When I was cleaning the bathroom, some of the bleach I was using flew up into my right eye."}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "short", "text": "Contact lens wearer, left eye red and watery since yesterday."}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "long", "text": "I wear contact lenses, mainly because I find glasses annoying when I'm out and about. Since yesterday my left eye has been red and watery. I've got a presentation at work this week so I'd like to get it sorted."}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "casual", "text": "I'm a contacts wearer and since yesterday my left eye's been all red and teary."}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "reordered", "text": "Since yesterday my left eye has been watery and red. I wear contact lenses."}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "phone", "text": "i wear contacs n my left eye has been red and watery since yday"}
+{"set": "cases.v1.json", "case": "eye-contact-lens", "locale": "en", "style": "plain", "text": "I wear contact lenses, and since yesterday my left eye has looked red and keeps filling up with tears."}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "short", "text": "Tight band-like headache across my forehead, both sides, after stressful workdays."}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "long", "text": "Work has been hectic with deadlines and a new manager. After stressful days at work I get a tight, band-like headache across my forehead on both sides. I'd like to know what I can do about it."}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "casual", "text": "After a rough day at work I get this headache like a tight band squeezing across my forehead, on both sides."}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "reordered", "text": "On both sides of my forehead I get a tight headache, like a band across it, whenever I've had a stressful day at work."}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "phone", "text": "i get a tight band like headache across my forhead both sides after stressful days at work"}
+{"set": "cases.v1.json", "case": "head-tension", "locale": "en", "style": "plain", "text": "After stressful days at work my head hurts across the forehead on both sides, like a tight strap is pulled across it."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "short", "text": "Throbbing one-sided headache with nausea, worse with bright lights, every few weeks."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "long", "text": "I'm a teacher and these always seem to wreck my week. I get a throbbing headache on one side of my head with nausea, and bright lights make it worse. These attacks come every few weeks. I'd love to understand what's going on."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "casual", "text": "Every few weeks I get this pounding headache on one side, I feel queasy, and bright lights make it worse."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "reordered", "text": "Every few weeks I get an attack: bright lights make it worse, I feel nauseous, and there's a throbbing headache on one side."}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "phone", "text": "throbing headache on one side w nausea, bright lights make it worse. get these every few wks"}
+{"set": "cases.v1.json", "case": "head-migraine", "locale": "en", "style": "plain", "text": "Every few weeks one side of my head pounds with pain, I feel like I'm going to throw up, and bright light makes it worse."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "short", "text": "Worst headache of my life, came on suddenly a few minutes ago."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "long", "text": "I was sitting at the kitchen table helping my son with his homework when it hit. The worst headache of my life came on suddenly, just a few minutes ago. I've never felt anything like it and I'm really scared."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "casual", "text": "A few mins ago I suddenly got hit with the worst headache I've ever had in my life."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "reordered", "text": "A few minutes ago, out of nowhere, I got the worst headache of my life."}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "phone", "text": "worst headache of my life came on sudenly like a few min ago"}
+{"set": "cases.v1.json", "case": "head-thunderclap", "locale": "en", "style": "plain", "text": "A few minutes ago my head suddenly started hurting worse than it ever has in my whole life."}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "short", "text": "Bad headache, high temperature, stiff neck."}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "long", "text": "I've called in sick and I'm lying on the sofa. I've got a bad headache with a high temperature, and my neck is stiff. My flatmate is keeping an eye on me but I thought I should check."}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "casual", "text": "Got a nasty headache, I'm running a high temp, and my neck's gone stiff."}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "reordered", "text": "My neck is stiff, I've got a high temperature, and there's a bad headache too."}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "phone", "text": "bad headach with a high temp n my neck is stiff"}
+{"set": "cases.v1.json", "case": "head-meningitis", "locale": "en", "style": "plain", "text": "My head hurts badly, I'm burning up with a high temperature, and my neck feels stiff."}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "short", "text": "Pressure and pain in my cheeks and forehead, blocked nose since my cold last week."}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "long", "text": "I caught a cold last week from the kids at nursery, and since then I've had pressure and pain around my cheeks and forehead along with a blocked nose. It's a real nuisance at work."}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "casual", "text": "Ever since my cold last week my nose is all bunged up and my cheeks and forehead feel achy and full of pressure."}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "reordered", "text": "Since I had a cold last week, my nose has been blocked and there's been pressure and pain around my forehead and cheeks."}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "phone", "text": "pressur n pain round my cheeks and forehead w blocked nose since my cold last wk"}
+{"set": "cases.v1.json", "case": "head-sinusitis", "locale": "en", "style": "plain", "text": "Since my cold last week my nose is stuffed up, and around my cheeks and forehead it feels sore and heavy, like something is pushing from inside."}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "short", "text": "Jaw clicks and aches near my left ear when chewing."}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "long", "text": "It's annoying because I love eating out with friends. My jaw clicks and aches near my left ear when I chew. I'm not sure if it's something I should be worried about."}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "casual", "text": "When I'm chewing my jaw goes click and it aches by my left ear."}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "reordered", "text": "When I chew, there's an ache near my left ear and my jaw clicks."}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "phone", "text": "my jaw clicks n aches near my left ear wen i chew"}
+{"set": "cases.v1.json", "case": "head-tmd", "locale": "en", "style": "plain", "text": "When I chew, my jaw makes a clicking noise and there's a dull hurt just by my left ear."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "short", "text": "Lower back tooth hurts with cold drinks, about a week now."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "long", "text": "I've been putting off the dentist because work has been so busy. My lower back tooth hurts when I drink something cold, and it's been like that for about a week."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "casual", "text": "My bottom back tooth hurts whenever I have a cold drink, been like that for a week or so."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "reordered", "text": "For about a week now, drinking anything cold has made my lower back tooth hurt."}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "phone", "text": "my lowr back tooth hurts when i drink smth cold, been abt a week"}
+{"set": "cases.v1.json", "case": "mouth-decay", "locale": "en", "style": "plain", "text": "One of my bottom teeth at the back hurts when I drink something cold. It's been around a week."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "short", "text": "Throbbing toothache, swollen cheek, nasty taste in my mouth."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "long", "text": "I hate going to the dentist so I'm checking here first. I've got a throbbing toothache and my cheek is swollen, plus there's a nasty taste in my mouth. My partner said I should get it looked at."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "casual", "text": "My tooth is throbbing, my cheek's all puffed up, and I've got a gross taste in my mouth."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "reordered", "text": "There's a nasty taste in my mouth, my cheek has swollen up, and I have a throbbing toothache."}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "phone", "text": "throbbing toothach n my cheek is swollen, nasty taste in my mouth"}
+{"set": "cases.v1.json", "case": "mouth-abscess", "locale": "en", "style": "plain", "text": "My tooth hurts with a pulsing, beating pain, my cheek has puffed up, and my mouth tastes horrible."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "short", "text": "Gums bleed when I brush, look red and puffy."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "long", "text": "I'm trying to look after myself better this year. My gums bleed when I brush my teeth, and they look red and puffy. I'm not sure if I'm brushing too hard or what."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "casual", "text": "My gums bleed whenever I brush and they look all red and swollen."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "reordered", "text": "Red, puffy-looking gums that bleed when I brush my teeth, that's what I've got."}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "phone", "text": "my gums bleed wen i brush n they look red and puffy"}
+{"set": "cases.v1.json", "case": "mouth-gums", "locale": "en", "style": "plain", "text": "When I brush my teeth there's blood coming from my gums, and they look red and swollen up."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "short", "text": "Sore ulcer inside my cheek for 5 days."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "long", "text": "Work has been busy this month and I haven't had time to deal with it. I have had a sore ulcer on the inside of my cheek for 5 days now. I just wanted to check it's nothing to worry about."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "casual", "text": "Got a sore mouth ulcer on the inside of my cheek, been there 5 days."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "reordered", "text": "For 5 days now there's been an ulcer inside my cheek, and it's sore."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "phone", "text": "got a sore ulcer inside my cheeck for 5 days"}
+{"set": "cases.v1.json", "case": "mouth-ulcer-recent", "locale": "en", "style": "plain", "text": "There's a sore raw spot on the inside of my cheek and it's been there for 5 days."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "short", "text": "Tongue ulcer not healed in 4 weeks."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "long", "text": "I didn't think much of it at first, but my wife keeps nagging me about it. There's an ulcer on my tongue that has not healed for 4 weeks now. I'm a bit worried because it's taking so long."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "casual", "text": "Got an ulcer on my tongue that just won't heal, it's been 4 weeks now."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "reordered", "text": "For 4 weeks, an ulcer on my tongue has not healed."}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "phone", "text": "ulcer on my tounge hasnt healed in 4 wks"}
+{"set": "cases.v1.json", "case": "mouth-ulcer-persistent", "locale": "en", "style": "plain", "text": "There's an open spot on my tongue that hasn't closed up or gotten better in 4 weeks."}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "short", "text": "Front teeth crooked and overlapping, bite feels off."}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "long", "text": "I've always been a bit self-conscious about my smile in photos, and I'm thinking about getting it looked at. My front teeth are crooked and overlap each other, and my bite feels off."}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "casual", "text": "My front teeth are all wonky and overlapping, and my bite just feels wrong."}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "reordered", "text": "My bite feels off, and my front teeth are crooked and overlap."}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "phone", "text": "my front teeth r crookd n overlap and my bite feels off"}
+{"set": "cases.v1.json", "case": "mouth-orthodontic", "locale": "en", "style": "plain", "text": "My front teeth aren't straight and sit over each other, and when I close my mouth my teeth don't feel like they meet properly."}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "short", "text": "Fell off my bike, knocked out my front tooth 10 min ago."}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "long", "text": "I was cycling home from work like I do every day. Ten minutes ago I fell off my bike and knocked out my front tooth. I can't believe this has happened."}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "casual", "text": "Came off my bike ten minutes ago and my front tooth's been knocked clean out."}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "reordered", "text": "Ten minutes ago my front tooth got knocked out when I fell off my bike."}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "phone", "text": "fell off my bike n knockd out my front tooth like 10 mins ago"}
+{"set": "cases.v1.json", "case": "mouth-knocked-out", "locale": "en", "style": "plain", "text": "Ten minutes ago I came off my bicycle and my front tooth came out completely."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "short", "text": "Scratchy sore throat, hurts to swallow, mild cough."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "long", "text": "I'm a teacher, so I'm talking all day. I have a scratchy sore throat that hurts when I swallow, and a mild cough. I'm hoping to get on top of it before the weekend."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "casual", "text": "Throat's scratchy and sore, hurts when I swallow, and I've got a bit of a cough."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "reordered", "text": "I've got a mild cough, and my throat is scratchy and sore and hurts when I swallow."}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "phone", "text": "scratchy sore throat hurts when i swalow + mild cough"}
+{"set": "cases.v1.json", "case": "neck-sore-throat", "locale": "en", "style": "plain", "text": "My throat feels rough and raw and it hurts when I swallow, and I'm coughing a little."}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "short", "text": "Deep pain in my left ear, temperature, muffled hearing."}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "long", "text": "I have a job interview next week so I'm hoping to get this sorted. I've got pain deep inside my left ear, I have a temperature, and my hearing is muffled."}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "casual", "text": "My left ear hurts way down deep inside, I've got a temp, and everything sounds muffled."}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "reordered", "text": "My hearing is muffled, I have a temperature, and there's pain deep inside my left ear."}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "phone", "text": "pain deep in my left ear w a temp and my hearing is muffeled"}
+{"set": "cases.v1.json", "case": "ear-infection", "locale": "en", "style": "plain", "text": "It hurts far down inside my left ear, I feel hot with a temperature, and sounds seem dull, like they're coming through cotton wool."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "short", "text": "Heavy chest pressure spreading to my jaw, sweaty, short of breath."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "long", "text": "I'm on my own at home and my wife is at work. I have heavy pressure in my chest that's spreading up to my jaw, I'm sweaty and I'm short of breath. I'm really frightened."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "casual", "text": "Feels like something heavy pressing on my chest and it's going up into my jaw, I'm all sweaty and can't catch my breath."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "reordered", "text": "I'm short of breath and sweaty, and there's heavy pressure in my chest that spreads to my jaw."}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "phone", "text": "heavy presure in my chest spreading to my jaw, im sweaty n short of breath"}
+{"set": "cases.v1.json", "case": "chest-heart-attack", "locale": "en", "style": "plain", "text": "It feels like a heavy weight pushing on my chest and it's moving up into my jaw, I'm sweating and I can't get enough air."}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "short", "text": "Sharp front chest pain, worse pressing on my ribs or breathing deeply."}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "long", "text": "I've been busy at work and didn't want to make a fuss. I've got a sharp pain at the front of my chest, and it hurts more when I press on my ribs or take a deep breath."}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "casual", "text": "Got a sharp pain at the front of my chest, and it's worse if I push on my ribs or take a big breath."}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "reordered", "text": "When I press on my ribs or breathe in deeply, the sharp pain at the front of my chest gets worse."}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "phone", "text": "sharp pain at the front of my chest, hurts more when i press on my ribs or take a deep breth"}
+{"set": "cases.v1.json", "case": "chest-costochondritis", "locale": "en", "style": "plain", "text": "There's a sharp pain at the front of my chest, and it hurts more if I push on my ribs or breathe in as far as I can."}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "short", "text": "Burning behind my breastbone after big meals, worse lying down, sour taste coming up."}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "long", "text": "I love cooking big dinners for my family. After big meals I get a burning feeling behind my breastbone, it's worse when I lie down, and a sour taste comes up."}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "casual", "text": "After a big meal I get this burning behind my breastbone, worse when I lie down, and a sour taste comes back up."}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "reordered", "text": "A sour taste comes up and there's burning behind my breastbone after big meals; it's worse when I lie down."}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "phone", "text": "burning behind my breastbne after big meals, worse when i lie down n a sour taste comes up"}
+{"set": "cases.v1.json", "case": "chest-reflux", "locale": "en", "style": "plain", "text": "After I eat a lot, I get a burning feeling behind the flat bone in the middle of my chest, it's worse when I lie down, and something sour comes up into my mouth."}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "short", "text": "Chesty cough with green phlegm, fever, wheezing for 4 days."}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "long", "text": "I've had to take time off work because of this. For 4 days I've had a chesty cough bringing up green phlegm, a fever, and wheezing. My partner keeps telling me to get it checked."}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "casual", "text": "Been 4 days of a chesty cough hacking up green gunk, plus a fever and wheezing."}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "reordered", "text": "For 4 days I've been wheezing and had a fever, along with a chesty cough that brings up green phlegm."}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "phone", "text": "chesty cough bringing up green phlem, fever n wheezing for 4 days"}
+{"set": "cases.v1.json", "case": "chest-infection", "locale": "en", "style": "plain", "text": "For 4 days I've been coughing up green slime from deep in my chest, I've been hot with a temperature, and my breathing makes a whistling sound."}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "short", "text": "Heart sometimes flutters a few seconds after coffee, then settles."}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "long", "text": "I start early at work so I rely on coffee to get going. Sometimes after a coffee my heart flutters for a few seconds, then it settles down again. I just wanted to check if that's normal."}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "casual", "text": "Every now and then after a coffee my heart does a little flutter for a few seconds, then it calms down."}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "reordered", "text": "After coffee my heart sometimes flutters for a few seconds and then settles."}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "phone", "text": "sometimes my heart flutters for a few secs after coffe then it settles"}
+{"set": "cases.v1.json", "case": "chest-palpitations", "locale": "en", "style": "plain", "text": "Now and then after I drink coffee, my heart feels like it's fluttering for a few seconds, then it goes back to normal."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "short", "text": "Pain started at my belly button, now moved to the lower right, feeling sick."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "long", "text": "I'm at home with the kids and my husband is away on a work trip. The pain started around my belly button and has moved down to the lower right side. I feel sick too."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "casual", "text": "Started off as a pain round my belly button and now it's shifted down to the bottom right. Feeling sick as well."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "reordered", "text": "I feel sick, and the pain, which began around my belly button, has now moved to the lower right side."}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "phone", "text": "the pain startd round my belly button and moved to the lower right side. i feel sick"}
+{"set": "cases.v1.json", "case": "abdomen-appendicitis", "locale": "en", "style": "plain", "text": "The hurting began around my belly button and has now gone to the lower right side of my tummy, and I feel like I might throw up."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "short", "text": "Diarrhoea and vomiting since yesterday, after a restaurant meal."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "long", "text": "We went out for my friend's birthday at a restaurant, and since yesterday I've had diarrhoea and vomiting. I'm wondering if anyone else who was there is ill too."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "casual", "text": "Been throwing up and got the runs since yesterday, after eating out at a restaurant."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "reordered", "text": "After eating at a restaurant, I've had vomiting and diarrhoea since yesterday."}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "phone", "text": "diarhea and vomiting since yday after eating at a resturant"}
+{"set": "cases.v1.json", "case": "abdomen-gastroenteritis", "locale": "en", "style": "plain", "text": "Since yesterday, after I ate at a restaurant, I've been throwing up and going to the toilet with watery poo."}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "short", "text": "No poo for 5 days, tummy bloated."}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "long", "text": "I'm a bit embarrassed asking about this. I haven't had a poo for 5 days now, and my tummy feels bloated. I'm hoping there's something simple I can do."}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "casual", "text": "Haven't been for a number two in 5 days and my belly's all bloated."}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "reordered", "text": "My tummy feels bloated, and it's been 5 days since I last had a poo."}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "phone", "text": "havent had a poo in 5 days n my tummy feels bloted"}
+{"set": "cases.v1.json", "case": "abdomen-constipation", "locale": "en", "style": "plain", "text": "I haven't pooed in 5 days and my belly feels swollen and full of air."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "short", "text": "Burns when I pee, need to go all the time."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "long", "text": "I work long shifts so this is really inconvenient. It burns when I pee and I need to go all the time."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "casual", "text": "Weeing burns and I'm needing the loo all the time."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "reordered", "text": "I need to go to the toilet all the time, and when I pee it burns."}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "phone", "text": "it burns wen i pee n i need to go all the tim"}
+{"set": "cases.v1.json", "case": "abdomen-uti", "locale": "en", "style": "plain", "text": "Peeing feels like burning, and I keep needing to go to the toilet over and over."}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "short", "text": "Vomited blood this morning, feeling weak."}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "long", "text": "I rarely ask for help with anything health-related, but this morning I vomited blood and I feel weak. My daughter told me to check straight away."}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "casual", "text": "Chucked up blood this morning and I'm feeling weak."}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "reordered", "text": "I feel weak, and this morning I vomited blood."}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "phone", "text": "i threw up blood this mornin n feel weak"}
+{"set": "cases.v1.json", "case": "abdomen-gi-bleed", "locale": "en", "style": "plain", "text": "This morning I threw up and there was blood in it, and I feel weak."}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "short", "text": "Strong pain under my right ribs for over an hour since a fatty meal, feeling sick."}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "long", "text": "We had a greasy takeaway to celebrate my partner's promotion. Since that fatty meal I've had strong pain under my right ribs for over an hour, and I feel sick."}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "casual", "text": "Had a greasy meal and I've had a strong pain under my right ribs for over an hour now, and I feel queasy."}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "reordered", "text": "I feel sick, and after a fatty meal I've had strong pain under my right ribs for over an hour."}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "phone", "text": "strong pain under my right ribs for over an hr after a fatyy meal n i feel sick"}
+{"set": "cases.v1.json", "case": "abdomen-gallstones", "locale": "en", "style": "plain", "text": "After eating greasy food, it's been hurting strongly just under the ribs on my right side for more than an hour, and I feel like I'm going to throw up."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "short", "text": "Shooting pain from lower back down the back of my left leg, pins and needles."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "long", "text": "I drive for a living so this is a nightmare. I've got shooting pain going from my lower back down the back of my left leg, with pins and needles."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "casual", "text": "Got this shooting pain running from my lower back right down the back of my left leg, plus pins and needles."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "reordered", "text": "With pins and needles, I've got a shooting pain that goes down the back of my left leg from my lower back."}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "phone", "text": "shootin pain from my lower back down the back of my left leg w pins n needles"}
+{"set": "cases.v1.json", "case": "back-sciatica", "locale": "en", "style": "plain", "text": "A pain like an electric jolt runs from my lower back down the back of my left leg, and I get a prickly tingling feeling."}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "short", "text": "Back pain, now can't control my bladder and numb around my bottom."}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "long", "text": "I'm scared and don't know who to ask. I have back pain, and now I can't control my bladder and I feel numb around my bottom. My husband is at work so I'm on my own."}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "casual", "text": "My back's hurting and now I can't hold my wee in, and it's gone numb around my bum."}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "reordered", "text": "I feel numb around my bottom and can't control my bladder now, on top of back pain."}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "phone", "text": "back pain and now i cant control my bladdr n i feel numb around my bottom"}
+{"set": "cases.v1.json", "case": "back-cauda-equina", "locale": "en", "style": "plain", "text": "My back hurts, and now I can't control when I pee and the area around my bottom has no feeling, it's numb."}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "short", "text": "Twisted right ankle at football, swollen and bruised, can still walk on it."}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "long", "text": "I play five-a-side with my mates every week, and during the game I twisted my right ankle. It's swollen and bruised, but I can still walk on it. I'm hoping I'll be fit for next week."}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "casual", "text": "Went over on my right ankle playing footie, it's all swollen and bruised but I can still walk on it."}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "reordered", "text": "I can still walk on it, but my right ankle is swollen and bruised after I twisted it playing football."}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "phone", "text": "twisted my right ankel playing football, its swollen n bruised but i can still walk on it"}
+{"set": "cases.v1.json", "case": "leg-sprain", "locale": "en", "style": "plain", "text": "I turned my right ankle the wrong way while playing football; it's puffed up and gone purple-blue, but I can still walk on it."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "short", "text": "Left calf swollen, red and painful; recently had a long flight."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "long", "text": "I just got back from visiting family abroad, which meant a long flight. Now my left calf is swollen, red and painful. I'm a bit worried as I'm due back at work next week."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "casual", "text": "My left calf's all swollen, red and sore, and I was on a long flight not long ago."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "reordered", "text": "I recently had a long flight, and my left calf is red, swollen and painful."}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "phone", "text": "my left calf is swolen red n painful and i had a long flight recently"}
+{"set": "cases.v1.json", "case": "leg-dvt", "locale": "en", "style": "plain", "text": "The back of my lower left leg is puffed up, red and hurts, and I was on a long plane journey recently."}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "short", "text": "Right thumb and fingers tingling and numb, worse at night."}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "long", "text": "I work as a hairdresser, so this is a worry for me. I've got tingling and numbness in my right thumb and fingers, and it's worse at night."}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "casual", "text": "My right thumb and fingers keep going tingly and numb, and it's worse at night."}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "reordered", "text": "At night it gets worse: numbness and tingling in my right thumb and fingers."}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "phone", "text": "tingling n numbness in my right thumb and fingrs, worse at nite"}
+{"set": "cases.v1.json", "case": "arm-carpal-tunnel", "locale": "en", "style": "plain", "text": "My right thumb and fingers feel prickly and dead, like they've gone to sleep, and it's worse at night."}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "short", "text": "Left heel hurts underneath, worst on first steps each morning."}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "long", "text": "My family keeps telling me to get it checked. I have pain under my left heel, and it's worst with the first steps I take in the morning."}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "casual", "text": "The bottom of my left heel hurts, and it's the worst first thing in the morning when I take my first few steps."}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "reordered", "text": "With the first steps in the morning it's at its worst: a pain under my left heel."}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "phone", "text": "pain under my left heal, worst w first steps in the mornin"}
+{"set": "cases.v1.json", "case": "leg-plantar", "locale": "en", "style": "plain", "text": "The underside of my left heel hurts, and it's worst when I first get up and start walking in the morning."}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "short", "text": "Right shoulder stiff and painful for two months, especially at night."}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "long", "text": "My daughter finally convinced me to ask about this. For two months my right shoulder has been stiff and painful, especially at night."}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "casual", "text": "My right shoulder's been stiff and sore for two months now, especially at night."}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "reordered", "text": "Especially at night, my right shoulder is painful and stiff, and it's been that way for two months."}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "phone", "text": "my right sholder is stiff n painful esp at night, for 2 months"}
+{"set": "cases.v1.json", "case": "arm-frozen-shoulder", "locale": "en", "style": "plain", "text": "For two months my right shoulder has felt tight and hard to move, and it hurts, most of all at night."}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "short", "text": "Itchy raised rash on my arms since this afternoon."}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "long", "text": "I've got friends coming over tonight so I'm hoping it's nothing. This afternoon an itchy, raised rash appeared on my arms."}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "casual", "text": "This afternoon I came up in an itchy, bumpy rash on my arms."}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "reordered", "text": "On my arms, this afternoon, a raised rash appeared that itches."}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "phone", "text": "itchy raised rash came up on my arms this aftrnoon"}
+{"set": "cases.v1.json", "case": "skin-hives", "locale": "en", "style": "plain", "text": "This afternoon itchy patches that stick up from the skin appeared on my arms."}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "short", "text": "Lips and tongue swelling up after eating peanuts."}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "long", "text": "I was at a friend's house and ate some peanuts from a bowl on the table, and now my lips and tongue are swelling up. I'm really scared."}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "casual", "text": "Ate some peanuts and now my lips and tongue are puffing right up."}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "reordered", "text": "After eating peanuts, my tongue and lips are swelling up."}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "phone", "text": "my lips n tounge r sweling up after eating peanuts"}
+{"set": "cases.v1.json", "case": "skin-anaphylaxis", "locale": "en", "style": "plain", "text": "Ever since I ate peanuts my lips and tongue have been getting bigger and puffy."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "short", "text": "Face drooping on one side, speech suddenly slurred."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "long", "text": "I was chatting on the phone with my sister when, all of a sudden, my speech came out slurred, and my face is drooping on one side. She's on her way over now."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "casual", "text": "One side of my face has gone droopy and all of a sudden my words came out all slurred."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "reordered", "text": "All of a sudden my speech came out slurred, and one side of my face is drooping."}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "phone", "text": "my face is droopin on one side n my speech came out slured all of a sudden"}
+{"set": "cases.v1.json", "case": "neuro-stroke", "locale": "en", "style": "plain", "text": "One side of my face is sagging down, and all of a sudden my words came out mushed and hard to understand."}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "short", "text": "Feeling a bit off today."}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "long", "text": "It's been a normal day at work and with the family, I just feel a bit off today. I can't really put my finger on it."}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "casual", "text": "Just feeling a bit meh today, dunno."}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "reordered", "text": "Today I just feel a bit off."}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "phone", "text": "just feel a bit off 2day"}
+{"set": "cases.v1.json", "case": "vague-abdomen", "locale": "en", "style": "plain", "text": "Today I just don't feel quite like myself."}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "short", "text": "My eye isn't right."}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "long", "text": "I'm not really sure how to describe it, but something is not right with my eye. My partner said I should ask about it."}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "casual", "text": "Something's up with my eye."}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "reordered", "text": "With my eye, something just isn't right."}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "phone", "text": "somethin not right w my eye"}
+{"set": "cases.v1.json", "case": "vague-eye", "locale": "en", "style": "plain", "text": "My eye doesn't seem the way it normally does."}

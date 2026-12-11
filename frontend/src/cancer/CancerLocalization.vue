@@ -4,7 +4,9 @@ import AppIcon from '../components/AppIcon.vue'
 import { aiApi } from '../services/aiApi'
 import { readResearchImage } from './model'
 import type { ResearchImage } from './model'
-import { acceptLocalization, emptyLocalizationStatus, localizationInputs, paintLocalization, parseLocalizationStatus } from './localization'
+import { acceptLocalization, emptyLocalizationStatus, localizationInputs, parseLocalizationStatus } from './localization'
+import RegionOverlay from './RegionOverlay.vue'
+import type { RegionView } from './RegionOverlay.vue'
 import type { LocalizationModality, LocalizationResult } from './localization'
 
 const props = defineProps<{ userId: number | null; paused?: boolean }>()
@@ -13,7 +15,8 @@ const modality = ref<LocalizationModality>('breast_ultrasound'), registry = ref(
 const checking = ref(false), pending = ref(false), preparing = ref(false), error = ref('')
 const image = ref<ResearchImage | null>(null), result = ref<LocalizationResult | null>(null)
 const consent = ref(false), confirmed = ref(false), acknowledged = ref(false)
-const view = ref<'original' | 'outline' | 'mask'>('outline'), opacity = ref(.9), canvas = ref<HTMLCanvasElement | null>(null)
+const view = ref<'original' | RegionView>('highlight'), opacity = ref(.9)
+const views = { original: 'Original', highlight: 'Highlight', outline: 'Outline', mask: 'Filled mask' } as const
 const model = computed(() => registry.value.models.find(item => item.modality === modality.value)!)
 const input = computed(() => localizationInputs.find(item => item.id === modality.value)!)
 const ready = computed(() => !!props.userId && !!image.value && model.value.configured && consent.value && confirmed.value && acknowledged.value && !props.paused && !pending.value && !preparing.value && !checking.value)
@@ -57,14 +60,12 @@ async function analyze() {
     const response = await aiApi.post<unknown>('/cancer/localization/analyze', { modality: modality.value,
       image_data_url: prepared.dataUrl, consent_local: true, modality_confirmed: true, research_only_acknowledged: true }, signal, 50_000)
     if (active === revision) {
-      result.value = acceptLocalization(response, prepared, selectedModel); view.value = 'outline'
+      result.value = acceptLocalization(response, prepared, selectedModel); view.value = 'highlight'
       await nextTick(); document.getElementById('localization-result-title')?.focus()
     }
   } catch (cause) { if (!signal.aborted && active === revision) error.value = cause instanceof Error ? cause.message : 'No region could be generated.' }
   finally { if (active === revision) pending.value = false }
 }
-function draw() { if (canvas.value && result.value?.mask) paintLocalization(canvas.value, result.value.mask, opacity.value, view.value === 'outline') }
-watch([result, view, opacity], () => nextTick(draw))
 function downloadJson() {
   if (!result.value) return
   const url = URL.createObjectURL(new Blob([JSON.stringify(result.value, null, 2)], { type: 'application/json' }))
@@ -114,11 +115,11 @@ function downloadJson() {
       <section class="cl-viewer" :aria-label="$t('Region localization result')">
         <template v-if="image">
           <div v-if="result?.mask" class="cw-heatmap-toolbar">
-            <div class="cw-segmented" role="group" :aria-label="$t('Localization image view')"><button v-for="option in (['original', 'outline', 'mask'] as const)" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ option === 'original' ? $t('Original') : option === 'outline' ? $t('Outline') : $t('Filled mask') }}</button></div>
+            <div class="cw-segmented" role="group" :aria-label="$t('Localization image view')"><button v-for="(label, option) in views" :key="option" type="button" :aria-pressed="view === option" :class="{ active: view === option }" @click="view = option">{{ $t(label) }}</button></div>
             <label class="cw-opacity">{{ $t('Strength') }}<input v-model.number="opacity" type="range" min="0.2" max="1" step="0.05" :disabled="view === 'original'" :aria-label="$t('Region overlay strength')"/></label>
           </div>
           <figure class="cl-image">
-            <div class="cl-image-frame" :style="{ aspectRatio: image.width + '/' + image.height }"><img :src="image.dataUrl" :alt="$t('{input} supplied for region review', { input: $t(input.label) })"/><canvas v-if="result?.mask" v-show="view !== 'original'" ref="canvas" aria-hidden="true"></canvas></div>
+            <div class="cl-image-frame" :style="{ aspectRatio: image.width + '/' + image.height }"><img :src="image.dataUrl" :alt="$t('{input} supplied for region review', { input: $t(input.label) })"/><RegionOverlay v-if="result?.mask && view !== 'original'" :mask="result.mask" :view="view" :strength="opacity"/></div>
             <figcaption>{{ result?.mask ? $t('Green marks the model’s proposed source-label region. Compare it with the original image; it may miss tissue or include the wrong region.') : $t('Original image. No confirmed lesion or cell location is shown.') }}</figcaption>
           </figure>
           <div v-if="result" class="cl-result" role="status">
@@ -137,5 +138,5 @@ function downloadJson() {
 </template>
 
 <style scoped>
-.cl-workspace{display:grid;gap:1.25rem}.cl-intro{display:flex;align-items:start;justify-content:space-between;gap:1rem}.cl-intro h3{margin:0 0 .5rem;font-size:1.5rem}.cl-intro p{max-width:58rem;margin:0;color:var(--ht-muted)}.cl-registry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.cl-registry button{display:grid;gap:.5rem;text-align:left;padding:1rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius);background:var(--ht-surface);color:var(--ht-ink);font-size:1rem;min-width:0}.cl-registry button.active{border-color:var(--ht-accent);box-shadow:inset 0 0 0 1px var(--ht-accent)}.cl-registry span{font-size:.875rem;color:var(--ht-muted)}.cl-registry span.cl-ready{color:var(--ht-accent-text)}.cl-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:1.5rem}.cl-controls,.cl-viewer{min-width:0;padding:1.25rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius);background:var(--ht-surface)}.cl-controls h4,.cl-result h4{margin:0 0 .75rem;font-size:1.2rem}.cl-controls>p{line-height:1.6}.cl-upload{position:relative;display:flex;align-items:center;gap:.75rem;min-height:90px;padding:1rem;border:1px dashed var(--ht-accent);border-radius:var(--ht-radius);font-size:1rem;cursor:pointer}.cl-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.cl-upload:focus-within{outline:2px solid var(--ht-accent);outline-offset:3px}.cl-permissions{display:grid;gap:.85rem;margin:1.25rem 0}.cl-controls>.cw-button{width:100%;margin-bottom:.75rem}.cl-evidence{margin-top:1rem}.cl-evidence dl{display:grid;gap:.75rem}.cl-evidence dt{font-size:.875rem;color:var(--ht-muted)}.cl-evidence dd{margin:.2rem 0}.cl-image{margin:1rem 0}.cl-image-frame{position:relative;background:#12191c;overflow:hidden;border-radius:var(--ht-radius);width:100%}.cl-image-frame img,.cl-image-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.cl-image-frame canvas{image-rendering:auto}.cl-image figcaption{font-size:.875rem;color:var(--ht-muted);line-height:1.5;margin-top:.75rem}.cl-result{padding:1rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius)}.cl-result p{line-height:1.6}.cl-empty{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.75rem;color:var(--ht-muted)}.cl-empty h4{color:var(--ht-ink);font-size:1.25rem;margin:.5rem 0}.cl-empty p{max-width:32rem;line-height:1.6}@media(max-width:1100px){.cl-registry{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-layout{grid-template-columns:1fr}}@media(max-width:600px){.cl-intro{flex-direction:column}.cl-registry button{padding:.75rem}.cl-controls,.cl-viewer{padding:1rem}.cl-empty{min-height:250px}}
+.cl-workspace{display:grid;gap:1.25rem}.cl-intro{display:flex;align-items:start;justify-content:space-between;gap:1rem}.cl-intro h3{margin:0 0 .5rem;font-size:1.5rem}.cl-intro p{max-width:58rem;margin:0;color:var(--ht-muted)}.cl-registry{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}.cl-registry button{display:grid;gap:.5rem;text-align:left;padding:1rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius);background:var(--ht-surface);color:var(--ht-ink);font-size:1rem;min-width:0}.cl-registry button.active{border-color:var(--ht-accent);box-shadow:inset 0 0 0 1px var(--ht-accent)}.cl-registry span{font-size:.875rem;color:var(--ht-muted)}.cl-registry span.cl-ready{color:var(--ht-accent-text)}.cl-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);gap:1.5rem}.cl-controls,.cl-viewer{min-width:0;padding:1.25rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius);background:var(--ht-surface)}.cl-controls h4,.cl-result h4{margin:0 0 .75rem;font-size:1.2rem}.cl-controls>p{line-height:1.6}.cl-upload{position:relative;display:flex;align-items:center;gap:.75rem;min-height:90px;padding:1rem;border:1px dashed var(--ht-accent);border-radius:var(--ht-radius);font-size:1rem;cursor:pointer}.cl-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.cl-upload:focus-within{outline:2px solid var(--ht-accent);outline-offset:3px}.cl-permissions{display:grid;gap:.85rem;margin:1.25rem 0}.cl-controls>.cw-button{width:100%;margin-bottom:.75rem}.cl-evidence{margin-top:1rem}.cl-evidence dl{display:grid;gap:.75rem}.cl-evidence dt{font-size:.875rem;color:var(--ht-muted)}.cl-evidence dd{margin:.2rem 0}.cl-image{margin:1rem 0}.cl-image-frame{position:relative;background:#12191c;overflow:hidden;border-radius:var(--ht-radius);width:100%}.cl-image-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}.cl-image figcaption{font-size:.875rem;color:var(--ht-muted);line-height:1.5;margin-top:.75rem}.cl-result{padding:1rem;border:1px solid var(--ht-line);border-radius:var(--ht-radius)}.cl-result p{line-height:1.6}.cl-empty{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.75rem;color:var(--ht-muted)}.cl-empty h4{color:var(--ht-ink);font-size:1.25rem;margin:.5rem 0}.cl-empty p{max-width:32rem;line-height:1.6}@media(max-width:1100px){.cl-registry{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-layout{grid-template-columns:1fr}}@media(max-width:600px){.cl-intro{flex-direction:column}.cl-registry button{padding:.75rem}.cl-controls,.cl-viewer{padding:1rem}.cl-empty{min-height:250px}}
 </style>

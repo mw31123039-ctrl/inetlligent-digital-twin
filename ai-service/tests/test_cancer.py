@@ -159,6 +159,35 @@ def test_unfamiliar_images_are_inconclusive_when_a_familiarity_reference_exists(
     assert result.familiarity is None or result.familiarity.method == 'class-centroid-cosine'
 
 
+def install_outline_model(root):
+    from test_cancer_localization import install as install_mask_model  # the untrained fixture outlines bright red pixels
+    root.mkdir()
+    install_mask_model(root)
+    return root
+
+
+def test_a_normal_answer_becomes_inconclusive_when_the_outline_model_marks_a_possible_lesion(tmp_path):
+    install(tmp_path, changes={'labels': ['normal', 'test_green']})
+    outlines = install_outline_model(tmp_path / 'outlines')
+    marked = infer_cancer(tmp_path, CancerRequest(**payload()), localization_dir=outlines)  # bright red: the outline model marks it
+    assert marked.confidence.top_label == 'normal'
+    assert marked.outcome == 'inconclusive' and marked.outcome_reasons == ['lesion-outlined'] and marked.finding_label is None
+    dim = textured((0, 0, 170))
+    dim[..., 2] = np.minimum(dim[..., 2], 180)  # red stays below the outline fixture's 0.75 cut-off
+    unmarked = infer_cancer(tmp_path, CancerRequest(**payload(image=dim)), localization_dir=outlines)
+    assert unmarked.confidence.top_label == 'normal' and unmarked.outcome == 'finding' and unmarked.finding_label == 'normal'
+
+
+def test_the_outline_check_leaves_other_answers_and_models_without_an_outline_model_alone(tmp_path):
+    install(tmp_path)
+    outlines = install_outline_model(tmp_path / 'outlines')
+    lesion = infer_cancer(tmp_path, CancerRequest(**payload()), localization_dir=outlines)
+    assert lesion.outcome == 'finding' and lesion.finding_label == 'test_red'  # not a 'normal' answer: nothing to contradict
+    install(tmp_path, changes={'labels': ['normal', 'test_green']})
+    alone = infer_cancer(tmp_path, CancerRequest(**payload()), localization_dir=tmp_path / 'no-outline-models')
+    assert alone.outcome == 'finding' and alone.finding_label == 'normal'
+
+
 def test_corrupt_changed_wrong_modality_or_incompatible_models_remain_disabled(tmp_path):
     directory = install(tmp_path)
     assert cancer_status(tmp_path)['pathways'][0]['models'][0]['configured'] is True

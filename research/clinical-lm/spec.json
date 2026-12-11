@@ -1,0 +1,2915 @@
+{
+ "about": "Closed symptom list for the extraction model. Meanings and vocabulary come from contracts/clinical/symptoms.v1.json. \"warning\": true marks symptoms that can trigger an urgent-care rule; label them only when stated plainly.",
+ "symptoms": [
+  {
+   "id": "bad_taste_breath",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Bad taste or bad breath",
+    "ar": "طعم سيئ أو رائحة فم كريهة",
+    "ckb": "تامی ناخۆش یان بۆنی ناخۆشی دەم"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "bad taste",
+     "halitosis",
+     "breath smells"
+    ],
+    "ar": [
+     "رائحة كريهة",
+     "طعم سيء",
+     "طعم سيئ"
+    ],
+    "ckb": [
+     "بۆنی ناخۆشی دەم",
+     "تامی ناخۆش",
+     "تامی ترش"
+    ]
+   }
+  },
+  {
+   "id": "bite_problem",
+   "group": "ortho",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Bite that does not meet properly",
+    "ar": "عضة غير متطابقة",
+    "ckb": "گەستنی ناڕێک"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "overbite",
+     "underbite",
+     "crossbite"
+    ],
+    "ar": [
+     "مشكلة في العضة",
+     "عضة غير متساوية",
+     "بروز الأسنان"
+    ],
+    "ckb": [
+     "گەستنی ناڕێک",
+     "ددانی پێشەوە دەرچووە",
+     "ددانەکان یەک ناگرنەوە"
+    ]
+   }
+  },
+  {
+   "id": "bleeding",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Heavy bleeding that will not stop",
+    "ar": "نزيف شديد لا يتوقف",
+    "ckb": "خوێنبەربوونی زۆر کە ناوەستێت"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "won't stop bleeding"
+    ],
+    "ar": [
+     "نزيف شديد",
+     "نزيف ما يوقف",
+     "الدم ما يوقف"
+    ],
+    "ckb": [
+     "خوێنبەربوون ناوەستێت",
+     "خوێنی زۆر"
+    ]
+   }
+  },
+  {
+   "id": "bloating",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Bloating",
+    "ar": "انتفاخ",
+    "ckb": "پڕبوونی سک"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "bloat",
+     "gassy",
+     "distended"
+    ],
+    "ar": [
+     "انتفاخ",
+     "نفخة",
+     "غازات"
+    ],
+    "ckb": [
+     "پڕبوونی سک",
+     "بای سک",
+     "گاز"
+    ]
+   }
+  },
+  {
+   "id": "blood_in_urine",
+   "group": "urinary",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Blood in pee",
+    "ar": "دم في البول",
+    "ckb": "خوێن لە میز"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "blood in my pee"
+    ],
+    "ar": [
+     "دم في البول",
+     "دم بالبول"
+    ],
+    "ckb": [
+     "خوێن لە میز"
+    ]
+   }
+  },
+  {
+   "id": "blurred_vision",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Blurred or changed vision",
+    "ar": "رؤية ضبابية أو متغيرة",
+    "ckb": "بینینی لێڵ یان گۆڕاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "blur",
+     "blurry",
+     "cloudy vision"
+    ],
+    "ar": [
+     "رؤية ضبابية",
+     "ضبابية",
+     "تشوش الرؤية"
+    ],
+    "ckb": [
+     "لێڵ",
+     "تەماوی",
+     "بینینم کز"
+    ]
+   }
+  },
+  {
+   "id": "braces_problem",
+   "group": "ortho",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Problem with braces",
+    "ar": "مشكلة في تقويم الأسنان",
+    "ckb": "کێشەی ئامرازی ڕاستکردنەوەی ددان"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "braces … broken"
+    ],
+    "ar": [
+     "التقويم مكسور",
+     "سلك التقويم",
+     "تقويم يوجع"
+    ],
+    "ckb": [
+     "تەلی ددان شکاوە",
+     "ئامرازی ددان ئازار دەدات"
+    ]
+   }
+  },
+  {
+   "id": "breathing_severe",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Severe difficulty breathing",
+    "ar": "صعوبة شديدة في التنفس",
+    "ckb": "هەناسەدانی زۆر قورس"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "can't breathe",
+     "cannot breathe",
+     "unable to breathe"
+    ],
+    "ar": [
+     "ما اكدر اتنفس",
+     "ما أكدر أتنفس",
+     "لا أستطيع التنفس"
+    ],
+    "ckb": [
+     "ناتوانم هەناسە بدەم",
+     "خنکان",
+     "دەخنکێم"
+    ]
+   }
+  },
+  {
+   "id": "broken_tooth",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Chipped, cracked or broken tooth",
+    "ar": "سن مكسور أو متشقق",
+    "ckb": "ددانی شکاو یان درزبردوو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "broken my tooth",
+     "tooth is broke"
+    ],
+    "ar": [
+     "سن مكسور",
+     "انكسر سني",
+     "انكسر ضرسي"
+    ],
+    "ckb": [
+     "ددانم شکا",
+     "ددانی شکاو",
+     "ددانم درزی بردووە"
+    ]
+   }
+  },
+  {
+   "id": "cannot_bear_weight",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Cannot put weight on it or walk",
+    "ar": "لا يستطيع الوقوف أو المشي عليها",
+    "ckb": "ناتوانێت بڕوات یان قورسایی بخاتە سەری"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "can't put any weight"
+    ],
+    "ar": [
+     "ما اكدر امشي",
+     "ما أكدر أمشي",
+     "لا أستطيع المشي"
+    ],
+    "ckb": [
+     "ناتوانم بڕۆم",
+     "ناتوانم پێی لێ بنێم",
+     "ناتوانم بوەستم"
+    ]
+   }
+  },
+  {
+   "id": "chemical_exposure",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Chemical splash or exposure",
+    "ar": "تعرّض لمادة كيميائية",
+    "ckb": "بەرکەوتنی ماددەی کیمیایی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "chemical",
+     "bleach",
+     "acid"
+    ],
+    "ar": [
+     "مادة كيميائية",
+     "مواد كيميائية",
+     "كلور"
+    ],
+    "ckb": [
+     "ماددەی کیمیایی",
+     "کلۆر",
+     "ترشەڵۆک"
+    ]
+   }
+  },
+  {
+   "id": "chest_pain",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Chest pain or pressure",
+    "ar": "ألم أو ضغط في الصدر",
+    "ckb": "ئازار یان گوشاری سنگ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "chest pain",
+     "pain … in my chest",
+     "my chest hurts"
+    ],
+    "ar": [
+     "ألم … الصدر",
+     "ألم في الصدر",
+     "الم في الصدر"
+    ],
+    "ckb": [
+     "ئازار … سنگ",
+     "سنگم … دێشێ",
+     "ئازاری سنگ"
+    ]
+   }
+  },
+  {
+   "id": "confusion",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "New confusion or drowsiness",
+    "ar": "تشوش ذهني أو نعاس جديد",
+    "ckb": "سەرلێشێواوی یان خەواڵوویی نوێ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "confus",
+     "disorient",
+     "drowsy"
+    ],
+    "ar": [
+     "ارتباك",
+     "تشوش ذهني",
+     "مشوش"
+    ],
+    "ckb": [
+     "سەرلێشێواو",
+     "خەواڵوو",
+     "تێکچوونی هۆش"
+    ]
+   }
+  },
+  {
+   "id": "constipation",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Constipation",
+    "ar": "إمساك",
+    "ckb": "قەبزی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "constipat",
+     "can't had a poo"
+    ],
+    "ar": [
+     "إمساك",
+     "امساك",
+     "قبض"
+    ],
+    "ckb": [
+     "قەبزی",
+     "قەبز"
+    ]
+   }
+  },
+  {
+   "id": "contact_lens",
+   "group": "eye",
+   "kind": "risk_factor",
+   "warning": true,
+   "meaning": {
+    "en": "Wears contact lenses",
+    "ar": "يستخدم عدسات لاصقة",
+    "ckb": "لێنزی چاو بەکاردەهێنێت"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "contact lens",
+     "wear contacts"
+    ],
+    "ar": [
+     "عدسات لاصقة",
+     "عدسة لاصقة",
+     "لينزات"
+    ],
+    "ckb": [
+     "لێنز",
+     "عەدەسەی لکاو"
+    ]
+   }
+  },
+  {
+   "id": "cough",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Cough",
+    "ar": "سعال",
+    "ckb": "کۆکە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "cough"
+    ],
+    "ar": [
+     "سعال",
+     "كحة",
+     "كحه"
+    ],
+    "ckb": [
+     "کۆکە",
+     "دەکۆکم"
+    ]
+   }
+  },
+  {
+   "id": "coughing_blood",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Coughing up blood",
+    "ar": "سعال مع دم",
+    "ckb": "کۆکەی خوێناوی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "cough up blood",
+     "bloody in my phlegm"
+    ],
+    "ar": [
+     "سعال دموي",
+     "دم مع السعال",
+     "اكح دم"
+    ],
+    "ckb": [
+     "کۆکەی خوێناوی",
+     "خوێن لەگەڵ کۆکە",
+     "بە کۆکە خوێن"
+    ]
+   }
+  },
+  {
+   "id": "crack_sound",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Heard a crack at the time of injury",
+    "ar": "سماع صوت طقة عند الإصابة",
+    "ckb": "بیستنی دەنگی شکان لە کاتی برین"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "heard a crack"
+    ],
+    "ar": [
+     "سمعت صوت طقة",
+     "سمعت طقة",
+     "صوت كسر"
+    ],
+    "ckb": [
+     "دەنگی شکان",
+     "دەنگی تەقە بیست"
+    ]
+   }
+  },
+  {
+   "id": "cramp",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Cramp or spasm",
+    "ar": "شد عضلي",
+    "ckb": "گرژبوون"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "cramp",
+     "spasm"
+    ],
+    "ar": [
+     "شد عضلي",
+     "تشنج عضلي",
+     "شدة عضلية"
+    ],
+    "ckb": [
+     "گرژبوون",
+     "گرژی",
+     "ماسولکەم گرژ"
+    ]
+   }
+  },
+  {
+   "id": "crowding",
+   "group": "ortho",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Crowded or crooked teeth",
+    "ar": "ازدحام أو اعوجاج الأسنان",
+    "ckb": "ددانی قەرەباڵغ یان خوار"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "crowd teeth",
+     "teeth are crowded",
+     "teeth are too close"
+    ],
+    "ar": [
+     "ازدحام الأسنان",
+     "أسنان متزاحمة",
+     "أسنان معوجة"
+    ],
+    "ckb": [
+     "ددانی خوار",
+     "قەرەباڵغی ددان",
+     "ددانەکانم خوارن"
+    ]
+   }
+  },
+  {
+   "id": "curtain_shadow",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "A dark curtain or shadow over vision",
+    "ar": "ستارة أو ظل داكن على الرؤية",
+    "ckb": "پەردە یان سێبەرێکی تاریک بەسەر بینیندا"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "curtain",
+     "shadow",
+     "veil"
+    ],
+    "ar": [
+     "ستارة",
+     "ظل",
+     "غشاء أسود"
+    ],
+    "ckb": [
+     "پەردە",
+     "سێبەر"
+    ]
+   }
+  },
+  {
+   "id": "deformity",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Looks deformed or out of place",
+    "ar": "تشوّه أو خروج من المكان",
+    "ckb": "شێوە گۆڕاو یان لە جێی خۆی دەرچوو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "deform"
+    ],
+    "ar": [
+     "تشوه",
+     "معوج بعد",
+     "العظم طالع"
+    ],
+    "ckb": [
+     "شێوەی گۆڕاوە",
+     "ئێسکەکە دەرچووە"
+    ]
+   }
+  },
+  {
+   "id": "diarrhoea",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Diarrhoea",
+    "ar": "إسهال",
+    "ckb": "سکچوون"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "diarrh"
+    ],
+    "ar": [
+     "إسهال",
+     "اسهال",
+     "إسهالات"
+    ],
+    "ckb": [
+     "سکچوون",
+     "ڕیخۆڵەچوون"
+    ]
+   }
+  },
+  {
+   "id": "difficulty_opening_mouth",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Difficulty opening the mouth",
+    "ar": "صعوبة فتح الفم",
+    "ckb": "قورسی کردنەوەی دەم"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "can't open my mouth"
+    ],
+    "ar": [
+     "صعوبة فتح الفم",
+     "ما اكدر افتح حلكي",
+     "ما أكدر أفتح حلكي"
+    ],
+    "ckb": [
+     "ناتوانم دەمم بکەمەوە",
+     "دەمم ناکرێتەوە"
+    ]
+   }
+  },
+  {
+   "id": "discharge",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Discharge or pus",
+    "ar": "إفرازات أو قيح",
+    "ckb": "دەردراو یان کێم"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "discharge",
+     "pus",
+     "sticky"
+    ],
+    "ar": [
+     "إفرازات",
+     "افرازات",
+     "إفراز"
+    ],
+    "ckb": [
+     "کێم",
+     "چڵک",
+     "دەردراو"
+    ]
+   }
+  },
+  {
+   "id": "dizziness",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Dizziness",
+    "ar": "دوخة",
+    "ckb": "سەرسووڕان"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "dizz"
+    ],
+    "ar": [
+     "دوخة",
+     "دوار",
+     "دايخ"
+    ],
+    "ckb": [
+     "سەرسووڕان",
+     "گێژبوون",
+     "گێژ"
+    ]
+   }
+  },
+  {
+   "id": "double_vision",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Double vision",
+    "ar": "ازدواج الرؤية",
+    "ckb": "دووانەبینی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "double vision",
+     "seeing double",
+     "see double"
+    ],
+    "ar": [
+     "ازدواج الرؤية",
+     "رؤية مزدوجة",
+     "أشوف شيئين"
+    ],
+    "ckb": [
+     "دووانەبینی",
+     "دووانە دەبینم",
+     "دوو دەبینم"
+    ]
+   }
+  },
+  {
+   "id": "drooling",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Drooling / unable to swallow saliva",
+    "ar": "سيلان اللعاب",
+    "ckb": "لیکڕشتن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "drool"
+    ],
+    "ar": [
+     "سيلان اللعاب",
+     "لعاب يسيل",
+     "ريالة"
+    ],
+    "ckb": [
+     "لیک دەڕژێت",
+     "لیکڕشتن"
+    ]
+   }
+  },
+  {
+   "id": "ear_pain",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Earache",
+    "ar": "ألم الأذن",
+    "ckb": "گوێ ئێشە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "ear aches",
+     "ear pain",
+     "pain in my ear"
+    ],
+    "ar": [
+     "ألم الأذن",
+     "ألم في الأذن",
+     "وجع اذن"
+    ],
+    "ckb": [
+     "گوێ ئێشە",
+     "گوێم دێشێ",
+     "ئازاری گوێ"
+    ]
+   }
+  },
+  {
+   "id": "eye_dryness_grit",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Dry, gritty or burning eyes",
+    "ar": "جفاف أو حرقة أو إحساس بالرمل في العين",
+    "ckb": "وشکی، سووتان یان هەستی لم لە چاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "dry",
+     "dryness",
+     "gritty"
+    ],
+    "ar": [
+     "جفاف",
+     "ناشفة",
+     "جافة"
+    ],
+    "ckb": [
+     "وشکی",
+     "وشکە",
+     "سووتان"
+    ]
+   }
+  },
+  {
+   "id": "eyelid_crusting",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Crusts or flakes on the eyelids",
+    "ar": "قشور على الجفون",
+    "ckb": "توێکڵ لەسەر پێڵوو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "crust",
+     "flak",
+     "eyelids are stick"
+    ],
+    "ar": [
+     "قشور",
+     "قشرة",
+     "الجفون ملتصقة"
+    ],
+    "ckb": [
+     "توێکڵ",
+     "پێڵووەکانم دەنووسێن"
+    ]
+   }
+  },
+  {
+   "id": "eyelid_lump",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Lump on the eyelid",
+    "ar": "كتلة على الجفن",
+    "ckb": "گرێ لەسەر پێڵوو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "lump … eyelids",
+     "eyelid lump",
+     "stye"
+    ],
+    "ar": [
+     "شحاذ",
+     "شحاذة",
+     "جليجل"
+    ],
+    "ckb": [
+     "گرێی پێڵوو",
+     "گرێ لە پێڵوو",
+     "دەنکە لە پلک"
+    ]
+   }
+  },
+  {
+   "id": "face_droop",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Face drooping on one side",
+    "ar": "تدلّي جانب من الوجه",
+    "ckb": "لاربوونی لایەکی دەموچاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "face is droop",
+     "droop face"
+    ],
+    "ar": [
+     "ميلان الوجه",
+     "ارتخاء الوجه",
+     "تدلي الوجه"
+    ],
+    "ckb": [
+     "لاربوونی دەموچاو",
+     "دەموچاوم لار",
+     "دەمم لار"
+    ]
+   }
+  },
+  {
+   "id": "face_lip_tongue_swelling",
+   "group": "allergy",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Swelling of the lips, tongue, face or throat",
+    "ar": "تورم الشفاه أو اللسان أو الوجه أو الحلق",
+    "ckb": "ئاوسانی لێو، زمان، دەموچاو یان گەروو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "lips is swell",
+     "swell of my lips"
+    ],
+    "ar": [
+     "تورم الشفايف",
+     "تورم الشفاه",
+     "تورم اللسان"
+    ],
+    "ckb": [
+     "ئاوسانی لێو",
+     "ئاوسانی زمان",
+     "زمانم ئاوساوە"
+    ]
+   }
+  },
+  {
+   "id": "faint",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Fainting or passing out",
+    "ar": "إغماء",
+    "ckb": "بووران"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "faint",
+     "passed out",
+     "pass out"
+    ],
+    "ar": [
+     "إغماء",
+     "اغماء",
+     "أغمي"
+    ],
+    "ckb": [
+     "بووران",
+     "بوورامەوە",
+     "لە هۆش چووم"
+    ]
+   }
+  },
+  {
+   "id": "fever",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "High temperature (fever)",
+    "ar": "حرارة مرتفعة (حمى)",
+    "ckb": "پلەی گەرمی بەرز (تا)"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "fever",
+     "feverish",
+     "high temperature"
+    ],
+    "ar": [
+     "حمى",
+     "حمّى",
+     "حرارة"
+    ],
+    "ckb": [
+     "تام هەیە",
+     "تای هەیە",
+     "تاو لەرز"
+    ]
+   }
+  },
+  {
+   "id": "flashes_floaters",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Flashes or floaters",
+    "ar": "ومضات أو أجسام عائمة",
+    "ckb": "بریسکە یان پەڵەی سەرچاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "flash",
+     "floater",
+     "cobweb"
+    ],
+    "ar": [
+     "ومضات",
+     "ومضة",
+     "برق"
+    ],
+    "ckb": [
+     "بریسکە",
+     "پەڵەی ڕەش",
+     "مێشی فڕیو"
+    ]
+   }
+  },
+  {
+   "id": "gi_bleeding",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Vomiting blood, black stools or blood in poo",
+    "ar": "تقيؤ دم أو براز أسود أو دم في البراز",
+    "ckb": "ڕشانەوەی خوێن، پیسایی ڕەش یان خوێن لە پیسایی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "vomit blood"
+    ],
+    "ar": [
+     "دم في البراز",
+     "دم بالبراز",
+     "براز أسود"
+    ],
+    "ckb": [
+     "خوێن لە پیسایی",
+     "پیسایی ڕەش",
+     "ڕشانەوەی خوێن"
+    ]
+   }
+  },
+  {
+   "id": "gum_bleeding",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Bleeding gums",
+    "ar": "نزيف اللثة",
+    "ckb": "خوێنبەربوونی پووک"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "gums bleed",
+     "bleeding gums",
+     "blood when i brush"
+    ],
+    "ar": [
+     "نزيف اللثة",
+     "اللثة تنزف",
+     "لثتي تنزف"
+    ],
+    "ckb": [
+     "خوێنبەربوونی پووک",
+     "پووکم خوێن",
+     "خوێن لە پووک"
+    ]
+   }
+  },
+  {
+   "id": "halos",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Rainbow rings around lights",
+    "ar": "هالات ملوّنة حول الأضواء",
+    "ckb": "بازنەی ڕەنگاوڕەنگ لە دەوری ڕووناکی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "halos",
+     "rainbow"
+    ],
+    "ar": [
+     "هالات",
+     "هالة",
+     "ألوان حول الضوء"
+    ],
+    "ckb": [
+     "بازنەی ڕەنگاوڕەنگ",
+     "ئەڵقەی ڕەنگاوڕەنگ"
+    ]
+   }
+  },
+  {
+   "id": "headache",
+   "group": "head",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Headache",
+    "ar": "صداع",
+    "ckb": "سەرئێشە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "head aches",
+     "my head hurts",
+     "pressure … across … my forehead"
+    ],
+    "ar": [
+     "صداع",
+     "وجع راس",
+     "وجع رأس"
+    ],
+    "ckb": [
+     "سەرئێشە",
+     "سەر ئێشە",
+     "ژانەسەر"
+    ]
+   }
+  },
+  {
+   "id": "hearing_change",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Change in hearing",
+    "ar": "تغير في السمع",
+    "ckb": "گۆڕانی بیستن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "hearing loss"
+    ],
+    "ar": [
+     "ضعف السمع",
+     "ما أسمع",
+     "ما اسمع"
+    ],
+    "ckb": [
+     "کەمبوونی بیستن",
+     "نابیستم",
+     "زرینگانەوە"
+    ]
+   }
+  },
+  {
+   "id": "heartburn",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Heartburn or acid reflux",
+    "ar": "حرقة أو ارتجاع حمضي",
+    "ckb": "سووتانەوەی گەدە یان ترشێتی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "heartburn",
+     "acid reflux",
+     "reflux"
+    ],
+    "ar": [
+     "حرقة",
+     "حموضة",
+     "حرقان المعدة"
+    ],
+    "ckb": [
+     "ترشێتی",
+     "سووتانەوەی گەدە",
+     "سووتانەوەی سنگ"
+    ]
+   }
+  },
+  {
+   "id": "hoarse_voice",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Hoarse voice",
+    "ar": "بحّة في الصوت",
+    "ckb": "گیرانی دەنگ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "hoarse"
+    ],
+    "ar": [
+     "بحة",
+     "بحّة",
+     "صوتي مبحوح"
+    ],
+    "ckb": [
+     "دەنگم گیراوە",
+     "گیرانی دەنگ"
+    ]
+   }
+  },
+  {
+   "id": "injury",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Injury, fall or blow",
+    "ar": "إصابة أو سقوط أو ضربة",
+    "ckb": "برین، کەوتن یان زەبر"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "injur",
+     "fell",
+     "fall"
+    ],
+    "ar": [
+     "إصابة",
+     "اصابة",
+     "سقطت"
+    ],
+    "ckb": [
+     "کەوتم",
+     "کەوتمە",
+     "زەبر"
+    ]
+   }
+  },
+  {
+   "id": "itch",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Itching",
+    "ar": "حكّة",
+    "ckb": "خوران"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "itch"
+    ],
+    "ar": [
+     "حكة",
+     "حكه",
+     "يحك"
+    ],
+    "ckb": [
+     "خوران",
+     "دەخورێ",
+     "خورشت"
+    ]
+   }
+  },
+  {
+   "id": "jaw_clicking",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Jaw clicking, popping or locking",
+    "ar": "طقطقة أو قفل في الفك",
+    "ckb": "تەقەتەق یان گیرانی شەویلگە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "click … jaw",
+     "jaw … click"
+    ],
+    "ar": [
+     "طقطقة الفك",
+     "صوت في الفك",
+     "الفك يطق"
+    ],
+    "ckb": [
+     "شەویلگەم دەتەقێ",
+     "دەنگی شەویلگە",
+     "شەویلگەم گیر دەخوات"
+    ]
+   }
+  },
+  {
+   "id": "jaw_pain_eating",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Jaw pain when eating",
+    "ar": "ألم الفك عند الأكل",
+    "ckb": "ئازاری شەویلگە لە کاتی خواردن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "jaw pain when eating"
+    ],
+    "ar": [
+     "ألم الفك عند الأكل",
+     "فكي يوجع لما آكل",
+     "فكي يوجع وكت الأكل"
+    ],
+    "ckb": [
+     "ئازاری شەویلگە لە کاتی خواردن",
+     "کە دەخۆم شەویلگەم دێشێ"
+    ]
+   }
+  },
+  {
+   "id": "joint_locking",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Joint locking or giving way",
+    "ar": "انقفال المفصل أو خذلانه",
+    "ckb": "گیرانی جومگە یان چەمانەوەی لەناکاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "locks",
+     "locking",
+     "gives way"
+    ],
+    "ar": [
+     "ينقفل",
+     "تنقفل",
+     "يخون"
+    ],
+    "ckb": [
+     "گیر دەخوات",
+     "دەچەمێتەوە"
+    ]
+   }
+  },
+  {
+   "id": "knocked_out_tooth",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Knocked-out tooth",
+    "ar": "سقوط سن بسبب ضربة",
+    "ckb": "ددانی دەرهاتوو بە زەبر"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "knocked out a tooth out",
+     "tooth was knocked out"
+    ],
+    "ar": [
+     "سقط سني",
+     "طاح سني",
+     "طلع سني من الضربة"
+    ],
+    "ckb": [
+     "ددانم کەوت",
+     "ددانم دەرهات"
+    ]
+   }
+  },
+  {
+   "id": "light_sensitivity",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Light sensitivity",
+    "ar": "حساسية للضوء",
+    "ckb": "هەستیاری بە ڕووناکی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "light sensitiv",
+     "light hurts",
+     "hurts to look at the light"
+    ],
+    "ar": [
+     "حساسية للضوء",
+     "حساسية من الضوء",
+     "الضوء يزعج"
+    ],
+    "ckb": [
+     "هەستیاری بە ڕووناکی",
+     "ڕووناکی ئازارم دەدات",
+     "ڕووناکی بێزارم دەکات"
+    ]
+   }
+  },
+  {
+   "id": "loose_tooth",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Loose tooth",
+    "ar": "سن متحرك",
+    "ckb": "ددانی لەق"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "loose tooth",
+     "tooth is loose"
+    ],
+    "ar": [
+     "سن متحرك",
+     "ضرس متحرك",
+     "أسنان متحركة"
+    ],
+    "ckb": [
+     "ددانی لەق",
+     "ددانم لەقە",
+     "ددانەکانم دەلەقن"
+    ]
+   }
+  },
+  {
+   "id": "lump",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Lump",
+    "ar": "كتلة",
+    "ckb": "گرێ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "lump",
+     "lumps",
+     "mass"
+    ],
+    "ar": [
+     "كتلة",
+     "درنة",
+     "عقدة"
+    ],
+    "ckb": [
+     "گرێ",
+     "لووە",
+     "بەرزایی"
+    ]
+   }
+  },
+  {
+   "id": "missing_tooth",
+   "group": "ortho",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Missing tooth",
+    "ar": "سن مفقود",
+    "ckb": "ددانی ونبوو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "missing a tooth",
+     "tooth is missing"
+    ],
+    "ar": [
+     "سن مفقود",
+     "أسنان مفقودة",
+     "ناقص سن"
+    ],
+    "ckb": [
+     "ددانی کەم",
+     "ددانێکم نیە",
+     "ددانی هەڵکێشراو"
+    ]
+   }
+  },
+  {
+   "id": "mouth_patch",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Red or white patch in the mouth",
+    "ar": "بقعة حمراء أو بيضاء في الفم",
+    "ckb": "پەڵەی سوور یان سپی لە دەم"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "white patch"
+    ],
+    "ar": [
+     "بقعة بيضاء",
+     "بقعة حمراء",
+     "بقع بيضاء"
+    ],
+    "ckb": [
+     "پەڵەی سپی",
+     "پەڵەی سوور"
+    ]
+   }
+  },
+  {
+   "id": "mouth_ulcer",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Mouth ulcer or sore",
+    "ar": "قرحة في الفم",
+    "ckb": "برینی دەم"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "ulcers",
+     "canker",
+     "mouth sores"
+    ],
+    "ar": [
+     "قرحة",
+     "تقرح",
+     "تقرحات"
+    ],
+    "ckb": [
+     "برینی دەم",
+     "برین لە دەم",
+     "زامی دەم"
+    ]
+   }
+  },
+  {
+   "id": "nasal_congestion",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Blocked or runny nose",
+    "ar": "انسداد أو سيلان الأنف",
+    "ckb": "لووتگیران یان لووتی ئاوی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "blocked nose",
+     "nasal congestion"
+    ],
+    "ar": [
+     "انسداد الأنف",
+     "انسداد الانف",
+     "خشمي مسدود"
+    ],
+    "ckb": [
+     "لووتم گیراوە",
+     "لووت گیران",
+     "هەڵامەت"
+    ]
+   }
+  },
+  {
+   "id": "nausea",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Feeling sick (nausea)",
+    "ar": "غثيان",
+    "ckb": "هێڵنج"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "nause"
+    ],
+    "ar": [
+     "غثيان",
+     "لعيان",
+     "نفسي تلعب"
+    ],
+    "ckb": [
+     "هێڵنج",
+     "دڵتێکچوون",
+     "دڵم تێکدەچێ"
+    ]
+   }
+  },
+  {
+   "id": "night_vision_difficulty",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Difficulty seeing at night",
+    "ar": "صعوبة الرؤية ليلاً",
+    "ckb": "قورسی بینین بە شەو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "night vision"
+    ],
+    "ar": [
+     "ضعف الرؤية الليلية",
+     "ما أشوف بالليل",
+     "ما اشوف بالليل"
+    ],
+    "ckb": [
+     "شەوان باش نابینم"
+    ]
+   }
+  },
+  {
+   "id": "non_blanching_rash",
+   "group": "skin",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Rash that does not fade when pressed",
+    "ar": "طفح لا يختفي عند الضغط",
+    "ckb": "پەڵەیەک کە بە گوشار ون نابێت"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "rash that does not fade",
+     "non.blanching",
+     "glass test"
+    ],
+    "ar": [
+     "طفح لا يختفي",
+     "طفح ما يروح بالضغط"
+    ],
+    "ckb": [
+     "پەڵە بە گوشار ون نابێت"
+    ]
+   }
+  },
+  {
+   "id": "numbness_tingling",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Numbness or tingling",
+    "ar": "خدر أو تنميل",
+    "ckb": "سڕبوون یان مێروولە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "numb",
+     "tingl",
+     "pins and needles"
+    ],
+    "ar": [
+     "تنميل",
+     "خدر",
+     "خدران"
+    ],
+    "ckb": [
+     "سڕبوون",
+     "سڕ بووە",
+     "سڕە"
+    ]
+   }
+  },
+  {
+   "id": "pain",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Pain or soreness",
+    "ar": "ألم",
+    "ckb": "ئازار"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "pain",
+     "painful",
+     "hurts"
+    ],
+    "ar": [
+     "ألم",
+     "الم",
+     "آلام"
+    ],
+    "ckb": [
+     "ئازار",
+     "ئێش",
+     "ژان"
+    ]
+   }
+  },
+  {
+   "id": "pain_moves_right_lower",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Pain moving to the lower right abdomen",
+    "ar": "ألم انتقل إلى أسفل يمين البطن",
+    "ckb": "ئازار گواسترایەوە بۆ خوارەوەی لای ڕاستی سک"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "mov … lower right"
+    ],
+    "ar": [
+     "انتقل … اليمين",
+     "نزل … اليمين"
+    ],
+    "ckb": [
+     "گواسترایەوە … ڕاست",
+     "چووە … لای ڕاست"
+    ]
+   }
+  },
+  {
+   "id": "pain_on_biting",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Pain when biting or chewing",
+    "ar": "ألم عند العض أو المضغ",
+    "ckb": "ئازار لە کاتی گەستن یان جووین"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "pain when biting",
+     "bite down"
+    ],
+    "ar": [
+     "ألم عند العض",
+     "ألم عند المضغ",
+     "يوجع لما أعض"
+    ],
+    "ckb": [
+     "ئازار لە کاتی جووین",
+     "کە دەیجووم دێشێ",
+     "کە دەگەزم دێشێ"
+    ]
+   }
+  },
+  {
+   "id": "pale_blue_skin",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Blue, grey or very pale lips or skin",
+    "ar": "زرقة أو شحوب شديد في الشفاه أو الجلد",
+    "ckb": "لێو یان پێستی شین، خۆڵەمێشی یان زۆر زەرد"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "blue lips",
+     "lips turn blue"
+    ],
+    "ar": [
+     "شفايف زرقاء",
+     "شفايفي زرق",
+     "زرقة"
+    ],
+    "ckb": [
+     "لێوی شین",
+     "لێوم شین",
+     "پێستی شین"
+    ]
+   }
+  },
+  {
+   "id": "palpitations",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Racing, pounding or fluttering heartbeat",
+    "ar": "خفقان",
+    "ckb": "دڵەکوتێ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "palpitations",
+     "racing heart",
+     "fluttering"
+    ],
+    "ar": [
+     "خفقان",
+     "قلبي يدق",
+     "دقات القلب"
+    ],
+    "ckb": [
+     "دڵەکوتێ",
+     "دڵەکوتە",
+     "لێدانی خێرای دڵ"
+    ]
+   }
+  },
+  {
+   "id": "radiating_pain",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Pain spreading to the arm, jaw, neck or back",
+    "ar": "ألم ينتشر إلى الذراع أو الفك أو الرقبة أو الظهر",
+    "ckb": "ئازار بڵاو دەبێتەوە بۆ باڵ، شەویلگە، مل یان پشت"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "spread … to … arm"
+    ],
+    "ar": [
+     "ينتشر … الذراع",
+     "يمتد … الذراع",
+     "ينزل … ايدي"
+    ],
+    "ckb": [
+     "بڵاو دەبێتەوە … باڵ",
+     "دەچێتە … باڵ"
+    ]
+   }
+  },
+  {
+   "id": "rash",
+   "group": "skin",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Rash",
+    "ar": "طفح جلدي",
+    "ckb": "پەڵەی پێست"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "rash",
+     "hives",
+     "welts"
+    ],
+    "ar": [
+     "طفح",
+     "حبوب",
+     "بثور"
+    ],
+    "ckb": [
+     "پەڵەی پێست",
+     "زیپکە",
+     "خورشتی پێست"
+    ]
+   }
+  },
+  {
+   "id": "redness",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Redness",
+    "ar": "احمرار",
+    "ckb": "سووربوونەوە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "red",
+     "redness",
+     "reddish"
+    ],
+    "ar": [
+     "احمرار",
+     "حمرة",
+     "أحمر"
+    ],
+    "ckb": [
+     "سوور",
+     "سووربوونەوە",
+     "سووربۆتەوە"
+    ]
+   }
+  },
+  {
+   "id": "reduced_smell",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Reduced sense of smell",
+    "ar": "ضعف حاسة الشم",
+    "ckb": "کەمبوونی هەستی بۆنکردن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "loss of smell"
+    ],
+    "ar": [
+     "فقدان الشم",
+     "ما أشم",
+     "ما اشم"
+    ],
+    "ckb": [
+     "بۆن ناکەم",
+     "هەستی بۆنکردنم نەماوە"
+    ]
+   }
+  },
+  {
+   "id": "saddle_bladder",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Numbness around the genitals or new bladder/bowel control problems",
+    "ar": "خدر حول الأعضاء التناسلية أو مشاكل جديدة في التحكم بالبول أو البراز",
+    "ckb": "سڕبوون لە دەوری ئەندامی زاوزێ یان کێشەی نوێی کۆنترۆڵی میز/پیسایی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "numb around my genitals",
+     "saddle numbness",
+     "can't control my pee"
+    ],
+    "ar": [
+     "خدر حول الأعضاء التناسلية",
+     "ما أسيطر على البول",
+     "سلس"
+    ],
+    "ckb": [
+     "سڕبوونی دەوری ئەندامی زاوزێ",
+     "ناتوانم میزەکەم بگرم"
+    ]
+   }
+  },
+  {
+   "id": "screen_use",
+   "group": "eye",
+   "kind": "risk_factor",
+   "warning": false,
+   "meaning": {
+    "en": "Long periods of screen use",
+    "ar": "استخدام الشاشات لفترات طويلة",
+    "ckb": "بەکارهێنانی شاشە بۆ ماوەی درێژ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "screens",
+     "computer",
+     "phone"
+    ],
+    "ar": [
+     "شاشة",
+     "الشاشة",
+     "الكمبيوتر"
+    ],
+    "ckb": [
+     "شاشە",
+     "کۆمپیوتەر",
+     "مۆبایل"
+    ]
+   }
+  },
+  {
+   "id": "seizure",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Seizure (fit)",
+    "ar": "نوبة تشنج",
+    "ckb": "فێ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "seizures",
+     "convuls",
+     "had a fit"
+    ],
+    "ar": [
+     "نوبة تشنج",
+     "تشنجات",
+     "صرع"
+    ],
+    "ckb": [
+     "فێ",
+     "گرژبوونی لەش"
+    ]
+   }
+  },
+  {
+   "id": "shortness_of_breath",
+   "group": "chest",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Shortness of breath",
+    "ar": "ضيق في التنفس",
+    "ckb": "هەناسەتەنگی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "shortness of breath"
+    ],
+    "ar": [
+     "ضيق تنفس",
+     "ضيق النفس",
+     "ضيق في التنفس"
+    ],
+    "ckb": [
+     "هەناسەتەنگی",
+     "هەناسە تەنگی",
+     "هەناسەدان قورس"
+    ]
+   }
+  },
+  {
+   "id": "sore_throat",
+   "group": "ent",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Sore throat",
+    "ar": "ألم الحلق",
+    "ckb": "گەروو ئێشە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "sore throat",
+     "throat pain",
+     "scratchy throat"
+    ],
+    "ar": [
+     "التهاب الحلق",
+     "ألم الحلق",
+     "ألم في الحلق"
+    ],
+    "ckb": [
+     "گەروو ئێشە",
+     "قوڕگ ئێشە",
+     "گەرووم دێشێ"
+    ]
+   }
+  },
+  {
+   "id": "spacing",
+   "group": "ortho",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Gaps between teeth",
+    "ar": "فراغات بين الأسنان",
+    "ckb": "بۆشایی نێوان ددانەکان"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "gaps … teeth",
+     "gap.toothed"
+    ],
+    "ar": [
+     "فراغات بين الأسنان",
+     "فراغ بين الأسنان",
+     "تباعد الأسنان"
+    ],
+    "ckb": [
+     "بۆشایی نێوان ددان",
+     "ددانی لێک دوور"
+    ]
+   }
+  },
+  {
+   "id": "speech_problem",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Slurred or difficult speech",
+    "ar": "كلام متلعثم أو صعب",
+    "ckb": "قسەکردنی تێکچوو یان قورس"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "slurr",
+     "speech is slurred"
+    ],
+    "ar": [
+     "تلعثم",
+     "ثقل في اللسان",
+     "ثقل باللسان"
+    ],
+    "ckb": [
+     "قسەکردنم قورس",
+     "زمانم گیرا",
+     "زمانم قورس"
+    ]
+   }
+  },
+  {
+   "id": "stiff_neck",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Stiff neck",
+    "ar": "تيبّس الرقبة",
+    "ckb": "ڕەقبوونی مل"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "stiff neck",
+     "neck is stiff"
+    ],
+    "ar": [
+     "تيبس الرقبة",
+     "تصلب الرقبة",
+     "رقبتي متيبسة"
+    ],
+    "ckb": [
+     "ڕەقبوونی مل",
+     "ملم ڕەق"
+    ]
+   }
+  },
+  {
+   "id": "stiffness",
+   "group": "msk",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Stiffness",
+    "ar": "تيبّس",
+    "ckb": "ڕەقی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "stiff"
+    ],
+    "ar": [
+     "تيبس",
+     "تيبّس",
+     "تصلب"
+    ],
+    "ckb": [
+     "ڕەقی",
+     "ڕەق بووە",
+     "ڕەقە"
+    ]
+   }
+  },
+  {
+   "id": "swallowing_difficulty",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Difficulty or pain swallowing",
+    "ar": "صعوبة أو ألم في البلع",
+    "ckb": "قووتدانی قورس یان بە ئازار"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "difficult swallow",
+     "hard to swallow",
+     "can't swallow"
+    ],
+    "ar": [
+     "صعوبة البلع",
+     "صعوبة في البلع",
+     "ما اكدر ابلع"
+    ],
+    "ckb": [
+     "قووتدان قورس",
+     "ناتوانم قووت بدەم",
+     "ئازار لە کاتی قووتدان"
+    ]
+   }
+  },
+  {
+   "id": "sweating",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Sweating or clammy skin",
+    "ar": "تعرّق",
+    "ckb": "ئارەقکردنەوە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "sweat",
+     "clammy"
+    ],
+    "ar": [
+     "تعرق",
+     "تعرّق",
+     "عرق بارد"
+    ],
+    "ckb": [
+     "ئارەق"
+    ]
+   }
+  },
+  {
+   "id": "swelling",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Swelling",
+    "ar": "تورّم",
+    "ckb": "ئاوسان"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "swell",
+     "swollen",
+     "puffy"
+    ],
+    "ar": [
+     "تورم",
+     "تورّم",
+     "متورم"
+    ],
+    "ckb": [
+     "ئاوسان",
+     "ئاوساو",
+     "هەڵئاوساو"
+    ]
+   }
+  },
+  {
+   "id": "tender_on_press",
+   "group": "general",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Tender when pressed",
+    "ar": "مؤلم عند الضغط",
+    "ckb": "بە گوشار دەئێشێت"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "tender",
+     "hurts when i press",
+     "sore to the touch"
+    ],
+    "ar": [
+     "يؤلم عند الضغط",
+     "يوجع لما أضغط",
+     "يوجع لما اضغط"
+    ],
+    "ckb": [
+     "بە گوشار دەئێشێت",
+     "کە دەستی لێ دەدەم دێشێ",
+     "دێشێ{0,25}گوشار"
+    ]
+   }
+  },
+  {
+   "id": "throat_tight",
+   "group": "allergy",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Tight throat or struggling to swallow",
+    "ar": "ضيق في الحلق",
+    "ckb": "تەنگبوونی گەروو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "throat feels tight",
+     "tight throat"
+    ],
+    "ar": [
+     "ضيق في الحلق",
+     "حلقي ضايق",
+     "الحلق يتسكر"
+    ],
+    "ckb": [
+     "تەنگبوونی گەروو",
+     "گەرووم تەنگ"
+    ]
+   }
+  },
+  {
+   "id": "tooth_sensitivity",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Sensitivity to hot, cold or sweet",
+    "ar": "حساسية للحار أو البارد أو الحلو",
+    "ckb": "هەستیاری بە گەرم، سارد یان شیرین"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "sensitiv to hot",
+     "hot food hurts",
+     "sensitive teeth"
+    ],
+    "ar": [
+     "حساسية الأسنان",
+     "حساسية للبارد",
+     "حساسية للحار"
+    ],
+    "ckb": [
+     "هەستیاری ددان",
+     "هەستیارە بە سارد",
+     "سارد دەیئێشێنێ"
+    ]
+   }
+  },
+  {
+   "id": "toothache",
+   "group": "dental",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Toothache",
+    "ar": "ألم الأسنان",
+    "ckb": "ددانئێشە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "tooth ache",
+     "tooth pain",
+     "pain in my tooth"
+    ],
+    "ar": [
+     "ألم الأسنان",
+     "ألم في السن",
+     "ألم في الضرس"
+    ],
+    "ckb": [
+     "ددانئێشە",
+     "ددان ئێشە",
+     "ئازاری ددان"
+    ]
+   }
+  },
+  {
+   "id": "uneven_pupils",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "One pupil larger than the other",
+    "ar": "بؤبؤ أكبر من الآخر",
+    "ckb": "بیلبیلەیەک گەورەترە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "pupils are different",
+     "one pupil is bigger"
+    ],
+    "ar": [
+     "بؤبؤ أكبر",
+     "حدقة غير متساوية",
+     "البؤبؤ مو متساوي"
+    ],
+    "ckb": [
+     "بیلبیلەی چاو جیاوازە",
+     "بیلبیلەیەک گەورەترە"
+    ]
+   }
+  },
+  {
+   "id": "urinary_burning",
+   "group": "urinary",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Pain or burning when peeing",
+    "ar": "حرقة أو ألم عند التبول",
+    "ckb": "سووتانەوە یان ئازار لە کاتی میزکردن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "burn when i pee",
+     "dysuria"
+    ],
+    "ar": [
+     "حرقة البول",
+     "حرقة بالبول",
+     "حرقة عند التبول"
+    ],
+    "ckb": [
+     "سووتانەوەی میز",
+     "ئازار لە کاتی میزکردن",
+     "میزەکەم دەسووتێنێ"
+    ]
+   }
+  },
+  {
+   "id": "urinary_frequency",
+   "group": "urinary",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Needing to pee more often",
+    "ar": "كثرة التبول",
+    "ckb": "زۆر میزکردن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "peeing more",
+     "frequent urination",
+     "needing to pee often"
+    ],
+    "ar": [
+     "كثرة التبول",
+     "تبول متكرر",
+     "أبول كثير"
+    ],
+    "ckb": [
+     "زۆر میز دەکەم",
+     "زۆر میزکردن"
+    ]
+   }
+  },
+  {
+   "id": "vision_loss",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Loss of vision",
+    "ar": "فقدان البصر",
+    "ckb": "لەدەستدانی بینین"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "lost my vision",
+     "can't see"
+    ],
+    "ar": [
+     "فقدان البصر",
+     "فقدت النظر",
+     "فقدت البصر"
+    ],
+    "ckb": [
+     "بینینم نەما",
+     "ناتوانم ببینم",
+     "کوێر بووم"
+    ]
+   }
+  },
+  {
+   "id": "vomiting",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Vomiting",
+    "ar": "تقيؤ",
+    "ckb": "ڕشانەوە"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "vomit",
+     "being sick",
+     "throwing up"
+    ],
+    "ar": [
+     "استفراغ",
+     "تقيؤ",
+     "تقيّؤ"
+    ],
+    "ckb": [
+     "ڕشانەوە",
+     "دەڕشێمەوە",
+     "ڕشامەوە"
+    ]
+   }
+  },
+  {
+   "id": "watery_eyes",
+   "group": "eye",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Watery eyes",
+    "ar": "دموع زائدة",
+    "ckb": "فرمێسکڕشتن"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "watery",
+     "watering",
+     "teary"
+    ],
+    "ar": [
+     "دموع",
+     "تدمع",
+     "تدميع"
+    ],
+    "ckb": [
+     "فرمێسک",
+     "ئاو دەڕێژێ",
+     "ئاوی لێدێت"
+    ]
+   }
+  },
+  {
+   "id": "weakness",
+   "group": "neuro",
+   "kind": "symptom",
+   "warning": false,
+   "meaning": {
+    "en": "Weakness",
+    "ar": "ضعف",
+    "ckb": "لاوازی"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "weak",
+     "weakness",
+     "can't lift"
+    ],
+    "ar": [
+     "ضعف",
+     "ضعيف",
+     "ما اكدر ارفع"
+    ],
+    "ckb": [
+     "لاوازی",
+     "بێهێزی",
+     "بێهێز"
+    ]
+   }
+  },
+  {
+   "id": "weight_loss",
+   "group": "general",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Weight loss without trying",
+    "ar": "فقدان الوزن دون سبب",
+    "ckb": "دابەزینی کێش بەبێ هۆ"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "lost a lot of weight"
+    ],
+    "ar": [
+     "نقص الوزن",
+     "نزل وزني",
+     "خسرت وزن"
+    ],
+    "ckb": [
+     "کێشم دابەزیوە",
+     "کێشم کەم بۆتەوە"
+    ]
+   }
+  },
+  {
+   "id": "yellow_skin_eyes",
+   "group": "gi",
+   "kind": "symptom",
+   "warning": true,
+   "meaning": {
+    "en": "Yellow skin or whites of the eyes",
+    "ar": "اصفرار الجلد أو بياض العين",
+    "ckb": "زەردبوونی پێست یان سپێنەی چاو"
+   },
+   "vocabulary_examples": {
+    "en": [
+     "yellow skin"
+    ],
+    "ar": [
+     "اصفرار",
+     "يرقان",
+     "صفار"
+    ],
+    "ckb": [
+     "زەردوویی",
+     "زەردبوونی چاو",
+     "پێستم زەرد"
+    ]
+   }
+  }
+ ],
+ "questions": {
+  "en": [
+   "Did it start suddenly (within seconds to minutes) or gradually?",
+   "How long have you had it?",
+   "How bad is it from 0 (none) to 10 (worst imaginable)?",
+   "Is it there all the time, or does it come and go?",
+   "Since it started, is it getting better, worse, or staying the same?",
+   "What does it feel like?",
+   "Which side is affected?",
+   "Which part exactly?",
+   "Does anything bring it on or make it worse?",
+   "Are you taking any medicines, including anything new or recently changed?",
+   "Do you have any allergies to medicines or other things?",
+   "Do you have any long-term conditions or past problems that might be related?",
+   "Before we continue — do you have any of these right now?",
+   "Have you also noticed this: Pain or soreness?",
+   "Have you also noticed this: Headache?",
+   "Have you also noticed this: High temperature (fever)?",
+   "Have you also noticed this: Feeling sick (nausea)?",
+   "Have you also noticed this: Vomiting?",
+   "Have you also noticed this: Shortness of breath?",
+   "Have you also noticed this: Severe difficulty breathing?",
+   "Have you also noticed this: Chest pain or pressure?",
+   "Have you also noticed this: Pain spreading to the arm, jaw, neck or back?",
+   "Have you also noticed this: Sweating or clammy skin?",
+   "Have you also noticed this: Racing, pounding or fluttering heartbeat?",
+   "Have you also noticed this: Cough?",
+   "Have you also noticed this: Coughing up blood?",
+   "Have you also noticed this: Fainting or passing out?",
+   "Have you also noticed this: New confusion or drowsiness?",
+   "Have you also noticed this: Face drooping on one side?",
+   "Have you also noticed this: Slurred or difficult speech?",
+   "Have you also noticed this: Weakness?",
+   "Have you also noticed this: Numbness or tingling?",
+   "Have you also noticed this: Swelling?",
+   "Have you also noticed this: Redness?",
+   "Have you also noticed this: Itching?",
+   "Have you also noticed this: Discharge or pus?",
+   "Have you also noticed this: Watery eyes?",
+   "Have you also noticed this: Dry, gritty or burning eyes?",
+   "Have you also noticed this: Blurred or changed vision?",
+   "Have you also noticed this: Loss of vision?",
+   "Have you also noticed this: A dark curtain or shadow over vision?",
+   "Have you also noticed this: Flashes or floaters?",
+   "Have you also noticed this: Light sensitivity?",
+   "Have you also noticed this: Double vision?",
+   "Have you also noticed this: Rainbow rings around lights?",
+   "Have you also noticed this: Lump on the eyelid?",
+   "Have you also noticed this: Crusts or flakes on the eyelids?",
+   "Have you also noticed this: One pupil larger than the other?",
+   "Have you also noticed this: Wears contact lenses?",
+   "Have you also noticed this: Long periods of screen use?",
+   "Have you also noticed this: Injury, fall or blow?",
+   "Have you also noticed this: Chemical splash or exposure?",
+   "Have you also noticed this: Toothache?",
+   "Have you also noticed this: Sensitivity to hot, cold or sweet?",
+   "Have you also noticed this: Pain when biting or chewing?",
+   "Have you also noticed this: Bleeding gums?",
+   "Have you also noticed this: Bad taste or bad breath?",
+   "Have you also noticed this: Loose tooth?",
+   "Have you also noticed this: Chipped, cracked or broken tooth?",
+   "Have you also noticed this: Knocked-out tooth?",
+   "Have you also noticed this: Mouth ulcer or sore?",
+   "Have you also noticed this: Red or white patch in the mouth?",
+   "Have you also noticed this: Lump?",
+   "Have you also noticed this: Difficulty or pain swallowing?",
+   "Have you also noticed this: Sore throat?",
+   "Have you also noticed this: Earache?",
+   "Have you also noticed this: Change in hearing?",
+   "Have you also noticed this: Blocked or runny nose?",
+   "Have you also noticed this: Reduced sense of smell?",
+   "Have you also noticed this: Jaw clicking, popping or locking?",
+   "Have you also noticed this: Difficulty opening the mouth?",
+   "Have you also noticed this: Crowded or crooked teeth?",
+   "Have you also noticed this: Gaps between teeth?",
+   "Have you also noticed this: Bite that does not meet properly?",
+   "Have you also noticed this: Missing tooth?",
+   "Have you also noticed this: Problem with braces?",
+   "Have you also noticed this: Heartburn or acid reflux?",
+   "Have you also noticed this: Bloating?",
+   "Have you also noticed this: Constipation?",
+   "Have you also noticed this: Diarrhoea?",
+   "Have you also noticed this: Vomiting blood, black stools or blood in poo?",
+   "Have you also noticed this: Pain moving to the lower right abdomen?",
+   "Have you also noticed this: Yellow skin or whites of the eyes?",
+   "Have you also noticed this: Pain or burning when peeing?",
+   "Have you also noticed this: Needing to pee more often?",
+   "Have you also noticed this: Blood in pee?",
+   "Have you also noticed this: Stiffness?",
+   "Have you also noticed this: Stiff neck?",
+   "Have you also noticed this: Rash?",
+   "Have you also noticed this: Rash that does not fade when pressed?",
+   "Have you also noticed this: Swelling of the lips, tongue, face or throat?",
+   "Have you also noticed this: Tight throat or struggling to swallow?",
+   "Have you also noticed this: Cramp or spasm?",
+   "Have you also noticed this: Joint locking or giving way?",
+   "Have you also noticed this: Cannot put weight on it or walk?",
+   "Have you also noticed this: Looks deformed or out of place?",
+   "Have you also noticed this: Heard a crack at the time of injury?",
+   "Have you also noticed this: Numbness around the genitals or new bladder/bowel control problems?",
+   "Have you also noticed this: Dizziness?",
+   "Have you also noticed this: Seizure (fit)?",
+   "Have you also noticed this: Jaw pain when eating?",
+   "Have you also noticed this: Tender when pressed?",
+   "Have you also noticed this: Weight loss without trying?",
+   "Have you also noticed this: Blue, grey or very pale lips or skin?",
+   "Have you also noticed this: Hoarse voice?",
+   "Have you also noticed this: Drooling / unable to swallow saliva?",
+   "Have you also noticed this: Difficulty seeing at night?",
+   "Have you also noticed this: Heavy bleeding that will not stop?",
+   "In your own words, what is bothering you about your Head?",
+   "In your own words, what is bothering you about your Eyes?",
+   "In your own words, what is bothering you about your Ears?",
+   "In your own words, what is bothering you about your Mouth & teeth?",
+   "In your own words, what is bothering you about your Neck & throat?",
+   "In your own words, what is bothering you about your Chest?",
+   "In your own words, what is bothering you about your Abdomen?",
+   "In your own words, what is bothering you about your Back?",
+   "In your own words, what is bothering you about your Arms & hands?",
+   "In your own words, what is bothering you about your Legs & feet?",
+   "In your own words, what is bothering you about your Skin?"
+  ],
+  "ar": [
+   "هل بدأ فجأة (خلال ثوانٍ أو دقائق) أم تدريجياً؟",
+   "منذ متى لديك هذا؟",
+   "ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟",
+   "هل هو موجود طوال الوقت أم يأتي ويذهب؟",
+   "منذ أن بدأ، هل يتحسن أم يسوء أم يبقى كما هو؟",
+   "كيف تشعر به؟",
+   "أي جهة متأثرة؟",
+   "أي جزء بالتحديد؟",
+   "هل هناك شيء يسببه أو يزيده سوءاً؟",
+   "هل تتناول أي أدوية، بما فيها دواء جديد أو تغيّر مؤخراً؟",
+   "هل لديك حساسية من أدوية أو أشياء أخرى؟",
+   "هل لديك أمراض مزمنة أو مشاكل سابقة قد تكون ذات صلة؟",
+   "قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟",
+   "هل لاحظت هذا أيضاً: ألم؟",
+   "هل لاحظت هذا أيضاً: صداع؟",
+   "هل لاحظت هذا أيضاً: حرارة مرتفعة (حمى)؟",
+   "هل لاحظت هذا أيضاً: غثيان؟",
+   "هل لاحظت هذا أيضاً: تقيؤ؟",
+   "هل لاحظت هذا أيضاً: ضيق في التنفس؟",
+   "هل لاحظت هذا أيضاً: صعوبة شديدة في التنفس؟",
+   "هل لاحظت هذا أيضاً: ألم أو ضغط في الصدر؟",
+   "هل لاحظت هذا أيضاً: ألم ينتشر إلى الذراع أو الفك أو الرقبة أو الظهر؟",
+   "هل لاحظت هذا أيضاً: تعرّق؟",
+   "هل لاحظت هذا أيضاً: خفقان؟",
+   "هل لاحظت هذا أيضاً: سعال؟",
+   "هل لاحظت هذا أيضاً: سعال مع دم؟",
+   "هل لاحظت هذا أيضاً: إغماء؟",
+   "هل لاحظت هذا أيضاً: تشوش ذهني أو نعاس جديد؟",
+   "هل لاحظت هذا أيضاً: تدلّي جانب من الوجه؟",
+   "هل لاحظت هذا أيضاً: كلام متلعثم أو صعب؟",
+   "هل لاحظت هذا أيضاً: ضعف؟",
+   "هل لاحظت هذا أيضاً: خدر أو تنميل؟",
+   "هل لاحظت هذا أيضاً: تورّم؟",
+   "هل لاحظت هذا أيضاً: احمرار؟",
+   "هل لاحظت هذا أيضاً: حكّة؟",
+   "هل لاحظت هذا أيضاً: إفرازات أو قيح؟",
+   "هل لاحظت هذا أيضاً: دموع زائدة؟",
+   "هل لاحظت هذا أيضاً: جفاف أو حرقة أو إحساس بالرمل في العين؟",
+   "هل لاحظت هذا أيضاً: رؤية ضبابية أو متغيرة؟",
+   "هل لاحظت هذا أيضاً: فقدان البصر؟",
+   "هل لاحظت هذا أيضاً: ستارة أو ظل داكن على الرؤية؟",
+   "هل لاحظت هذا أيضاً: ومضات أو أجسام عائمة؟",
+   "هل لاحظت هذا أيضاً: حساسية للضوء؟",
+   "هل لاحظت هذا أيضاً: ازدواج الرؤية؟",
+   "هل لاحظت هذا أيضاً: هالات ملوّنة حول الأضواء؟",
+   "هل لاحظت هذا أيضاً: كتلة على الجفن؟",
+   "هل لاحظت هذا أيضاً: قشور على الجفون؟",
+   "هل لاحظت هذا أيضاً: بؤبؤ أكبر من الآخر؟",
+   "هل لاحظت هذا أيضاً: يستخدم عدسات لاصقة؟",
+   "هل لاحظت هذا أيضاً: استخدام الشاشات لفترات طويلة؟",
+   "هل لاحظت هذا أيضاً: إصابة أو سقوط أو ضربة؟",
+   "هل لاحظت هذا أيضاً: تعرّض لمادة كيميائية؟",
+   "هل لاحظت هذا أيضاً: ألم الأسنان؟",
+   "هل لاحظت هذا أيضاً: حساسية للحار أو البارد أو الحلو؟",
+   "هل لاحظت هذا أيضاً: ألم عند العض أو المضغ؟",
+   "هل لاحظت هذا أيضاً: نزيف اللثة؟",
+   "هل لاحظت هذا أيضاً: طعم سيئ أو رائحة فم كريهة؟",
+   "هل لاحظت هذا أيضاً: سن متحرك؟",
+   "هل لاحظت هذا أيضاً: سن مكسور أو متشقق؟",
+   "هل لاحظت هذا أيضاً: سقوط سن بسبب ضربة؟",
+   "هل لاحظت هذا أيضاً: قرحة في الفم؟",
+   "هل لاحظت هذا أيضاً: بقعة حمراء أو بيضاء في الفم؟",
+   "هل لاحظت هذا أيضاً: كتلة؟",
+   "هل لاحظت هذا أيضاً: صعوبة أو ألم في البلع؟",
+   "هل لاحظت هذا أيضاً: ألم الحلق؟",
+   "هل لاحظت هذا أيضاً: ألم الأذن؟",
+   "هل لاحظت هذا أيضاً: تغير في السمع؟",
+   "هل لاحظت هذا أيضاً: انسداد أو سيلان الأنف؟",
+   "هل لاحظت هذا أيضاً: ضعف حاسة الشم؟",
+   "هل لاحظت هذا أيضاً: طقطقة أو قفل في الفك؟",
+   "هل لاحظت هذا أيضاً: صعوبة فتح الفم؟",
+   "هل لاحظت هذا أيضاً: ازدحام أو اعوجاج الأسنان؟",
+   "هل لاحظت هذا أيضاً: فراغات بين الأسنان؟",
+   "هل لاحظت هذا أيضاً: عضة غير متطابقة؟",
+   "هل لاحظت هذا أيضاً: سن مفقود؟",
+   "هل لاحظت هذا أيضاً: مشكلة في تقويم الأسنان؟",
+   "هل لاحظت هذا أيضاً: حرقة أو ارتجاع حمضي؟",
+   "هل لاحظت هذا أيضاً: انتفاخ؟",
+   "هل لاحظت هذا أيضاً: إمساك؟",
+   "هل لاحظت هذا أيضاً: إسهال؟",
+   "هل لاحظت هذا أيضاً: تقيؤ دم أو براز أسود أو دم في البراز؟",
+   "هل لاحظت هذا أيضاً: ألم انتقل إلى أسفل يمين البطن؟",
+   "هل لاحظت هذا أيضاً: اصفرار الجلد أو بياض العين؟",
+   "هل لاحظت هذا أيضاً: حرقة أو ألم عند التبول؟",
+   "هل لاحظت هذا أيضاً: كثرة التبول؟",
+   "هل لاحظت هذا أيضاً: دم في البول؟",
+   "هل لاحظت هذا أيضاً: تيبّس؟",
+   "هل لاحظت هذا أيضاً: تيبّس الرقبة؟",
+   "هل لاحظت هذا أيضاً: طفح جلدي؟",
+   "هل لاحظت هذا أيضاً: طفح لا يختفي عند الضغط؟",
+   "هل لاحظت هذا أيضاً: تورم الشفاه أو اللسان أو الوجه أو الحلق؟",
+   "هل لاحظت هذا أيضاً: ضيق في الحلق؟",
+   "هل لاحظت هذا أيضاً: شد عضلي؟",
+   "هل لاحظت هذا أيضاً: انقفال المفصل أو خذلانه؟",
+   "هل لاحظت هذا أيضاً: لا يستطيع الوقوف أو المشي عليها؟",
+   "هل لاحظت هذا أيضاً: تشوّه أو خروج من المكان؟",
+   "هل لاحظت هذا أيضاً: سماع صوت طقة عند الإصابة؟",
+   "هل لاحظت هذا أيضاً: خدر حول الأعضاء التناسلية أو مشاكل جديدة في التحكم بالبول أو البراز؟",
+   "هل لاحظت هذا أيضاً: دوخة؟",
+   "هل لاحظت هذا أيضاً: نوبة تشنج؟",
+   "هل لاحظت هذا أيضاً: ألم الفك عند الأكل؟",
+   "هل لاحظت هذا أيضاً: مؤلم عند الضغط؟",
+   "هل لاحظت هذا أيضاً: فقدان الوزن دون سبب؟",
+   "هل لاحظت هذا أيضاً: زرقة أو شحوب شديد في الشفاه أو الجلد؟",
+   "هل لاحظت هذا أيضاً: بحّة في الصوت؟",
+   "هل لاحظت هذا أيضاً: سيلان اللعاب؟",
+   "هل لاحظت هذا أيضاً: صعوبة الرؤية ليلاً؟",
+   "هل لاحظت هذا أيضاً: نزيف شديد لا يتوقف؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الرأس؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في العينان؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الأذنان؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الفم والأسنان؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الرقبة والحلق؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الصدر؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في البطن؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الظهر؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الذراعان واليدان؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الساقان والقدمان؟",
+   "بكلماتك الخاصة، ما الذي يزعجك في الجلد؟"
+  ],
+  "ckb": [
+   "لەناکاو دەستی پێکرد (لە چەند چرکە یان خولەکێکدا) یان وردە وردە؟",
+   "چەندە ئەم کێشەیەت هەیە؟",
+   "توندییەکەی لە 0 (هیچ) تا 10 (خراپترین شێوە) چەندە؟",
+   "هەمیشە هەیە یان دێت و دەڕوات؟",
+   "لەو کاتەوەی دەستی پێکردووە، باشتر دەبێت، خراپتر دەبێت یان وەک خۆیەتی؟",
+   "هەستەکەی چۆنە؟",
+   "کام لا تووش بووە؟",
+   "بە وردی کام بەش؟",
+   "هیچ شتێک هەیە بیهێنێت یان خراپتری بکات؟",
+   "هیچ دەرمانێک بەکاردەهێنیت، لەوانە دەرمانی نوێ یان گۆڕاو؟",
+   "هەستیاریت هەیە بەرامبەر دەرمان یان شتی تر؟",
+   "هیچ نەخۆشییەکی درێژخایەن یان کێشەیەکی پێشووت هەیە کە پەیوەندیدار بێت؟",
+   "پێش ئەوەی بەردەوام بین — ئێستا هیچ کام لەمانەت هەیە؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازار؟",
+   "ئایا ئەمەشت هەستپێکردووە: سەرئێشە؟",
+   "ئایا ئەمەشت هەستپێکردووە: پلەی گەرمی بەرز (تا)؟",
+   "ئایا ئەمەشت هەستپێکردووە: هێڵنج؟",
+   "ئایا ئەمەشت هەستپێکردووە: ڕشانەوە؟",
+   "ئایا ئەمەشت هەستپێکردووە: هەناسەتەنگی؟",
+   "ئایا ئەمەشت هەستپێکردووە: هەناسەدانی زۆر قورس؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازار یان گوشاری سنگ؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازار بڵاو دەبێتەوە بۆ باڵ، شەویلگە، مل یان پشت؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئارەقکردنەوە؟",
+   "ئایا ئەمەشت هەستپێکردووە: دڵەکوتێ؟",
+   "ئایا ئەمەشت هەستپێکردووە: کۆکە؟",
+   "ئایا ئەمەشت هەستپێکردووە: کۆکەی خوێناوی؟",
+   "ئایا ئەمەشت هەستپێکردووە: بووران؟",
+   "ئایا ئەمەشت هەستپێکردووە: سەرلێشێواوی یان خەواڵوویی نوێ؟",
+   "ئایا ئەمەشت هەستپێکردووە: لاربوونی لایەکی دەموچاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: قسەکردنی تێکچوو یان قورس؟",
+   "ئایا ئەمەشت هەستپێکردووە: لاوازی؟",
+   "ئایا ئەمەشت هەستپێکردووە: سڕبوون یان مێروولە؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئاوسان؟",
+   "ئایا ئەمەشت هەستپێکردووە: سووربوونەوە؟",
+   "ئایا ئەمەشت هەستپێکردووە: خوران؟",
+   "ئایا ئەمەشت هەستپێکردووە: دەردراو یان کێم؟",
+   "ئایا ئەمەشت هەستپێکردووە: فرمێسکڕشتن؟",
+   "ئایا ئەمەشت هەستپێکردووە: وشکی، سووتان یان هەستی لم لە چاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: بینینی لێڵ یان گۆڕاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: لەدەستدانی بینین؟",
+   "ئایا ئەمەشت هەستپێکردووە: پەردە یان سێبەرێکی تاریک بەسەر بینیندا؟",
+   "ئایا ئەمەشت هەستپێکردووە: بریسکە یان پەڵەی سەرچاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: هەستیاری بە ڕووناکی؟",
+   "ئایا ئەمەشت هەستپێکردووە: دووانەبینی؟",
+   "ئایا ئەمەشت هەستپێکردووە: بازنەی ڕەنگاوڕەنگ لە دەوری ڕووناکی؟",
+   "ئایا ئەمەشت هەستپێکردووە: گرێ لەسەر پێڵوو؟",
+   "ئایا ئەمەشت هەستپێکردووە: توێکڵ لەسەر پێڵوو؟",
+   "ئایا ئەمەشت هەستپێکردووە: بیلبیلەیەک گەورەترە؟",
+   "ئایا ئەمەشت هەستپێکردووە: لێنزی چاو بەکاردەهێنێت؟",
+   "ئایا ئەمەشت هەستپێکردووە: بەکارهێنانی شاشە بۆ ماوەی درێژ؟",
+   "ئایا ئەمەشت هەستپێکردووە: برین، کەوتن یان زەبر؟",
+   "ئایا ئەمەشت هەستپێکردووە: بەرکەوتنی ماددەی کیمیایی؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانئێشە؟",
+   "ئایا ئەمەشت هەستپێکردووە: هەستیاری بە گەرم، سارد یان شیرین؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازار لە کاتی گەستن یان جووین؟",
+   "ئایا ئەمەشت هەستپێکردووە: خوێنبەربوونی پووک؟",
+   "ئایا ئەمەشت هەستپێکردووە: تامی ناخۆش یان بۆنی ناخۆشی دەم؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانی لەق؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانی شکاو یان درزبردوو؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانی دەرهاتوو بە زەبر؟",
+   "ئایا ئەمەشت هەستپێکردووە: برینی دەم؟",
+   "ئایا ئەمەشت هەستپێکردووە: پەڵەی سوور یان سپی لە دەم؟",
+   "ئایا ئەمەشت هەستپێکردووە: گرێ؟",
+   "ئایا ئەمەشت هەستپێکردووە: قووتدانی قورس یان بە ئازار؟",
+   "ئایا ئەمەشت هەستپێکردووە: گەروو ئێشە؟",
+   "ئایا ئەمەشت هەستپێکردووە: گوێ ئێشە؟",
+   "ئایا ئەمەشت هەستپێکردووە: گۆڕانی بیستن؟",
+   "ئایا ئەمەشت هەستپێکردووە: لووتگیران یان لووتی ئاوی؟",
+   "ئایا ئەمەشت هەستپێکردووە: کەمبوونی هەستی بۆنکردن؟",
+   "ئایا ئەمەشت هەستپێکردووە: تەقەتەق یان گیرانی شەویلگە؟",
+   "ئایا ئەمەشت هەستپێکردووە: قورسی کردنەوەی دەم؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانی قەرەباڵغ یان خوار؟",
+   "ئایا ئەمەشت هەستپێکردووە: بۆشایی نێوان ددانەکان؟",
+   "ئایا ئەمەشت هەستپێکردووە: گەستنی ناڕێک؟",
+   "ئایا ئەمەشت هەستپێکردووە: ددانی ونبوو؟",
+   "ئایا ئەمەشت هەستپێکردووە: کێشەی ئامرازی ڕاستکردنەوەی ددان؟",
+   "ئایا ئەمەشت هەستپێکردووە: سووتانەوەی گەدە یان ترشێتی؟",
+   "ئایا ئەمەشت هەستپێکردووە: پڕبوونی سک؟",
+   "ئایا ئەمەشت هەستپێکردووە: قەبزی؟",
+   "ئایا ئەمەشت هەستپێکردووە: سکچوون؟",
+   "ئایا ئەمەشت هەستپێکردووە: ڕشانەوەی خوێن، پیسایی ڕەش یان خوێن لە پیسایی؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازار گواسترایەوە بۆ خوارەوەی لای ڕاستی سک؟",
+   "ئایا ئەمەشت هەستپێکردووە: زەردبوونی پێست یان سپێنەی چاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: سووتانەوە یان ئازار لە کاتی میزکردن؟",
+   "ئایا ئەمەشت هەستپێکردووە: زۆر میزکردن؟",
+   "ئایا ئەمەشت هەستپێکردووە: خوێن لە میز؟",
+   "ئایا ئەمەشت هەستپێکردووە: ڕەقی؟",
+   "ئایا ئەمەشت هەستپێکردووە: ڕەقبوونی مل؟",
+   "ئایا ئەمەشت هەستپێکردووە: پەڵەی پێست؟",
+   "ئایا ئەمەشت هەستپێکردووە: پەڵەیەک کە بە گوشار ون نابێت؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئاوسانی لێو، زمان، دەموچاو یان گەروو؟",
+   "ئایا ئەمەشت هەستپێکردووە: تەنگبوونی گەروو؟",
+   "ئایا ئەمەشت هەستپێکردووە: گرژبوون؟",
+   "ئایا ئەمەشت هەستپێکردووە: گیرانی جومگە یان چەمانەوەی لەناکاو؟",
+   "ئایا ئەمەشت هەستپێکردووە: ناتوانێت بڕوات یان قورسایی بخاتە سەری؟",
+   "ئایا ئەمەشت هەستپێکردووە: شێوە گۆڕاو یان لە جێی خۆی دەرچوو؟",
+   "ئایا ئەمەشت هەستپێکردووە: بیستنی دەنگی شکان لە کاتی برین؟",
+   "ئایا ئەمەشت هەستپێکردووە: سڕبوون لە دەوری ئەندامی زاوزێ یان کێشەی نوێی کۆنترۆڵی میز/پیسایی؟",
+   "ئایا ئەمەشت هەستپێکردووە: سەرسووڕان؟",
+   "ئایا ئەمەشت هەستپێکردووە: فێ؟",
+   "ئایا ئەمەشت هەستپێکردووە: ئازاری شەویلگە لە کاتی خواردن؟",
+   "ئایا ئەمەشت هەستپێکردووە: بە گوشار دەئێشێت؟",
+   "ئایا ئەمەشت هەستپێکردووە: دابەزینی کێش بەبێ هۆ؟",
+   "ئایا ئەمەشت هەستپێکردووە: لێو یان پێستی شین، خۆڵەمێشی یان زۆر زەرد؟",
+   "ئایا ئەمەشت هەستپێکردووە: گیرانی دەنگ؟",
+   "ئایا ئەمەشت هەستپێکردووە: لیکڕشتن؟",
+   "ئایا ئەمەشت هەستپێکردووە: قورسی بینین بە شەو؟",
+   "ئایا ئەمەشت هەستپێکردووە: خوێنبەربوونی زۆر کە ناوەستێت؟",
+   "بە وشەی خۆت، چی لە سەردا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە چاوەکاندا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە گوێیەکاندا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە دەم و دداندا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە مل و گەروودا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە سنگدا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە سکدا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە پشتدا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە باڵ و دەستدا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە لاق و پێدا بێزارت دەکات؟",
+   "بە وشەی خۆت، چی لە پێستدا بێزارت دەکات؟"
+  ]
+ }
+}

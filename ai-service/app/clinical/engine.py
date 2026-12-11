@@ -16,13 +16,13 @@ from dataclasses import dataclass, field
 
 from . import i18n
 from .extract import extract
-from .kb import AGAINST, WEIGHTS, Binding, load_kb
+from .kb import AGAINST, WEIGHTS, Binding, load_kb, red_flag_symptoms
 from .retrieval import retrieve
 from .schemas import (AnatomyRef, AnatomySelection, Assessment, Citation, ClinicianSummary, Contradiction, EvidenceItem, Explanation, Fact, MissingFeature,
                       MissingInfo, Observation, Option, Processing, Question, Span, UrgencyReason, UrgencyResult, Versions)
 from .untrusted import clean
 
-ENGINE_VERSION = 'clinical-engine-2026-12-07.1'
+ENGINE_VERSION = 'clinical-engine-2026-12-10.4'
 LEVELS = {'not_established': 0, 'routine': 1, 'soon': 2, 'same_day': 3, 'emergency': 4}
 P_YES = {'typical': .85, 'common': .6, 'possible': .35}
 P_AGAINST = {'strong': .08, 'moderate': .2}
@@ -83,6 +83,7 @@ class Case:
     memory_answers: dict = field(default_factory=dict)
     context: list = field(default_factory=list)
     user_turns: int = 0
+    confirm: list = field(default_factory=list)            # model-proposed symptoms that would change urgency: ask the patient
 
 
 def _fact_id(kind, key):
@@ -135,19 +136,22 @@ class Engine:
     LOCATED_PAIN = (('mouth.teeth', 'toothache'), ('body.ears', 'ear_pain'), ('neck.throat', 'sore_throat'), ('chest.chest-wall', 'chest_pain'), ('chest.heart', 'chest_pain'),
                     ('body.chest', 'chest_pain'), ('head.forehead', 'headache'), ('head.temple', 'headache'), ('head.back-of-head', 'headache'), ('body.head', 'headache'))
 
-    def _derive_located_pain(self, case):
-        """Pain located at a structure is that structure's specific symptom ("my molar hurts" is toothache).
+    def _located_pain(self, case):
+        """The (structure, symptom) pairs the patient's pain is at ("my molar hurts" is toothache).
         Exact-match regions only: jaw-joint pain is not a headache and breast pain is not chest pain."""
         state = case.facts.get(_fact_id('symptom', 'pain'))
         if not state:
-            return
-        current = state.current()
-        anatomy = current.anatomy_id or self.effective_anatomy(case)
-        for target, symptom in self.LOCATED_PAIN:
-            if self.kb.region(target) != case.region:
-                continue  # "pain under my ribs" on an abdomen assessment is not chest pain
-            matches = self.kb.within(anatomy, target) if target == 'mouth.teeth' else anatomy == target
-            if matches and not case.facts.get(_fact_id('symptom', symptom)):
+            return []
+        anatomy = state.current().anatomy_id or self.effective_anatomy(case)
+        # "pain under my ribs" on an abdomen assessment is not chest pain
+        return [(target, symptom) for target, symptom in self.LOCATED_PAIN if self.kb.region(target) == case.region
+                and (self.kb.within(anatomy, target) if target == 'mouth.teeth' else anatomy == target)]
+
+    def _derive_located_pain(self, case):
+        """Pain located at a structure is that structure's specific symptom (see _located_pain)."""
+        state = case.facts.get(_fact_id('symptom', 'pain'))
+        for target, symptom in self._located_pain(case):
+            if not case.facts.get(_fact_id('symptom', symptom)):
                 derived = FactState('symptom', symptom)
                 derived.assertions = [Assertion(a.message_id, a.order, a.status, a.value, a.numeric, a.spans, a.provenance, 'derived', a.temporal, target) for a in state.assertions]
                 case.facts[_fact_id('symptom', symptom)] = derived
@@ -211,8 +215,13 @@ class Engine:
                 self._assert(case, 'attribute', question[5:], message, order, 'uncertain', 'unknown', spans=[span()], provenance='patient_answer', extractor=structured, via=question)
             elif name == 'none' and question == 'triggers':
                 self._assert(case, 'trigger', 'none', message, order, 'absent', spans=[span()], provenance='patient_answer', extractor=structured, via=question)
+            elif name == 'sym' and value in kb.symptoms and question and question.startswith('symptoms:'):
+                self._assert(case, 'symptom', value, message, order, 'present', spans=[span()], provenance='patient_answer', extractor=structured, via=question)
         if question and question.startswith('safety:') and any(c.startswith('rf:') for c in codes):
             case.screens_done.add(question[7:])
+        if question and question.startswith('symptoms:') and codes:
+            self._deny_checklist(case, question, message, order, [span()], structured)  # "tick all that apply": the rest are absent
+            return  # the text is the ticked labels: read as words, some would add symptoms nobody ticked
 
         # ---------------------------------------------------------------- free text (always parsed; chips also carry text)
         free_text = not codes
@@ -268,6 +277,9 @@ class Engine:
             elif 'unsure' in answers:
                 case.unspecific_warning.append(message.id)
                 case.screens_done.add(region)
+        elif question.startswith('symptoms:'):
+            if 'no' in answers and not any(f.kind == 'symptom' and f.status == 'present' for f in findings):
+                self._deny_checklist(case, question, message, order, whole, 'lexicon')
         elif question.startswith('history:'):
             key = question.split(':', 1)[1]
             kind = {'medications': 'medication', 'allergies': 'allergy'}.get(key, 'history')
@@ -289,6 +301,13 @@ class Engine:
                 case.memory_answers[question[7:]] = 'no'
         elif question.startswith('attr:') and 'unsure' in answers and not any(f.kind == 'attribute' and f.key == question[5:] for f in findings):
             self._assert(case, 'attribute', question[5:], message, order, 'uncertain', 'unknown', spans=whole, via=question)
+
+    def _deny_checklist(self, case, question, message, order, spans, extractor):
+        """The listed symptoms the patient did not tick ("none of these" or "tick all that apply") and has not described are absent."""
+        described = {symptom for _, symptom in self._located_pain(case)}  # derived after all messages are read
+        for key in self.kb.knowledge['region_profiles'].get(question.split(':', 1)[1], {}).get('checklist', []):
+            if key not in described and not case.facts.get(_fact_id('symptom', key)):
+                self._assert(case, 'symptom', key, message, order, 'absent', spans=spans, provenance='patient_answer', extractor=extractor, via=question)
 
     def _apply_match_as_fact(self, case, match, message, order, span, question):
         kind, _, rest = match.partition(':')
@@ -641,6 +660,9 @@ class Engine:
         screen_id = f'safety:{case.region}'
         if case.region in knowledge['screens'] and case.region not in case.screens_done and screen_id not in asked:
             return self.safety_question(case, locale)
+        pending = self.pending_confirmation(case)
+        if pending:
+            return self.symptom_question(pending, [], locale, purpose=i18n.t('confirm_model_sign', locale))
         for item in contradictions:
             if not item['resolved'] and item['kind'] != 'memory' and f"clarify:{item['fact_id']}" not in asked:
                 q = knowledge['questions']['clarify']
@@ -650,6 +672,8 @@ class Engine:
             q = knowledge['questions']['laterality']
             return Question(id='laterality', kind='laterality', text=q['text'][locale].format(selected=i18n.side_word(case.selected_side, locale), said=i18n.side_word(laterality_conflict, locale)),
                             purpose=q['purpose'][locale], options=[Option(code=c, label=l[locale]) for c, l in q['options']], multi_select=False, free_text=True, discriminates=[])
+        if self.needs_checklist(case, asked):
+            return self.checklist_question(case, locale)
         if question_count >= max_questions:
             return None
         effective = self.effective_anatomy(case)
@@ -751,12 +775,47 @@ class Engine:
         return Question(id=f'attr:{name}', kind='side' if name == 'side' else 'attribute', text=q['text'][locale], purpose=q['purpose'][locale],
                         options=[Option(code=c, label=l[locale]) for c, l in q['options']], multi_select=False, free_text=True, discriminates=[])
 
-    def symptom_question(self, key, discriminates, locale):
+    def pending_confirmation(self, case):
+        """The first model-proposed symptom still to confirm with the patient (see _augment_with_language_model).
+        Skipped once asked or answered, or when the patient already denied it as a single-sign safety-screen option."""
+        screen_facts = self.kb.knowledge['screen_facts']
+        for key in case.confirm:
+            if f'sym:{key}' in case.asked or case.facts.get(_fact_id('symptom', key)):
+                continue
+            denied = [flag for flag, items in screen_facts.items() if items == [f'sym:{key}'] and (state := case.facts.get(_fact_id('screen', flag)))
+                      and state.current().status == 'absent']
+            if not denied:
+                return key
+        return None
+
+    CHECKLIST_BELOW = 2
+
+    def needs_checklist(self, case, asked):
+        """Fewer than two symptoms recognised in the patient's own words (present, denied or past): offer the area's main
+        symptoms once, so that words the vocabulary does not know are not read as "no other symptoms" (paraphrase testing,
+        2026-12-10)."""
+        if not self.kb.knowledge['region_profiles'].get(case.region, {}).get('checklist') or f'symptoms:{case.region}' in asked:
+            return False
+        recognised = {state.key for state in case.facts.values() if state.kind == 'symptom'
+                      and any(a.provenance == 'patient_statement' and a.extractor in ('lexicon', 'language_model') for a in state.assertions)}
+        return len(recognised) < self.CHECKLIST_BELOW
+
+    def checklist_question(self, case, locale):
+        kb = self.kb
+        q = kb.knowledge['questions']['checklist']
+        options = [Option(code=f'sym:{key}', label=kb.symptoms[key]['label'][locale]) for key in kb.knowledge['region_profiles'][case.region]['checklist']
+                   if not case.facts.get(_fact_id('symptom', key))]
+        options.append(Option(code='none', label=i18n.t('none_of_these', locale)))
+        return Question(id=f'symptoms:{case.region}', kind='checklist', text=q['text'][locale], purpose=q['purpose'][locale], options=options, multi_select=True,
+                        free_text=True, discriminates=[])
+
+    def symptom_question(self, key, discriminates, locale, purpose=None):
         kb = self.kb
         q = kb.knowledge['questions']['symptom']
         label = kb.symptoms[key]['label'][locale]
         names = [next(c['name'][locale] for c in kb.conditions if c['id'] == d) for d in discriminates]
-        purpose = q['purpose'][locale].format(a=names[0], b=names[1]) if len(names) >= 2 else q['purpose_single'][locale].format(a=names[0]) if names else i18n.t('missing_feature_reason', locale)
+        if purpose is None:
+            purpose = q['purpose'][locale].format(a=names[0], b=names[1]) if len(names) >= 2 else q['purpose_single'][locale].format(a=names[0]) if names else i18n.t('missing_feature_reason', locale)
         return Question(id=f'sym:{key}', kind='symptom', text=q['text'][locale].format(label=label), purpose=purpose,
                         options=[Option(code=c, label=l[locale]) for c, l in q['options']], multi_select=False, free_text=True, discriminates=discriminates)
 
@@ -869,6 +928,9 @@ class Engine:
         if level == 'same_day' and not screen_done and f'safety:{case.region}' not in case.asked:
             # Same-day guidance must not hide an emergency: the one-tap safety check is still offered (nothing else).
             next_question = self.safety_question(case, locale)
+        elif level == 'same_day' and (pending := self.pending_confirmation(case)):
+            # Nor may it hide a possible emergency sign that only the language model read: the patient is asked.
+            next_question = self.symptom_question(pending, [], locale, purpose=i18n.t('confirm_model_sign', locale))
         missing = self.missing_out(case, side, scored, screen_done, locale)
 
         # ---------------------------------------------------------------- related reading (BM25 x anatomy x tier x freshness)
@@ -912,14 +974,29 @@ class Engine:
                           disclaimer=i18n.t('disclaimer', locale))
 
     async def _augment_with_language_model(self, case, request):
-        """Optional: a configured model may add symptom IDs from a closed list, each with a verbatim quote."""
+        """Optional: a configured model may add symptom IDs from a closed list, each with a verbatim quote.
+
+        The model alone never changes urgency (held-out v3 guard, 2026-12-10). Its symptoms are kept only when the red
+        flags and urgent conditions stay as the vocabulary and the patient's answers set them; a present symptom that
+        would change them becomes a direct question to the patient instead (`case.confirm`). It can never mark a
+        red-flag symptom absent: only the patient's answer or the vocabulary rules one out.
+        """
         try:
             users = [m for m in request.messages if m.role == 'user' and not m.superseded_by]
-            proposals = await self.language_model.extract(users, sorted(self.kb.symptoms))
+            # The question each reply answers, so a model can read "no, not on that side" in context.
+            questions, last = {}, None
+            for m in request.messages:
+                if m.role == 'assistant':
+                    last = m.text
+                elif last:
+                    questions[m.id] = last
+            proposals = await self.language_model.extract(users, sorted(self.kb.symptoms), context={'questions': questions, 'locale': request.locale})
         except Exception:
             return False
         by_id = {m.id: m for m in users}
-        added = False
+        warning = red_flag_symptoms(self.kb.knowledge)
+        baseline = self._urgency_signals(case)
+        added = []
         for item in proposals:
             message = by_id.get(item.get('message_id'))
             quote = item.get('quote', '')
@@ -927,11 +1004,39 @@ class Engine:
                 continue
             if case.facts.get(_fact_id('symptom', item['symptom_id'])):
                 continue
+            if item['status'] == 'absent' and item['symptom_id'] in warning:
+                continue
             start = message.text.index(quote)
             self._assert(case, 'symptom', item['symptom_id'], message, 0, item['status'], spans=[Span(message_id=message.id, start=start, end=start + len(quote), quote=quote)],
                          extractor='language_model')
-            added = True
-        return added
+            added.append(item)
+        # Withdraw the model symptoms that change urgency. "Involved" ones change it when removed alone; when none does
+        # (two model symptoms that each complete the same rule), all of them are withdrawn.
+        for _ in range(len(added) + 1):
+            current = self._urgency_signals(case)
+            if current == baseline:
+                break
+            kept = [item for item in added if _fact_id('symptom', item['symptom_id']) in case.facts]
+            involved = [item for item in kept if self._urgency_signals_without(case, item['symptom_id']) != current]
+            for item in involved or kept:
+                del case.facts[_fact_id('symptom', item['symptom_id'])]
+                if item['status'] == 'present' and item['symptom_id'] not in case.confirm:
+                    case.confirm.append(item['symptom_id'])
+        return bool(added)
+
+    def _urgency_signals(self, case):
+        """What decides urgency, as in assess(): the fired red flags and well-fitting urgent conditions among the top three."""
+        side, _ = self.resolve_side(case)
+        fired = {rule['id'] for rule in self.red_flags(case, side)}
+        candidates = [r for r in self.score_conditions(case, side) if r['fit']][:3]
+        return fired | {f"condition:{r['condition']['id']}" for r in candidates if r['condition']['urgent_condition'] and r['fit'] == 'fits'}
+
+    def _urgency_signals_without(self, case, key):
+        state = case.facts.pop(_fact_id('symptom', key))
+        try:
+            return self._urgency_signals(case)
+        finally:
+            case.facts[_fact_id('symptom', key)] = state
 
     def facts_out(self, case, side, locale):
         kb = self.kb

@@ -1,0 +1,119 @@
+{"lang": "ar", "text": "ظهري دا يكتلني من البارحة، ما اكدر اكعد عدل", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري دا يكتلني"}]}
+{"lang": "ar", "text": "ركبتي توجعني كل صبح وتبقى متيبسة ساعة", "items": [{"symptom_id": "pain", "status": "present", "quote": "ركبتي توجعني"}, {"symptom_id": "stiffness", "status": "present", "quote": "متيبسة ساعة"}]}
+{"lang": "ar", "text": "عندي مغص ببطني من الصبح وإسهال", "items": [{"symptom_id": "pain", "status": "present", "quote": "مغص ببطني"}, {"symptom_id": "diarrhoea", "status": "present", "quote": "إسهال"}]}
+{"lang": "ar", "text": "جسمي كله مكسر وحرارتي 38 ونص", "items": [{"symptom_id": "pain", "status": "present", "quote": "جسمي كله مكسر"}, {"symptom_id": "fever", "status": "present", "quote": "حرارتي 38 ونص"}]}
+{"lang": "ar", "text": "مثل طعنة سچينة بجنبي اليمين ويه كل نفس اخذه", "items": [{"symptom_id": "pain", "status": "present", "quote": "طعنة سچينة بجنبي اليمين"}]}
+{"lang": "ar", "text": "أشعر بألم في كتفي الأيسر عند رفع يدي", "items": [{"symptom_id": "pain", "status": "present", "quote": "بألم في كتفي الأيسر"}]}
+{"lang": "ar", "text": "راسي يفتر شوية وعرقان بس ماكو اي وجع", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "راسي يفتر"}, {"symptom_id": "sweating", "status": "present", "quote": "عرقان"}, {"symptom_id": "pain", "status": "absent", "quote": "ماكو اي وجع"}]}
+{"lang": "ar", "text": "المكان يوجعني بس لما اضغط عليه", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "يوجعني بس لما اضغط عليه"}]}
+{"lang": "ar", "text": "حلقي يحرقني ويوجعني من يومين", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "حلقي يحرقني ويوجعني"}]}
+{"lang": "ar", "text": "سني يوجعني هواية بالليل", "items": [{"symptom_id": "toothache", "status": "present", "quote": "سني يوجعني"}]}
+{"lang": "ar", "text": "راسي يدك دك من الصبح", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي يدك دك"}]}
+{"lang": "ar", "text": "راسي راح ينفجر والضوه يزعجني", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي راح ينفجر"}, {"symptom_id": "light_sensitivity", "status": "present", "quote": "الضوه يزعجني"}]}
+{"lang": "ar", "text": "ضربان بصدغي وكأن اكو حزام شاد على راسي", "items": [{"symptom_id": "headache", "status": "present", "quote": "ضربان بصدغي"}]}
+{"lang": "ar", "text": "عندي صداع قوي ونفسي غامة", "items": [{"symptom_id": "headache", "status": "present", "quote": "صداع قوي"}, {"symptom_id": "nausea", "status": "present", "quote": "نفسي غامة"}]}
+{"lang": "ar", "text": "وجع راس فظيع ما يروح بالبنادول", "items": [{"symptom_id": "headache", "status": "present", "quote": "وجع راس فظيع"}]}
+{"lang": "ar", "text": "راسي مصدّع من البارحة", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي مصدّع"}]}
+{"lang": "ar", "text": "حرارتي 38 وجسمي مكسر بس ما عندي صداع", "items": [{"symptom_id": "fever", "status": "present", "quote": "حرارتي 38"}, {"symptom_id": "pain", "status": "present", "quote": "جسمي مكسر"}, {"symptom_id": "headache", "status": "absent", "quote": "ما عندي صداع"}]}
+{"lang": "ar", "text": "راسي يفتر من اوكف بسرعة", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "راسي يفتر"}]}
+{"lang": "ar", "text": "هالمعاملة صارت وجع راس، المهم عندي كحة من اسبوع", "items": [{"symptom_id": "cough", "status": "present", "quote": "عندي كحة"}]}
+{"lang": "ar", "text": "ضربت راسي بباب السيارة وانا اصعد", "items": [{"symptom_id": "injury", "status": "present", "quote": "ضربت راسي بباب السيارة"}]}
+{"lang": "ar", "text": "جسمي نار وارجف تحت البطانيات", "items": [{"symptom_id": "fever", "status": "present", "quote": "جسمي نار"}]}
+{"lang": "ar", "text": "الصبح قست حرارتي طلعت 39.2", "items": [{"symptom_id": "fever", "status": "present", "quote": "حرارتي طلعت 39.2"}]}
+{"lang": "ar", "text": "مسخن من البارحة وحلقي ملتهب", "items": [{"symptom_id": "fever", "status": "present", "quote": "مسخن"}, {"symptom_id": "sore_throat", "status": "present", "quote": "حلقي ملتهب"}]}
+{"lang": "ar", "text": "بنتي عمرها 6 سنين، جسمها يغلي وما تاكل، قسناها طلعت 38.8", "items": [{"symptom_id": "fever", "status": "present", "quote": "جسمها يغلي"}]}
+{"lang": "ar", "text": "عندي حمى ورجفة", "items": [{"symptom_id": "fever", "status": "present", "quote": "حمى"}]}
+{"lang": "ar", "text": "عندي سخونة من يومين وما بقدر آكل شي", "items": [{"symptom_id": "fever", "status": "present", "quote": "سخونة"}]}
+{"lang": "ar", "text": "زعت ثلث مرات من نص الليل بس ماكو حرارة", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "زعت ثلث مرات"}, {"symptom_id": "fever", "status": "absent", "quote": "ماكو حرارة"}]}
+{"lang": "ar", "text": "حاس جسمي دافي شوية، ما ادري حرارة لو لا، وخشمي مسدود", "items": [{"symptom_id": "nasal_congestion", "status": "present", "quote": "خشمي مسدود"}]}
+{"lang": "ar", "text": "زوجي كان عنده حرارة الاسبوع الفات وهسه آني صارت عندي كحة", "items": [{"symptom_id": "cough", "status": "present", "quote": "صارت عندي كحة"}]}
+{"lang": "ar", "text": "نفسي غامة من الصبح", "items": [{"symptom_id": "nausea", "status": "present", "quote": "نفسي غامة"}]}
+{"lang": "ar", "text": "معدتي مقلوبة وما اكدر اشوف الاكل", "items": [{"symptom_id": "nausea", "status": "present", "quote": "معدتي مقلوبة"}]}
+{"lang": "ar", "text": "حاسة راح ازوع بأي لحظة", "items": [{"symptom_id": "nausea", "status": "present", "quote": "حاسة راح ازوع"}]}
+{"lang": "ar", "text": "ريحة الطبخ تقلب نفسي، صارلي ثلث ايام هيچ", "items": [{"symptom_id": "nausea", "status": "present", "quote": "تقلب نفسي"}]}
+{"lang": "ar", "text": "عندي غثيان ودوخة", "items": [{"symptom_id": "nausea", "status": "present", "quote": "غثيان"}, {"symptom_id": "dizziness", "status": "present", "quote": "دوخة"}]}
+{"lang": "ar", "text": "حرقة بمعدتي بعد كل اكلة بس ماكو غثيان", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "حرقة بمعدتي"}, {"symptom_id": "nausea", "status": "absent", "quote": "ماكو غثيان"}]}
+{"lang": "ar", "text": "من الساعة ثلاثة الفجر وانا ازوع", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "وانا ازوع"}]}
+{"lang": "ar", "text": "كل شي آكله يرجع من حلكي، حتى المي", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "كل شي آكله يرجع من حلكي"}]}
+{"lang": "ar", "text": "رجّعت كل العشا وبعدني تعبان", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "رجّعت كل العشا"}]}
+{"lang": "ar", "text": "ابني الصغير استفرغ اربع مرات اليوم وعنده اسهال", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "استفرغ اربع مرات"}, {"symptom_id": "diarrhoea", "status": "present", "quote": "اسهال"}]}
+{"lang": "ar", "text": "طرشت مرتين الصبح", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "طرشت مرتين"}]}
+{"lang": "ar", "text": "عندي لعيان نفس من الصبح بس ما استفرغت", "items": [{"symptom_id": "nausea", "status": "present", "quote": "لعيان نفس"}, {"symptom_id": "vomiting", "status": "absent", "quote": "ما استفرغت"}]}
+{"lang": "ar", "text": "اول ما اشوف الاكل احس اريد ارجّع", "items": [{"symptom_id": "nausea", "status": "present", "quote": "احس اريد ارجّع"}]}
+{"lang": "ar", "text": "اخوي ظل يزوع طول الليل، آني بس بطني يوجعني", "items": [{"symptom_id": "pain", "status": "present", "quote": "بطني يوجعني"}]}
+{"lang": "ar", "text": "اكعد بالليل غرقانة عرك وابدل البيجامة مرتين", "items": [{"symptom_id": "sweating", "status": "present", "quote": "غرقانة عرك"}]}
+{"lang": "ar", "text": "جلدي بارد ورطب", "items": [{"symptom_id": "sweating", "status": "present", "quote": "جلدي بارد ورطب"}]}
+{"lang": "ar", "text": "اتصبب عرق وانا كاعد ما سوي شي وقلبي يدق بسرعة", "items": [{"symptom_id": "sweating", "status": "present", "quote": "اتصبب عرق"}, {"symptom_id": "palpitations", "status": "present", "quote": "قلبي يدق بسرعة"}]}
+{"lang": "ar", "text": "قميصي يتبلل من الساعة عشرة الصبح وآني ما دا اسوي شي", "items": [{"symptom_id": "sweating", "status": "present", "quote": "قميصي يتبلل"}]}
+{"lang": "ar", "text": "يجيني عرق بارد بالليل", "items": [{"symptom_id": "sweating", "status": "present", "quote": "عرق بارد"}]}
+{"lang": "ar", "text": "صدري يعصرني بس ما اتعرق", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "صدري يعصرني"}, {"symptom_id": "sweating", "status": "absent", "quote": "ما اتعرق"}]}
+{"lang": "ar", "text": "غمى عليّ بالحمام كم ثانية", "items": [{"symptom_id": "faint", "status": "present", "quote": "غمى عليّ"}]}
+{"lang": "ar", "text": "بالسوك كنت راح يغمى علي، لزمت نفسي بالحايط", "items": [{"symptom_id": "faint", "status": "present", "quote": "كنت راح يغمى علي"}]}
+{"lang": "ar", "text": "بالدوام الصبح غبت عن الوعي، زملائي كالوا تقريبا دقيقة", "items": [{"symptom_id": "faint", "status": "present", "quote": "غبت عن الوعي"}]}
+{"lang": "ar", "text": "أمي فقدت وعيها شوية بعد ما كامت من الحمام، هسه صاحية وتحچي", "items": [{"symptom_id": "faint", "status": "present", "quote": "فقدت وعيها"}]}
+{"lang": "ar", "text": "صار عندي إغماء البارحة بالجامع", "items": [{"symptom_id": "faint", "status": "present", "quote": "إغماء"}]}
+{"lang": "ar", "text": "صار عندي هبوط وما حسيت بنفسي كم ثانية", "items": [{"symptom_id": "faint", "status": "present", "quote": "ما حسيت بنفسي كم ثانية"}]}
+{"lang": "ar", "text": "دايخ هواية بس ما غمى عليّ", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دايخ هواية"}, {"symptom_id": "faint", "status": "absent", "quote": "ما غمى عليّ"}]}
+{"lang": "ar", "text": "احس بخفة براسي من اكوم بسرعة", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "بخفة براسي"}]}
+{"lang": "ar", "text": "راح يغمى علي من الضحك على هالفيديو، المهم بعدني اكح", "items": [{"symptom_id": "cough", "status": "present", "quote": "بعدني اكح"}]}
+{"lang": "ar", "text": "ابوي ما يعرف شنو اليوم وكل شوية يسأل وين احنا", "items": [{"symptom_id": "confusion", "status": "present", "quote": "ما يعرف شنو اليوم"}]}
+{"lang": "ar", "text": "من الصبح تخرّف وما تعرف وين هي", "items": [{"symptom_id": "confusion", "status": "present", "quote": "تخرّف وما تعرف وين هي"}]}
+{"lang": "ar", "text": "جدتي نعسانة هواية وما نكدر نگعدها", "items": [{"symptom_id": "confusion", "status": "present", "quote": "نعسانة هواية وما نكدر نگعدها"}]}
+{"lang": "ar", "text": "مو على بعضه، يباوع بالفراغ ويسميني باسم اختي", "items": [{"symptom_id": "confusion", "status": "present", "quote": "مو على بعضه"}]}
+{"lang": "ar", "text": "حاسس مخي مخربط وما اكدر اركز، ووياه صداع", "items": [{"symptom_id": "confusion", "status": "present", "quote": "مخي مخربط"}, {"symptom_id": "headache", "status": "present", "quote": "صداع"}]}
+{"lang": "ar", "text": "والدي عنده تشوش ذهني من البارحة", "items": [{"symptom_id": "confusion", "status": "present", "quote": "تشوش ذهني"}]}
+{"lang": "ar", "text": "حرارتها عالية بس مو مشوشة، تحچي طبيعي", "items": [{"symptom_id": "fever", "status": "present", "quote": "حرارتها عالية"}, {"symptom_id": "confusion", "status": "absent", "quote": "مو مشوشة"}]}
+{"lang": "ar", "text": "محتار شكد حبة بروفين اخذ، ظهري بعده يوجعني", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري بعده يوجعني"}]}
+{"lang": "ar", "text": "تعبانة شوية من الخفارات وعيوني ناشفة", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني ناشفة"}]}
+{"lang": "ar", "text": "الغرفة تدور بيه من انقلب بالفراش", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "الغرفة تدور بيه"}]}
+{"lang": "ar", "text": "الدنيا تفتر بيه واحس راح اوكع", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "الدنيا تفتر بيه"}]}
+{"lang": "ar", "text": "كل ما اوكف احس راسي خفيف وعيوني تغبش", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "راسي خفيف"}, {"symptom_id": "blurred_vision", "status": "present", "quote": "عيوني تغبش"}]}
+{"lang": "ar", "text": "راسي يلف وأذني تصفر", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "راسي يلف"}, {"symptom_id": "hearing_change", "status": "present", "quote": "أذني تصفر"}]}
+{"lang": "ar", "text": "دوخة قوية لدرجة كعدت عالكاع", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دوخة قوية"}]}
+{"lang": "ar", "text": "ماكو دوخة، بس الصداع ما يروح", "items": [{"symptom_id": "dizziness", "status": "absent", "quote": "ماكو دوخة"}, {"symptom_id": "headache", "status": "present", "quote": "الصداع ما يروح"}]}
+{"lang": "ar", "text": "التوت رجلي وانا نازل من الرصيف", "items": [{"symptom_id": "injury", "status": "present", "quote": "التوت رجلي"}]}
+{"lang": "ar", "text": "وكعت من البايسكل البارحة وركبتي مجروحة ومنفوخة", "items": [{"symptom_id": "injury", "status": "present", "quote": "وكعت من البايسكل"}, {"symptom_id": "swelling", "status": "present", "quote": "منفوخة"}]}
+{"lang": "ar", "text": "جتني طوبة بوجهي وانا العب", "items": [{"symptom_id": "injury", "status": "present", "quote": "جتني طوبة بوجهي"}]}
+{"lang": "ar", "text": "تزحلقت بالمطبخ ووكعت على ايدي، توجعني هواية", "items": [{"symptom_id": "injury", "status": "present", "quote": "تزحلقت بالمطبخ"}, {"symptom_id": "pain", "status": "present", "quote": "توجعني هواية"}]}
+{"lang": "ar", "text": "عوّرت ظهري وانا اشيل كارتونة ثكيلة", "items": [{"symptom_id": "injury", "status": "present", "quote": "عوّرت ظهري وانا اشيل"}]}
+{"lang": "ar", "text": "سقطت من الدرج امس", "items": [{"symptom_id": "injury", "status": "present", "quote": "سقطت من الدرج"}]}
+{"lang": "ar", "text": "دعمتني سيارة وانا اعبر الشارع", "items": [{"symptom_id": "injury", "status": "present", "quote": "دعمتني سيارة"}]}
+{"lang": "ar", "text": "ركبتي بدت توجعني من نفسها، ما وكعت ولا انضربت", "items": [{"symptom_id": "pain", "status": "present", "quote": "ركبتي بدت توجعني"}, {"symptom_id": "injury", "status": "absent", "quote": "ما وكعت ولا انضربت"}]}
+{"lang": "ar", "text": "غفيت على المكتب وكعدت رقبتي متيبسة", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "رقبتي متيبسة"}]}
+{"lang": "ar", "text": "انكسرت ايدي من چنت صغير، وهسه نفس الايد توجعني بالبرد", "items": [{"symptom_id": "pain", "status": "present", "quote": "نفس الايد توجعني"}]}
+{"lang": "ar", "text": "قلبي مجروح من الدنيا وما دا انام زين", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تقيؤ؟", "text": "اي", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: دوخة؟", "text": "شوية", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: حرارة مرتفعة (حمى)؟", "text": "لا", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تعرّق؟", "text": "اي، كل ليلة اكعد مبلول", "items": [{"symptom_id": "sweating", "status": "present", "quote": "اكعد مبلول"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: إغماء؟", "text": "لا ما غمى علي ابد", "items": [{"symptom_id": "faint", "status": "absent", "quote": "ما غمى علي ابد"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الرأس؟", "text": "كأن احد شاد حبل على راسي ويعصره، يزيد بالليل", "items": [{"symptom_id": "headache", "status": "present", "quote": "شاد حبل على راسي ويعصره"}]}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "وجع خفيف جوه بطني يجي ويروح", "items": [{"symptom_id": "pain", "status": "present", "quote": "وجع خفيف جوه بطني"}]}
+{"lang": "ar", "question": "هل هناك شيء يسببه أو يزيده سوءاً؟", "text": "من اكوم بسرعة الدنيا تدور", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "الدنيا تدور"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تشوش ذهني أو نعاس جديد؟", "text": "اي، يغفى وهو يحچي وما يعرف وين هو", "items": [{"symptom_id": "confusion", "status": "present", "quote": "ما يعرف وين هو"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: غثيان؟", "text": "اي نفسي غامة طول اليوم بس ما زعت", "items": [{"symptom_id": "nausea", "status": "present", "quote": "نفسي غامة طول اليوم"}, {"symptom_id": "vomiting", "status": "absent", "quote": "ما زعت"}]}
+{"lang": "ar", "question": "أي جزء بالتحديد؟", "text": "تحت ركبتي اليسرى من الجهة البرانية", "items": []}
+{"lang": "ar", "question": "ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟", "text": "8، واستفرغت مرتين من قوته", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "استفرغت مرتين"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: إصابة أو سقوط أو ضربة؟", "text": "دكيته بزاوية الميز يوم الاثنين", "items": [{"symptom_id": "injury", "status": "present", "quote": "دكيته بزاوية الميز"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: صداع؟", "text": "مو هواية", "items": []}
+{"lang": "ar", "text": "راسي ينبض ونفسي لاعبة وما اتحمل الضوه", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي ينبض"}, {"symptom_id": "nausea", "status": "present", "quote": "نفسي لاعبة"}, {"symptom_id": "light_sensitivity", "status": "present", "quote": "ما اتحمل الضوه"}]}
+{"lang": "ar", "text": "انضربت براسي بباب الكنتور، هسه دايخ ونفسي غامة", "items": [{"symptom_id": "injury", "status": "present", "quote": "انضربت براسي"}, {"symptom_id": "dizziness", "status": "present", "quote": "دايخ"}, {"symptom_id": "nausea", "status": "present", "quote": "نفسي غامة"}]}
+{"lang": "ar", "text": "اكتب عن امي عمرها 78، من الصبح نعسانة وما عرفت اخوي، وحرارتها 38.6", "items": [{"symptom_id": "confusion", "status": "present", "quote": "ما عرفت اخوي"}, {"symptom_id": "fever", "status": "present", "quote": "حرارتها 38.6"}]}
+{"lang": "ar", "text": "وكعت من السلم قبل ساعة على وركي، يوجعني كلش وصاير عرقان", "items": [{"symptom_id": "injury", "status": "present", "quote": "وكعت من السلم"}, {"symptom_id": "pain", "status": "present", "quote": "يوجعني كلش"}, {"symptom_id": "sweating", "status": "present", "quote": "صاير عرقان"}]}
+{"lang": "ar", "text": "اتعرق كلش وارجف طول الليل وحرارتي 38.9", "items": [{"symptom_id": "sweating", "status": "present", "quote": "اتعرق كلش"}, {"symptom_id": "fever", "status": "present", "quote": "حرارتي 38.9"}]}
+{"lang": "ar", "text": "ازوع بدون توقف", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "ازوع بدون توقف"}]}
+{"lang": "ar", "text": "دايخ وعرقان", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دايخ"}, {"symptom_id": "sweating", "status": "present", "quote": "عرقان"}]}
+{"lang": "ar", "text": "صار عندي حادث بالطريق السريع البارحة، رقبتي توجعني ومن وقتها عندي وجع راس", "items": [{"symptom_id": "injury", "status": "present", "quote": "حادث بالطريق السريع"}, {"symptom_id": "pain", "status": "present", "quote": "رقبتي توجعني"}, {"symptom_id": "headache", "status": "present", "quote": "وجع راس"}]}
+{"lang": "ar", "text": "ابني 14 سنة انضرب براسه بالطوبة، زاع مرة وكل شوية يعيد نفس السؤال", "items": [{"symptom_id": "injury", "status": "present", "quote": "انضرب براسه"}, {"symptom_id": "vomiting", "status": "present", "quote": "زاع مرة"}, {"symptom_id": "confusion", "status": "present", "quote": "كل شوية يعيد نفس السؤال"}]}
+{"lang": "ar", "text": "ماكو حرارة ولا استفراغ، بس بطني يوجعني كلش", "items": [{"symptom_id": "fever", "status": "absent", "quote": "ماكو حرارة"}, {"symptom_id": "vomiting", "status": "absent", "quote": "ولا استفراغ"}, {"symptom_id": "pain", "status": "present", "quote": "بطني يوجعني كلش"}]}
+{"lang": "ar", "text": "اعتقد شقيقة، بس المشكلة ما دا يوكف الاستفراغ", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "ما دا يوكف الاستفراغ"}]}
+{"lang": "ar", "text": "أعاني من دوار شديد منذ الصباح مع غثيان", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دوار شديد"}, {"symptom_id": "nausea", "status": "present", "quote": "غثيان"}]}
+{"lang": "ar", "text": "سقطت على كاحلي أثناء الجري وأصبح متورماً", "items": [{"symptom_id": "injury", "status": "present", "quote": "سقطت على كاحلي"}, {"symptom_id": "swelling", "status": "present", "quote": "متورماً"}]}
+{"lang": "ar", "text": "راسي عم يوجعني كتير ومش قادر افتح عيوني من الضو", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي عم يوجعني"}, {"symptom_id": "light_sensitivity", "status": "present", "quote": "مش قادر افتح عيوني من الضو"}]}
+{"lang": "ar", "text": "من مبارح عم رجّع وما في شي بيضل ببطني", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "عم رجّع"}]}
+{"lang": "ar", "text": "حرارتي مرتفعة وجسمي مكسّر", "items": [{"symptom_id": "fever", "status": "present", "quote": "حرارتي مرتفعة"}, {"symptom_id": "pain", "status": "present", "quote": "جسمي مكسّر"}]}
+{"lang": "ar", "text": "دكتور عندي headache من يومين وما يروح", "items": [{"symptom_id": "headache", "status": "present", "quote": "headache"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ألم؟", "text": "اي، عضلات رجلي تكتلني بعد المشي", "items": [{"symptom_id": "pain", "status": "present", "quote": "عضلات رجلي تكتلني"}]}
+{"lang": "ar", "question": "منذ متى لديك هذا؟", "text": "من يوم الجمعة، وكل شوية ازوع", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "كل شوية ازوع"}]}
+{"lang": "ar", "question": "قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟", "text": "ما غمى علي، بس محتار بجرعة الدوا الجديد", "items": [{"symptom_id": "faint", "status": "absent", "quote": "ما غمى علي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ضعف؟", "text": "مو ضعف، بس دايخ هواية", "items": [{"symptom_id": "weakness", "status": "absent", "quote": "مو ضعف"}, {"symptom_id": "dizziness", "status": "present", "quote": "دايخ هواية"}]}

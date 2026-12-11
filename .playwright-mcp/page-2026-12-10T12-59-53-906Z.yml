@@ -1,0 +1,341 @@
+- generic [ref=e3]:
+  - link "Skip to main content" [ref=e875] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - link "HumanTwin overview" [ref=e876] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: HumanTwin
+    - generic [ref=e723]: Intelligent health workspace
+    - generic [ref=e9]:
+      - button "Use light theme" [pressed] [ref=e877] [cursor=pointer]:
+        - generic [ref=e724]: Light
+      - button "Increase text size" [ref=e878] [cursor=pointer]:
+        - generic [ref=e725]: Text size
+      - generic "Language" [ref=e879] [cursor=pointer]:
+        - combobox "Language" [active] [ref=e880]:
+          - option "English" [selected]
+          - option "کوردی (سۆرانی)"
+          - option "العربية"
+      - button "Help and demo information" [ref=e881] [cursor=pointer]
+      - button "Member, Account menu" [ref=e882] [cursor=pointer]:
+        - generic [ref=e39]: Member
+  - complementary "Main navigation" [ref=e883]:
+    - generic [ref=e43]: YOUR WORKSPACE
+    - navigation [ref=e44]:
+      - button "Overview" [ref=e884] [cursor=pointer]
+      - button "Body explorer" [ref=e885] [cursor=pointer]
+      - button "Clinical assistant" [ref=e886] [cursor=pointer]
+      - button "Care team" [ref=e887] [cursor=pointer]
+      - button "Dental studio" [ref=e888] [cursor=pointer]
+      - button "Patient twin" [ref=e889] [cursor=pointer]
+      - button "Health dashboard" [ref=e890] [cursor=pointer]
+      - button "Cancer research" [ref=e891] [cursor=pointer]
+      - button "Triage game" [ref=e892] [cursor=pointer]
+      - button "Surgery game" [ref=e893] [cursor=pointer]
+      - button "Assessments" [ref=e894] [cursor=pointer]
+      - button "History" [ref=e895] [cursor=pointer]
+      - button "Settings" [ref=e896] [cursor=pointer]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - strong [ref=e127]: A guided space to explore
+        - paragraph [ref=e128]: Anatomy-aware interview with source-linked evidence. Draft rules; clinical review required.
+        - generic [ref=e129]: Runs locally; saving needs consent
+      - generic [ref=e131]:
+        - generic [ref=e132]: HumanTwin
+        - generic [ref=e133]: v1.0 demo
+  - main [ref=e134]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - text: WORKSPACE
+        - generic [ref=e140]: Clinical assistant
+      - heading "Tell me what you feel. See why." [level=1] [ref=e897]
+      - paragraph [ref=e142]: Choose the anatomy, answer adaptive questions, and see the evidence behind every suggestion.
+    - generic [ref=e348]:
+      - generic [ref=e349]:
+        - generic [ref=e350]:
+          - heading "Clinical assistant" [level=2] [ref=e898]
+          - paragraph [ref=e355]: Anatomy-aware interview with source-linked evidence
+        - generic [ref=e356]:
+          - generic [ref=e357]: Draft decision support · not clinically validated · not a diagnosis
+          - generic [ref=e358]:
+            - text: Language
+            - combobox "Language" [ref=e899]:
+              - option "English" [selected]
+              - option "کوردی (سۆرانی)"
+              - option "العربية"
+      - note [ref=e360]: For severe trouble breathing, chest pressure, sudden loss of sight, new weakness or heavy bleeding, contact emergency services now. Do not wait for this assistant.
+      - paragraph [ref=e363]: An external language model may help recognise symptom words; it never sets urgency or explanations.
+      - tablist "Clinical assistant" [ref=e900]:
+        - tab "Assessment" [selected] [ref=e901] [cursor=pointer]
+        - tab "Timeline" [ref=e902] [cursor=pointer]
+        - tab "My history" [ref=e903] [cursor=pointer]
+        - tab "Coverage" [ref=e904] [cursor=pointer]
+      - generic [ref=e369]:
+        - generic [ref=e370]:
+          - region "Choose the area" [ref=e905]:
+            - heading "Choose the area" [level=2] [ref=e906]
+            - generic [ref=e374]:
+              - generic [ref=e375]: Search anatomy
+              - searchbox "Search anatomy" [disabled] [ref=e907]
+            - group "Choose the area" [ref=e908]:
+              - button "Head" [disabled] [ref=e909]
+              - button "Eyes" [disabled] [ref=e910]
+              - button "Ears" [disabled] [ref=e911]
+              - button "Mouth & teeth" [disabled] [pressed] [ref=e912]
+              - button "Neck & throat" [disabled] [ref=e913]
+              - button "Chest" [disabled] [ref=e914]
+              - button "Abdomen" [disabled] [ref=e915]
+              - button "Back" [disabled] [ref=e916]
+              - button "Arms & hands" [disabled] [ref=e917]
+              - button "Legs & feet" [disabled] [ref=e918]
+              - button "Skin" [disabled] [ref=e919]
+            - generic [ref=e389]:
+              - heading "Structures · Mouth & teeth" [level=3] [ref=e920]
+              - generic [ref=e391]:
+                - button "Lips" [disabled] [ref=e921]
+                - button "Gums" [disabled] [ref=e922]
+                - button "Tongue" [disabled] [ref=e923]
+                - button "Inside of the mouth" [disabled] [ref=e924]
+                - button "Teeth" [disabled] [ref=e925]
+                - button "Bite (how teeth meet)" [disabled] [ref=e926]
+            - group "Tooth chart (FDI numbering)" [ref=e927]:
+              - heading "Tooth chart (FDI numbering)" [level=3] [ref=e928]
+              - generic [ref=e466]:
+                - generic [ref=e467]: Upper
+                - button "Third molar (wisdom), upper right (FDI 18)" [disabled] [ref=e929]: "18"
+                - button "Second molar, upper right (FDI 17)" [disabled] [ref=e930]: "17"
+                - button "First molar, upper right (FDI 16)" [disabled] [ref=e931]: "16"
+                - button "Second premolar, upper right (FDI 15)" [disabled] [ref=e932]: "15"
+                - button "First premolar, upper right (FDI 14)" [disabled] [ref=e933]: "14"
+                - button "Canine, upper right (FDI 13)" [disabled] [ref=e934]: "13"
+                - button "Lateral incisor, upper right (FDI 12)" [disabled] [ref=e935]: "12"
+                - button "Central incisor, upper right (FDI 11)" [disabled] [ref=e936]: "11"
+                - button "Central incisor, upper left (FDI 21)" [disabled] [ref=e937]: "21"
+                - button "Lateral incisor, upper left (FDI 22)" [disabled] [ref=e938]: "22"
+                - button "Canine, upper left (FDI 23)" [disabled] [ref=e939]: "23"
+                - button "First premolar, upper left (FDI 24)" [disabled] [ref=e940]: "24"
+                - button "Second premolar, upper left (FDI 25)" [disabled] [ref=e941]: "25"
+                - button "First molar, upper left (FDI 26)" [disabled] [ref=e942]: "26"
+                - button "Second molar, upper left (FDI 27)" [disabled] [ref=e943]: "27"
+                - button "Third molar (wisdom), upper left (FDI 28)" [disabled] [ref=e944]: "28"
+              - generic [ref=e484]:
+                - generic [ref=e485]: Lower
+                - button "Third molar (wisdom), lower right (FDI 48)" [disabled] [ref=e945]: "48"
+                - button "Second molar, lower right (FDI 47)" [disabled] [ref=e946]: "47"
+                - button "First molar, lower right (FDI 46)" [disabled] [ref=e947]: "46"
+                - button "Second premolar, lower right (FDI 45)" [disabled] [ref=e948]: "45"
+                - button "First premolar, lower right (FDI 44)" [disabled] [ref=e949]: "44"
+                - button "Canine, lower right (FDI 43)" [disabled] [ref=e950]: "43"
+                - button "Lateral incisor, lower right (FDI 42)" [disabled] [ref=e951]: "42"
+                - button "Central incisor, lower right (FDI 41)" [disabled] [ref=e952]: "41"
+                - button "Central incisor, lower left (FDI 31)" [disabled] [ref=e953]: "31"
+                - button "Lateral incisor, lower left (FDI 32)" [disabled] [ref=e954]: "32"
+                - button "Canine, lower left (FDI 33)" [disabled] [ref=e955]: "33"
+                - button "First premolar, lower left (FDI 34)" [disabled] [ref=e956]: "34"
+                - button "Second premolar, lower left (FDI 35)" [disabled] [ref=e957]: "35"
+                - button "First molar, lower left (FDI 36)" [disabled] [ref=e958]: "36"
+                - button "Second molar, lower left (FDI 37)" [disabled] [ref=e959]: "37"
+                - button "Third molar (wisdom), lower left (FDI 38)" [disabled] [ref=e960]: "38"
+              - paragraph [ref=e502]: Left and right are your own sides, not the screen’s.
+            - group [ref=e419]:
+              - generic "What a photograph can and cannot show" [ref=e961] [cursor=pointer]
+          - region "3D view" [ref=e962]:
+            - generic [ref=e422]:
+              - group "3D view" [ref=e963]:
+                - button "3D view" [pressed] [ref=e964] [cursor=pointer]
+                - button "List" [ref=e965] [cursor=pointer]
+              - list [aria-hidden] [ref=e426]:
+                - listitem [ref=e427]: Selected
+                - listitem [ref=e429]: You mentioned
+                - listitem [ref=e431]: Linked to a possible explanation
+                - listitem [ref=e433]: Connected structure
+            - img "Illustrative anatomy markers — not measured findings. الأسنان, الجيوب الأنفية والخدان" [ref=e966]:
+              - paragraph: Illustrative anatomy markers — not measured findings
+            - list [ref=e437]:
+              - listitem [ref=e547]:
+                - button "الأسنان Selected" [ref=e967] [cursor=pointer]:
+                  - generic [ref=e550]: الأسنان
+                  - generic [ref=e551]: Selected
+              - listitem [ref=e552]:
+                - button "الجيوب الأنفية والخدان You mentioned" [ref=e968] [cursor=pointer]:
+                  - generic [ref=e555]: الجيوب الأنفية والخدان
+                  - generic [ref=e556]: You mentioned
+        - generic [ref=e443]:
+          - region "Interview" [ref=e969]:
+            - heading "Interview" [level=2] [ref=e970]
+            - alert [ref=e971]:
+              - strong [ref=e972]: Get urgent help today
+              - paragraph [ref=e973]: تواصل مع طبيب أسنان لموعد عاجل اليوم. اذهب للطوارئ إذا أثّر التورم على التنفس أو البلع أو الكلام أو العين.
+              - list [ref=e974]:
+                - listitem [ref=e975]: تتوافق إجاباتك مع خراج سني (يحتاج طبيب أسنان عاجلاً) التي تحتاج تقييماً سريعاً.
+              - generic [ref=e976]: Questions have stopped so this guidance stays clear. You can still correct an answer.
+            - log "Interview" [ref=e977]:
+              - listitem [ref=e523]:
+                - generic [ref=e528]: بكلماتك الخاصة، ما الذي يزعجك في الفم والأسنان؟
+              - listitem [ref=e557]:
+                - generic [ref=e562]:
+                  - generic [ref=e563]: ضرسي دا يطك وجع وخدي منفّخ، وحلگي بيه طعم مو طيب
+                  - button "Correct" [ref=e978] [cursor=pointer]
+              - listitem [ref=e565]:
+                - generic [ref=e570]: قبل أن نكمل — هل لديك أيٌّ من هذه الآن؟
+              - listitem [ref=e679]:
+                - generic [ref=e684]:
+                  - generic [ref=e685]: لا شيء من هذه
+                  - button "Correct" [ref=e979] [cursor=pointer]
+              - listitem [ref=e687]:
+                - generic [ref=e692]: "هل لاحظت هذا أيضاً: ألم الأسنان؟"
+              - listitem [ref=e737]:
+                - generic [ref=e742]:
+                  - generic [ref=e743]: نعم
+                  - button "Correct" [ref=e980] [cursor=pointer]
+              - listitem [ref=e745]:
+                - generic [ref=e750]: "هل لاحظت هذا أيضاً: طعم سيئ أو رائحة فم كريهة؟"
+              - listitem [ref=e981]:
+                - generic [ref=e986]:
+                  - generic [ref=e987]: نعم
+                  - button "Correct" [ref=e988] [cursor=pointer]
+          - button "Start over" [ref=e989] [cursor=pointer]
+        - generic [ref=e580]:
+          - region "What changed?" [ref=e990]:
+            - generic [ref=e582]:
+              - heading "What changed?" [level=3] [ref=e991]
+              - generic [ref=e584]: Since your previous answer
+            - list [ref=e585]:
+              - listitem [ref=e762]:
+                - strong [ref=e763]: "Urgency changed:"
+                - text: Routine → Today
+              - listitem [ref=e992]:
+                - strong [ref=e993]: "Added:"
+                - text: طعم سيئ أو رائحة فم كريهة
+              - listitem [ref=e994]:
+                - strong [ref=e995]: "No longer suggested:"
+                - text: خراج سني (يحتاج طبيب أسنان عاجلاً)
+              - listitem [ref=e996]:
+                - strong [ref=e997]: "No longer suggested:"
+                - text: ألم أسنان بسبب مشكلة في السن (تسوس أو كسر أو حشوة)
+              - listitem [ref=e998]:
+                - strong [ref=e999]: "No longer suggested:"
+                - text: التهاب الجيوب الأنفية
+              - listitem [ref=e1000]:
+                - strong [ref=e1001]: "Now answered:"
+                - text: طعم سيئ أو رائحة فم كريهة
+          - region "Assessment" [ref=e1002]:
+            - generic [ref=e595]:
+              - generic [ref=e596]:
+                - heading "Summary" [level=2] [ref=e1003]
+                - generic [ref=e598]: urgent
+              - paragraph [ref=e599]: "الأسنان: ذكرتَ طعم سيئ أو رائحة فم كريهة، ألم، ألم الأسنان. الخطوة التالية المقترحة: موعد عاجل لدى طبيب الأسنان."
+              - paragraph [ref=e600]: The verified result is revealed progressively.
+            - generic [ref=e601]:
+              - generic [ref=e602]:
+                - heading "Urgency and next step" [level=3] [ref=e1004]
+                - generic [ref=e604]: Today
+              - paragraph [ref=e605]:
+                - strong [ref=e606]: موعد عاجل لدى طبيب الأسنان
+              - paragraph [ref=e607]: تواصل مع طبيب أسنان لموعد عاجل اليوم. اذهب للطوارئ إذا أثّر التورم على التنفس أو البلع أو الكلام أو العين.
+              - list "Why" [ref=e1005]:
+                - listitem [ref=e1006]:
+                  - text: تتوافق إجاباتك مع خراج سني (يحتاج طبيب أسنان عاجلاً) التي تحتاج تقييماً سريعاً.
+                  - button "c1" [ref=e1007] [cursor=pointer]
+              - paragraph [ref=e608]:
+                - generic [ref=e609]: Safety check completed
+            - generic [ref=e610]:
+              - heading "Possible explanations" [level=3] [ref=e1008]
+              - paragraph [ref=e612]: Possibilities from approved sources, not a diagnosis. No percentages are shown because they have not been calibrated.
+              - status [ref=e1009]: Explanations are withheld so the urgent guidance stays clear.
+            - generic [ref=e614]:
+              - heading "What you told me" [level=3] [ref=e1010]
+              - list [ref=e616]:
+                - listitem [ref=e1011]:
+                  - text: طعم سيئ أو رائحة فم كريهة
+                  - generic [ref=e1012]: Your answer
+                  - button "Teeth" [ref=e1013] [cursor=pointer]
+                - listitem [ref=e617]:
+                  - text: ألم
+                  - generic [ref=e618]: Your words
+                  - text: وجع
+                  - button "Sinuses & cheeks" [ref=e1014] [cursor=pointer]
+                - listitem [ref=e852]:
+                  - text: ألم الأسنان
+                  - generic [ref=e853]: Your answer
+                  - button "Teeth" [ref=e1015] [cursor=pointer]
+              - group [ref=e719]:
+                - generic "Safety check completed (5)" [ref=e1016] [cursor=pointer]
+            - generic [ref=e620]:
+              - heading "Observations (reported, not examined)" [level=3] [ref=e1017]
+              - list [ref=e622]:
+                - listitem [ref=e1018]: "تم الإبلاغ عن: طعم سيئ أو رائحة فم كريهة"
+                - listitem [ref=e623]: "تم الإبلاغ عن: ألم — “وجع”"
+                - listitem [ref=e855]: "تم الإبلاغ عن: ألم الأسنان"
+            - group [ref=e624]:
+              - generic "Still missing (13)" [ref=e1019] [cursor=pointer]
+              - list [ref=e626]:
+                - listitem [ref=e629]:
+                  - strong [ref=e630]: ما شدّته من 0 (لا شيء) إلى 10 (أسوأ ما يمكن تخيله)؟
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e631]:
+                  - strong [ref=e632]: منذ متى لديك هذا؟
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e633]:
+                  - strong [ref=e634]: النمط
+                  - text: — يحتاجها أي طبيب لتقدير الحالة.
+                - listitem [ref=e857]:
+                  - strong [ref=e858]: تورّم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e859]:
+                  - strong [ref=e860]: حساسية للحار أو البارد أو الحلو
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e863]:
+                  - strong [ref=e864]: صعوبة فتح الفم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e865]:
+                  - strong [ref=e866]: سن مكسور أو متشقق
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e867]:
+                  - strong [ref=e868]: ألم عند العض أو المضغ
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e635]:
+                  - strong [ref=e636]: انسداد أو سيلان الأنف
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e637]:
+                  - strong [ref=e638]: ضعف حاسة الشم
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e639]:
+                  - strong [ref=e640]: إفرازات أو قيح
+                  - text: — سيساعد على التمييز بين التفسيرات المحتملة.
+                - listitem [ref=e641]:
+                  - strong [ref=e642]: هل تتناول أي أدوية، بما فيها دواء جديد أو تغيّر مؤخراً؟
+                  - text: — مطلوب لنصيحة آمنة ولملخص الطبيب.
+                - listitem [ref=e643]:
+                  - strong [ref=e644]: هل لديك حساسية من أدوية أو أشياء أخرى؟
+                  - text: — مطلوب لنصيحة آمنة ولملخص الطبيب.
+            - generic [ref=e645]:
+              - heading "Related reading" [level=3] [ref=e1020]
+              - list [ref=e647]:
+                - listitem [ref=e1021]:
+                  - button "Toothache · NHS website (NHS England)" [ref=e1022] [cursor=pointer]
+                - listitem [ref=e1023]:
+                  - button "Gum disease · NHS website (NHS England)" [ref=e1024] [cursor=pointer]
+                - listitem [ref=e869]:
+                  - button "Wisdom tooth removal · NHS website (NHS England)" [ref=e870] [cursor=pointer]
+            - group [ref=e654]:
+              - generic "Limitations" [ref=e1025] [cursor=pointer]
+            - group [ref=e656]:
+              - generic "Model and knowledge versions" [ref=e1026] [cursor=pointer]
+            - paragraph [ref=e658]: دعم تعليمي للقرار، وليس تشخيصاً. لا يغني عن فحص الطبيب.
+          - group [ref=e659]:
+            - heading "Clinician summary" [level=3] [ref=e1028] [cursor=pointer]
+          - generic [ref=e662]:
+            - heading "Save this assessment" [level=3] [ref=e1029]
+            - generic [ref=e664]:
+              - checkbox "I consent to saving this conversation and assessment, encrypted in my account, until I delete it." [ref=e1030]
+              - text: I consent to saving this conversation and assessment, encrypted in my account, until I delete it.
+            - button "Save with consent" [disabled] [ref=e1031]
+            - paragraph [ref=e667]: The saved copy is recomputed on the server from your answers.
+          - paragraph [ref=e1032]: Questions have stopped so this guidance stays clear. You can still correct an answer.
+    - generic [ref=e243]:
+      - generic [ref=e244]: Intelligent Digital Twin of the Human Body
+      - generic [ref=e246]:
+        - text: Draft clinical decision support · Clinical review required
+        - generic [ref=e247]: ·
+        - text: Not a medical diagnosis

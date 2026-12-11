@@ -1,0 +1,98 @@
+{"lang": "ar", "text": "رجليه منفوخات من العصر، ما أگدر ألبس القندرة", "items": [{"symptom_id": "swelling", "status": "present", "quote": "رجليه منفوخات"}]}
+{"lang": "ar", "text": "ركبتي اليسرى وارمة وصايرة ضعف الثانية وتوجعني من أمشي", "items": [{"symptom_id": "swelling", "status": "present", "quote": "وارمة"}, {"symptom_id": "pain", "status": "present", "quote": "توجعني"}]}
+{"lang": "ar", "text": "اللثة يم الضرس اللي ورا صايرة منفوخة وحاس بطعم شين بحلگي", "items": [{"symptom_id": "swelling", "status": "present", "quote": "صايرة منفوخة"}, {"symptom_id": "bad_taste_breath", "status": "present", "quote": "طعم شين"}]}
+{"lang": "ar", "text": "سدّيت الباب على صبعي البارحة وهسه صار مثل البالون", "items": [{"symptom_id": "injury", "status": "present", "quote": "سدّيت الباب على صبعي"}, {"symptom_id": "swelling", "status": "present", "quote": "صار مثل البالون"}]}
+{"lang": "ar", "text": "جفن عيني متورم الصبح وشوية أحمر", "items": [{"symptom_id": "swelling", "status": "present", "quote": "متورم"}, {"symptom_id": "redness", "status": "present", "quote": "أحمر"}]}
+{"lang": "ar", "text": "إيدي منفّخة ومش قادر سكّر قبضتي", "items": [{"symptom_id": "swelling", "status": "present", "quote": "إيدي منفّخة"}]}
+{"lang": "ar", "text": "ريولي وارمة واجد من أمس", "items": [{"symptom_id": "swelling", "status": "present", "quote": "ريولي وارمة"}]}
+{"lang": "ar", "text": "تحكني وبيها حمرة بس ماكو أي ورم", "items": [{"symptom_id": "itch", "status": "present", "quote": "تحكني"}, {"symptom_id": "redness", "status": "present", "quote": "حمرة"}, {"symptom_id": "swelling", "status": "absent", "quote": "ماكو أي ورم"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تورّم؟", "text": "لا مو وارم، بس يوجعني لمن أكبس عليه", "items": [{"symptom_id": "swelling", "status": "absent", "quote": "مو وارم"}, {"symptom_id": "tender_on_press", "status": "present", "quote": "يوجعني لمن أكبس عليه"}]}
+{"lang": "ar", "text": "بعد ما أكلت روبيان شفايفي انتفخت ولساني صار ثقيل", "items": [{"symptom_id": "face_lip_tongue_swelling", "status": "present", "quote": "شفايفي انتفخت"}]}
+{"lang": "ar", "text": "بطني منفوخ بعد كل أكلة", "items": [{"symptom_id": "bloating", "status": "present", "quote": "بطني منفوخ"}]}
+{"lang": "ar", "text": "يمكن رسغي شوية وارم؟ والله ما أعرف", "items": []}
+{"lang": "ar", "text": "أمي رجليها تورم بالصيف، هذا شي يخوف؟", "items": []}
+{"lang": "ar", "text": "انجرحت إيدي بگلاص مكسور والدم يشر شر من ثلث ساعة", "items": [{"symptom_id": "injury", "status": "present", "quote": "انجرحت إيدي بگلاص مكسور"}, {"symptom_id": "bleeding", "status": "present", "quote": "الدم يشر شر"}]}
+{"lang": "ar", "text": "الدم من خشمي ما دا يوگف من ساعة، غرّگت منشفة كاملة", "items": [{"symptom_id": "bleeding", "status": "present", "quote": "الدم من خشمي ما دا يوگف"}]}
+{"lang": "ar", "text": "قلعت ضرس اليوم ومكانه بعده يطلع دم بقوة وما يتجلط", "items": [{"symptom_id": "bleeding", "status": "present", "quote": "يطلع دم بقوة"}]}
+{"lang": "ar", "text": "وگعت وانفتح راسي والدم مالي هدومي", "items": [{"symptom_id": "injury", "status": "present", "quote": "وگعت وانفتح راسي"}, {"symptom_id": "bleeding", "status": "present", "quote": "الدم مالي هدومي"}]}
+{"lang": "ar", "text": "أعاني من نزيف شديد من الأنف ولم يتوقف رغم الضغط عليه", "items": [{"symptom_id": "bleeding", "status": "present", "quote": "نزيف شديد"}]}
+{"lang": "ar", "text": "وگعت من البايسكل وانجرحت ركبتي، الدم وگف بس صارت منفوخة", "items": [{"symptom_id": "injury", "status": "present", "quote": "وگعت من البايسكل"}, {"symptom_id": "bleeding", "status": "absent", "quote": "الدم وگف"}, {"symptom_id": "swelling", "status": "present", "quote": "صارت منفوخة"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: نزيف شديد لا يتوقف؟", "text": "لا، الدم وقف بسرعة لما ضغطت عليه", "items": [{"symptom_id": "bleeding", "status": "absent", "quote": "الدم وقف بسرعة"}]}
+{"lang": "ar", "text": "جرحت صبعي وآني أگص بصل، نزل شوية دم وحطيت لزگة", "items": [{"symptom_id": "injury", "status": "present", "quote": "جرحت صبعي"}]}
+{"lang": "ar", "text": "لثتي تنزف كل ما أفرّش سناني", "items": [{"symptom_id": "gum_bleeding", "status": "present", "quote": "لثتي تنزف"}]}
+{"lang": "ar", "text": "قلبي ينزف على اللي صار بأهلنا", "items": []}
+{"lang": "ar", "text": "شفايفي صارت زرگ وما أگدر آخذ نفسي زين", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "شفايفي صارت زرگ"}, {"symptom_id": "shortness_of_breath", "status": "present", "quote": "ما أگدر آخذ نفسي زين"}]}
+{"lang": "ar", "text": "أطراف أصابعي مزرّقة وباردة ثلج", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "أطراف أصابعي مزرّقة"}]}
+{"lang": "ar", "text": "مرتي تگول وجهي لونه مخطوف وأبيض مثل الجص، وراسي دايخ", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "وجهي لونه مخطوف"}, {"symptom_id": "dizziness", "status": "present", "quote": "راسي دايخ"}]}
+{"lang": "ar", "text": "حول فمي صار لونه رمادي مزرّق", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "لونه رمادي مزرّق"}]}
+{"lang": "ar", "text": "لاحظت زرقة في شفتيّ عندما أصعد الدرج", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "زرقة"}]}
+{"lang": "ar", "text": "نفسي يقصر بالدرج بس شفايفي لونها طبيعي مو زرگ", "items": [{"symptom_id": "shortness_of_breath", "status": "present", "quote": "نفسي يقصر"}, {"symptom_id": "pale_blue_skin", "status": "absent", "quote": "مو زرگ"}]}
+{"lang": "ar", "text": "ضربت رجلي بالميز وصارت بيها كدمة زرگة", "items": [{"symptom_id": "injury", "status": "present", "quote": "ضربت رجلي بالميز"}]}
+{"lang": "ar", "text": "عروق إيدي مبينة زرگ، هذا طبيعي؟", "items": []}
+{"lang": "ar", "text": "الناس يگولولي لونك شاحب شوية هالأيام، ما أدري", "items": []}
+{"lang": "ar", "text": "هدومي صارت وسعة عليّه وآني ما مغيّر أكلي", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "هدومي صارت وسعة عليّه"}]}
+{"lang": "ar", "text": "نزلت ٨ كيلو بشهرين بدون رجيم", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "نزلت ٨ كيلو"}]}
+{"lang": "ar", "text": "الكل يگولي صرت عظم وجلد، وآني آكل عادي", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "صرت عظم وجلد"}]}
+{"lang": "ar", "text": "ضعفت هواية، الكل يگول وجهك ضعفان، وما عندي شهية وأعرگ بالليل", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "ضعفت هواية"}, {"symptom_id": "sweating", "status": "present", "quote": "أعرگ بالليل"}]}
+{"lang": "ar", "text": "خسرت وزن كثير وأشعر بالضعف طوال الوقت", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "خسرت وزن"}, {"symptom_id": "weakness", "status": "present", "quote": "أشعر بالضعف"}]}
+{"lang": "ar", "text": "خسيت شي ٥ كيلو بلا ما أعمل ريجيم", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "خسيت شي ٥ كيلو"}]}
+{"lang": "ar", "text": "وزني ما نزل ونفسي مفتوحة، بس هالگحة ما دا تروح", "items": [{"symptom_id": "weight_loss", "status": "absent", "quote": "وزني ما نزل"}, {"symptom_id": "cough", "status": "present", "quote": "هالگحة"}]}
+{"lang": "ar", "text": "نزلت ٦ كيلو بالكيتو والحمدلله، بس جاي على مود حكة بأكواعي", "items": [{"symptom_id": "itch", "status": "present", "quote": "حكة"}]}
+{"lang": "ar", "text": "هل الضغط النفسي يخلي الواحد ينزل وزنه؟", "items": []}
+{"lang": "ar", "text": "أريد أنزّل وزني للعرس بس ركبي توجعني من أركض", "items": [{"symptom_id": "pain", "status": "present", "quote": "ركبي توجعني"}]}
+{"lang": "ar", "text": "عيني اليمنى كلها دم وتدمّع", "items": [{"symptom_id": "redness", "status": "present", "quote": "كلها دم"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "تدمّع"}]}
+{"lang": "ar", "text": "خدودي تولّع وتصير حمرا كل ما أشرب شي حار", "items": [{"symptom_id": "redness", "status": "present", "quote": "تصير حمرا"}]}
+{"lang": "ar", "text": "الجرح اللي بذراعي حواليه صاير وردي ومنظره مو طبيعي", "items": [{"symptom_id": "injury", "status": "present", "quote": "الجرح اللي بذراعي"}, {"symptom_id": "redness", "status": "present", "quote": "صاير وردي"}]}
+{"lang": "ar", "text": "خشمي صار مثل الطماطة بعد يوم بالبحر", "items": [{"symptom_id": "redness", "status": "present", "quote": "مثل الطماطة"}]}
+{"lang": "ar", "text": "عندي بقعة برجلي لونها أحمر وحارة وتوجعني إذا لمستها", "items": [{"symptom_id": "redness", "status": "present", "quote": "لونها أحمر"}, {"symptom_id": "tender_on_press", "status": "present", "quote": "توجعني إذا لمستها"}]}
+{"lang": "ar", "text": "عيني حمرا", "items": [{"symptom_id": "redness", "status": "present", "quote": "حمرا"}]}
+{"lang": "ar", "text": "تحكني هواية بس الجلد مو أحمر", "items": [{"symptom_id": "itch", "status": "present", "quote": "تحكني"}, {"symptom_id": "redness", "status": "absent", "quote": "مو أحمر"}]}
+{"lang": "ar", "text": "طول الليل أحك بإيديّه وما أگدر أبطّل", "items": [{"symptom_id": "itch", "status": "present", "quote": "طول الليل أحك"}]}
+{"lang": "ar", "text": "عيوني تاكلني وأظل أفركها", "items": [{"symptom_id": "itch", "status": "present", "quote": "عيوني تاكلني"}]}
+{"lang": "ar", "text": "ظهري ياكلني من غيّرت مسحوق الغسيل", "items": [{"symptom_id": "itch", "status": "present", "quote": "ظهري ياكلني"}]}
+{"lang": "ar", "text": "فروة راسي ما تخليني أرتاح، أظل أخرمش بيها بأظافري", "items": [{"symptom_id": "itch", "status": "present", "quote": "أخرمش بيها بأظافري"}]}
+{"lang": "ar", "text": "بين أصابع رجلي يحك بشكل فظيع والجلد متشقق", "items": [{"symptom_id": "itch", "status": "present", "quote": "يحك"}]}
+{"lang": "ar", "text": "جسمي كله ياكلني", "items": [{"symptom_id": "itch", "status": "present", "quote": "ياكلني"}]}
+{"lang": "ar", "text": "طالعلي طفح على صدري بس ما يحك", "items": [{"symptom_id": "rash", "status": "present", "quote": "طفح"}, {"symptom_id": "itch", "status": "absent", "quote": "ما يحك"}]}
+{"lang": "ar", "text": "عيوني ملزگة الصبح وبيها عماص أصفر", "items": [{"symptom_id": "discharge", "status": "present", "quote": "عماص أصفر"}]}
+{"lang": "ar", "text": "أذني دا تطلع منها مي ريحتها شينة وتوجعني", "items": [{"symptom_id": "discharge", "status": "present", "quote": "تطلع منها مي"}, {"symptom_id": "ear_pain", "status": "present", "quote": "توجعني"}]}
+{"lang": "ar", "text": "مكان العملية ببطني دا ينزّ وديبلل الشاش", "items": [{"symptom_id": "discharge", "status": "present", "quote": "دا ينزّ"}]}
+{"lang": "ar", "text": "سرّتي يطلع منها شي أبيض وريحته مو زينة", "items": [{"symptom_id": "discharge", "status": "present", "quote": "يطلع منها شي أبيض"}]}
+{"lang": "ar", "text": "الحبة اللي بوجهي بيها قيح", "items": [{"symptom_id": "discharge", "status": "present", "quote": "قيح"}]}
+{"lang": "ar", "text": "زاوية عيني بيها مدّة خضرة ثخينة", "items": [{"symptom_id": "discharge", "status": "present", "quote": "مدّة خضرة ثخينة"}]}
+{"lang": "ar", "text": "لدي إفرازات صفراء من العين منذ يومين", "items": [{"symptom_id": "discharge", "status": "present", "quote": "إفرازات صفراء"}]}
+{"lang": "ar", "text": "عيني حمرا بس ماكو إفرازات ولا قشور", "items": [{"symptom_id": "redness", "status": "present", "quote": "حمرا"}, {"symptom_id": "discharge", "status": "absent", "quote": "ماكو إفرازات"}, {"symptom_id": "eyelid_crusting", "status": "absent", "quote": "ولا قشور"}]}
+{"lang": "ar", "text": "لگيت شي صلب مثل الحمصة تحت جلد إبطي", "items": [{"symptom_id": "lump", "status": "present", "quote": "شي صلب مثل الحمصة"}]}
+{"lang": "ar", "text": "طالعتلي غدة يم رگبتي ما چانت قبل شهر", "items": [{"symptom_id": "lump", "status": "present", "quote": "طالعتلي غدة"}]}
+{"lang": "ar", "text": "أحس بعقدة بصدري اليسار بس ما توجع", "items": [{"symptom_id": "lump", "status": "present", "quote": "عقدة"}, {"symptom_id": "pain", "status": "absent", "quote": "ما توجع"}]}
+{"lang": "ar", "text": "اكو كرة صغيرة تحت فكي تتحرك من أدفعها", "items": [{"symptom_id": "lump", "status": "present", "quote": "كرة صغيرة تحت فكي"}]}
+{"lang": "ar", "text": "عندي حبتين صلبات بأعلى فخذي، يوجعن لما أدوس عليهن", "items": [{"symptom_id": "lump", "status": "present", "quote": "حبتين صلبات"}, {"symptom_id": "tender_on_press", "status": "present", "quote": "يوجعن لما أدوس عليهن"}]}
+{"lang": "ar", "text": "في حبة قاسية تحت باطي، بتتحرك تحت الجلد", "items": [{"symptom_id": "lump", "status": "present", "quote": "حبة قاسية"}]}
+{"lang": "ar", "text": "زردومي يوجعني من أيام بس ما أحس بأي كتلة برگبتي", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "زردومي يوجعني"}, {"symptom_id": "lump", "status": "absent", "quote": "ما أحس بأي كتلة"}]}
+{"lang": "ar", "text": "طار تيزاب بعيني قبل ١٠ دقايق وصارت حمرا وتدمع", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "طار تيزاب بعيني"}, {"symptom_id": "redness", "status": "present", "quote": "حمرا"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "تدمع"}]}
+{"lang": "ar", "text": "مسكت منظف المجاري بإيدي بلا كفوف وهسه جلدي يوجعني", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "منظف المجاري"}, {"symptom_id": "pain", "status": "present", "quote": "جلدي يوجعني"}]}
+{"lang": "ar", "text": "چنت أرش مبيد بالحديقة بلا كمامة وهسه دايخ ونفسي لاعبة", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "أرش مبيد"}, {"symptom_id": "dizziness", "status": "present", "quote": "دايخ"}, {"symptom_id": "nausea", "status": "present", "quote": "نفسي لاعبة"}]}
+{"lang": "ar", "text": "خلطت كلوركس ويه منظف ثاني وشميته، وما دا أبطّل گحة", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "خلطت كلوركس ويه منظف ثاني"}, {"symptom_id": "cough", "status": "present", "quote": "گحة"}]}
+{"lang": "ar", "text": "انكب بانزين على إيدي وآني أعبّي الماطور وصارت بيها حمرة", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "انكب بانزين على إيدي"}, {"symptom_id": "redness", "status": "present", "quote": "حمرة"}]}
+{"lang": "ar", "text": "تعرّضت لمواد كيميائية في المصنع وأشعر بحرقة في عيني", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "مواد كيميائية"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "حرقة في عيني"}]}
+{"lang": "ar", "text": "عيني حمرا وبيها رمل، ما دخل بيها أي شي كيمياوي، بس فركتها", "items": [{"symptom_id": "redness", "status": "present", "quote": "حمرا"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "بيها رمل"}, {"symptom_id": "chemical_exposure", "status": "absent", "quote": "ما دخل بيها أي شي كيمياوي"}]}
+{"lang": "ar", "text": "ما يأذيني إلا لمن أدوس عليه، ساعتها آخ", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "لمن أدوس عليه، ساعتها آخ"}]}
+{"lang": "ar", "text": "العظم اللي ورا أذني يوجعني إذا لمسته", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "يوجعني إذا لمسته"}]}
+{"lang": "ar", "text": "يمين بطني من جوه يموتني لمن أكبس عليه", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "يموتني لمن أكبس عليه"}]}
+{"lang": "ar", "text": "قصبة ساقي مؤلمة عند الضغط بعد الجري", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "مؤلمة عند الضغط"}]}
+{"lang": "ar", "text": "عظمة صدري توجعني لمن أدفع عليها بإيدي", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "عظمة صدري توجعني"}, {"symptom_id": "tender_on_press", "status": "present", "quote": "لمن أدفع عليها"}]}
+{"lang": "ar", "text": "ما أگدر أتكي على كوعي، ما يتحمل اللمس", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "ما يتحمل اللمس"}]}
+{"lang": "ar", "text": "الوجع من جوه وعميق، بس إذا ضغطت عليه ما يوجع", "items": [{"symptom_id": "pain", "status": "present", "quote": "الوجع"}, {"symptom_id": "tender_on_press", "status": "absent", "quote": "إذا ضغطت عليه ما يوجع"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تورّم؟", "text": "اي", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: حكّة؟", "text": "لا", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: احمرار؟", "text": "لا والله", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: نزيف شديد لا يتوقف؟", "text": "مو كلش", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: فقدان الوزن دون سبب؟", "text": "اي، بنطروني صار يوگع مني وآني ما مسوي رجيم", "items": [{"symptom_id": "weight_loss", "status": "present", "quote": "بنطروني صار يوگع مني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: إفرازات أو قيح؟", "text": "شوية مي صفرة تطلع من أذني", "items": [{"symptom_id": "discharge", "status": "present", "quote": "مي صفرة تطلع من أذني"}]}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "يوجع من ألمسه وحار شوية", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "يوجع من ألمسه"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: زرقة أو شحوب شديد في الشفاه أو الجلد؟", "text": "اي، شفايفي چانت زرگة بالمراية قبل شوية", "items": [{"symptom_id": "pale_blue_skin", "status": "present", "quote": "شفايفي چانت زرگة"}]}
+{"lang": "ar", "question": "أي جزء بالتحديد؟", "text": "الكتلة تحت عظم الترقوة اليسار", "items": [{"symptom_id": "lump", "status": "present", "quote": "الكتلة"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الجلد؟", "text": "عندي مكان بذراعي ياكلني ولونه وردي وينزّ مي", "items": [{"symptom_id": "itch", "status": "present", "quote": "ياكلني"}, {"symptom_id": "redness", "status": "present", "quote": "لونه وردي"}, {"symptom_id": "discharge", "status": "present", "quote": "ينزّ مي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تعرّض لمادة كيميائية؟", "text": "اي طار سمنت بعيني بالشغل", "items": [{"symptom_id": "chemical_exposure", "status": "present", "quote": "طار سمنت بعيني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: كتلة؟", "text": "ما حسيت بأي كتلة", "items": [{"symptom_id": "lump", "status": "absent", "quote": "ما حسيت بأي كتلة"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: مؤلم عند الضغط؟", "text": "لا، الضغط عليه ما يسوي شي، الوجع ثابت طول الوقت", "items": [{"symptom_id": "tender_on_press", "status": "absent", "quote": "الضغط عليه ما يسوي شي"}, {"symptom_id": "pain", "status": "present", "quote": "الوجع ثابت"}]}

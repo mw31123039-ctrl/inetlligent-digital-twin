@@ -1,0 +1,117 @@
+{"lang": "ar", "text": "أبوي وجهه صار مايل على صفحة وحده وحچيه ثگيل", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "وجهه صار مايل على صفحة"}, {"symptom_id": "speech_problem", "status": "present", "quote": "حچيه ثگيل"}]}
+{"lang": "ar", "text": "گعدت من النوم وحلگي صاير عوج لجهة اليسار وعيني ما تتسكر زين", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "حلگي صاير عوج"}]}
+{"lang": "ar", "text": "نص وجه أمي نازل، ومن تضحك بس جهة وحدة تتحرك", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "نص وجه أمي نازل"}]}
+{"lang": "ar", "text": "حاس وجهي مسحوب على جهة وحدة من الصبح", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "وجهي مسحوب على جهة وحدة"}]}
+{"lang": "ar", "text": "لاحظت تدلي الوجه من الجهة اليمنى مع ضعف في اليد", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "تدلي الوجه"}, {"symptom_id": "weakness", "status": "present", "quote": "ضعف في اليد"}]}
+{"lang": "ar", "text": "تمّ جدي صار معوّج وما عم يقدر يرفع إيدو", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "تمّ جدي صار معوّج"}, {"symptom_id": "weakness", "status": "present", "quote": "ما عم يقدر يرفع إيدو"}]}
+{"lang": "ar", "text": "ويه أبوي مايل من جهة ويتكلم بصعوبة", "items": [{"symptom_id": "face_droop", "status": "present", "quote": "ويه أبوي مايل"}, {"symptom_id": "speech_problem", "status": "present", "quote": "يتكلم بصعوبة"}]}
+{"lang": "ar", "text": "أكتب عن جدي عمره ٧٥، من ساعة فجأة صار ما يگدر يطلّع الكلمات، وحلگه مايل لجهة اليمين، وايده اليمنى ما تشيل الملعقة، بس هو واعي ويعرفنا", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "ما يگدر يطلّع الكلمات"}, {"symptom_id": "face_droop", "status": "present", "quote": "حلگه مايل لجهة اليمين"}, {"symptom_id": "weakness", "status": "present", "quote": "ايده اليمنى ما تشيل الملعقة"}, {"symptom_id": "confusion", "status": "absent", "quote": "هو واعي ويعرفنا"}]}
+{"lang": "ar", "text": "عندي تنميل بإيدي بس وجهي طبيعي ما بي ميلان", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "تنميل بإيدي"}, {"symptom_id": "face_droop", "status": "absent", "quote": "ما بي ميلان"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تدلّي جانب من الوجه؟", "text": "لا وجهه طبيعي بس ايده ضعيفة", "items": [{"symptom_id": "face_droop", "status": "absent", "quote": "وجهه طبيعي"}, {"symptom_id": "weakness", "status": "present", "quote": "ايده ضعيفة"}]}
+{"lang": "ar", "text": "يحچي مثل السكران وهو ما شارب شي", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "يحچي مثل السكران"}]}
+{"lang": "ar", "text": "الكلام يطلع مني غلط، أريد أگول شي ويطلع غيره", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "الكلام يطلع مني غلط"}]}
+{"lang": "ar", "text": "لساني صاير ثقيل وما أكدر ألفظ الكلمات زين", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "ما أكدر ألفظ الكلمات"}]}
+{"lang": "ar", "text": "فجأة صار حكيها مش مفهوم ووجها مايل شوي", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "حكيها مش مفهوم"}, {"symptom_id": "face_droop", "status": "present", "quote": "وجها مايل شوي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: كلام متلعثم أو صعب؟", "text": "اي، من البارحة صار حچيه مو واضح", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "حچيه مو واضح"}]}
+{"lang": "ar", "text": "أمي تفهم علينا بس الكلمة ما تطلع من حلگها", "items": [{"symptom_id": "speech_problem", "status": "present", "quote": "الكلمة ما تطلع من حلگها"}]}
+{"lang": "ar", "text": "راسي يوجعني ودايخ بس كلامي طبيعي", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي يوجعني"}, {"symptom_id": "dizziness", "status": "present", "quote": "دايخ"}, {"symptom_id": "speech_problem", "status": "absent", "quote": "كلامي طبيعي"}]}
+{"lang": "ar", "text": "ايدي اليمنى ما بيها حيل، ما أكدر أمسك الاستكان", "items": [{"symptom_id": "weakness", "status": "present", "quote": "ما بيها حيل"}]}
+{"lang": "ar", "text": "رجلي صارت رخوة مثل العجين", "items": [{"symptom_id": "weakness", "status": "present", "quote": "رجلي صارت رخوة"}]}
+{"lang": "ar", "text": "الأغراض تطيح من ايدي، ما عندي قوة بأصابعي", "items": [{"symptom_id": "weakness", "status": "present", "quote": "ما عندي قوة بأصابعي"}]}
+{"lang": "ar", "text": "أحس بضعف بجهتي اليسرى كلها من الصبح", "items": [{"symptom_id": "weakness", "status": "present", "quote": "ضعف بجهتي اليسرى"}]}
+{"lang": "ar", "text": "ما فيني حيل أرفع إيدي فوق راسي", "items": [{"symptom_id": "weakness", "status": "present", "quote": "ما فيني حيل"}]}
+{"lang": "ar", "text": "حبوبتي ما بيها قوة توگف من الكرسي إلا نشيلها", "items": [{"symptom_id": "weakness", "status": "present", "quote": "ما بيها قوة"}]}
+{"lang": "ar", "text": "ظهري يوجعني من شلت قنينة الغاز بس ما عندي ضعف ولا خدر برجلي", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري يوجعني"}, {"symptom_id": "injury", "status": "present", "quote": "شلت قنينة الغاز"}, {"symptom_id": "weakness", "status": "absent", "quote": "ما عندي ضعف"}, {"symptom_id": "numbness_tingling", "status": "absent", "quote": "ولا خدر برجلي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ضعف؟", "text": "اي", "items": []}
+{"lang": "ar", "text": "أحس مثل النمل يمشي بإيدي اليسرى", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "مثل النمل يمشي"}]}
+{"lang": "ar", "text": "رجلي نايمة طول الوقت حتى وأنا ماشي", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "رجلي نايمة"}]}
+{"lang": "ar", "text": "ما أحس بأطراف أصابعي، كأنها مو إلي", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "ما أحس بأطراف أصابعي"}]}
+{"lang": "ar", "text": "مثل الكهربا تمشي من رقبتي لإيدي", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "مثل الكهربا تمشي"}]}
+{"lang": "ar", "text": "إيدي بتنمّل كل ليلة وبوعى منها", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "إيدي بتنمّل"}]}
+{"lang": "ar", "text": "ظهري يوجعني والوجع نازل لرجلي، وأصابع رجلي تنمل", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري يوجعني"}, {"symptom_id": "numbness_tingling", "status": "present", "quote": "أصابع رجلي تنمل"}]}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "مثل الدبابيس والإبر بكف رجلي", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "مثل الدبابيس والإبر"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الذراعان واليدان؟", "text": "ايدي صايرة numb من أشتغل عالكمبيوتر", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "ايدي صايرة numb"}]}
+{"lang": "ar", "text": "رقبتي توجعني بس ما بيها تنميل بإيدي", "items": [{"symptom_id": "pain", "status": "present", "quote": "رقبتي توجعني"}, {"symptom_id": "numbness_tingling", "status": "absent", "quote": "ما بيها تنميل"}]}
+{"lang": "ar", "text": "من وفاة أبوي صرت متبلّد، ما أحس بشي ولا أبچي", "items": []}
+{"lang": "ar", "text": "هل الديسك يسبب خدر بالرجل؟ ظهري يوجعني هواية", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري يوجعني"}]}
+{"lang": "ar", "text": "ما أدري إذا رجلي خدرانة لو بس باردة", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: خدر أو تنميل؟", "text": "شوية", "items": []}
+{"lang": "ar", "text": "ظهري خشبة كل صبح لمدة ساعة", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "ظهري خشبة"}]}
+{"lang": "ar", "text": "مفاصلي متخشبة من أگعد من النوم", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "مفاصلي متخشبة"}]}
+{"lang": "ar", "text": "أصابعي ما تنطوي الصبح، لازم أحطها بماي حار", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "أصابعي ما تنطوي"}]}
+{"lang": "ar", "text": "ركبتي يابسة وتوجعني من أنزل الدرج", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "ركبتي يابسة"}, {"symptom_id": "pain", "status": "present", "quote": "توجعني"}]}
+{"lang": "ar", "text": "أعاني من تيبس في أسفل الظهر صباحاً", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "تيبس في أسفل الظهر"}]}
+{"lang": "ar", "text": "إجريّ متل الخشب الصبح وما بقدر اتحرك منيح", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "إجريّ متل الخشب"}]}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في الظهر؟", "text": "ظهري متخشب الصبح وما أگدر أنحني", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "ظهري متخشب"}]}
+{"lang": "ar", "text": "ركبتي وارمة وتوجع بس مو متيبسة", "items": [{"symptom_id": "swelling", "status": "present", "quote": "ركبتي وارمة"}, {"symptom_id": "pain", "status": "present", "quote": "وتوجع"}, {"symptom_id": "stiffness", "status": "absent", "quote": "مو متيبسة"}]}
+{"lang": "ar", "text": "راسي يوجعني وعندي حرارة وما أكدر أنزل راسي لصدري", "items": [{"symptom_id": "headache", "status": "present", "quote": "راسي يوجعني"}, {"symptom_id": "fever", "status": "present", "quote": "حرارة"}, {"symptom_id": "stiff_neck", "status": "present", "quote": "ما أكدر أنزل راسي لصدري"}]}
+{"lang": "ar", "text": "رگبتي صايرة مثل الخشبة ما تنثني", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "رگبتي صايرة مثل الخشبة"}]}
+{"lang": "ar", "text": "ابني رقبته يابسة وحرارته عالية ونعسان هواية", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "رقبته يابسة"}, {"symptom_id": "fever", "status": "present", "quote": "حرارته عالية"}, {"symptom_id": "confusion", "status": "present", "quote": "نعسان هواية"}]}
+{"lang": "ar", "text": "تصلب بالرقبة مع صداع قوي", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "تصلب بالرقبة"}, {"symptom_id": "headache", "status": "present", "quote": "صداع قوي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تيبّس الرقبة؟", "text": "اي، ما أكدر أحني راسي لقدام أبد", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "ما أكدر أحني راسي لقدام"}]}
+{"lang": "ar", "text": "صداع وحرارة من البارحة بس رقبتي تتحرك عادي", "items": [{"symptom_id": "headache", "status": "present", "quote": "صداع"}, {"symptom_id": "fever", "status": "present", "quote": "حرارة"}, {"symptom_id": "stiff_neck", "status": "absent", "quote": "رقبتي تتحرك عادي"}]}
+{"lang": "ar", "text": "ظهري وكتافي متيبسين بعد شغل الحديقة", "items": [{"symptom_id": "stiffness", "status": "present", "quote": "ظهري وكتافي متيبسين"}]}
+{"lang": "ar", "text": "نمت نومة عوجة ورقبتي توجعني من الجنب لما ألتفت", "items": [{"symptom_id": "pain", "status": "present", "quote": "رقبتي توجعني"}]}
+{"lang": "ar", "text": "صاحبتي قالت إنو تيبس الرقبة ممكن يكون التهاب سحايا، لازم خاف؟ أنا بس عندي رشح وسيلان بالأنف", "items": [{"symptom_id": "nasal_congestion", "status": "present", "quote": "سيلان بالأنف"}]}
+{"lang": "ar", "text": "بطة رجلي تصير حجارة بنص الليل وأصيح", "items": [{"symptom_id": "cramp", "status": "present", "quote": "بطة رجلي تصير حجارة"}]}
+{"lang": "ar", "text": "رجلي تنشد علي وأنا ألعب طوبة", "items": [{"symptom_id": "cramp", "status": "present", "quote": "رجلي تنشد"}]}
+{"lang": "ar", "text": "أصابع ايدي تتلوى وتتقلص من أكتب هواية", "items": [{"symptom_id": "cramp", "status": "present", "quote": "تتلوى وتتقلص"}]}
+{"lang": "ar", "text": "صار عندي شد عضلي بالفخذ", "items": [{"symptom_id": "cramp", "status": "present", "quote": "شد عضلي"}]}
+{"lang": "ar", "text": "عضلة ضهري عم تعمل تشنج وما بقدر اتحرك", "items": [{"symptom_id": "cramp", "status": "present", "quote": "عضلة ضهري عم تعمل تشنج"}]}
+{"lang": "ar", "text": "كل ليلة يمسكني شد في ريولي", "items": [{"symptom_id": "cramp", "status": "present", "quote": "يمسكني شد في ريولي"}]}
+{"lang": "ar", "question": "أي جزء بالتحديد؟", "text": "ورا الساق، العضلة تتكور بالليل وتوجع", "items": [{"symptom_id": "cramp", "status": "present", "quote": "العضلة تتكور"}, {"symptom_id": "pain", "status": "present", "quote": "وتوجع"}]}
+{"lang": "ar", "text": "رجلي ضعيفة بس ما بيها شد", "items": [{"symptom_id": "weakness", "status": "present", "quote": "رجلي ضعيفة"}, {"symptom_id": "cramp", "status": "absent", "quote": "ما بيها شد"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: شد عضلي؟", "text": "لا", "items": []}
+{"lang": "ar", "text": "ركبتي تخونني وأنا نازل الدرج", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي تخونني"}]}
+{"lang": "ar", "text": "ركبتي تعلگ بالنص وما تنعدل إلا أهزها", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي تعلگ بالنص"}]}
+{"lang": "ar", "text": "فجأة ركبتي تنطوي من تحتي وأكاد أوگع", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي تنطوي من تحتي"}]}
+{"lang": "ar", "text": "ركبتي بتعلق وما بقدر افردها", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي بتعلق"}]}
+{"lang": "ar", "text": "كاحلي يفلت مني ويلتوي من بعد الالتواء الأول", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "كاحلي يفلت مني"}, {"symptom_id": "injury", "status": "present", "quote": "الالتواء الأول"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: انقفال المفصل أو خذلانه؟", "text": "ركبتي تفلت مرات وأنا ماشي", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ركبتي تفلت"}]}
+{"lang": "ar", "text": "ركبتي وارمة من الطوبة بس ما تنقفل ولا تخون", "items": [{"symptom_id": "swelling", "status": "present", "quote": "ركبتي وارمة"}, {"symptom_id": "joint_locking", "status": "absent", "quote": "ما تنقفل ولا تخون"}]}
+{"lang": "ar", "text": "لويت رجلي وما أكدر أدوس عليها أبد", "items": [{"symptom_id": "injury", "status": "present", "quote": "لويت رجلي"}, {"symptom_id": "cannot_bear_weight", "status": "present", "quote": "ما أكدر أدوس عليها"}]}
+{"lang": "ar", "text": "حجلت للبيت على رجل وحدة", "items": [{"symptom_id": "cannot_bear_weight", "status": "present", "quote": "حجلت للبيت على رجل وحدة"}]}
+{"lang": "ar", "text": "أمي وگعت وهسه ما تكدر توگف على رجلها", "items": [{"symptom_id": "injury", "status": "present", "quote": "وگعت"}, {"symptom_id": "cannot_bear_weight", "status": "present", "quote": "ما تكدر توگف على رجلها"}]}
+{"lang": "ar", "text": "شالوني من الملعب، ما أگدر أحط رجلي على الگاع", "items": [{"symptom_id": "cannot_bear_weight", "status": "present", "quote": "ما أگدر أحط رجلي على الگاع"}]}
+{"lang": "ar", "text": "لا أستطيع المشي بعد السقوط على الدرج", "items": [{"symptom_id": "cannot_bear_weight", "status": "present", "quote": "لا أستطيع المشي"}, {"symptom_id": "injury", "status": "present", "quote": "السقوط على الدرج"}]}
+{"lang": "ar", "text": "كاحلي يوجعني من تزحلقت بس أكدر أمشي عليه", "items": [{"symptom_id": "pain", "status": "present", "quote": "كاحلي يوجعني"}, {"symptom_id": "injury", "status": "present", "quote": "تزحلقت"}, {"symptom_id": "cannot_bear_weight", "status": "absent", "quote": "أكدر أمشي عليه"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: لا يستطيع الوقوف أو المشي عليها؟", "text": "لا أمشي عليها عادي بس توجع", "items": [{"symptom_id": "cannot_bear_weight", "status": "absent", "quote": "أمشي عليها عادي"}, {"symptom_id": "pain", "status": "present", "quote": "توجع"}]}
+{"lang": "ar", "text": "صرت أعرج شوية من المباراة ورجلي توجعني", "items": [{"symptom_id": "pain", "status": "present", "quote": "رجلي توجعني"}]}
+{"lang": "ar", "text": "توجعني من أمشي خصوصاً على الدرج", "items": [{"symptom_id": "pain", "status": "present", "quote": "توجعني من أمشي"}]}
+{"lang": "ar", "text": "التوت رجلي أمس، شنو الأحسن أمشي عليها لو أرتاح؟", "items": [{"symptom_id": "injury", "status": "present", "quote": "التوت رجلي"}]}
+{"lang": "ar", "text": "إصبعي صار معوج لبرا بعد ما ضربته الطوبة", "items": [{"symptom_id": "deformity", "status": "present", "quote": "إصبعي صار معوج"}, {"symptom_id": "injury", "status": "present", "quote": "ضربته الطوبة"}]}
+{"lang": "ar", "text": "كتفي مو بمكانه، شكله نازل ومربع", "items": [{"symptom_id": "deformity", "status": "present", "quote": "كتفي مو بمكانه"}]}
+{"lang": "ar", "text": "رسغي صار شكله غريب من وگعت على ايدي", "items": [{"symptom_id": "deformity", "status": "present", "quote": "رسغي صار شكله غريب"}, {"symptom_id": "injury", "status": "present", "quote": "وگعت على ايدي"}]}
+{"lang": "ar", "text": "صابونة ركبته طلعت على الجنب", "items": [{"symptom_id": "deformity", "status": "present", "quote": "صابونة ركبته طلعت على الجنب"}]}
+{"lang": "ar", "text": "يوجد تشوه واضح في ساقه بعد الحادث", "items": [{"symptom_id": "deformity", "status": "present", "quote": "تشوه واضح"}, {"symptom_id": "injury", "status": "present", "quote": "الحادث"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: تشوّه أو خروج من المكان؟", "text": "اي الإصبع شكله ملوي", "items": [{"symptom_id": "deformity", "status": "present", "quote": "الإصبع شكله ملوي"}]}
+{"lang": "ar", "text": "وگعت وصار عندي زرگة بس رجلي شكلها طبيعي", "items": [{"symptom_id": "injury", "status": "present", "quote": "وگعت"}, {"symptom_id": "deformity", "status": "absent", "quote": "رجلي شكلها طبيعي"}]}
+{"lang": "ar", "text": "سمعت صوت مثل الغصن ينكسر من وگعت", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "صوت مثل الغصن ينكسر"}, {"symptom_id": "injury", "status": "present", "quote": "وگعت"}]}
+{"lang": "ar", "text": "ركبتي سوت طگ بالملعب والكل سمعها", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "ركبتي سوت طگ"}]}
+{"lang": "ar", "text": "حسيت شي فگع برجلي وسمعت الصوت", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "فگع برجلي"}]}
+{"lang": "ar", "text": "سمعت طقة لما لويت كاحلي", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "سمعت طقة"}, {"symptom_id": "injury", "status": "present", "quote": "لويت كاحلي"}]}
+{"lang": "ar", "text": "سمعت فرقعة بإيدي لما وقعت", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "سمعت فرقعة"}, {"symptom_id": "injury", "status": "present", "quote": "وقعت"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: سماع صوت طقة عند الإصابة؟", "text": "اي سمعت صوت قوي", "items": [{"symptom_id": "crack_sound", "status": "present", "quote": "سمعت صوت قوي"}]}
+{"lang": "ar", "text": "لويت رجلي وورمت بس ما سمعت أي صوت", "items": [{"symptom_id": "injury", "status": "present", "quote": "لويت رجلي"}, {"symptom_id": "swelling", "status": "present", "quote": "ورمت"}, {"symptom_id": "crack_sound", "status": "absent", "quote": "ما سمعت أي صوت"}]}
+{"lang": "ar", "text": "ركبتي تطقطق من سنين لما أصعد الدرج", "items": []}
+{"lang": "ar", "text": "ظهري ذابحني وما أحس لما أتمسح بالحمام", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري ذابحني"}, {"symptom_id": "saddle_bladder", "status": "present", "quote": "ما أحس لما أتمسح"}]}
+{"lang": "ar", "text": "بلت على نفسي اليوم وما حسيت", "items": [{"symptom_id": "saddle_bladder", "status": "present", "quote": "بلت على نفسي اليوم وما حسيت"}]}
+{"lang": "ar", "text": "المنطقة اللي أگعد عليها كلها مخدّرة", "items": [{"symptom_id": "saddle_bladder", "status": "present", "quote": "المنطقة اللي أگعد عليها كلها مخدّرة"}]}
+{"lang": "ar", "text": "من مشكلة الديسك ما أعرف إذا أريد أروح للحمام", "items": [{"symptom_id": "saddle_bladder", "status": "present", "quote": "ما أعرف إذا أريد أروح للحمام"}]}
+{"lang": "ar", "text": "لا أستطيع التحكم في البول منذ أمس مع ألم شديد في الظهر", "items": [{"symptom_id": "saddle_bladder", "status": "present", "quote": "لا أستطيع التحكم في البول"}, {"symptom_id": "pain", "status": "present", "quote": "ألم شديد في الظهر"}]}
+{"lang": "ar", "text": "أبوي صار ما يمسك نفسه ويسوي على روحه من طاح على ظهره", "items": [{"symptom_id": "saddle_bladder", "status": "present", "quote": "ما يمسك نفسه ويسوي على روحه"}, {"symptom_id": "injury", "status": "present", "quote": "طاح على ظهره"}]}
+{"lang": "ar", "text": "ظهري يوجعني هواية بس ما عندي خدر تحت والبول طبيعي", "items": [{"symptom_id": "pain", "status": "present", "quote": "ظهري يوجعني"}, {"symptom_id": "saddle_bladder", "status": "absent", "quote": "ما عندي خدر تحت"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: خدر حول الأعضاء التناسلية أو مشاكل جديدة في التحكم بالبول أو البراز؟", "text": "لا، كلشي طبيعي تحت", "items": [{"symptom_id": "saddle_bladder", "status": "absent", "quote": "كلشي طبيعي تحت"}]}
+{"lang": "ar", "text": "صرت أبول هواية وبيه حرگة", "items": [{"symptom_id": "urinary_frequency", "status": "present", "quote": "أبول هواية"}, {"symptom_id": "urinary_burning", "status": "present", "quote": "حرگة"}]}
+{"lang": "ar", "text": "سمعت إن الانزلاق الغضروفي يأثر على البول، صحيح؟", "items": []}
+{"lang": "ar", "text": "ابني فجأة تخشب وصار ينتفض وعيونه مقلوبة", "items": [{"symptom_id": "seizure", "status": "present", "quote": "صار ينتفض وعيونه مقلوبة"}]}
+{"lang": "ar", "text": "أخوي صار يرجف كله وطلع الزبد من حلگه وما يرد علينا", "items": [{"symptom_id": "seizure", "status": "present", "quote": "يرجف كله وطلع الزبد من حلگه"}]}
+{"lang": "ar", "text": "جاتها نوبة صرع الصبح وهسه نعسانة هواية", "items": [{"symptom_id": "seizure", "status": "present", "quote": "نوبة صرع"}, {"symptom_id": "confusion", "status": "present", "quote": "نعسانة هواية"}]}
+{"lang": "ar", "text": "ولدي صار يرتعش ويرفس بيديه وريوله وما يرد", "items": [{"symptom_id": "seizure", "status": "present", "quote": "يرتعش ويرفس بيديه وريوله"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: نوبة تشنج؟", "text": "اي البارحة بالليل، صار يرجف ويعض لسانه", "items": [{"symptom_id": "seizure", "status": "present", "quote": "صار يرجف ويعض لسانه"}]}
+{"lang": "ar", "text": "أصيب والدي بتشنجات قبل ساعة", "items": [{"symptom_id": "seizure", "status": "present", "quote": "تشنجات"}]}
+{"lang": "ar", "text": "أغمى عليّ بالشغل بس ما صار عندي تشنج ولا رجفة", "items": [{"symptom_id": "faint", "status": "present", "quote": "أغمى عليّ"}, {"symptom_id": "seizure", "status": "absent", "quote": "ما صار عندي تشنج"}]}
+{"lang": "ar", "text": "كان عندي صرع وأنا صغير بس من زمان ما صار شي، هسه بس صداع", "items": [{"symptom_id": "headache", "status": "present", "quote": "صداع"}]}
+{"lang": "ar", "text": "أرجف من البرد وحرارتي ٣٩", "items": [{"symptom_id": "fever", "status": "present", "quote": "حرارتي ٣٩"}]}
+{"lang": "ar", "text": "جاتني نوبة ضحك بالصف وبطني صار يوجعني", "items": [{"symptom_id": "pain", "status": "present", "quote": "بطني صار يوجعني"}]}
+{"lang": "ar", "text": "اخوي عنده صرع، ممكن يكون وراثي؟ آني بس عندي دوخة", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دوخة"}]}

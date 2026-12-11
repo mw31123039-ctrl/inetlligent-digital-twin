@@ -1,0 +1,32 @@
+{"lang": "en", "question": "Have you also noticed this: Watery eyes?", "text": "yes they keep running when I'm outside", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "keep running"}]}
+{"lang": "en", "question": "Have you also noticed this: High temperature (fever)?", "text": "no", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Dizziness?", "text": "a bit", "items": []}
+{"lang": "en", "question": "Did it start suddenly (within seconds to minutes) or gradually?", "text": "gradually, and now I'm also dizzy", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "also dizzy"}]}
+{"lang": "en", "question": "How long have you had it?", "text": "about 4 days, and since yesterday my throat is sore too", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "my throat is sore"}]}
+{"lang": "en", "question": "How bad is it from 0 (none) to 10 (worst imaginable)?", "text": "7", "items": []}
+{"lang": "en", "question": "How bad is it from 0 (none) to 10 (worst imaginable)?", "text": "like an 8, its bad enough that im throwing up", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "throwing up"}]}
+{"lang": "en", "question": "Does anything bring it on or make it worse?", "text": "walking makes it worse. also noticed my calf is swollen", "items": [{"symptom_id": "swelling", "status": "present", "quote": "calf is swollen"}]}
+{"lang": "en", "question": "Is it there all the time, or does it come and go?", "text": "comes and goes", "items": []}
+{"lang": "en", "question": "Which side is affected?", "text": "left", "items": []}
+{"lang": "en", "question": "What does it feel like?", "text": "like pressure, a heavy weight sitting on my chest", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "heavy weight sitting on my chest"}]}
+{"lang": "en", "question": "Are you taking any medicines, including anything new or recently changed?", "text": "just started metformin last week", "items": []}
+{"lang": "en", "question": "Do you have any allergies to medicines or other things?", "text": "penicillin gives me hives", "items": []}
+{"lang": "en", "question": "Do you have any long-term conditions or past problems that might be related?", "text": "asthma since i was a kid", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Shortness of breath?", "text": "not really", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Feeling sick (nausea)?", "text": "I threw up twice this morning actually", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "threw up twice"}]}
+{"lang": "en", "question": "Have you also noticed this: Numbness or tingling?", "text": "yes my fingertips go numb", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "fingertips go numb"}]}
+{"lang": "en", "question": "Have you also noticed this: Cough?", "text": "no cough but my chest feels tight", "items": [{"symptom_id": "cough", "status": "absent", "quote": "no cough"}, {"symptom_id": "chest_pain", "status": "present", "quote": "chest feels tight"}]}
+{"lang": "en", "question": "In your own words, what is bothering you about your Skin?", "text": "itchy dry patches on my elbows that crack and bleed a little", "items": [{"symptom_id": "itch", "status": "present", "quote": "itchy"}, {"symptom_id": "rash", "status": "present", "quote": "dry patches on my elbows"}]}
+{"lang": "en", "question": "In your own words, what is bothering you about your Ears?", "text": "constant ringing in my right ear and it feels blocked", "items": [{"symptom_id": "hearing_change", "status": "present", "quote": "ringing in my right ear"}]}
+{"lang": "en", "question": "Since it started, is it getting better, worse, or staying the same?", "text": "worse, the swelling has spread to my whole hand", "items": [{"symptom_id": "swelling", "status": "present", "quote": "the swelling has spread"}]}
+{"lang": "en", "question": "Which part exactly?", "text": "just under my ribs on the right, its tender when I press there", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "tender when I press there"}]}
+{"lang": "en", "question": "Have you also noticed this: Swelling?", "text": "yeah", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Fainting or passing out?", "text": "almost fainted when I stood up from the sofa", "items": [{"symptom_id": "faint", "status": "present", "quote": "almost fainted"}]}
+{"lang": "en", "question": "Before we continue — do you have any of these right now?", "text": "none of them", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Blurred or changed vision?", "text": "no my eyesight is fine, its just the headache", "items": [{"symptom_id": "blurred_vision", "status": "absent", "quote": "my eyesight is fine"}, {"symptom_id": "headache", "status": "present", "quote": "the headache"}]}
+{"lang": "en", "question": "In your own words, what is bothering you about your Mouth & teeth?", "text": "bad breath and my gums bleed when i floss", "items": [{"symptom_id": "bad_taste_breath", "status": "present", "quote": "bad breath"}, {"symptom_id": "gum_bleeding", "status": "present", "quote": "gums bleed"}]}
+{"lang": "en", "question": "Have you also noticed this: Stiff neck?", "text": "my neck is ok, its my lower back thats stiff", "items": [{"symptom_id": "stiff_neck", "status": "absent", "quote": "my neck is ok"}, {"symptom_id": "stiffness", "status": "present", "quote": "lower back thats stiff"}]}
+{"lang": "en", "question": "How long have you had it?", "text": "since tuesday", "items": []}
+{"lang": "en", "question": "Have you also noticed this: Light sensitivity?", "text": "maybe? not sure", "items": []}
+{"lang": "en", "question": "Is it there all the time, or does it come and go?", "text": "all the time, and now my knee keeps locking too", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "knee keeps locking"}]}
+{"lang": "en", "question": "Have you also noticed this: Rash?", "text": "no rash but my skin is really itchy", "items": [{"symptom_id": "rash", "status": "absent", "quote": "no rash"}, {"symptom_id": "itch", "status": "present", "quote": "skin is really itchy"}]}

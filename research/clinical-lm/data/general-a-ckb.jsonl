@@ -1,0 +1,118 @@
+{"lang": "ckb", "text": "کەمەرم زۆر دێشێ، بە زەحمەت لە جێگا هەڵدەستم", "items": [{"symptom_id": "pain", "status": "present", "quote": "کەمەرم زۆر دێشێ"}]}
+{"lang": "ckb", "text": "ئەژنۆکانم دێشن هەموو بەیانییەک و بۆ ماوەی سەعاتێک ڕەق دەبن", "items": [{"symptom_id": "pain", "status": "present", "quote": "ئەژنۆکانم دێشن"}, {"symptom_id": "stiffness", "status": "present", "quote": "ڕەق دەبن"}]}
+{"lang": "ckb", "text": "سکم ئەیەشێ لە نیوەڕۆوە و سکچوونیشم هەیە", "items": [{"symptom_id": "pain", "status": "present", "quote": "سکم ئەیەشێ"}, {"symptom_id": "diarrhoea", "status": "present", "quote": "سکچوونیشم هەیە"}]}
+{"lang": "ckb", "text": "هەموو لەشم شکاوە وەک ئەوەی لێیان دابم", "items": [{"symptom_id": "pain", "status": "present", "quote": "هەموو لەشم شکاوە"}]}
+{"lang": "ckb", "text": "لای ڕاستم وەک دەرزی تێی دەچەقێ کە هەناسە دەدەم", "items": [{"symptom_id": "pain", "status": "present", "quote": "وەک دەرزی تێی دەچەقێ"}]}
+{"lang": "ckb", "text": "ئازارێکی زۆرم لە شانی چەپمدا هەیە کە دەستم بەرز دەکەمەوە", "items": [{"symptom_id": "pain", "status": "present", "quote": "ئازارێکی زۆرم لە شانی چەپمدا"}]}
+{"lang": "ckb", "text": "گێژم و ئارەق دەکەمەوە بەڵام هیچ ئازارێکم نییە", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "گێژم"}, {"symptom_id": "sweating", "status": "present", "quote": "ئارەق دەکەمەوە"}, {"symptom_id": "pain", "status": "absent", "quote": "هیچ ئازارێکم نییە"}]}
+{"lang": "ckb", "text": "تەنها کە پەنجەی پێدا دەنێم دێشێ", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "کە پەنجەی پێدا دەنێم دێشێ"}]}
+{"lang": "ckb", "text": "گەرووم دەسووتێ و دێشێ لە دوو ڕۆژەوە", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "گەرووم دەسووتێ و دێشێ"}]}
+{"lang": "ckb", "text": "ددانم بە شەو زۆر دێشێ", "items": [{"symptom_id": "toothache", "status": "present", "quote": "ددانم بە شەو زۆر دێشێ"}]}
+{"lang": "ckb", "text": "لە بەیانییەوە سەرم وەک چەکوش لێدەدات", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرم وەک چەکوش لێدەدات"}]}
+{"lang": "ckb", "text": "سەرم خەریکە دەتەقێتەوە و ڕووناکی بێزارم دەکات", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرم خەریکە دەتەقێتەوە"}, {"symptom_id": "light_sensitivity", "status": "present", "quote": "ڕووناکی بێزارم دەکات"}]}
+{"lang": "ckb", "text": "لاجانگەکانم لێدەدەن، وەک ئەوەی پەتێک بە دەوری سەرمدا بەسترابێت", "items": [{"symptom_id": "headache", "status": "present", "quote": "لاجانگەکانم لێدەدەن"}]}
+{"lang": "ckb", "text": "سەرئێشەیەکی زۆرم هەیە و دڵم تێکدەچێ", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرئێشەیەکی زۆرم هەیە"}, {"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکدەچێ"}]}
+{"lang": "ckb", "text": "سەرم ئەیەشێ و پەنادۆڵیش کاری نەکرد", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرم ئەیەشێ"}]}
+{"lang": "ckb", "text": "لە دوێنێوە ژانەسەرم هەیە", "items": [{"symptom_id": "headache", "status": "present", "quote": "ژانەسەرم هەیە"}]}
+{"lang": "ckb", "text": "پلەی گەرمیم 38ە و لەشم دەیەشێ بەڵام سەرم نایەشێ", "items": [{"symptom_id": "fever", "status": "present", "quote": "پلەی گەرمیم 38ە"}, {"symptom_id": "pain", "status": "present", "quote": "لەشم دەیەشێ"}, {"symptom_id": "headache", "status": "absent", "quote": "سەرم نایەشێ"}]}
+{"lang": "ckb", "text": "کە بە خێرایی هەڵدەستم سەرم دەسووڕێتەوە", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم دەسووڕێتەوە"}]}
+{"lang": "ckb", "text": "ئەم کارەی دایرە بووەتە سەرئێشە بۆم، جگە لەوە کۆکەیەکم هەیە لە هەفتەیەکەوە", "items": [{"symptom_id": "cough", "status": "present", "quote": "کۆکەیەکم هەیە"}]}
+{"lang": "ckb", "text": "سەرم بەر دەرگای ئۆتۆمبێلەکە کەوت", "items": [{"symptom_id": "injury", "status": "present", "quote": "سەرم بەر دەرگای ئۆتۆمبێلەکە کەوت"}]}
+{"lang": "ckb", "text": "لەشم وەک ئاگر داگیرساوە و لە ژێر بەتانییەوە دەلەرزم", "items": [{"symptom_id": "fever", "status": "present", "quote": "لەشم وەک ئاگر داگیرساوە"}]}
+{"lang": "ckb", "text": "بەیانی گەرمیم پێوا، 39.2 بوو", "items": [{"symptom_id": "fever", "status": "present", "quote": "گەرمیم پێوا، 39.2 بوو"}]}
+{"lang": "ckb", "text": "لە دوێنێوە حەرارەتم هەیە و گەرووم دێشێ", "items": [{"symptom_id": "fever", "status": "present", "quote": "حەرارەتم هەیە"}, {"symptom_id": "sore_throat", "status": "present", "quote": "گەرووم دێشێ"}]}
+{"lang": "ckb", "text": "بۆ کچەکەم دەنووسم، شەش ساڵە، لەشی گڕی گرتووە و هیچ ناخوات، 38.8 بوو", "items": [{"symptom_id": "fever", "status": "present", "quote": "لەشی گڕی گرتووە"}]}
+{"lang": "ckb", "text": "تام هەیە و لەرزم دێت", "items": [{"symptom_id": "fever", "status": "present", "quote": "تام هەیە"}]}
+{"lang": "ckb", "text": "تەمپەرەچەرم بەرزە، 38.5", "items": [{"symptom_id": "fever", "status": "present", "quote": "تەمپەرەچەرم بەرزە"}]}
+{"lang": "ckb", "text": "لە نیوەشەوەوە سێ جار ڕشاومەتەوە، بەڵام تام نییە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "سێ جار ڕشاومەتەوە"}, {"symptom_id": "fever", "status": "absent", "quote": "تام نییە"}]}
+{"lang": "ckb", "text": "هەست دەکەم کەمێک گەرمم، نازانم تامە یان نا، لووتیشم گیراوە", "items": [{"symptom_id": "nasal_congestion", "status": "present", "quote": "لووتیشم گیراوە"}]}
+{"lang": "ckb", "text": "مێردەکەم هەفتەی ڕابردوو تای هەبوو، ئێستا من کۆکەم هەیە", "items": [{"symptom_id": "cough", "status": "present", "quote": "من کۆکەم هەیە"}]}
+{"lang": "ckb", "text": "لە بەیانییەوە دڵم تێکەڵ دێت", "items": [{"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکەڵ دێت"}]}
+{"lang": "ckb", "text": "گەدەم سەرەوژێر بووە و ناتوانم سەیری خواردن بکەم", "items": [{"symptom_id": "nausea", "status": "present", "quote": "گەدەم سەرەوژێر بووە"}]}
+{"lang": "ckb", "text": "هەست دەکەم ئێستا دەڕشێمەوە", "items": [{"symptom_id": "nausea", "status": "present", "quote": "هەست دەکەم ئێستا دەڕشێمەوە"}]}
+{"lang": "ckb", "text": "بۆنی خواردن دڵم تێکەڵ دەکات، سێ ڕۆژە وام", "items": [{"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکەڵ دەکات"}]}
+{"lang": "ckb", "text": "هێڵنجم هەیە و سەرم گێژ دەخوات", "items": [{"symptom_id": "nausea", "status": "present", "quote": "هێڵنجم هەیە"}, {"symptom_id": "dizziness", "status": "present", "quote": "سەرم گێژ دەخوات"}]}
+{"lang": "ckb", "text": "دوای هەموو ژەمێک سنگم دەسووتێتەوە بەڵام هێڵنجم نییە", "items": [{"symptom_id": "heartburn", "status": "present", "quote": "سنگم دەسووتێتەوە"}, {"symptom_id": "nausea", "status": "absent", "quote": "هێڵنجم نییە"}]}
+{"lang": "ckb", "text": "لە سەعات سێی شەوەوە بەردەوام دەڕشێمەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "بەردەوام دەڕشێمەوە"}]}
+{"lang": "ckb", "text": "هەرچی دەخۆم بە دەممدا دێتەوە دەرەوە، تەنانەت ئاویش", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "هەرچی دەخۆم بە دەممدا دێتەوە دەرەوە"}]}
+{"lang": "ckb", "text": "منداڵەکەم ئەمڕۆ چوار جار ڕشاوەتەوە و سکیشی دەچێت", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "چوار جار ڕشاوەتەوە"}, {"symptom_id": "diarrhoea", "status": "present", "quote": "سکیشی دەچێت"}]}
+{"lang": "ckb", "text": "نانی ئێوارەم هەمووی هاتەوە دەرەوە و هێشتا خراپم", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "هەمووی هاتەوە دەرەوە"}]}
+{"lang": "ckb", "text": "ڕشانەوە و سکچوونم هەیە لە دوای ئەو کەبابەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "ڕشانەوە"}, {"symptom_id": "diarrhoea", "status": "present", "quote": "سکچوونم هەیە"}]}
+{"lang": "ckb", "text": "دوو جار ئاوی زەردم لێ هاتەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "ئاوی زەردم لێ هاتەوە"}]}
+{"lang": "ckb", "text": "هەموو بەیانی هێڵنجم هەبوو بەڵام نەڕشامەوە", "items": [{"symptom_id": "nausea", "status": "present", "quote": "هێڵنجم هەبوو"}, {"symptom_id": "vomiting", "status": "absent", "quote": "نەڕشامەوە"}]}
+{"lang": "ckb", "text": "کە سەیری خواردن دەکەم خەریکە بڕشێمەوە", "items": [{"symptom_id": "nausea", "status": "present", "quote": "خەریکە بڕشێمەوە"}]}
+{"lang": "ckb", "text": "براکەم هەموو شەو دەڕشایەوە، من تەنها سکم دێشێ", "items": [{"symptom_id": "pain", "status": "present", "quote": "سکم دێشێ"}]}
+{"lang": "ckb", "text": "شەوان کە بەئاگا دێم کراسەکەم تەڕ و شەڵاڵە", "items": [{"symptom_id": "sweating", "status": "present", "quote": "کراسەکەم تەڕ و شەڵاڵە"}]}
+{"lang": "ckb", "text": "پێستم سارد و شێدارە", "items": [{"symptom_id": "sweating", "status": "present", "quote": "پێستم سارد و شێدارە"}]}
+{"lang": "ckb", "text": "بە دانیشتنیش ئاو لە لەشم دەتکێت و دڵم خێرا لێدەدات", "items": [{"symptom_id": "sweating", "status": "present", "quote": "ئاو لە لەشم دەتکێت"}, {"symptom_id": "palpitations", "status": "present", "quote": "دڵم خێرا لێدەدات"}]}
+{"lang": "ckb", "text": "لە سەعات دەی بەیانییەوە جلەکانم خووساون و هیچ کارێکیش ناکەم", "items": [{"symptom_id": "sweating", "status": "present", "quote": "جلەکانم خووساون"}]}
+{"lang": "ckb", "text": "شەوانە زۆر ئارەق دەکەمەوە", "items": [{"symptom_id": "sweating", "status": "present", "quote": "زۆر ئارەق دەکەمەوە"}]}
+{"lang": "ckb", "text": "سنگم گوشراوە بەڵام ئارەقم نەکردۆتەوە", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "سنگم گوشراوە"}, {"symptom_id": "sweating", "status": "absent", "quote": "ئارەقم نەکردۆتەوە"}]}
+{"lang": "ckb", "text": "لە حەمامەکەدا چەند چرکەیەک بێهۆش بووم", "items": [{"symptom_id": "faint", "status": "present", "quote": "بێهۆش بووم"}]}
+{"lang": "ckb", "text": "لە بازاڕەکە خەریک بوو بێهۆش بم، دەستم بە دیوارەکەوە گرت", "items": [{"symptom_id": "faint", "status": "present", "quote": "خەریک بوو بێهۆش بم"}]}
+{"lang": "ckb", "text": "ئەمڕۆ لە سەر کار لە هۆش خۆم چووم، هاوڕێکەم وتی نزیکەی خولەکێک", "items": [{"symptom_id": "faint", "status": "present", "quote": "لە هۆش خۆم چووم"}]}
+{"lang": "ckb", "text": "دایکم دوای ئەوەی لە ئاودەست هەستا بۆ ماوەیەک هۆشی لە دەست دا، ئێستا قسە دەکات", "items": [{"symptom_id": "faint", "status": "present", "quote": "هۆشی لە دەست دا"}]}
+{"lang": "ckb", "text": "دوێنێ لە مزگەوت بوورامەوە", "items": [{"symptom_id": "faint", "status": "present", "quote": "بوورامەوە"}]}
+{"lang": "ckb", "text": "دوای خوێن بەخشین بۆ چەند چرکەیەک هیچم لە خۆم نەزانی", "items": [{"symptom_id": "faint", "status": "present", "quote": "هیچم لە خۆم نەزانی"}]}
+{"lang": "ckb", "text": "سەرم زۆر گێژ دەخوات بەڵام بێهۆش نەبووم", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم زۆر گێژ دەخوات"}, {"symptom_id": "faint", "status": "absent", "quote": "بێهۆش نەبووم"}]}
+{"lang": "ckb", "text": "کە بە پەلە هەڵدەستم سەرم سووک دەبێت", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم سووک دەبێت"}]}
+{"lang": "ckb", "text": "خەریک بوو بێهۆش بم کە نرخی دەرمانەکانم بینی هاهاها، هەرچۆنێک بێ کۆکەکەم هێشتا ماوە", "items": [{"symptom_id": "cough", "status": "present", "quote": "کۆکەکەم هێشتا ماوە"}]}
+{"lang": "ckb", "text": "باوکم نازانێ ئەمڕۆ چ ڕۆژێکە و هەر دەپرسێ لە کوێین", "items": [{"symptom_id": "confusion", "status": "present", "quote": "نازانێ ئەمڕۆ چ ڕۆژێکە"}]}
+{"lang": "ckb", "text": "لە بەیانییەوە قسەی بێ سەروبەر دەکات و نازانێ لە کوێیە", "items": [{"symptom_id": "confusion", "status": "present", "quote": "نازانێ لە کوێیە"}]}
+{"lang": "ckb", "text": "داپیرەم زۆر خەوی دێت و بە زەحمەت بەئاگای دێنینەوە", "items": [{"symptom_id": "confusion", "status": "present", "quote": "بە زەحمەت بەئاگای دێنینەوە"}]}
+{"lang": "ckb", "text": "هۆشی لای خۆی نییە، چاوی لە بۆشایی بڕیوە و ناوی خوشکەکەمم لێ دەنێت", "items": [{"symptom_id": "confusion", "status": "present", "quote": "هۆشی لای خۆی نییە"}]}
+{"lang": "ckb", "text": "هەست دەکەم مێشکم تێکچووە و ناتوانم بیر بکەمەوە، سەریشم دێشێ", "items": [{"symptom_id": "confusion", "status": "present", "quote": "مێشکم تێکچووە"}, {"symptom_id": "headache", "status": "present", "quote": "سەریشم دێشێ"}]}
+{"lang": "ckb", "text": "باپیرم لە دوێنێوە سەرلێشێواوە", "items": [{"symptom_id": "confusion", "status": "present", "quote": "سەرلێشێواوە"}]}
+{"lang": "ckb", "text": "تای زۆری هەیە بەڵام سەرلێشێواو نییە، ئاسایی قسە دەکات", "items": [{"symptom_id": "fever", "status": "present", "quote": "تای زۆری هەیە"}, {"symptom_id": "confusion", "status": "absent", "quote": "سەرلێشێواو نییە"}]}
+{"lang": "ckb", "text": "سەرم لێ شێواوە بەم هەموو دەرمانانە، نازانم چەند ئیبوبروفین بخۆم، پشتم هێشتا دێشێ", "items": [{"symptom_id": "pain", "status": "present", "quote": "پشتم هێشتا دێشێ"}]}
+{"lang": "ckb", "text": "لە ئیشکگرتنی شەو کەمێک ماندووم و چاوەکانم وشکن", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "چاوەکانم وشکن"}]}
+{"lang": "ckb", "text": "کە لە جێگاکەدا وەردەگەڕێم ژوورەکە بە دەورمدا دەسووڕێتەوە", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "ژوورەکە بە دەورمدا دەسووڕێتەوە"}]}
+{"lang": "ckb", "text": "دنیا لە بەرچاوم دەخولێتەوە و هاوسەنگیم نییە", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "دنیا لە بەرچاوم دەخولێتەوە"}]}
+{"lang": "ckb", "text": "هەر کە هەڵدەستم سەرم دەخولێتەوە و چاوم لێڵ دەبێت", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم دەخولێتەوە"}, {"symptom_id": "blurred_vision", "status": "present", "quote": "چاوم لێڵ دەبێت"}]}
+{"lang": "ckb", "text": "سەرم گێژە و گوێم زرینگەی دێت", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم گێژە"}, {"symptom_id": "hearing_change", "status": "present", "quote": "گوێم زرینگەی دێت"}]}
+{"lang": "ckb", "text": "سەرسووڕانێکی وام هەبوو لەسەر زەوی دانیشتم", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرسووڕانێکی وام هەبوو"}]}
+{"lang": "ckb", "text": "وەک ئەوەی لەسەر بەلەم بم، هەموو شتێک لە دەورم دەجووڵێت", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "هەموو شتێک لە دەورم دەجووڵێت"}]}
+{"lang": "ckb", "text": "سەرم ناسووڕێتەوە، تەنها سەرئێشەکە ناڕوات", "items": [{"symptom_id": "dizziness", "status": "absent", "quote": "سەرم ناسووڕێتەوە"}, {"symptom_id": "headache", "status": "present", "quote": "سەرئێشەکە ناڕوات"}]}
+{"lang": "ckb", "text": "کاتێ لە شۆستەکە دابەزیم قوڵەپێم وەرگەڕا", "items": [{"symptom_id": "injury", "status": "present", "quote": "قوڵەپێم وەرگەڕا"}]}
+{"lang": "ckb", "text": "دوێنێ لە پایسکلەکە کەوتمە خوارەوە، ئەژنۆم ڕووشاوە و ئاوساوە", "items": [{"symptom_id": "injury", "status": "present", "quote": "لە پایسکلەکە کەوتمە خوارەوە"}, {"symptom_id": "swelling", "status": "present", "quote": "ئاوساوە"}]}
+{"lang": "ckb", "text": "لە یاریدا تۆپەکە بەر دەموچاوم کەوت", "items": [{"symptom_id": "injury", "status": "present", "quote": "تۆپەکە بەر دەموچاوم کەوت"}]}
+{"lang": "ckb", "text": "لە چێشتخانەکە خلیسکام و بە دەستدا کەوتم، زۆر دێشێ", "items": [{"symptom_id": "injury", "status": "present", "quote": "خلیسکام"}, {"symptom_id": "pain", "status": "present", "quote": "زۆر دێشێ"}]}
+{"lang": "ckb", "text": "کە کارتۆنێکی قورسم هەڵگرت شتێک لە پشتم ترازا", "items": [{"symptom_id": "injury", "status": "present", "quote": "شتێک لە پشتم ترازا"}]}
+{"lang": "ckb", "text": "کاتی پەڕینەوەی شەقام ئۆتۆمبێلێک لێیدام", "items": [{"symptom_id": "injury", "status": "present", "quote": "ئۆتۆمبێلێک لێیدام"}]}
+{"lang": "ckb", "text": "دەستم بە چەقۆ بڕی کاتی پیاز وردکردن", "items": [{"symptom_id": "injury", "status": "present", "quote": "دەستم بە چەقۆ بڕی"}]}
+{"lang": "ckb", "text": "ئەژنۆم بێ هۆ دێشێ، نەکەوتووم و هیچ زەبرێکی بەرنەکەوتووە", "items": [{"symptom_id": "pain", "status": "present", "quote": "ئەژنۆم بێ هۆ دێشێ"}, {"symptom_id": "injury", "status": "absent", "quote": "نەکەوتووم"}]}
+{"lang": "ckb", "text": "لەسەر مێزەکە کەوتمە خەو و بە ملێکی ڕەقەوە هەستام", "items": [{"symptom_id": "stiff_neck", "status": "present", "quote": "ملێکی ڕەقەوە"}]}
+{"lang": "ckb", "text": "کە دە ساڵان بووم دەستم شکا، ئێستا لە سەرمادا هەمان دەست دێشێ", "items": [{"symptom_id": "pain", "status": "present", "quote": "هەمان دەست دێشێ"}]}
+{"lang": "ckb", "text": "دڵم شکاوە و شەوان خەوم لێ ناکەوێت", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ڕشانەوە؟", "text": "بەڵێ", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: سەرسووڕان؟", "text": "کەمێک", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: پلەی گەرمی بەرز (تا)؟", "text": "نەخێر", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ئارەقکردنەوە؟", "text": "بەڵێ، زۆربەی شەوان بە تەڕی هەڵدەستم", "items": [{"symptom_id": "sweating", "status": "present", "quote": "بە تەڕی هەڵدەستم"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: بووران؟", "text": "نا، هەرگیز بێهۆش نەبووم", "items": [{"symptom_id": "faint", "status": "absent", "quote": "هەرگیز بێهۆش نەبووم"}]}
+{"lang": "ckb", "question": "بە وشەی خۆت، چی لە سەردا بێزارت دەکات؟", "text": "وەک ئەوەی پەتێک بە دەوری سەرمدا توند کرابێت، ئێواران خراپتر دەبێت", "items": [{"symptom_id": "headache", "status": "present", "quote": "پەتێک بە دەوری سەرمدا توند کرابێت"}]}
+{"lang": "ckb", "question": "هەستەکەی چۆنە؟", "text": "ئێشێکی کز لە خوارەوەی سکم کە دێت و دەڕوات", "items": [{"symptom_id": "pain", "status": "present", "quote": "ئێشێکی کز لە خوارەوەی سکم"}]}
+{"lang": "ckb", "question": "هیچ شتێک هەیە بیهێنێت یان خراپتری بکات؟", "text": "کە بە خێرایی هەڵدەستم ژوورەکە دەسووڕێتەوە", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "ژوورەکە دەسووڕێتەوە"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: سەرلێشێواوی یان خەواڵوویی نوێ؟", "text": "بەڵێ، لە ناو قسەدا خەوی لێ دەکەوێت و کەس ناناسێتەوە", "items": [{"symptom_id": "confusion", "status": "present", "quote": "کەس ناناسێتەوە"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: هێڵنج؟", "text": "بەڵێ هەموو ڕۆژ دڵم تێکەڵ دێت بەڵام نەڕشاومەتەوە", "items": [{"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکەڵ دێت"}, {"symptom_id": "vomiting", "status": "absent", "quote": "نەڕشاومەتەوە"}]}
+{"lang": "ckb", "question": "بە وردی کام بەش؟", "text": "ژێر ئەژنۆی چەپم، لای دەرەوە", "items": []}
+{"lang": "ckb", "question": "توندییەکەی لە 0 (هیچ) تا 10 (خراپترین شێوە) چەندە؟", "text": "8، لە زۆرییەکەی دوو جار ڕشامەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "دوو جار ڕشامەوە"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: برین، کەوتن یان زەبر؟", "text": "ڕۆژی دووشەممە بەر گۆشەی مێزەکە کەوت", "items": [{"symptom_id": "injury", "status": "present", "quote": "بەر گۆشەی مێزەکە کەوت"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: سەرئێشە؟", "text": "زۆر نا", "items": []}
+{"lang": "ckb", "text": "سەرم لێدەدات، دڵم تێکەڵ دێت و ناتوانم سەیری ڕووناکی بکەم", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرم لێدەدات"}, {"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکەڵ دێت"}, {"symptom_id": "light_sensitivity", "status": "present", "quote": "ناتوانم سەیری ڕووناکی بکەم"}]}
+{"lang": "ckb", "text": "سەرم بەر دەرگای دۆڵابەکە کەوت، ئێستا گێژم و هێڵنجم دێت", "items": [{"symptom_id": "injury", "status": "present", "quote": "سەرم بەر دەرگای دۆڵابەکە کەوت"}, {"symptom_id": "dizziness", "status": "present", "quote": "گێژم"}, {"symptom_id": "nausea", "status": "present", "quote": "هێڵنجم دێت"}]}
+{"lang": "ckb", "text": "بۆ دایکم دەنووسم، 78 ساڵە، لە بەیانییەوە زۆر خەواڵووە، براکەمی نەناسییەوە، و گەرمییەکەی 38.6 بوو", "items": [{"symptom_id": "confusion", "status": "present", "quote": "براکەمی نەناسییەوە"}, {"symptom_id": "fever", "status": "present", "quote": "گەرمییەکەی 38.6 بوو"}]}
+{"lang": "ckb", "text": "سەعاتێک لەمەوبەر لە سەر پەیژەکە کەوتمە خوارەوە، سمتم زۆر دێشێ و پێستم سارد و تەڕە", "items": [{"symptom_id": "injury", "status": "present", "quote": "لە سەر پەیژەکە کەوتمە خوارەوە"}, {"symptom_id": "pain", "status": "present", "quote": "سمتم زۆر دێشێ"}, {"symptom_id": "sweating", "status": "present", "quote": "پێستم سارد و تەڕە"}]}
+{"lang": "ckb", "text": "هەموو شەو ئارەقەم لێ دەچۆڕێ و دەلەرزم، پلەی گەرمیم 38.9ە", "items": [{"symptom_id": "sweating", "status": "present", "quote": "ئارەقەم لێ دەچۆڕێ"}, {"symptom_id": "fever", "status": "present", "quote": "پلەی گەرمیم 38.9ە"}]}
+{"lang": "ckb", "text": "بێ وەستان دەڕشێمەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "بێ وەستان دەڕشێمەوە"}]}
+{"lang": "ckb", "text": "گێژ و ئارەقاوی", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "گێژ"}, {"symptom_id": "sweating", "status": "present", "quote": "ئارەقاوی"}]}
+{"lang": "ckb", "text": "دوێنێ لە ڕێگای هەولێر ڕووداوی هاتووچۆم بۆ ڕوویدا، ملم دێشێ و لەو کاتەوە سەرم دێشێ", "items": [{"symptom_id": "injury", "status": "present", "quote": "ڕووداوی هاتووچۆم بۆ ڕوویدا"}, {"symptom_id": "pain", "status": "present", "quote": "ملم دێشێ"}, {"symptom_id": "headache", "status": "present", "quote": "سەرم دێشێ"}]}
+{"lang": "ckb", "text": "کوڕەکەم 14 ساڵە، لە تۆپی پێدا سەری بەر شتێک کەوت، یەک جار ڕشایەوە و هەر هەمان پرسیار دووبارە دەکاتەوە", "items": [{"symptom_id": "injury", "status": "present", "quote": "سەری بەر شتێک کەوت"}, {"symptom_id": "vomiting", "status": "present", "quote": "یەک جار ڕشایەوە"}, {"symptom_id": "confusion", "status": "present", "quote": "هەمان پرسیار دووبارە دەکاتەوە"}]}
+{"lang": "ckb", "text": "تام نییە، ڕشانەوەش نییە، بەس سکم زۆر دێشێ", "items": [{"symptom_id": "fever", "status": "absent", "quote": "تام نییە"}, {"symptom_id": "vomiting", "status": "absent", "quote": "ڕشانەوەش نییە"}, {"symptom_id": "pain", "status": "present", "quote": "سکم زۆر دێشێ"}]}
+{"lang": "ckb", "text": "پێم وایە شەقیقەیە، بەڵام کێشەی سەرەکی ئەوەیە هەر دەڕشێمەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "هەر دەڕشێمەوە"}]}
+{"lang": "ckb", "text": "فشارم بەرزە و پشتی سەرم قورس و دێشێ", "items": [{"symptom_id": "headache", "status": "present", "quote": "پشتی سەرم قورس و دێشێ"}]}
+{"lang": "ckb", "text": "کچەکەم لە قوتابخانە بێهۆش بوو، ئێستا باشە", "items": [{"symptom_id": "faint", "status": "present", "quote": "بێهۆش بوو"}]}
+{"lang": "ckb", "text": "دکتۆر گیان سەرم ئێشێکی زۆری هەیە و زۆر dizzy م", "items": [{"symptom_id": "headache", "status": "present", "quote": "سەرم ئێشێکی زۆری هەیە"}, {"symptom_id": "dizziness", "status": "present", "quote": "dizzy"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ئازار؟", "text": "بەڵێ، دوای ڕۆیشتن پاژنەی پێم دێشێ", "items": [{"symptom_id": "pain", "status": "present", "quote": "پاژنەی پێم دێشێ"}]}
+{"lang": "ckb", "question": "چەندە ئەم کێشەیەت هەیە؟", "text": "لە هەینییەوە، و جار جار دەڕشێمەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "جار جار دەڕشێمەوە"}]}
+{"lang": "ckb", "question": "پێش ئەوەی بەردەوام بین — ئێستا هیچ کام لەمانەت هەیە؟", "text": "بێهۆش نەبووم، بەڵام سەرم لێ شێواوە کام دەرمان بخۆم", "items": [{"symptom_id": "faint", "status": "absent", "quote": "بێهۆش نەبووم"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: لاوازی؟", "text": "لاواز نیم، بەس سەرم زۆر دەسووڕێتەوە", "items": [{"symptom_id": "weakness", "status": "absent", "quote": "لاواز نیم"}, {"symptom_id": "dizziness", "status": "present", "quote": "سەرم زۆر دەسووڕێتەوە"}]}

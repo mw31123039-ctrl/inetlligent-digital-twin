@@ -1,0 +1,34 @@
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: فرمێسکڕشتن؟", "text": "بەڵێ، کە دەچمە دەرەوە فرمێسکیان لێدێت", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "فرمێسکیان لێدێت"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: پلەی گەرمی بەرز (تا)؟", "text": "نەخێر", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: سەرسووڕان؟", "text": "کەمێک", "items": []}
+{"lang": "ckb", "question": "لەناکاو دەستی پێکرد (لە چەند چرکە یان خولەکێکدا) یان وردە وردە؟", "text": "وردە وردە، ئێستاش سەرم دەسووڕێ", "items": [{"symptom_id": "dizziness", "status": "present", "quote": "سەرم دەسووڕێ"}]}
+{"lang": "ckb", "question": "چەندە ئەم کێشەیەت هەیە؟", "text": "چوار ڕۆژە، لە دوێنێشەوە گەرووم دێشێ", "items": [{"symptom_id": "sore_throat", "status": "present", "quote": "گەرووم دێشێ"}]}
+{"lang": "ckb", "question": "توندییەکەی لە 0 (هیچ) تا 10 (خراپترین شێوە) چەندە؟", "text": "٧", "items": []}
+{"lang": "ckb", "question": "توندییەکەی لە 0 (هیچ) تا 10 (خراپترین شێوە) چەندە؟", "text": "هەشت، ئەوەندە توندە کە ڕشامەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "ڕشامەوە"}]}
+{"lang": "ckb", "question": "هیچ شتێک هەیە بیهێنێت یان خراپتری بکات؟", "text": "کە دەڕۆم خراپتر دەبێت، تێبینیشم کرد پشتی قاچم ئاوساوە", "items": [{"symptom_id": "swelling", "status": "present", "quote": "پشتی قاچم ئاوساوە"}]}
+{"lang": "ckb", "question": "هەمیشە هەیە یان دێت و دەڕوات؟", "text": "دێت و دەڕوات", "items": []}
+{"lang": "ckb", "question": "کام لا تووش بووە؟", "text": "لای چەپ", "items": []}
+{"lang": "ckb", "question": "هەستەکەی چۆنە؟", "text": "وەک ئەوەی شتێکی قورس لەسەر سنگم بێت", "items": [{"symptom_id": "chest_pain", "status": "present", "quote": "شتێکی قورس لەسەر سنگم"}]}
+{"lang": "ckb", "question": "هیچ دەرمانێک بەکاردەهێنیت، لەوانە دەرمانی نوێ یان گۆڕاو؟", "text": "حەبی شەکرە دەخۆم، مێتفۆرمین", "items": []}
+{"lang": "ckb", "question": "هەستیاریت هەیە بەرامبەر دەرمان یان شتی تر؟", "text": "پەنسلین زیپکەم پێ دەدات", "items": []}
+{"lang": "ckb", "question": "هیچ نەخۆشییەکی درێژخایەن یان کێشەیەکی پێشووت هەیە کە پەیوەندیدار بێت؟", "text": "لە منداڵییەوە ڕەبوم هەیە", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: هەناسەتەنگی؟", "text": "زۆر نا", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: هێڵنج؟", "text": "ئەمڕۆ بەیانی دوو جار ڕشامەوە", "items": [{"symptom_id": "vomiting", "status": "present", "quote": "دوو جار ڕشامەوە"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: سڕبوون یان مێروولە؟", "text": "بەڵێ سەری پەنجەکانم سڕ دەبن", "items": [{"symptom_id": "numbness_tingling", "status": "present", "quote": "سەری پەنجەکانم سڕ دەبن"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: کۆکە؟", "text": "کۆکەم نییە بەڵام سنگم دەگوشرێ", "items": [{"symptom_id": "cough", "status": "absent", "quote": "کۆکەم نییە"}, {"symptom_id": "chest_pain", "status": "present", "quote": "سنگم دەگوشرێ"}]}
+{"lang": "ckb", "question": "بە وشەی خۆت، چی لە پێستدا بێزارت دەکات؟", "text": "پەڵەی وشک لەسەر ئانیشکەکانم دەخورێن و درز دەبەن", "items": [{"symptom_id": "rash", "status": "present", "quote": "پەڵەی وشک"}, {"symptom_id": "itch", "status": "present", "quote": "دەخورێن"}]}
+{"lang": "ckb", "question": "بە وشەی خۆت، چی لە گوێیەکاندا بێزارت دەکات؟", "text": "گوێی ڕاستم زرینگەی دێت و وەک ئەوەی گیرابێت وایە", "items": [{"symptom_id": "hearing_change", "status": "present", "quote": "گوێی ڕاستم زرینگەی دێت"}]}
+{"lang": "ckb", "question": "لەو کاتەوەی دەستی پێکردووە، باشتر دەبێت، خراپتر دەبێت یان وەک خۆیەتی؟", "text": "خراپتر دەبێت، ئاوسانەکە هەموو دەستمی گرتۆتەوە", "items": [{"symptom_id": "swelling", "status": "present", "quote": "ئاوسانەکە هەموو دەستمی گرتۆتەوە"}]}
+{"lang": "ckb", "question": "بە وردی کام بەش؟", "text": "ژێر پەراسووەکانی لای ڕاست، کە دەستی لێ دەدەم دێشێ", "items": [{"symptom_id": "tender_on_press", "status": "present", "quote": "کە دەستی لێ دەدەم دێشێ"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ئاوسان؟", "text": "بەڵێ", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: بووران؟", "text": "خەریک بوو ببوورێمەوە کە لە قەنەفەکە هەستام", "items": [{"symptom_id": "faint", "status": "present", "quote": "خەریک بوو ببوورێمەوە"}]}
+{"lang": "ckb", "question": "پێش ئەوەی بەردەوام بین — ئێستا هیچ کام لەمانەت هەیە؟", "text": "هیچیان", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: بینینی لێڵ یان گۆڕاو؟", "text": "نا بینینم باشە، تەنها سەرئێشەکەیە", "items": [{"symptom_id": "blurred_vision", "status": "absent", "quote": "بینینم باشە"}, {"symptom_id": "headache", "status": "present", "quote": "سەرئێشەکەیە"}]}
+{"lang": "ckb", "question": "بە وشەی خۆت، چی لە دەم و دداندا بێزارت دەکات؟", "text": "بۆنی دەمم ناخۆشە و کە دەزوو بەکاردەهێنم پووکم خوێنی لێدێت", "items": [{"symptom_id": "bad_taste_breath", "status": "present", "quote": "بۆنی دەمم ناخۆشە"}, {"symptom_id": "gum_bleeding", "status": "present", "quote": "پووکم خوێنی لێدێت"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ڕەقبوونی مل؟", "text": "ملم باشە، کەمەرم ڕەقە", "items": [{"symptom_id": "stiff_neck", "status": "absent", "quote": "ملم باشە"}, {"symptom_id": "stiffness", "status": "present", "quote": "کەمەرم ڕەقە"}]}
+{"lang": "ckb", "question": "چەندە ئەم کێشەیەت هەیە؟", "text": "لە سێشەممەوە", "items": []}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: هەستیاری بە ڕووناکی؟", "text": "لەوانەیە؟ دڵنیا نیم", "items": []}
+{"lang": "ckb", "question": "هەمیشە هەیە یان دێت و دەڕوات؟", "text": "هەمیشە هەیە، ئێستا ئەژنۆشم گیر دەخوات", "items": [{"symptom_id": "joint_locking", "status": "present", "quote": "ئەژنۆشم گیر دەخوات"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: پەڵەی پێست؟", "text": "زیپکەم نییە بەڵام پێستم زۆر دەخورێ", "items": [{"symptom_id": "rash", "status": "absent", "quote": "زیپکەم نییە"}, {"symptom_id": "itch", "status": "present", "quote": "پێستم زۆر دەخورێ"}]}
+{"lang": "ckb", "question": "ئایا ئەمەشت هەستپێکردووە: ڕشانەوە؟", "text": "نا نەڕشاومەتەوە، بەڵام دڵم تێکدەچێ", "items": [{"symptom_id": "vomiting", "status": "absent", "quote": "نەڕشاومەتەوە"}, {"symptom_id": "nausea", "status": "present", "quote": "دڵم تێکدەچێ"}]}
+{"lang": "ckb", "question": "بە وشەی خۆت، چی لە سنگدا بێزارت دەکات؟", "text": "کە ڕادەکشێم دڵەکوتێم دەبێت و هەندێ جار هەناسەم تەنگ دەبێت", "items": [{"symptom_id": "palpitations", "status": "present", "quote": "دڵەکوتێم دەبێت"}, {"symptom_id": "shortness_of_breath", "status": "present", "quote": "هەناسەم تەنگ دەبێت"}]}

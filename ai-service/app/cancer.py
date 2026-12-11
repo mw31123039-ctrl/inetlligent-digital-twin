@@ -8,6 +8,11 @@ preprocessing exactly as declared in the manifest -> ONNX inference -> optional 
 scaling and familiarity check (cancer_calibration) -> heatmap (cancer_explain) -> outcome.
 A finding is reported only when the input passed its checks and the calibrated top-class
 probability reaches the model's decision threshold; otherwise the outcome is inconclusive.
+A 'normal' answer is also inconclusive when the image type's supervised outline model
+(cancer_localization) marks a possible lesion. This is a second, independent safeguard: on
+external breast ultrasound (BrEaST, see research/CANCER_EVALUATION.md) the breast classifier
+ranked 'normal' first for 32 of 98 cancers; the familiarity and confidence checks already
+withheld all of them, and the outline model marked a region on 30.
 """
 import base64
 import hashlib
@@ -160,7 +165,8 @@ class ModelInfo(ClosedModel):
 
 
 Outcome = Literal['finding', 'inconclusive', 'input-rejected']
-OutcomeReason = Literal['input-rejected', 'input-quality', 'low-confidence', 'unfamiliar-image']
+OutcomeReason = Literal['input-rejected', 'input-quality', 'low-confidence', 'unfamiliar-image', 'lesion-outlined']
+NO_LESION_LABELS = frozenset({'normal'})  # categories that claim no lesion is visible
 
 
 class CancerResult(ClosedModel):
@@ -172,7 +178,7 @@ class CancerResult(ClosedModel):
     weights_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
     input_sha256: str = Field(pattern=r'^[a-f0-9]{64}$')
     outcome: Outcome
-    outcome_reasons: list[OutcomeReason] = Field(max_length=4)
+    outcome_reasons: list[OutcomeReason] = Field(max_length=5)
     finding_label: str | None = Field(default=None, min_length=1, max_length=80)
     scores: list[Score] = Field(max_length=20)
     confidence: Confidence | None = None
@@ -450,7 +456,20 @@ def with_image_kind(checks: ImageChecks, image: np.ndarray, modality: str, image
     return ImageChecks(**{**checks.model_dump(exclude={'findings', 'decision'}), 'findings': findings, 'decision': decision})
 
 
-def infer_cancer(root: Path, request: CancerRequest, calibration_path: Path | None = None, image_type_dir: Path | None = None) -> CancerResult:
+def lesion_outlined(localization_dir: Path, request: CancerRequest) -> bool:
+    """True when the installed outline model for this image type proposes a region; False when none is installed."""
+    from .cancer_localization import LocalizationRequest, infer_localization  # imported here: cancer_localization imports this module
+    try:
+        outline = infer_localization(localization_dir, LocalizationRequest(
+            modality=request.modality, image_data_url=request.image_data_url, consent_local=True,
+            modality_confirmed=True, research_only_acknowledged=True))
+    except FileNotFoundError:
+        return False
+    return outline.outcome == 'regions-proposed'
+
+
+def infer_cancer(root: Path, request: CancerRequest, calibration_path: Path | None = None, image_type_dir: Path | None = None,
+                 localization_dir: Path | None = None) -> CancerResult:
     image, raw = decode_image(request.image_data_url)
     started = time.perf_counter()
     with _lock:
@@ -492,6 +511,8 @@ def infer_cancer(root: Path, request: CancerRequest, calibration_path: Path | No
         reasons.append('low-confidence')
     if familiarity is not None and not familiarity.familiar:
         reasons.append('unfamiliar-image')
+    if localization_dir is not None and confidence.top_label in NO_LESION_LABELS and lesion_outlined(localization_dir, request):
+        reasons.append('lesion-outlined')
     return CancerResult(**common, outcome='inconclusive' if reasons else 'finding', outcome_reasons=reasons,
                         finding_label=None if reasons else confidence.top_label, scores=scores, confidence=confidence,
                         familiarity=familiarity, heatmap=heatmap, inference_ms=round((time.perf_counter() - started) * 1000, 2))

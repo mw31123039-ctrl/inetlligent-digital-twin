@@ -198,7 +198,8 @@ def read_cohort(path, size):
                 raise ValueError('A patient crosses training and evaluation partitions.')
             patient_owners[patient] = record['split']
         tensor, target, geometry = letterbox(rgb, size, mask > 0)
-        prepared.append((tensor, target, geometry, record['split']))
+        # Kept as 8-bit (exact: the pixels came from 8-bit images); Pairs converts each example back to float.
+        prepared.append(((tensor * 255).round().astype(np.uint8), target.astype(np.uint8), geometry, record['split']))
         record.update(image_sha256=digest(paths[0]), mask_sha256=digest(paths[1]), pixel_sha256=pixel_hash)
     for split in ('train', 'validation', 'test'):
         examples = [item for item in prepared if item[3] == split]
@@ -219,8 +220,8 @@ class Pairs(Dataset):
 
     def __getitem__(self, index):
         image, target, geometry, _ = self.items[index]
+        image, target = image.astype(np.float32) / 255, target.astype(np.float32)
         if self.augment:
-            image, target = image.copy(), target.copy()
             if random.random() < .5:
                 image, target = image[:, :, ::-1].copy(), target[:, :, ::-1].copy()
             if random.random() < .5:
@@ -362,7 +363,11 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--arch', choices=('small-unet', 'resnet34-unet'), default='small-unet',
                         help='resnet34-unet: ImageNet-pretrained encoder with stronger joint augmentation (size must be a multiple of 32)')
+    parser.add_argument('--lr-scale', type=float, default=1.0, help='multiply every learning rate (e.g. 0.3 for small, hard targets such as CT tumours)')
+    parser.add_argument('--clip', type=float, default=0.0, help='clip the gradient norm to this value (0 = off)')
     args = parser.parse_args()
+    if not 0 < args.lr_scale <= 1 or args.clip < 0:
+        parser.error('--lr-scale must be in (0, 1] and --clip must not be negative.')
     if args.arch == 'resnet34-unet' and args.size % 32:
         parser.error('The ResNet-34 U-Net needs a size that is a multiple of 32.')
     if args.epochs < 1 or args.epochs > 500 or args.size < 64 or args.size > 512 or args.size % 16 or not 1 <= args.batch_size <= 64:
@@ -391,12 +396,12 @@ def main():
             raise ValueError('ResNet-34 checkpoint hash prefix mismatch.')
         model = PretrainedUNet(base).to(device)
         encoder = {id(p) for p in model.encoder_parameters()}
-        optimizer = torch.optim.AdamW([{'params': model.encoder_parameters(), 'lr': .0002},
-                                       {'params': [p for p in model.parameters() if id(p) not in encoder], 'lr': .001}], weight_decay=.0001)
+        optimizer = torch.optim.AdamW([{'params': model.encoder_parameters(), 'lr': .0002 * args.lr_scale},
+                                       {'params': [p for p in model.parameters() if id(p) not in encoder], 'lr': .001 * args.lr_scale}], weight_decay=.0001)
     else:
         model = Localizer().to(device)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=.001, weight_decay=.0001)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs, eta_min=.00005)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=.001 * args.lr_scale, weight_decay=.0001)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, args.epochs, eta_min=.00005 * args.lr_scale)
     history, best = [], -1.
     checkpoint = output / 'best-state.pt'
     print('Training supervised', cohort['modality'], 'masks on', device, flush=True)
@@ -406,7 +411,10 @@ def main():
         for images, targets, _ in loaders['train']:
             optimizer.zero_grad(set_to_none=True)
             loss = loss_function(model(images.to(device)), targets.to(device))
-            loss.backward(); optimizer.step()
+            loss.backward()
+            if args.clip:
+                nn.utils.clip_grad_norm_(model.parameters(), args.clip)
+            optimizer.step()
             total_loss += loss.item() * images.shape[0]
         scheduler.step()
         measured = metrics(collect(model, loaders['validation'], device), .5)
@@ -424,7 +432,8 @@ def main():
     test = metrics(collect(model, loaders['test'], device), threshold)
     report = {'schema_version': 'humantwin-localizer-training-v1', 'modality': cohort['modality'], 'architecture': args.arch,
               'initial_weights': RESNET34_URL if strong else None,
-              'seed': args.seed, 'size': args.size, 'batch_size': args.batch_size, 'threshold': threshold,
+              'seed': args.seed, 'size': args.size, 'batch_size': args.batch_size, 'lr_scale': args.lr_scale, 'gradient_clip': args.clip or None,
+              'threshold': threshold,
               'history': history, 'validation': validation, 'test': test, 'patient_disjoint': patient_disjoint,
               'clinical_validation': False, 'independent_patient_validation': False,
               'seconds': time.monotonic() - started, 'cohort': cohort,
@@ -441,7 +450,7 @@ def main():
     torch.onnx.export(model, example, str(weights), input_names=['image'], output_names=['mask_logits'], opset_version=17, dynamo=False)
     import onnxruntime as ort
     session = ort.InferenceSession(str(weights), providers=['CPUExecutionProvider'])
-    probe = torch.from_numpy(prepared[0][0][None])
+    probe = torch.from_numpy(prepared[0][0][None].astype(np.float32) / 255)
     with torch.no_grad():
         reference = model(probe).numpy()
     exported = session.run(None, {'image': probe.numpy()})[0]

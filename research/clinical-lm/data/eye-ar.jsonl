@@ -1,0 +1,120 @@
+{"lang": "ar", "text": "عيوني تنزل مي طول الوقت، كأني دا أبچي", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "عيوني تنزل مي"}]}
+{"lang": "ar", "text": "عيني اليمنى تدمع هواية من البارحة وحمرة شوية", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "تدمع هواية"}, {"symptom_id": "redness", "status": "present", "quote": "حمرة شوية"}]}
+{"lang": "ar", "text": "كل ما أطلع بالهوا عيوني تسيل، بس ماكو حكة", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "عيوني تسيل"}, {"symptom_id": "itch", "status": "absent", "quote": "ماكو حكة"}]}
+{"lang": "ar", "text": "دمعتي على خدي طول اليوم وأستحي بالدوام", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "دمعتي على خدي طول اليوم"}]}
+{"lang": "ar", "text": "أعاني من دموع مستمرة في العين اليسرى مع إفرازات لزجة صباحاً", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "دموع مستمرة"}, {"symptom_id": "discharge", "status": "present", "quote": "إفرازات لزجة"}]}
+{"lang": "ar", "text": "عيوني مبلولين دايماً وعم يحكّوني", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "عيوني مبلولين دايماً"}, {"symptom_id": "itch", "status": "present", "quote": "عم يحكّوني"}]}
+{"lang": "ar", "text": "أحس بعيوني رمل، كل ما أرمش تخزني", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "أحس بعيوني رمل"}]}
+{"lang": "ar", "text": "عيوني تحرگني من الصبح، وما بيها دموع", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني تحرگني"}, {"symptom_id": "watery_eyes", "status": "absent", "quote": "ما بيها دموع"}]}
+{"lang": "ar", "text": "عيني تلوص وحمرة، وكأن بيها تراب", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "كأن بيها تراب"}, {"symptom_id": "redness", "status": "present", "quote": "حمرة"}]}
+{"lang": "ar", "text": "عيوني ناشفة كلش آخر الليل وأستعمل قطرة", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني ناشفة كلش"}]}
+{"lang": "ar", "text": "عيوني يابسة وتحرقني إذا قعدت جدام المكيف", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني يابسة وتحرقني"}]}
+{"lang": "ar", "text": "عيوني dry كلش من الدوام على اللابتوب ٨ ساعات", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني dry كلش"}, {"symptom_id": "screen_use", "status": "present", "quote": "الدوام على اللابتوب ٨ ساعات"}]}
+{"lang": "ar", "text": "نظري صاير مغبّش، كأني أشوف من ورا جامة مغبرة", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "نظري صاير مغبّش"}]}
+{"lang": "ar", "text": "ما دا أشوف زين، الكتابة تطلع مو واضحة", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "ما دا أشوف زين"}]}
+{"lang": "ar", "text": "عيني اليسار صايرة مثل الضباب من يومين، ما بيها وجع", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "صايرة مثل الضباب"}, {"symptom_id": "pain", "status": "absent", "quote": "ما بيها وجع"}]}
+{"lang": "ar", "text": "عندي تشوش الرؤية مع صداع خفيف", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "تشوش الرؤية"}, {"symptom_id": "headache", "status": "present", "quote": "صداع خفيف"}]}
+{"lang": "ar", "text": "الحروف تذوب ببعض وما أگدر أقرا", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "الحروف تذوب ببعض"}]}
+{"lang": "ar", "text": "ما أشوف السبورة من آخر الصف، لازم أگعد بالقدام", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "ما أشوف السبورة من آخر الصف"}]}
+{"lang": "ar", "text": "آني أعمى بلا نظارتي 😅 بس هسه حتى بيها الكتابة مغبشة", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "الكتابة مغبشة"}]}
+{"lang": "ar", "text": "عندي blurry vision من أسبوع وما أعرف ليش", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "blurry vision"}]}
+{"lang": "ar", "text": "عيني اليمنى طفت مرة وحدة قبل ساعة، صارت سودة", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "عيني اليمنى طفت مرة وحدة"}]}
+{"lang": "ar", "text": "صحيت الصبح وما أشوف بعيني اليسرى أبداً، كلها ظلام", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "ما أشوف بعيني اليسرى أبداً"}]}
+{"lang": "ar", "text": "انطفى النظر بعيني فجأة مثل ما تطفي الضوّة", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "انطفى النظر بعيني فجأة"}]}
+{"lang": "ar", "text": "فقدت البصر بعين وحدة وما أحس بأي ألم", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "فقدت البصر بعين وحدة"}, {"symptom_id": "pain", "status": "absent", "quote": "ما أحس بأي ألم"}]}
+{"lang": "ar", "text": "عميت بعيني اليمين من الضهر، ما أشوف بيها ولا شي", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "عميت بعيني اليمين"}]}
+{"lang": "ar", "text": "قبل نص ساعة عيني اليسار ظلمت تماماً وما رجع النظر", "items": [{"symptom_id": "vision_loss", "status": "present", "quote": "عيني اليسار ظلمت تماماً"}]}
+{"lang": "ar", "text": "اكو نقط سودة تطير بعيني بس النظر بعده موجود ما راح", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "نقط سودة تطير"}, {"symptom_id": "vision_loss", "status": "absent", "quote": "النظر بعده موجود ما راح"}]}
+{"lang": "ar", "text": "خايف أعمى لأن أمي عمت بآخر عمرها، بس آني هسه عيوني بس تلوص", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني بس تلوص"}]}
+{"lang": "ar", "text": "شفت نجوم الظهر بهالشغلة، بس الصدك عيوني حمرة وتحك", "items": [{"symptom_id": "redness", "status": "present", "quote": "عيوني حمرة"}, {"symptom_id": "itch", "status": "present", "quote": "تحك"}]}
+{"lang": "ar", "text": "كأن اكو ستارة سودة نازلة من فوق على نص عيني اليمنى", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "ستارة سودة نازلة من فوق"}]}
+{"lang": "ar", "text": "نص الشوفة بعيني اليسار مسكّرة، مثل أحد حاط إيده عليها", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "نص الشوفة بعيني اليسار مسكّرة"}]}
+{"lang": "ar", "text": "اكو بردة سودة دتزحف من الجنب على نظري", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "بردة سودة دتزحف من الجنب"}]}
+{"lang": "ar", "text": "الجزء التحتاني من اللي أشوفه مظلم وكأنه مغطى بغيمة", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "الجزء التحتاني من اللي أشوفه مظلم"}]}
+{"lang": "ar", "text": "ظهر حجاب داكن يغطي الجزء العلوي من مجال الرؤية بعد رؤية ومضات", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "حجاب داكن يغطي الجزء العلوي"}, {"symptom_id": "flashes_floaters", "status": "present", "quote": "ومضات"}]}
+{"lang": "ar", "text": "أشوف خيوط سودة تتحرك بس ماكو ظل ولا ستارة", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "خيوط سودة تتحرك"}, {"symptom_id": "curtain_shadow", "status": "absent", "quote": "ماكو ظل ولا ستارة"}]}
+{"lang": "ar", "text": "صرت أسد البرادي طول النهار لأن الضوا يوجع عيوني", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "الضوا يوجع عيوني"}]}
+{"lang": "ar", "text": "تحت عيوني سواد من السهر على الموبايل كل ليلة", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "السهر على الموبايل كل ليلة"}]}
+{"lang": "ar", "text": "أشوف شي مثل الذبان يطير قدام عيني لما أباوع عالسما", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "شي مثل الذبان يطير"}]}
+{"lang": "ar", "text": "شرارات ضوء بزاوية عيني اليسرى تجي وتروح", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "شرارات ضوء"}]}
+{"lang": "ar", "text": "كأن اكو فلاش كاميرا يضرب بطرف عيني", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "فلاش كاميرا يضرب بطرف عيني"}]}
+{"lang": "ar", "text": "خيوط مثل بيت العنكبوت تتحرك ويا حركة عيني", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "خيوط مثل بيت العنكبوت"}]}
+{"lang": "ar", "text": "ومضات بعيني من البارحة", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "ومضات بعيني"}]}
+{"lang": "ar", "text": "أشوف خطوط متعرجة تلمع وبعدها يجيني صداع", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "خطوط متعرجة تلمع"}, {"symptom_id": "headache", "status": "present", "quote": "يجيني صداع"}]}
+{"lang": "ar", "text": "النظر مشوش شوية بس ماكو ومضات ولا نقط طايرة", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "النظر مشوش شوية"}, {"symptom_id": "flashes_floaters", "status": "absent", "quote": "ماكو ومضات ولا نقط طايرة"}]}
+{"lang": "ar", "text": "واحد صورني بالفلاش بوجهي وهسه عيني دتدمع", "items": [{"symptom_id": "watery_eyes", "status": "present", "quote": "عيني دتدمع"}]}
+{"lang": "ar", "text": "هل الأجسام العائمة بالعين خطيرة؟ قريت عنها بالنت", "items": []}
+{"lang": "ar", "text": "ما أتحمل الضوا أبد، حتى ضوء الموبايل يضايقني", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "ما أتحمل الضوا أبد"}]}
+{"lang": "ar", "text": "الشمس تذبح عيوني، صرت ألبس نظارات شمسية حتى بالبيت", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "الشمس تذبح عيوني"}]}
+{"lang": "ar", "text": "عندي حساسية من الضوء وصداع قوي من الصبح", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "حساسية من الضوء"}, {"symptom_id": "headache", "status": "present", "quote": "صداع قوي"}]}
+{"lang": "ar", "text": "الضو بيوجعلي عيوني كتير وبدي إقعد بالعتمة", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "الضو بيوجعلي عيوني"}]}
+{"lang": "ar", "text": "لمبة الغرفة صارت مثل الإبرة بعيوني", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "لمبة الغرفة صارت مثل الإبرة بعيوني"}]}
+{"lang": "ar", "text": "عيني حمرة وبيها حكة، بس الضوء ما يزعجني", "items": [{"symptom_id": "redness", "status": "present", "quote": "عيني حمرة"}, {"symptom_id": "itch", "status": "present", "quote": "بيها حكة"}, {"symptom_id": "light_sensitivity", "status": "absent", "quote": "الضوء ما يزعجني"}]}
+{"lang": "ar", "text": "ابني يغمض عيونه من الشمس هواية، هذا طبيعي؟", "items": []}
+{"lang": "ar", "text": "هل الحساسية من الضوء علامة شقيقة؟ لأن يجيني صداع دايماً", "items": [{"symptom_id": "headache", "status": "present", "quote": "يجيني صداع دايماً"}]}
+{"lang": "ar", "text": "كل شي أشوفه ثنين، خصوصاً لما أباوع على اليمين", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "كل شي أشوفه ثنين"}]}
+{"lang": "ar", "text": "اللمبة أشوفها لمبتين إذا فتحت العينين سوه", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "اللمبة أشوفها لمبتين"}]}
+{"lang": "ar", "text": "خطوط الشارع تصير خطين وآني أسوق", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "خطوط الشارع تصير خطين"}]}
+{"lang": "ar", "text": "صار عندي ازدواج بالرؤية من وگعت على راسي", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "ازدواج بالرؤية"}, {"symptom_id": "injury", "status": "present", "quote": "وگعت على راسي"}]}
+{"lang": "ar", "text": "وجه اللي أحاچيه يطلع وجهين فوق بعض", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "يطلع وجهين فوق بعض"}]}
+{"lang": "ar", "text": "نظري ضعف شوية بس ما أشوف شيئين", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "نظري ضعف شوية"}, {"symptom_id": "double_vision", "status": "absent", "quote": "ما أشوف شيئين"}]}
+{"lang": "ar", "text": "بالليل أشوف دواير ملونة حول الضوايات", "items": [{"symptom_id": "halos", "status": "present", "quote": "دواير ملونة حول الضوايات"}]}
+{"lang": "ar", "text": "ضوء السيارات يطلع حوله طوق مثل قوس قزح", "items": [{"symptom_id": "halos", "status": "present", "quote": "طوق مثل قوس قزح"}]}
+{"lang": "ar", "text": "حول لمبات الشارع اكو حلقات مضوية من فترة", "items": [{"symptom_id": "halos", "status": "present", "quote": "حلقات مضوية"}]}
+{"lang": "ar", "text": "أشوف هالات حول الضوء ويا وجع بعيني", "items": [{"symptom_id": "halos", "status": "present", "quote": "هالات حول الضوء"}, {"symptom_id": "pain", "status": "present", "quote": "وجع بعيني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: هالات ملوّنة حول الأضواء؟", "text": "إي، مثل دائرة ملونة حول الشمعة", "items": [{"symptom_id": "halos", "status": "present", "quote": "دائرة ملونة حول الشمعة"}]}
+{"lang": "ar", "text": "النظر ضبابي بس ماكو دواير حول الأضواء", "items": [{"symptom_id": "blurred_vision", "status": "present", "quote": "النظر ضبابي"}, {"symptom_id": "halos", "status": "absent", "quote": "ماكو دواير حول الأضواء"}]}
+{"lang": "ar", "text": "طالعتلي حباية بجفني الفوقاني وتوجعني من أرمش", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "طالعتلي حباية بجفني الفوقاني"}, {"symptom_id": "pain", "status": "present", "quote": "توجعني"}]}
+{"lang": "ar", "text": "عندي شحاذ بعيني اليسرى وجفني منفوخ", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "عندي شحاذ"}, {"symptom_id": "swelling", "status": "present", "quote": "جفني منفوخ"}]}
+{"lang": "ar", "text": "حبة صلبة تحت الجفن التحتاني ما توجع", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "حبة صلبة تحت الجفن التحتاني"}, {"symptom_id": "pain", "status": "absent", "quote": "ما توجع"}]}
+{"lang": "ar", "text": "كعبورة صغيرة بطرف جفني صارلها أسبوعين", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "كعبورة صغيرة بطرف جفني"}]}
+{"lang": "ar", "text": "شي مثل حبة العدس بجفني وما يروح", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "شي مثل حبة العدس بجفني"}]}
+{"lang": "ar", "text": "جفوني منفوخة بس ماكو حبة أو كتلة", "items": [{"symptom_id": "swelling", "status": "present", "quote": "جفوني منفوخة"}, {"symptom_id": "eyelid_lump", "status": "absent", "quote": "ماكو حبة أو كتلة"}]}
+{"lang": "ar", "text": "رموشي عليها مثل النخالة البيضة كل صبح", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "مثل النخالة البيضة"}]}
+{"lang": "ar", "text": "شي أبيض يابس على حافة الجفن ويحكني", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "شي أبيض يابس على حافة الجفن"}, {"symptom_id": "itch", "status": "present", "quote": "يحكني"}]}
+{"lang": "ar", "text": "حبيبات يابسة بين الرموش أشيلها بإيدي", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "حبيبات يابسة بين الرموش"}]}
+{"lang": "ar", "text": "جلد جفوني يتقشر ومحمر", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "جلد جفوني يتقشر"}, {"symptom_id": "redness", "status": "present", "quote": "محمر"}]}
+{"lang": "ar", "text": "قشور على جفوني كل يوم الصبح", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "قشور على جفوني"}]}
+{"lang": "ar", "text": "الصبح عيوني ملزگة من الوصخ الأصفر، بس ماكو قشور على الرموش", "items": [{"symptom_id": "discharge", "status": "present", "quote": "عيوني ملزگة من الوصخ الأصفر"}, {"symptom_id": "eyelid_crusting", "status": "absent", "quote": "ماكو قشور على الرموش"}]}
+{"lang": "ar", "text": "مرتي لاحظت إن بؤبؤ عيني اليمين أكبر من اليسار", "items": [{"symptom_id": "uneven_pupils", "status": "present", "quote": "بؤبؤ عيني اليمين أكبر من اليسار"}]}
+{"lang": "ar", "text": "النقطة السودة بنص عيني مو بنفس الحجم بالعينين", "items": [{"symptom_id": "uneven_pupils", "status": "present", "quote": "النقطة السودة بنص عيني مو بنفس الحجم"}]}
+{"lang": "ar", "text": "بالمراية شفت الحدقة مال عيني اليسرى صغيرة كلش مقارنة بالثانية، وعندي صداع", "items": [{"symptom_id": "uneven_pupils", "status": "present", "quote": "الحدقة مال عيني اليسرى صغيرة كلش مقارنة بالثانية"}, {"symptom_id": "headache", "status": "present", "quote": "صداع"}]}
+{"lang": "ar", "text": "نني عيني الشمال أوسع من اليمين وحاسس بدوخة", "items": [{"symptom_id": "uneven_pupils", "status": "present", "quote": "نني عيني الشمال أوسع من اليمين"}, {"symptom_id": "dizziness", "status": "present", "quote": "دوخة"}]}
+{"lang": "ar", "text": "أخوي گالي البؤبؤ مو متساوي عندي", "items": [{"symptom_id": "uneven_pupils", "status": "present", "quote": "البؤبؤ مو متساوي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: بؤبؤ أكبر من الآخر؟", "text": "لا، باوعت بالمراية ونفس الحجم", "items": [{"symptom_id": "uneven_pupils", "status": "absent", "quote": "نفس الحجم"}]}
+{"lang": "ar", "text": "أنام بالعدسات أحياناً وهسه عيني حمرة وتوجعني", "items": [{"symptom_id": "contact_lens", "status": "present", "quote": "أنام بالعدسات"}, {"symptom_id": "redness", "status": "present", "quote": "عيني حمرة"}, {"symptom_id": "pain", "status": "present", "quote": "توجعني"}]}
+{"lang": "ar", "text": "أحط عدسات ملونة كل يوم للدوام", "items": [{"symptom_id": "contact_lens", "status": "present", "quote": "أحط عدسات ملونة كل يوم"}]}
+{"lang": "ar", "text": "أستعمل لنس شهري وعيوني صايرة ناشفة", "items": [{"symptom_id": "contact_lens", "status": "present", "quote": "أستعمل لنس شهري"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني صايرة ناشفة"}]}
+{"lang": "ar", "text": "ألبس عدسات لاصقة من سنين وصار بعيني رمل", "items": [{"symptom_id": "contact_lens", "status": "present", "quote": "ألبس عدسات لاصقة"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "بعيني رمل"}]}
+{"lang": "ar", "text": "شلت اللنزات مالتي لأن عيني صارت تدمع", "items": [{"symptom_id": "contact_lens", "status": "present", "quote": "اللنزات مالتي"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "عيني صارت تدمع"}]}
+{"lang": "ar", "text": "عيني توجعني وتدمع، ما ألبس عدسات، بس نظارات", "items": [{"symptom_id": "pain", "status": "present", "quote": "عيني توجعني"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "وتدمع"}, {"symptom_id": "contact_lens", "status": "absent", "quote": "ما ألبس عدسات"}]}
+{"lang": "ar", "text": "أفكر أبدل النظارة بعدسات، شنو رأيكم؟", "items": []}
+{"lang": "ar", "text": "أختي تلبس لينزات وعيونها دايماً حمرة، هذا من اللينزات؟", "items": []}
+{"lang": "ar", "text": "طول اليوم على الموبايل وعيوني تعبانة وتحرق", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "طول اليوم على الموبايل"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "تحرق"}]}
+{"lang": "ar", "text": "أشتغل على اللابتوب ٩ ساعات باليوم ونظري صار يغبش", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "أشتغل على اللابتوب ٩ ساعات باليوم"}, {"symptom_id": "blurred_vision", "status": "present", "quote": "نظري صار يغبش"}]}
+{"lang": "ar", "text": "ألعب ببجي للفجر كل يوم، وعيوني توجعني", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "ألعب ببجي للفجر كل يوم"}, {"symptom_id": "pain", "status": "present", "quote": "عيوني توجعني"}]}
+{"lang": "ar", "text": "أتابع مسلسلات على الآيباد كل ليلة لساعات وعيوني تنشف", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "أتابع مسلسلات على الآيباد كل ليلة لساعات"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني تنشف"}]}
+{"lang": "ar", "text": "شغلي كله قدام الكمبيوتر وعيوني تدمع آخر النهار", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "شغلي كله قدام الكمبيوتر"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "عيوني تدمع"}]}
+{"lang": "ar", "text": "ما أستعمل الموبايل هواية ولا أگعد على شاشات، بس عيوني يابسة", "items": [{"symptom_id": "screen_use", "status": "absent", "quote": "ما أستعمل الموبايل هواية ولا أگعد على شاشات"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني يابسة"}]}
+{"lang": "ar", "text": "من يصير المغرب ما أميّز شي، حتى الدرب ما أعرفه", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "من يصير المغرب ما أميّز شي"}]}
+{"lang": "ar", "text": "سياقة الليل صارت صعبة عليّ، ما أشوف الشارع زين بالظلمة", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "ما أشوف الشارع زين بالظلمة"}]}
+{"lang": "ar", "text": "بالظلمة أتعثر بالأغراض، بس بالنهار عادي", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "بالظلمة أتعثر بالأغراض"}]}
+{"lang": "ar", "text": "نظري بالليل كلش ضعيف", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "نظري بالليل كلش ضعيف"}]}
+{"lang": "ar", "text": "ما اشوف بالليل زين من فترة", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "ما اشوف بالليل"}]}
+{"lang": "ar", "text": "اكو هالات حول الضوايات بس بالليل أشوف عادي", "items": [{"symptom_id": "halos", "status": "present", "quote": "هالات حول الضوايات"}, {"symptom_id": "night_vision_difficulty", "status": "absent", "quote": "بالليل أشوف عادي"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: صعوبة الرؤية ليلاً؟", "text": "إي، بطلت أسوق بالليل لأن ما أميز الطريق", "items": [{"symptom_id": "night_vision_difficulty", "status": "present", "quote": "ما أميز الطريق"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ازدواج الرؤية؟", "text": "لا", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: يستخدم عدسات لاصقة؟", "text": "اي", "items": []}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: استخدام الشاشات لفترات طويلة؟", "text": "شوية", "items": []}
+{"lang": "ar", "question": "بكلماتك الخاصة، ما الذي يزعجك في العينان؟", "text": "عيوني تحرگني وتنزل مي، خصوصاً الصبح", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني تحرگني"}, {"symptom_id": "watery_eyes", "status": "present", "quote": "تنزل مي"}]}
+{"lang": "ar", "question": "كيف تشعر به؟", "text": "كأن حبة رمل عالگة تحت جفني", "items": [{"symptom_id": "eye_dryness_grit", "status": "present", "quote": "كأن حبة رمل عالگة تحت جفني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: حساسية للضوء؟", "text": "إي، الشمس صارت تضايقني هواية", "items": [{"symptom_id": "light_sensitivity", "status": "present", "quote": "الشمس صارت تضايقني هواية"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: ومضات أو أجسام عائمة؟", "text": "اكو نقاط صغيرة تسبح قدام عيني لما أباوع على حايط أبيض", "items": [{"symptom_id": "flashes_floaters", "status": "present", "quote": "نقاط صغيرة تسبح قدام عيني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: فقدان البصر؟", "text": "لا، أشوف بس مغبش", "items": [{"symptom_id": "vision_loss", "status": "absent", "quote": "لا، أشوف"}, {"symptom_id": "blurred_vision", "status": "present", "quote": "مغبش"}]}
+{"lang": "ar", "question": "منذ أن بدأ، هل يتحسن أم يسوء أم يبقى كما هو؟", "text": "يسوء، الظل صار يغطي نص نظري", "items": [{"symptom_id": "curtain_shadow", "status": "present", "quote": "الظل صار يغطي نص نظري"}]}
+{"lang": "ar", "question": "هل هناك شيء يسببه أو يزيده سوءاً؟", "text": "گعدة اللابتوب لساعات طويلة، عيوني تنشف", "items": [{"symptom_id": "screen_use", "status": "present", "quote": "گعدة اللابتوب لساعات طويلة"}, {"symptom_id": "eye_dryness_grit", "status": "present", "quote": "عيوني تنشف"}]}
+{"lang": "ar", "question": "أي جهة متأثرة؟", "text": "اليمين، اكو كعبورة بالجفن الفوقاني", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "كعبورة بالجفن الفوقاني"}]}
+{"lang": "ar", "question": "هل لاحظت هذا أيضاً: قشور على الجفون؟", "text": "إي، شي يابس على رموشي من أگعد", "items": [{"symptom_id": "eyelid_crusting", "status": "present", "quote": "شي يابس على رموشي"}]}
+{"lang": "ar", "text": "عيني حمرة وتحك بس مو ناشفة ولا بيها رمل", "items": [{"symptom_id": "redness", "status": "present", "quote": "عيني حمرة"}, {"symptom_id": "itch", "status": "present", "quote": "تحك"}, {"symptom_id": "eye_dryness_grit", "status": "absent", "quote": "مو ناشفة ولا بيها رمل"}]}
+{"lang": "ar", "text": "أشوف التلفزيون تلفزيونين من أتعب، بس الصورة مو مغبشة", "items": [{"symptom_id": "double_vision", "status": "present", "quote": "أشوف التلفزيون تلفزيونين"}, {"symptom_id": "blurred_vision", "status": "absent", "quote": "الصورة مو مغبشة"}]}
+{"lang": "ar", "text": "طالع عندي جليجل بالجفن، بس نظري واضح وما تغيّر", "items": [{"symptom_id": "eyelid_lump", "status": "present", "quote": "جليجل بالجفن"}, {"symptom_id": "blurred_vision", "status": "absent", "quote": "نظري واضح وما تغيّر"}]}

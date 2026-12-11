@@ -6,11 +6,18 @@ hedged ones `uncertain`, and past-tense context `past`, so a historical problem 
 import re
 from dataclasses import dataclass, field
 
-from .text import Normalised, clause_bounds, languages_for
+from .text import Normalised, clause_bounds, languages_for, normalise_pattern
+
+OUT_OF_TEN = re.compile(normalise_pattern(r'(\d{1,2}(?:\.\d)?)\s*(?:/|out of|من|لە|لە کۆی)\s*10\b'))
 
 GENERIC = {'pain', 'swelling', 'redness', 'lump', 'weakness', 'discharge', 'eye_dryness_grit', 'injury', 'stiffness', 'screen_use'}
 SPECIFIC_PAIN = {'headache': 'body.head', 'chest_pain': 'body.chest', 'toothache': 'mouth.teeth', 'ear_pain': 'body.ears', 'sore_throat': 'neck.throat'}
 WORD_BOUNDARY = '\\b'
+# Words that also describe things other than the complaint ("terrible timing", "heavy lifting"): see _about_the_complaint.
+DESCRIBING = {'severity', 'character'}
+SPOKEN_OF = re.compile(r"\bit(?:'s|s)?\b")
+# A symptom word inside a longer phrase that means something else ("I feel like vomiting" is nausea).
+SWALLOWS = {'nausea': {'vomiting'}}
 
 
 @dataclass
@@ -48,6 +55,20 @@ def _overlaps(a, b):
     return a.start < b.end and b.start < a.end
 
 
+def _about_the_complaint(norm, findings, start, question, name):
+    """Paraphrase testing (2026-12-10): "this is terrible timing" was read as severe pain and "I did the heavy lifting"
+    as pressing chest pain, both emergencies. A describing word counts when its question was asked, when its clause names
+    a symptom or a body part, or when the clause is about "it" or is a short remark ("It is terrible.")."""
+    if question == f'attr:{name}':
+        return True
+    clause_start, clause_end = clause_bounds(norm.text, start)
+    clause = norm.text[clause_start:clause_end]
+    a, b = norm.span(clause_start, clause_end)
+    if any(f.kind in ('symptom', 'anatomy') and a <= f.start and f.end <= b for f in findings):
+        return True
+    return len(clause.split()) <= 5 or bool(SPOKEN_OF.search(clause))
+
+
 def extract(kb, text: str, question: str | None = None) -> list[Finding]:
     norm = Normalised(text)
     langs = languages_for(text)
@@ -69,6 +90,7 @@ def extract(kb, text: str, question: str | None = None) -> list[Finding]:
     # ("Pain spreading to my jaw" is still pain, so radiation does not swallow the generic word.)
     specific = [f for f in findings if f.kind == 'symptom' and f.key not in GENERIC and f.key != 'radiating_pain']
     findings = [f for f in findings if not (f.kind == 'symptom' and f.key in GENERIC and any(_overlaps(f, s) and s.key != f.key and (s.end - s.start) >= (f.end - f.start) for s in specific))]
+    findings = [f for f in findings if not any(s.kind == 'symptom' and f.key in SWALLOWS.get(s.key, ()) and s.start <= f.start and f.end <= s.end for s in findings)]
     # Specific pain words also carry a located `pain` finding so pain-based rules apply to that anatomy.
     for item in list(findings):
         if item.kind == 'symptom' and item.key in SPECIFIC_PAIN:
@@ -100,7 +122,7 @@ def extract(kb, text: str, question: str | None = None) -> list[Finding]:
                     for match in pattern.finditer(norm.text):
                         a, b = norm.span(match.start(), match.end())
                         negated, _, historical = _context_flags(kb, norm, match.start(), match.end(), langs)
-                        if negated or historical:
+                        if negated or historical or (name in DESCRIBING and not _about_the_complaint(norm, findings, match.start(), question, name)):
                             continue
                         findings.append(Finding(kind='attribute', key=name, value=value, start=a, end=b, quote=text[a:b]))
     if question in ('side', 'attr:side') or (question or '').startswith('laterality'):
@@ -113,7 +135,7 @@ def extract(kb, text: str, question: str | None = None) -> list[Finding]:
                         findings.append(Finding(kind='side', key='side', value=value, start=a, end=b, quote=text[a:b]))
 
     # ---------------------------------------------------------------- severity
-    numeric = re.search(r'(\d{1,2}(?:\.\d)?)\s*(?:/|out of|من|لە|لە کۆی)\s*10\b', norm.text)
+    numeric = OUT_OF_TEN.search(norm.text)
     if numeric and float(numeric.group(1)) <= 10:
         a, b = norm.span(numeric.start(), numeric.end())
         findings.append(Finding(kind='attribute', key='severity', value=numeric.group(1), numeric=float(numeric.group(1)), start=a, end=b, quote=text[a:b]))
@@ -124,7 +146,7 @@ def extract(kb, text: str, question: str | None = None) -> list[Finding]:
     if not any(f.key == 'severity' for f in findings):
         for lang in langs:
             for pattern, value in kb.terms['severity'][lang]:
-                match = pattern.search(norm.text)
+                match = next((m for m in pattern.finditer(norm.text) if _about_the_complaint(norm, findings, m.start(), question, 'severity')), None)
                 if match:
                     a, b = norm.span(match.start(), match.end())
                     findings.append(Finding(kind='attribute', key='severity', value=str(value), numeric=float(value), start=a, end=b, quote=text[a:b]))

@@ -315,7 +315,7 @@
   ],
   "safety_screen_completed": false,
   "persisted_from_prior": false,
-  "rules_version": "knowledge-2026-12-07.1"
+  "rules_version": "knowledge-2026-12-10.4"
  },
  "next_question": null,
  "related_reading": [
@@ -424,7 +424,7 @@
   "The knowledge base covers 47 conditions with 64 approved sources; many problems are not covered."
  ],
  "clinician_summary": {
-  "headline": "Chest (unknown) — urgency emergency; rules knowledge-2026-12-07.1",
+  "headline": "Chest (unknown) — urgency emergency; rules knowledge-2026-12-10.4",
   "patient_reported": [
    "symptom: Chest pain or pressure [present; patient_statement] — patient words: “chest pain”",
    "symptom: Pain spreading to the arm, jaw, neck or back [present; patient_statement] — patient words: “spreading to my left arm”",
@@ -452,17 +452,17 @@
   "provenance_note": "patient_statement = free text; patient_answer = structured answer; patient_memory = consented saved history; document_extract = confirmed report extract; interpretations are AI-generated suggestions from source-bound rules, not diagnoses."
  },
  "versions": {
-  "engine": "clinical-engine-2026-12-07.1",
+  "engine": "clinical-engine-2026-12-10.4",
   "anatomy": "anatomy-2026-11-16.1",
   "symptoms": "symptoms-2026-11-16.1",
-  "knowledge": "knowledge-2026-12-07.1",
+  "knowledge": "knowledge-2026-12-10.4",
   "source_registry": "sources-2026-11-16.1",
   "snapshot": "clinical-knowledge-2026-11-16.141eaa10",
   "language_model": null,
   "prompt": null
  },
  "processing": {
-  "engine_ms": 21.97,
+  "engine_ms": 15.71,
   "retrieval": "bm25-anatomy-tier-freshness",
   "language_model_used": false,
   "external_requests": false,

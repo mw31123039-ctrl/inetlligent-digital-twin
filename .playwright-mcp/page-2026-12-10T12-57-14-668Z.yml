@@ -1,0 +1,168 @@
+- generic [ref=e3]:
+  - link "الانتقال إلى المحتوى الرئيسي" [ref=e248] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - link "نظرة عامة على HumanTwin" [ref=e249] [cursor=pointer]:
+      - /url: "#"
+      - generic [ref=e8]: HumanTwin
+    - generic [ref=e9]:
+      - button "استخدام المظهر الفاتح" [pressed] [ref=e250] [cursor=pointer]
+      - button "تكبير حجم النص" [ref=e251] [cursor=pointer]
+      - generic "اللغة" [ref=e252] [cursor=pointer]:
+        - combobox "اللغة" [ref=e253]:
+          - option "English"
+          - option "کوردی (سۆرانی)"
+          - option "العربية" [selected]
+      - button "تسجيل الدخول" [ref=e254] [cursor=pointer]
+      - button "المساعدة ومعلومات العرض التوضيحي" [ref=e255] [cursor=pointer]
+      - button "ضيف, قائمة الحساب" [ref=e256] [cursor=pointer]:
+        - generic [ref=e39]: ضيف
+  - complementary "التنقل الرئيسي" [ref=e257]:
+    - generic [ref=e43]: مساحة عملك
+    - navigation [ref=e44]:
+      - button "نظرة عامة" [ref=e258] [cursor=pointer]
+      - button "مستكشف الجسم" [ref=e259] [cursor=pointer]
+      - button "المساعد السريري" [ref=e260] [cursor=pointer]
+      - button "فريق الرعاية" [ref=e261] [cursor=pointer]
+      - button "استوديو الأسنان" [ref=e262] [cursor=pointer]
+      - button "توأم المريض" [ref=e263] [cursor=pointer]
+      - button "لوحة المؤشرات الصحية" [ref=e264] [cursor=pointer]
+      - button "أبحاث السرطان" [ref=e265] [cursor=pointer]
+      - button "لعبة الفرز" [ref=e266] [cursor=pointer]
+      - button "لعبة الجراحة" [ref=e267] [cursor=pointer]
+      - button "التقييمات" [ref=e268] [cursor=pointer]
+      - button "السجل" [ref=e269] [cursor=pointer]
+      - button "الإعدادات" [ref=e270] [cursor=pointer]
+    - generic [ref=e121]:
+      - generic [ref=e122]:
+        - strong [ref=e127]: مساحة موجَّهة للاستكشاف
+        - paragraph [ref=e128]: مقابلة مُدركة للتشريح مع أدلة مرتبطة بالمصادر. القواعد مسودات؛ تلزم مراجعة سريرية.
+        - generic [ref=e129]: يعمل محليًا؛ يتطلب الحفظ موافقة
+      - generic [ref=e131]:
+        - generic [ref=e132]: HumanTwin
+        - generic [ref=e133]: عرض توضيحي v1.0
+  - main [ref=e134]:
+    - generic [ref=e136]:
+      - generic [ref=e137]:
+        - text: مساحة العمل
+        - generic [ref=e140]: المساعد السريري
+      - heading "أخبرني بما تشعر به. واطّلع على السبب." [level=1] [ref=e271]
+      - paragraph [ref=e142]: اختر الموضع التشريحي، وأجب عن أسئلة تكيفية، واطّلع على الأدلة وراء كل اقتراح.
+    - generic [ref=e143]:
+      - generic [ref=e144]:
+        - generic [ref=e145]:
+          - heading "المساعد السريري" [level=2] [ref=e272]
+          - paragraph [ref=e150]: مقابلة مرتبطة بالتشريح مع أدلة من مصادر موثوقة
+        - generic [ref=e151]:
+          - generic [ref=e152]: دعم أولي للقرار · غير مُعتمد سريرياً · ليس تشخيصاً
+          - generic [ref=e153]:
+            - text: اللغة
+            - combobox "اللغة" [ref=e273]:
+              - option "English"
+              - option "کوردی (سۆرانی)"
+              - option "العربية" [selected]
+      - note [ref=e155]: عند صعوبة شديدة في التنفس أو ضغط في الصدر أو فقدان مفاجئ للبصر أو ضعف جديد أو نزيف شديد، اتصل بالطوارئ فوراً. لا تنتظر هذا المساعد.
+      - paragraph [ref=e158]: قد يساعد نموذج لغوي خارجي في التعرف على كلمات الأعراض فقط؛ ولا يحدد الاستعجال أو التفسيرات أبداً.
+      - tablist "المساعد السريري" [ref=e274]:
+        - tab "التقييم" [selected] [ref=e275] [cursor=pointer]
+        - tab "الخط الزمني" [ref=e276] [cursor=pointer]
+        - tab "سجلي" [ref=e277] [cursor=pointer]
+        - tab "التغطية" [ref=e278] [cursor=pointer]
+      - generic [ref=e164]:
+        - generic [ref=e165]:
+          - region "اختر المنطقة" [ref=e279]:
+            - heading "اختر المنطقة" [level=2] [ref=e280]
+            - generic [ref=e169]:
+              - generic [ref=e170]: ابحث في التشريح
+              - searchbox "ابحث في التشريح" [ref=e281]
+            - group "اختر المنطقة" [ref=e282]:
+              - button "الرأس" [ref=e283] [cursor=pointer]
+              - button "العينان" [pressed] [ref=e284] [cursor=pointer]
+              - button "الأذنان" [ref=e285] [cursor=pointer]
+              - button "الفم والأسنان" [ref=e286] [cursor=pointer]
+              - button "الرقبة والحلق" [ref=e287] [cursor=pointer]
+              - button "الصدر" [ref=e288] [cursor=pointer]
+              - button "البطن" [ref=e289] [cursor=pointer]
+              - button "الظهر" [ref=e290] [cursor=pointer]
+              - button "الذراعان واليدان" [ref=e291] [cursor=pointer]
+              - button "الساقان والقدمان" [ref=e292] [cursor=pointer]
+              - button "الجلد" [ref=e293] [cursor=pointer]
+            - generic [ref=e184]:
+              - heading "الأجزاء · العينان" [level=3] [ref=e294]
+              - generic [ref=e186]:
+                - button "الجفن العلوي" [ref=e295] [cursor=pointer]
+                - button "الجفن السفلي" [ref=e296] [cursor=pointer]
+                - button "حواف الجفون" [ref=e297] [cursor=pointer]
+                - button "غدد ميبوميان" [ref=e298] [cursor=pointer]
+                - button "الملتحمة (بياض العين)" [ref=e299] [cursor=pointer]
+                - button "طبقة الدمع" [ref=e300] [cursor=pointer]
+                - button "الغدة الدمعية" [ref=e301] [cursor=pointer]
+                - button "القرنية" [ref=e302] [cursor=pointer]
+                - button "الصلبة" [ref=e303] [cursor=pointer]
+                - button "القزحية" [ref=e304] [cursor=pointer]
+                - button "فتحة البؤبؤ" [ref=e305] [cursor=pointer]
+                - button "العدسة" [ref=e306] [cursor=pointer]
+                - button "الجسم الزجاجي" [ref=e307] [cursor=pointer]
+                - button "الشبكية" [ref=e308] [cursor=pointer]
+                - button "البقعة الصفراء" [ref=e309] [cursor=pointer]
+                - button "العصب البصري" [ref=e310] [cursor=pointer]
+            - group "الجهة" [ref=e311]:
+              - generic [ref=e205]:
+                - radio "اليسار" [ref=e312]
+                - text: اليسار
+              - generic [ref=e207]:
+                - radio "اليمين" [ref=e313]
+                - text: اليمين
+              - generic [ref=e209]:
+                - radio "كلاهما" [ref=e314]
+                - text: كلاهما
+              - generic [ref=e211]:
+                - radio "غير متأكد" [checked] [ref=e315]
+                - text: غير متأكد
+              - paragraph [ref=e213]: اليسار واليمين هما جهتاك أنت، لا جهتا الشاشة.
+            - group [ref=e214]:
+              - generic "ما يمكن للصورة إظهاره وما لا يمكنها" [ref=e316] [cursor=pointer]
+          - region "عرض ثلاثي الأبعاد" [ref=e317]:
+            - generic [ref=e217]:
+              - group "عرض ثلاثي الأبعاد" [ref=e318]:
+                - button "عرض ثلاثي الأبعاد" [pressed] [ref=e319] [cursor=pointer]
+                - button "قائمة" [ref=e320] [cursor=pointer]
+              - list [aria-hidden] [ref=e221]:
+                - listitem [ref=e222]: المختار
+                - listitem [ref=e224]: ذكرتَه
+                - listitem [ref=e226]: مرتبط بتفسير محتمل
+                - listitem [ref=e228]: جزء مرتبط
+            - img "علامات تشريحية توضيحية — ليست نتائج مقاسة. العينان" [ref=e321]:
+              - paragraph: علامات تشريحية توضيحية — ليست نتائج مقاسة
+            - list [ref=e232]:
+              - listitem [ref=e233]:
+                - button "العينان المختار" [ref=e322] [cursor=pointer]:
+                  - generic [ref=e236]: العينان
+                  - generic [ref=e237]: المختار
+        - generic [ref=e239]:
+          - heading "سجّل الدخول لبدء تقييم خاص" [level=2] [ref=e323]
+          - paragraph [ref=e241]: ترتبط محادثتك بحسابك. لا يُحفظ شيء دون موافقة منفصلة.
+          - button "تسجيل الدخول" [ref=e324] [cursor=pointer]
+    - generic [ref=e243]:
+      - generic [ref=e244]: التوأم الرقمي الذكي لجسم الإنسان
+      - generic [ref=e246]:
+        - text: مسودة دعم القرار السريري · تلزم مراجعة سريرية
+        - generic [ref=e247]: ·
+        - text: ليس تشخيصًا طبيًا
+  - dialog "أنشئ حسابك" [ref=e342]:
+    - generic [ref=e326]:
+      - heading "أنشئ حسابك" [level=2] [ref=e343]
+      - button "إغلاق النافذة" [ref=e328] [cursor=pointer]
+    - generic [ref=e332]:
+      - paragraph [ref=e333]: سجّل الدخول لبدء تقييم سريري خاص. لا يُحفظ أي شيء دون موافقتك المنفصلة.
+      - generic [ref=e334]:
+        - generic [ref=e335]:
+          - text: البريد الإلكتروني
+          - textbox "البريد الإلكتروني" [ref=e336]: checklist-demo@example.test
+        - generic [ref=e337]:
+          - text: كلمة المرور
+          - textbox "كلمة المرور" [ref=e338]
+        - generic [ref=e344]: استخدم 12 حرفًا على الأقل.
+        - generic [ref=e339]:
+          - button "إنشاء حساب" [ref=e345] [cursor=pointer]
+          - button "استخدام حساب موجود" [active] [ref=e346] [cursor=pointer]

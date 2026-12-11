@@ -26,7 +26,7 @@ export interface UrgencyReason { rule_id: string; text: string; citation_ids: st
 export interface Urgency { level: UrgencyLevel; pathway: string; pathway_label: string; action: string; reasons: UrgencyReason[]; safety_screen_completed: boolean; persisted_from_prior: boolean; rules_version: string }
 export interface Option { code: string; label: string }
 export interface Question {
-  id: string; kind: 'complaint' | 'safety' | 'attribute' | 'symptom' | 'structure' | 'side' | 'clarify' | 'history' | 'memory' | 'laterality' | 'triggers'
+  id: string; kind: 'complaint' | 'safety' | 'attribute' | 'symptom' | 'structure' | 'side' | 'clarify' | 'history' | 'memory' | 'laterality' | 'triggers' | 'checklist'
   text: string; purpose: string; options: Option[]; multi_select: boolean; free_text: boolean; discriminates: string[]
 }
 export interface ClinicianSummary { headline: string; patient_reported: string[]; from_records: string[]; observations_note: string; interpretations: string[]; urgency: string; missing: string[]; contradictions: string[]; provenance_note: string }
