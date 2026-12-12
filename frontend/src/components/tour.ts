@@ -22,6 +22,8 @@ export const tourSteps: readonly TourStep[] = [
     text: 'A 3D tooth atlas, braces visualisation, dental cases and research data in one place.' },
   { page: 'Triage game', icon: 'game', title: 'Learning games',
     text: 'Practise triage decisions and surgical steps with made-up cases, where mistakes are safe.' },
+  { page: 'Twin simulator', icon: 'pulse', title: 'Twin simulator',
+    text: 'A living model of a made-up patient. Give medicines, fluids or an operation and watch the body react, while an assistant explains each change.' },
   { page: 'Overview', icon: 'shield', title: 'You are ready',
     text: 'Use the menu to go anywhere. Change the language, text size or dark mode at the top. Open this tour again from the help button.' },
 ]

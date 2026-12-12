@@ -18,5 +18,5 @@ const views = { original: 'Original', highlight: 'Highlight', outline: 'Lesion o
 </template>
 
 <style scoped>
-.cw-region-image{display:grid;gap:.75rem;margin:0}.cw-region-frame{position:relative;overflow:hidden;background:#12191c;border-radius:var(--ht-radius)}.cw-region-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}.cw-region-image figcaption{font-size:.875rem;color:var(--ht-muted);line-height:1.6}
+.cw-region-image{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;margin:0;min-width:0}.cw-region-image .cw-segmented{flex-wrap:wrap;justify-self:start;max-width:100%}.cw-region-frame{position:relative;overflow:hidden;background:#12191c;border-radius:var(--ht-radius)}.cw-region-frame img{position:absolute;inset:0;width:100%;height:100%;display:block}.cw-region-image figcaption{font-size:.875rem;color:var(--ht-muted);line-height:1.6}
 </style>

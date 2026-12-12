@@ -12,7 +12,9 @@ import { act, debrief, isClosed, isDone, loadBest, NUDGE_AFTER_MS, POINTS, saveB
 import { COMPLICATIONS, PROCEDURES, SOURCES, TOOLS, procedureById, type ComplicationId, type Procedure, type Scene, type Step, type ToolId, type Zone } from './procedures'
 import './surgery.css'
 
-const props = defineProps<{ reducedMotion: boolean }>()
+/** `linked`: opened from the Twin simulator to do one operation by hand; the result goes back to the twin. */
+const props = defineProps<{ reducedMotion: boolean; linked?: { procedure: Procedure['id']; mode: Mode } }>()
+const emit = defineEmits<{ result: [value: { procedure: Procedure['id']; complications: string[]; done: string[] }]; cancel: [] }>()
 
 const TOOL_ICONS: Record<ToolId, typeof Bot> = { marker: Highlighter, antiseptic: SprayCan, drape: Layers, syringe: Syringe, saline: Droplets, scalpel: Slice, retractor: UnfoldHorizontal, forceps: Grab, tie: Link, scissors: Scissors, suction: Wind, suture: Spool, dressing: Bandage }
 const TONE_ICONS: Record<Tone, typeof Bot> = { stop: ShieldAlert, warn: TriangleAlert, hint: Lightbulb, good: CheckCircle2, info: Bot, alarm: Siren }
@@ -96,6 +98,10 @@ function begin() {
   effect.value = null
 }
 function quit() { state.value = null; confirmFinish.value = false }
+function backToTwin() {
+  if (!state.value || !report.value) return
+  emit('result', { procedure: state.value.procedure, complications: report.value.complications.map(item => item.id), done: proc.value.steps.filter(item => isDone(state.value!, item.id)).map(item => item.id) })
+}
 function tick(item: Step) { dispatch(item.action.type === 'choice' ? { type: 'open', stepId: item.id, now: stamp() } : { type: 'check', stepId: item.id, now: stamp() }) }
 function pickTool(id: ToolId) { dispatch({ type: 'tool', tool: state.value?.tool === id ? null : id, now: stamp() }) }
 function useZone(zone: Zone) {
@@ -127,6 +133,7 @@ function onKey(event: KeyboardEvent) {
   else if (event.key === 'h' || event.key === 'H') dispatch({ type: 'hint', now: stamp() })
 }
 onMounted(() => {
+  if (props.linked) { chosen.value = props.linked.procedure; mode.value = props.linked.mode; begin() }
   timer = window.setInterval(() => {
     now.value = Date.now()
     const current = state.value
@@ -196,7 +203,8 @@ watch(() => state.value?.pendingChoice, async value => {
         <span class="sg-bar-actions">
           <button type="button" class="button-secondary" :title="$t('Shortcut: H')" @click="dispatch({ type: 'hint', now: stamp() })"><Lightbulb :size="16" />{{ $t('Hint (−{points})', { points: hintCost }) }}</button>
           <button v-if="state.mode === 'exam'" type="button" class="button-secondary" :class="{ 'sg-confirm': confirmFinish }" @click="finishNow">{{ $t(confirmFinish ? 'Click again to finish' : 'Finish') }}</button>
-          <button type="button" class="button-secondary" @click="quit"><RotateCcw :size="16" />{{ $t('Restart') }}</button>
+          <button v-if="props.linked" type="button" class="button-secondary" @click="emit('cancel')"><X :size="16" />{{ $t('Back to the twin without operating') }}</button>
+          <button v-else type="button" class="button-secondary" @click="quit"><RotateCcw :size="16" />{{ $t('Restart') }}</button>
         </span>
       </div>
 
@@ -417,7 +425,10 @@ watch(() => state.value?.pendingChoice, async value => {
           </table>
         </section>
 
-        <div class="sg-actions">
+        <div v-if="props.linked" class="sg-actions">
+          <button type="button" class="button-primary" @click="backToTwin"><HeartPulse :size="17" />{{ $t('Go back to the twin and see what happens') }}</button>
+        </div>
+        <div v-else class="sg-actions">
           <button type="button" class="button-primary" @click="begin"><RotateCcw :size="17" />{{ $t('Play again') }}</button>
           <button type="button" class="button-secondary" @click="quit">{{ $t('Choose another operation') }}</button>
         </div>

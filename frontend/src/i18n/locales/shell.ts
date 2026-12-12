@@ -326,6 +326,8 @@ export default {
   'A 3D tooth atlas, braces visualisation, dental cases and research data in one place.': { ckb: 'ئەتڵەسی سێ ڕەهەندی ددان، پیشاندانی تەلی ددان، کەیسە ددانییەکان و داتای توێژینەوە لە یەک شوێندا.', ar: 'أطلس ثلاثي الأبعاد للأسنان، وعرض لتقويم الأسنان، وحالات سنية، وبيانات بحثية في مكان واحد.' },
   'Learning games': { ckb: 'یارییە فێرکارییەکان', ar: 'ألعاب تعليمية' },
   'Practise triage decisions and surgical steps with made-up cases, where mistakes are safe.': { ckb: 'ڕاهێنان لەسەر بڕیارەکانی پۆلێنکردنی نەخۆش و هەنگاوەکانی نەشتەرگەری بکە بە کەیسی دروستکراو، کە هەڵەکان تێیدا بێ مەترسین.', ar: 'تدرّب على قرارات الفرز وخطوات الجراحة باستخدام حالات مُختلَقة، حيث تكون الأخطاء آمنة.' },
+  'Twin simulator': { ckb: 'هاوشێوەکەری دوانە', ar: 'محاكي التوأم' },
+  'A living model of a made-up patient. Give medicines, fluids or an operation and watch the body react, while an assistant explains each change.': { ckb: 'مۆدێلێکی زیندووی نەخۆشێکی خەیاڵی. دەرمان، شلە یان نەشتەرگەری بدە و سەیری کاردانەوەی جەستە بکە، لە کاتێکدا یاریدەدەرێک هەموو گۆڕانکارییەک ڕوون دەکاتەوە.', ar: 'نموذج حيّ لمريض افتراضي. أعطِ الأدوية أو السوائل أو أجرِ عملية وشاهد كيف يستجيب الجسم، بينما يشرح المساعد كل تغيّر.' },
   'You are ready': { ckb: 'ئامادەیت', ar: 'أنت جاهز' },
   'Use the menu to go anywhere. Change the language, text size or dark mode at the top. Open this tour again from the help button.': { ckb: 'بۆ چوونە هەر شوێنێک لیستەکە بەکاربهێنە. زمان، قەبارەی نووسین یان دۆخی تاریک لە سەرەوە بگۆڕە. ئەم گەشتە دووبارە لە دوگمەی یارمەتی بکەرەوە.', ar: 'استخدم القائمة للانتقال إلى أي مكان. غيّر اللغة أو حجم النص أو الوضع الداكن من الأعلى. افتح هذه الجولة مرة أخرى من زر المساعدة.' },
 } satisfies Record<string, { ckb: string; ar: string }>

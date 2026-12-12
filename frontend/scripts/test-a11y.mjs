@@ -28,7 +28,7 @@ const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 
 // Sidebar order (src/components/AppSidebar.vue). Used to open the pages that have no URL hash and to confirm
 // that the intended view is the active one, whatever the language.
-const sidebar = ['Overview', 'Body explorer', 'Clinical assistant', 'Care team', 'Dental studio', 'Patient twin', 'Health dashboard', 'Cancer research', 'Triage game', 'Surgery game', 'Assessments', 'History', 'Settings']
+const sidebar = ['Overview', 'Body explorer', 'Clinical assistant', 'Care team', 'Dental studio', 'Patient twin', 'Health dashboard', 'Cancer research', 'Triage game', 'Surgery game', 'Twin simulator', 'Assessments', 'History', 'Settings']
 // Dental studio mode tabs, in order (src/dental/DentalWorkspace.vue).
 const dentalTabs = ['pain', 'braces', 'cases', 'research']
 
@@ -50,6 +50,7 @@ const pages = [
   { id: 'cancer', hash: '#cancer', nav: 'Cancer research', ready: '.cancer-workspace' },
   { id: 'game', hash: '#game', nav: 'Triage game', ready: '.triage-game' },
   { id: 'surgery', hash: '#surgery', nav: 'Surgery game', ready: '.surgery-game' },
+  { id: 'sim', hash: '#sim', nav: 'Twin simulator', ready: '.sim-game' },
   { id: 'assessments', open: 'Assessments', nav: 'Assessments', ready: '.history-toolbar' },
   { id: 'history', open: 'History', nav: 'History', ready: '.cw-history' },
   { id: 'settings', open: 'Settings', nav: 'Settings', ready: '.settings-panel' },
@@ -58,7 +59,7 @@ const runs = [
   { id: 'light', theme: 'light', locale: 'en' },
   { id: 'dark', theme: 'dark', locale: 'en' },
   // Right-to-left layout and Arabic text, on the pages with the most custom layout.
-  { id: 'ar', theme: 'light', locale: 'ar', pages: ['body', 'overview', 'assistant', 'dental', 'cancer', 'dashboard', 'game'] },
+  { id: 'ar', theme: 'light', locale: 'ar', pages: ['body', 'overview', 'assistant', 'dental', 'cancer', 'dashboard', 'game', 'sim'] },
 ]
 
 const listFilter = value => value ? new Set(value.split(',').map(item => item.trim()).filter(Boolean)) : null

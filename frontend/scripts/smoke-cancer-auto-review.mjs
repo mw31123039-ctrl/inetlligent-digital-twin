@@ -56,7 +56,7 @@ try {
   await page.getByRole('button', { name: 'Analyse image', exact: true }).click()
   assert.equal((await classification).status(), 200)
   assert.equal((await outline).status(), 200)
-  await expect(page.locator('.cw-region-frame canvas')).toBeVisible()
+  await expect(page.locator('.cw-region-frame svg.region-overlay')).toBeVisible()
   await expect(page.locator('.cw-clinical-review')).toContainText('Cancer stage: not determined')
   await expect(page.locator('.cw-clinical-review')).toContainText('Tumour grade: not determined')
   await page.locator('.cw-result').screenshot({ path: path.join(output, 'real-public-ultrasound-review.png') })
