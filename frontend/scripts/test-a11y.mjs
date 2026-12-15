@@ -28,13 +28,13 @@ const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
 
 // Sidebar order (src/components/AppSidebar.vue). Used to open the pages that have no URL hash and to confirm
 // that the intended view is the active one, whatever the language.
-const sidebar = ['Overview', 'Body explorer', 'Clinical assistant', 'Care team', 'Dental studio', 'Patient twin', 'Health dashboard', 'Cancer research', 'Triage game', 'Surgery game', 'Twin simulator', 'Assessments', 'History', 'Settings']
+const sidebar = ['Overview', 'Body explorer', 'Clinical assistant', 'Care team', 'Dental studio', 'Patient twin', 'Health dashboard', 'Cancer research', 'Cell Strike', 'Triage game', 'Surgery game', 'Twin simulator', 'Assessments', 'History', 'Settings']
 // Dental studio mode tabs, in order (src/dental/DentalWorkspace.vue).
 const dentalTabs = ['pain', 'braces', 'cases', 'research']
 
 // `hash` pages load straight from the URL; `open` pages have no hash and are opened from the sidebar, starting on
 // the triage game because the default view (the 3D body explorer) would otherwise load its models first.
-const openFrom = '#game'
+const openFrom = '#triage'
 const pages = [
   { id: 'body', hash: '', nav: 'Body explorer', ready: '.viewer-panel' },
   { id: 'eye', hash: '#eye', nav: 'Body explorer', ready: '[data-testid="eye-workspace"]' },
@@ -48,7 +48,8 @@ const pages = [
   { id: 'twin', hash: '#twin', nav: 'Patient twin', ready: '.patient-twin' },
   { id: 'dashboard', hash: '#dashboard', nav: 'Health dashboard', ready: '.hd-root' },
   { id: 'cancer', hash: '#cancer', nav: 'Cancer research', ready: '.cancer-workspace' },
-  { id: 'game', hash: '#game', nav: 'Triage game', ready: '.triage-game' },
+  { id: 'game', hash: '#game', nav: 'Cell Strike', ready: '.cell-strike' },
+  { id: 'triage', hash: '#triage', nav: 'Triage game', ready: '.triage-game' },
   { id: 'surgery', hash: '#surgery', nav: 'Surgery game', ready: '.surgery-game' },
   { id: 'sim', hash: '#sim', nav: 'Twin simulator', ready: '.sim-game' },
   { id: 'assessments', open: 'Assessments', nav: 'Assessments', ready: '.history-toolbar' },
@@ -59,7 +60,7 @@ const runs = [
   { id: 'light', theme: 'light', locale: 'en' },
   { id: 'dark', theme: 'dark', locale: 'en' },
   // Right-to-left layout and Arabic text, on the pages with the most custom layout.
-  { id: 'ar', theme: 'light', locale: 'ar', pages: ['body', 'overview', 'assistant', 'dental', 'cancer', 'dashboard', 'game', 'sim'] },
+  { id: 'ar', theme: 'light', locale: 'ar', pages: ['body', 'overview', 'assistant', 'dental', 'cancer', 'dashboard', 'game', 'triage', 'sim'] },
 ]
 
 const listFilter = value => value ? new Set(value.split(',').map(item => item.trim()).filter(Boolean)) : null

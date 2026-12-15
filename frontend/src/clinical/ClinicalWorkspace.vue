@@ -9,6 +9,7 @@ import AssessmentPanel from './AssessmentPanel.vue'
 import ClinicianSummary from './ClinicianSummary.vue'
 import { direction, locales, translate, type StringKey } from './i18n'
 import { locale as globalLocale, setLocale as setGlobalLocale } from '../i18n'
+import { aiStatus } from '../i18n/aiStatus'
 import InterviewPanel from './InterviewPanel.vue'
 import MemoryPanel from './MemoryPanel.vue'
 import TimelinePanel from './TimelinePanel.vue'
@@ -20,7 +21,7 @@ import './clinical.css'
 const props = defineProps<{ user: { id: number; email: string } | null; reducedMotion: boolean }>()
 const emit = defineEmits<{ 'sign-in': [] }>()
 const session = useClinicalSession()
-const { state, nodes, assessment, messages } = session
+const { state, nodes, assessment, messages, usesOpenAI } = session
 const t = (key: StringKey, values: Record<string, string | number> = {}) => translate(state.locale, key, values)
 const tab = ref<'assess' | 'timeline' | 'memory' | 'coverage'>('assess')
 const focusId = ref<string | null>(null)
@@ -105,7 +106,13 @@ onBeforeUnmount(session.dispose)
     </header>
     <p class="ct-emergency" role="note"><AppIcon name="error" :size="18" />{{ t('emergency_notice') }}</p>
     <p v-if="state.status && !state.status.available" class="ct-warn" role="status">{{ t('service_down') }}</p>
-    <p v-else-if="state.status" class="ct-muted ct-small">{{ state.status.language_model_configured ? t('lm_on') : t('lm_off') }}</p>
+    <p v-else-if="state.status" class="ct-muted ct-small" role="status">
+      <template v-if="state.status.language_model_configured || assessment?.processing.provider_used">
+        <strong>{{ aiStatus(state.status.provider, messages.some(m => m.role === 'user') ? assessment?.processing : undefined) }}</strong>
+        · {{ t('lm_on') }}
+      </template>
+      <template v-else>{{ t('lm_off') }}</template>
+    </p>
 
     <nav class="ct-tabs ct-main-tabs" role="tablist" :aria-label="t('title')">
       <button v-for="name in (['assess', 'timeline', 'memory', 'coverage'] as const)" :key="name" type="button" role="tab" :aria-selected="tab === name" @click="tab = name">{{ t(`tab_${name}` as StringKey) }}</button>
@@ -136,7 +143,7 @@ onBeforeUnmount(session.dispose)
         </section>
         <section v-else-if="!started" class="ct-panel ct-start">
           <h2>{{ nodeLabel(nodes, state.anatomyId, state.locale) }}<span v-if="state.side !== 'unknown' && state.side !== 'midline'" class="ct-muted"> · {{ t(`side_${state.side}` as StringKey) }}</span></h2>
-          <label class="ct-consent"><input v-model="state.processingAck" type="checkbox" />{{ t('ack') }}</label>
+          <label class="ct-consent"><input v-model="state.processingAck" :disabled="!state.status?.available || state.pending" type="checkbox" /><span>{{ t('ack') }} {{ usesOpenAI ? t('ack_online') : '' }}</span></label>
           <label v-if="memoryConsented" class="ct-consent"><input v-model="state.useMemory" type="checkbox" />{{ t('use_memory') }}</label>
           <button type="button" class="button-primary" :disabled="!state.processingAck || state.pending || !state.status?.available" @click="start">{{ state.pending ? t('starting') : t('start') }}</button>
         </section>

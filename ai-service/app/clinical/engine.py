@@ -21,6 +21,7 @@ from .retrieval import retrieve
 from .schemas import (AnatomyRef, AnatomySelection, Assessment, Citation, ClinicianSummary, Contradiction, EvidenceItem, Explanation, Fact, MissingFeature,
                       MissingInfo, Observation, Option, Processing, Question, Span, UrgencyReason, UrgencyResult, Versions)
 from .untrusted import clean
+from ..model_routing import ModelRoute, ModelUse
 
 ENGINE_VERSION = 'clinical-engine-2026-12-10.4'
 LEVELS = {'not_established': 0, 'routine': 1, 'soon': 2, 'same_day': 3, 'emergency': 4}
@@ -852,9 +853,10 @@ class Engine:
         locale = request.locale
         await stage('extracting')
         case = self.build_case(request)
-        language_model_used = False
+        model_added_symptoms = False
+        usage = ModelUse()
         if self.language_model and getattr(self.language_model, 'configured', False):
-            language_model_used = await self._augment_with_language_model(case, request)
+            model_added_symptoms = await self._augment_with_language_model(case, request, usage)
         side, laterality_conflict = self.resolve_side(case)
         contradictions = self.contradictions(case, locale)
         await stage('screening')
@@ -952,15 +954,14 @@ class Engine:
         phase = 'urgent' if urgent else 'complaint' if case.user_turns == 0 else 'safety_screen' if next_question and next_question.kind == 'safety' else \
             'collecting' if next_question else 'summary' if informative else 'insufficient'
         citation_list = sorted(citations.values(), key=lambda c: int(c.id[1:]))
-        limitations = self.limitations_out(locale, explanation_status, screen_done, citation_list, case, language_model_used)
+        limitations = self.limitations_out(locale, explanation_status, screen_done, citation_list, case, model_added_symptoms)
         anatomy_refs = self.anatomy_out(case, side, facts, explanations, locale)
         observations = self.observations_out(facts, locale)
         summary = self.summary_out(case, side, facts, urgency, locale)
         clinician = self.clinician_out(case, side, facts, explanations, urgency, missing, contradictions, citation_list)
         versions = Versions(engine=ENGINE_VERSION, anatomy=kb.anatomy_version, symptoms=kb.symptoms_doc['version'], knowledge=kb.knowledge['version'],
                             source_registry=kb.registry['version'], snapshot=kb.snapshot['version'],
-                            language_model=getattr(self.language_model, 'model', None) if language_model_used else None,
-                            prompt=getattr(self.language_model, 'prompt_version', None) if language_model_used else None)
+                            language_model=usage.model, prompt=usage.prompt)
         return Assessment(locale=locale, direction='rtl' if locale in ('ar', 'ckb') else 'ltr', anatomy=AnatomySelection(id=self.effective_anatomy(case), side=side),
                           phase=phase, summary=summary, patient_facts=facts, anatomical_references=anatomy_refs, observations=observations, possible_explanations=explanations,
                           explanation_status=explanation_status, missing_information=missing,
@@ -969,11 +970,11 @@ class Engine:
                                                                        selected=i18n.side_word(case.selected_side, locale), said=i18n.side_word(laterality_conflict, locale)), fact_ids=[], message_ids=[], resolved=False)] if laterality_conflict else []),
                           urgency=urgency, next_question=next_question, related_reading=[r for r in related_ids if r], citations=citation_list, limitations=limitations,
                           clinician_summary=clinician, versions=versions,
-                          processing=Processing(engine_ms=round((time.perf_counter() - started) * 1000, 2), retrieval='bm25-anatomy-tier-freshness', language_model_used=language_model_used,
-                                                external_requests=language_model_used and getattr(self.language_model, 'external', True), stages=stages),
+                          processing=Processing(engine_ms=round((time.perf_counter() - started) * 1000, 2), retrieval='bm25-anatomy-tier-freshness', language_model_used=usage.provider_used is not None,
+                                                provider_used=usage.provider_used, external_requests=usage.external_requests, stages=stages),
                           disclaimer=i18n.t('disclaimer', locale))
 
-    async def _augment_with_language_model(self, case, request):
+    async def _augment_with_language_model(self, case, request, usage):
         """Optional: a configured model may add symptom IDs from a closed list, each with a verbatim quote.
 
         The model alone never changes urgency (held-out v3 guard, 2026-12-10). Its symptoms are kept only when the red
@@ -981,27 +982,46 @@ class Engine:
         would change them becomes a direct question to the patient instead (`case.confirm`). It can never mark a
         red-flag symptom absent: only the patient's answer or the vocabulary rules one out.
         """
-        try:
-            users = [m for m in request.messages if m.role == 'user' and not m.superseded_by]
-            # The question each reply answers, so a model can read "no, not on that side" in context.
-            questions, last = {}, None
-            for m in request.messages:
-                if m.role == 'assistant':
-                    last = m.text
-                elif last:
-                    questions[m.id] = last
-            proposals = await self.language_model.extract(users, sorted(self.kb.symptoms), context={'questions': questions, 'locale': request.locale})
-        except Exception:
+        users = [m for m in request.messages if m.role == 'user' and not m.superseded_by and not m.answer_codes]
+        if not users or (request.prior_urgency and request.prior_urgency.level == 'emergency'):
+            return False
+        side, _ = self.resolve_side(case)
+        if any(rule['urgency'] == 'emergency' for rule in self.red_flags(case, side)):
             return False
         by_id = {m.id: m for m in users}
+        # The question each reply answers, so a model can read "no, not on that side" in context.
+        questions, last = {}, None
+        for m in request.messages:
+            if m.role == 'assistant':
+                last = m.text
+            elif last:
+                questions[m.id] = last
+
+        route = ModelRoute.wrap(self.language_model)
+
+        async def extract_verified(adapter):
+            proposals = await adapter.extract(users, sorted(self.kb.symptoms), context={'questions': questions, 'locale': request.locale})
+            verified = []
+            for item in proposals:
+                message = by_id.get(item.get('message_id'))
+                quote = item.get('quote')
+                if (message and item.get('symptom_id') in self.kb.symptoms and quote
+                        and quote in message.text and item.get('status') in ('present', 'absent')):
+                    verified.append(item)
+                elif adapter is route.online:
+                    raise ValueError('Invalid external symptom proposal.')
+            return verified
+
+        try:
+            proposals = await route.run(extract_verified, usage, allow_external=request.external_ai)
+        except Exception:
+            return False
         warning = red_flag_symptoms(self.kb.knowledge)
         baseline = self._urgency_signals(case)
         added = []
         for item in proposals:
-            message = by_id.get(item.get('message_id'))
-            quote = item.get('quote', '')
-            if not message or item.get('symptom_id') not in self.kb.symptoms or not quote or quote not in message.text or item.get('status') not in ('present', 'absent'):
-                continue
+            message = by_id[item['message_id']]
+            quote = item['quote']
             if case.facts.get(_fact_id('symptom', item['symptom_id'])):
                 continue
             if item['status'] == 'absent' and item['symptom_id'] in warning:
@@ -1245,7 +1265,7 @@ class Engine:
             provenance_note='patient_statement = free text; patient_answer = structured answer; patient_memory = consented saved history; document_extract = confirmed report extract; '
                             'interpretations are AI-generated suggestions from source-bound rules, not diagnoses.')
 
-    def limitations_out(self, locale, status, screen_done, citations, case, language_model_used):
+    def limitations_out(self, locale, status, screen_done, citations, case, model_added_symptoms):
         kb = self.kb
         out = [i18n.t('limit_core', locale)]
         if not screen_done:
@@ -1253,7 +1273,7 @@ class Engine:
         status_note = {'insufficient_information': 'limit_insufficient', 'no_supported_explanation': 'limit_none_supported', 'conflicting': 'limit_conflicting', 'withheld_urgent': 'limit_withheld'}.get(status)
         if status_note and case.user_turns:
             out.append(i18n.t(status_note, locale))
-        if not language_model_used:
+        if not model_added_symptoms:
             out.append(i18n.t('limit_lexicon', locale))
         if any(c.review_overdue for c in citations):
             out.append(i18n.t('limit_overdue', locale))

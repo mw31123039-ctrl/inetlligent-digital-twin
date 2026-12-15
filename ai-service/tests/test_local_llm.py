@@ -43,6 +43,30 @@ class Sources:
                          'Dry eyes may feel itchy, sore, gritty or blurry. A clinician can assess persistent symptoms.', '2026-10-20T00:00:00Z')]
 
 
+async def test_warmup_uses_the_same_context_as_inference():
+    seen = []
+    llm = local_model(chat_reply({'items': []}), seen)
+    llm.context = 4096
+    await llm.warm()
+    await LocalExtractionModel(llm).extract([], [])
+    assert seen[0]['options']['num_ctx'] == seen[1]['options']['num_ctx'] == 4096
+    assert seen[0]['prompt'] and seen[0]['options']['num_predict'] == 1
+
+
+async def test_local_intake_sends_short_message_ids_and_restores_the_originals():
+    seen = []
+    decision = {'facts': [{'field': 'onset', 'quote': 'yesterday', 'value': 'yesterday', 'message_id': 'm0'}],
+                'next_question_field': None, 'suggested_urgency': 'not_established', 'urgency_fact_message_ids': [], 'explanations': []}
+    llm = local_model(chat_reply(decision), seen)
+    mid = 'c71f84cf-5620-4a0a-8ea5-cc7099efb552'
+    result = await AssessmentEngine(LocalProvider(llm), Sources()).assess(AssessRequest(
+        region='eyes', messages=[Message(id=mid, role='user', text='Dry itchy eyes since yesterday')]))
+    payload = json.loads(seen[0]['messages'][1]['content'])
+    assert payload['messages'][0]['id'] == 'm0' and payload['evidence'] == []
+    assert result.provider_status == 'ready' and result.provider_used == 'local'
+    assert any(f.field == 'onset' and f.message_id == mid for f in result.facts)
+
+
 async def test_local_decision_is_schema_constrained_and_verified_by_the_engine():
     seen = []
     decision = {'facts': [], 'next_question_field': None, 'suggested_urgency': 'not_established', 'urgency_fact_message_ids': [],

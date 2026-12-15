@@ -59,6 +59,8 @@ class Assessment(StrictModel):
     clinician_summary: str
     phase: Literal['collecting', 'summary', 'urgent', 'insufficient', 'unavailable']
     provider_status: Literal['ready', 'disabled', 'unavailable', 'invalid_response']
+    provider_used: Literal['local', 'openai'] | None = None
+    external_requests: bool = False
     evidence_status: Literal['retrieved', 'unavailable', 'not_requested', 'urgent_bypass']
     limitations: list[str]
     triage_rules_version: str

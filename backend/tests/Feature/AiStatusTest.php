@@ -22,6 +22,26 @@ class AiStatusTest extends TestCase
         ]);
     }
 
+    public function test_status_reports_automatic_switching_without_exposing_credentials(): void
+    {
+        Http::fake([config('ai.url').'/health' => Http::response(['provider_configured' => true, 'provider' => 'auto', 'secret' => 'PRIVATE'])]);
+
+        $response = $this->getJson('/api/status');
+
+        $response->assertOk()->assertJsonPath('provider', 'auto')->assertDontSee('PRIVATE');
+    }
+
+    public function test_clinical_status_uses_its_own_provider_mode(): void
+    {
+        Http::fake([config('ai.url').'/health' => Http::response([
+            'provider' => 'local', 'clinical_v2' => true, 'clinical_language_model_configured' => true, 'clinical_provider' => 'auto',
+        ])]);
+
+        $response = $this->getJson('/api/clinical/status');
+
+        $response->assertOk()->assertJsonPath('provider', 'auto')->assertJsonPath('language_model_configured', true);
+    }
+
     public function test_status_drops_unexpected_provider_and_model_values(): void
     {
         Http::fake([config('ai.url').'/health' => Http::response(['provider_configured' => true, 'provider' => 'elsewhere', 'model' => '<script>alert(1)</script>'])]);

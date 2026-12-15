@@ -4,6 +4,7 @@ import type { AiChatState, BodySide } from '../types/ai'
 import { getRegion, regions } from '../data/regions'
 import AppIcon from './AppIcon.vue'
 import { t } from '../i18n'
+import { aiStatus } from '../i18n/aiStatus'
 
 const props = defineProps<{ state: AiChatState }>()
 const emit = defineEmits<{
@@ -13,6 +14,11 @@ const emit = defineEmits<{
 const input = ref(''), email = ref(''), password = ref(''), register = ref(false), correctionId = ref<string>()
 const transcript = ref<HTMLDivElement>(), urgent = ref<HTMLDivElement>()
 const assessment = computed(() => props.state.envelope?.assessment)
+const statusLabel = computed(() => {
+  const status = props.state.status
+  if (!status?.provider_configured && !assessment.value?.provider_used) return t('AI not configured')
+  return aiStatus(status?.provider, props.state.envelope?.messages.some(m => m.role === 'user') ? assessment.value : undefined, status?.model)
+})
 const blocked = computed(() => !props.state.region || !props.state.user || !props.state.status?.available || !props.state.processingConsent || props.state.pending || props.state.readOnly || (assessment.value?.phase === 'urgent' && !correctionId.value))
 // Opening suggestions: only before the first message and only when sending is actually allowed
 // (`blocked` covers sign-in, consent, service availability, pending, read-only and urgent states).
@@ -30,7 +36,7 @@ watch(() => assessment.value?.phase, async value => { if (value === 'urgent') { 
 
 <template>
   <section class="panel assistant-panel ai-assistant" :class="{ 'requires-signin': !state.user }" aria-labelledby="ai-assistant-title">
-    <div class="assistant-header"><div><span class="assistant-heading-icon"><AppIcon name="chat" :size="23" /></span><h2 id="ai-assistant-title">{{ t('AI symptom assistant') }}</h2></div><span class="ai-status" :class="{ online: state.status?.provider_configured }">{{ state.status?.provider === 'local' ? t('Local AI on this computer') + (state.status.model ? ' · ' + state.status.model : '') : t(state.status?.provider_configured ? 'AI configured' : 'AI not configured') }}</span></div>
+    <div class="assistant-header"><div><span class="assistant-heading-icon"><AppIcon name="chat" :size="23" /></span><h2 id="ai-assistant-title">{{ t('AI symptom assistant') }}</h2></div><span class="ai-status" role="status" :class="{ online: state.status?.provider_configured && (!assessment || assessment.provider_status === 'ready') }">{{ statusLabel }}</span></div>
     <p class="ai-disclaimer">{{ t('This AI symptom assistant does not replace a clinician’s examination or diagnosis. Use mock inputs while this prototype awaits clinical review.') }}</p>
     <div class="assistant-context"><span v-if="state.region" class="region-pill"><AppIcon :name="state.region" :size="18" />{{ t(getRegion(state.region).label) }}</span><label v-if="state.region" class="ai-side">{{ t('Side') }} <select :aria-label="t('Affected side')" :value="state.side" :disabled="state.pending" @change="emit('side', ($event.target as HTMLSelectElement).value as BodySide)"><option value="unknown">{{ t('Not specified') }}</option><option value="left">{{ t('Left') }}</option><option value="right">{{ t('Right') }}</option><option value="both">{{ t('Both') }}</option><option value="center">{{ t('Center') }}</option><option value="not_applicable">{{ t('Not applicable') }}</option></select></label></div>
     <div v-if="!state.status?.available" class="ai-service-notice" role="status">{{ t('The assessment service is not connected. Your answers will not be submitted until it is available.') }}</div>

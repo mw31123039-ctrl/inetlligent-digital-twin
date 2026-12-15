@@ -1,8 +1,13 @@
 import type { RegionId } from '../types'
 
 export type BodySide = 'unknown' | 'left' | 'right' | 'both' | 'center' | 'not_applicable'
+export type AiProvider = 'local' | 'openai' | 'auto'
+export interface ModelUse {
+  provider_used?: 'local' | 'openai' | null
+  external_requests?: boolean
+}
 export interface ChatMessage { id: string; role: 'assistant' | 'user'; text: string; field: string | null }
-export interface AiAssessment {
+export interface AiAssessment extends ModelUse {
   schema_version: '1.0'
   selected_region: RegionId
   side: BodySide
@@ -27,7 +32,7 @@ export interface ChatEnvelope { id: string; revision: number; token: string; mes
 export interface SavedChat { id: string; region: RegionId; created_at: string }
 export interface AiChatState {
   user: { id: number; email: string } | null
-  status: { available: boolean; provider_configured: boolean; provider?: 'local' | 'openai' | null; model?: string | null } | null
+  status: { available: boolean; provider_configured: boolean; provider?: AiProvider | null; model?: string | null } | null
   region: RegionId | null
   side: BodySide
   envelope: ChatEnvelope | null

@@ -39,6 +39,7 @@ export function useClinicalSession() {
   const nodes = computed(() => new Map<string, AnatomyNode>((state.catalog?.anatomy ?? []).map(node => [node.id, node])))
   const assessment = computed(() => state.viewing?.assessment ?? state.envelope?.assessment ?? null)
   const messages = computed(() => state.viewing?.messages ?? state.envelope?.messages ?? [])
+  const usesOpenAI = computed(() => state.status?.provider === 'auto' || state.status?.provider === 'openai')
 
   async function init() {
     const version = generation
@@ -82,7 +83,7 @@ export function useClinicalSession() {
     controller = new AbortController()
     state.pending = true; state.error = ''; state.stages = ['received']; state.viewing = null; state.savedId = ''
     try {
-      const envelope = await clinicalApi.start({ anatomy_id: state.anatomyId, side: state.side, locale: state.locale, processing_acknowledged: true, use_memory: state.useMemory }, controller.signal)
+      const envelope = await clinicalApi.start({ anatomy_id: state.anatomyId, side: state.side, locale: state.locale, processing_acknowledged: true, external_ai: usesOpenAI.value, use_memory: state.useMemory }, controller.signal)
       if (version !== generation) return false
       if (envelope?.assessment?.schema_version !== 'humantwin-clinical-assessment-v2') throw new Error('An invalid service response was rejected.')
       state.envelope = envelope; state.previous = null
@@ -130,5 +131,5 @@ export function useClinicalSession() {
   function view(detail: SavedAssessmentDetail | null) { state.viewing = detail }
   function dispose() { generation++; controller?.abort() }
 
-  return { state, nodes, assessment, messages, init, setLocale, selectAnatomy, start, answer, save, reset, view, dispose }
+  return { state, nodes, assessment, messages, usesOpenAI, init, setLocale, selectAnatomy, start, answer, save, reset, view, dispose }
 }

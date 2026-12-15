@@ -69,7 +69,7 @@ export function useAiAssessment() {
         if (!validEnvelope(current)) throw new Error('An invalid service response was rejected.')
         state.envelope = current
       }
-      const result = await aiApi.post<ChatEnvelope>(`/conversations/${current.id}/turns`, { token: current.token, text: answer, correct_message_id: correctMessageId ?? null }, signal)
+      const result = await aiApi.post<ChatEnvelope>(`/conversations/${current.id}/turns`, { token: current.token, text: answer, correct_message_id: correctMessageId ?? null }, signal, 60_000)
       if (version !== generation) return false
       if (!validEnvelope(result) || result.assessment.selected_region !== state.region) throw new Error('An invalid service response was rejected.')
       state.envelope = result; state.side = result.assessment.side; state.saved = false; state.storageConsent = false

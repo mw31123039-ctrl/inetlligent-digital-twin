@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 import httpx
 from bs4 import BeautifulSoup
+from .clinical.kb import PREFERRED_HEADING, load_kb
 
 @dataclass(frozen=True)
 class Document:
@@ -13,6 +14,7 @@ class Document:
     url: str
     text: str
     retrieved_at: str
+    offline: bool = False
 
 # A curated retrieval corpus, not a diagnostic knowledge base. URLs never come
 # from user/model input. New entries require source and clinical review.
@@ -76,7 +78,28 @@ class EvidenceRetriever:
             return None
         return None
 
+    @staticmethod
+    def _offline(item):
+        """Only use the same approved NHS page, retaining the snapshot's URL and timestamp."""
+        key, title, url = item
+        kb = load_kb()
+        source = next((s for s in kb.snapshot['sources'].values() if s['registry_url'] == url), None)
+        if not source or not source['url'].startswith('https://www.nhs.uk/'):
+            return None
+        chunks = [c for c in kb.chunks.values() if c['source_id'] == source['id'] and PREFERRED_HEADING.search(c['heading'])]
+        text = normalized(' '.join(c['text'] for c in chunks))
+        if text:
+            return Document(key, title, source['url'], text, source['retrieved_at'], offline=True)
+        return None
+
     async def retrieve(self, region):
+        async def retrieve_page(item):
+            try:
+                document = await asyncio.wait_for(self._fetch(client, item), timeout=self.timeout)
+            except TimeoutError:
+                document = None
+            return document or self._offline(item)
+
         async with httpx.AsyncClient(timeout=self.timeout, follow_redirects=False, headers={'User-Agent': 'HumanTwin-ReferenceRetriever/0.1'}) as client:
-            results = await asyncio.gather(*(self._fetch(client, item) for item in CATALOG[region]))
+            results = await asyncio.gather(*(retrieve_page(item) for item in CATALOG[region]))
         return [result for result in results if result]

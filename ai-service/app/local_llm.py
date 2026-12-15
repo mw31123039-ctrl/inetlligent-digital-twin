@@ -8,7 +8,7 @@ still validated by pydantic and then re-checked by the calling engine exactly as
 Configure on the private Python service only (never in the browser):
   AI_PROVIDER=local  LOCAL_LLM_MODEL=qwen3:8b          (the symptom assistant at /v1/assess)
   CLINICAL_LM_PROVIDER=local                            (free-text symptom extraction in /v2/clinical)
-  optional: LOCAL_LLM_URL (default http://127.0.0.1:11434)  LOCAL_LLM_CONTEXT (default 16384)
+  optional: LOCAL_LLM_URL (default http://127.0.0.1:11434)  LOCAL_LLM_CONTEXT (default 8192)
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ def loopback_url(url: str) -> str:
 class LocalModel:
     external = False
 
-    def __init__(self, base_url: str, model: str, timeout: float, context: int = 16384):
+    def __init__(self, base_url: str, model: str, timeout: float, context: int = 8192):
         self.base_url = loopback_url(base_url)
         self.model = model
         self.context = context
@@ -70,7 +70,10 @@ class LocalModel:
     async def warm(self) -> None:
         """Load the model into memory so the first real request is not slowed by loading it."""
         try:
-            await self.client.post('/api/generate', json={'model': self.model, 'keep_alive': KEEP_ALIVE}, timeout=120)
+            await self.client.post('/api/generate', json={
+                'model': self.model, 'keep_alive': KEEP_ALIVE, 'stream': False, 'think': False,
+                'prompt': 'Hello', 'options': {'num_ctx': self.context, 'num_predict': 1},
+            }, timeout=120)
         except httpx.HTTPError:
             pass
 

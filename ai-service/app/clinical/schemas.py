@@ -57,6 +57,7 @@ class PriorUrgency(Strict):
 
 class AssessRequest(Strict):
     locale: Locale = 'en'
+    external_ai: bool = False
     anatomy: AnatomySelection
     messages: list[Message] = Field(default_factory=list, max_length=90)
     patient_context: list[PatientContextItem] = Field(default_factory=list, max_length=60)
@@ -222,6 +223,7 @@ class Processing(Strict):
     engine_ms: float = Field(ge=0)
     retrieval: Literal['bm25-anatomy-tier-freshness', 'bm25+semantic-rerank']
     language_model_used: bool
+    provider_used: Literal['local', 'openai'] | None = None
     external_requests: bool
     stages: list[str]
 

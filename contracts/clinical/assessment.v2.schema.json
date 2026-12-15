@@ -756,6 +756,22 @@
           "title": "Language Model Used",
           "type": "boolean"
         },
+        "provider_used": {
+          "anyOf": [
+            {
+              "enum": [
+                "local",
+                "openai"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Used"
+        },
         "external_requests": {
           "title": "External Requests",
           "type": "boolean"

@@ -365,6 +365,13 @@ export default {
   // ---------- AI symptom assistant ----------
   'AI symptom assistant': { ckb: 'یاریدەدەری زیرەکی نیشانەکان', ar: 'مساعد الأعراض الذكي' },
   'AI configured': { ckb: 'زیرەکی دەستکرد ڕێکخراوە', ar: 'الذكاء الاصطناعي مُهيّأ' },
+  'Auto · OpenAI with Ollama fallback': { ckb: 'خۆکار · OpenAI و لە کاتی پێویستدا Ollama', ar: 'تلقائي · OpenAI ثم Ollama عند التعذر' },
+  'Online · OpenAI': { ckb: 'سەرهێڵ · OpenAI', ar: 'عبر الإنترنت · OpenAI' },
+  'Local · Ollama': { ckb: 'ناوخۆیی · Ollama', ar: 'محلي · Ollama' },
+  'OpenAI configured': { ckb: 'OpenAI ڕێکخراوە', ar: 'تم إعداد OpenAI' },
+  'OpenAI unavailable · Ollama used': { ckb: 'OpenAI بەردەست نییە · Ollama بەکارهات', ar: 'تعذّر استخدام OpenAI · استُخدم Ollama' },
+  'OpenAI unavailable · Built-in rules used': { ckb: 'OpenAI بەردەست نییە · یاسا ناوخۆییەکان بەکارهاتن', ar: 'تعذّر استخدام OpenAI · استُخدمت القواعد المدمجة' },
+  'Built-in rules used': { ckb: 'یاسا ناوخۆییەکان بەکارهاتن', ar: 'استُخدمت القواعد المدمجة' },
   'Local AI on this computer': { ckb: 'زیرەکی دەستکردی ناوخۆیی لەسەر ئەم کۆمپیوتەرە', ar: 'ذكاء اصطناعي محلي على هذا الحاسوب' },
   'AI not configured': { ckb: 'زیرەکی دەستکرد ڕێکنەخراوە', ar: 'الذكاء الاصطناعي غير مُهيّأ' },
   'This AI symptom assistant does not replace a clinician’s examination or diagnosis. Use mock inputs while this prototype awaits clinical review.': { ckb: 'ئەم یاریدەدەرە جێگەی پشکنین یان دەستنیشانکردنی پزیشک ناگرێتەوە. تا ئەم نموونە سەرەتاییە پێداچوونەوەی پزیشکیی بۆ دەکرێت، تەنها زانیاریی نموونەیی بەکاربهێنە.', ar: 'لا يحلّ مساعد الأعراض هذا محلّ فحص الطبيب أو تشخيصه. استخدم مدخلات تجريبية بينما ينتظر هذا النموذج الأولي المراجعة السريرية.' },

@@ -1,3 +1,5 @@
+import type { AiProvider, ModelUse } from '../types/ai'
+
 /** Mirrors contracts/clinical/assessment.v2.schema.json (source: ai-service/app/clinical/schemas.py). */
 export type ClinicalLocale = 'en' | 'ar' | 'ckb'
 export type ClinicalSide = 'left' | 'right' | 'both' | 'midline' | 'unknown'
@@ -38,7 +40,7 @@ export interface ClinicalAssessment {
   explanation_status: 'supported' | 'insufficient_information' | 'no_supported_explanation' | 'withheld_urgent' | 'conflicting'
   missing_information: MissingInfo[]; contradictions: Contradiction[]; urgency: Urgency; next_question: Question | null; related_reading: string[]; citations: Citation[]
   limitations: string[]; clinician_summary: ClinicianSummary; versions: Versions
-  processing: { engine_ms: number; retrieval: string; language_model_used: boolean; external_requests: boolean; stages: string[] }
+  processing: ModelUse & { engine_ms: number; retrieval: string; language_model_used: boolean; external_requests: boolean; stages: string[] }
   clinical_review_required: true; disclaimer: string
 }
 export interface ClinicalMessage { id: string; role: 'user' | 'assistant'; text: string; question_id: string | null; answer_codes: string[]; superseded_by: string | null }
@@ -55,7 +57,7 @@ export interface ClinicalCatalog {
   coverage: { conditions: number; red_flags: number; sources: number; chunks: number; known_gaps: string[]; sources_review_overdue: string[]; snapshot_version: string; built_at: string; clinical_review_status: string; by_region: Record<string, { id: string; name: Localized; urgent_condition: boolean }[]> }
   imaging_scope: Record<string, { photo_can_show: Localized; needs_examination: Localized }>
 }
-export interface ClinicalStatus { available: boolean; language_model_configured: boolean; clinical_review_required: boolean }
+export interface ClinicalStatus { available: boolean; language_model_configured: boolean; provider?: AiProvider | null; clinical_review_required: boolean }
 export interface SavedAssessmentSummary {
   id: string; created_at: string; locale: ClinicalLocale; anatomy: { id: string; side: ClinicalSide }; anatomy_label: string; urgency: UrgencyLevel; pathway_label: string
   explanations: { condition_id: string; name: string; fit: 'fits' | 'partly_fits' }[]; versions: Versions; previous_id: string | null; review_shared: boolean

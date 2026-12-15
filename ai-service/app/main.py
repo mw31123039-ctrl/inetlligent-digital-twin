@@ -11,7 +11,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from .schemas import AssessRequest, Assessment
 from .engine import AssessmentEngine
 from .evidence import EvidenceRetriever
-from .provider import OpenAIProvider, DisabledProvider, LocalProvider
+from .provider import OpenAIProvider, LocalProvider
+from .model_routing import ModelRoute
 from .local_llm import LocalModel
 from .dental_photo import PhotoDetectionRequest
 from .dental_local import LocalSegmentRequest, detect_local_crowns, local_status, refine_local_outline
@@ -26,7 +27,7 @@ from .cancer_image_type import ImageTypeRequest, ImageTypeResult, image_type_sta
 from .cancer_knowledge import KnowledgeQuestion, KnowledgeAnswer, knowledge_status, retrieve_knowledge
 from .clinical import api as clinical_api
 from .clinical.kb import load_kb
-from .clinical.language_model import DisabledLanguageModel, GuidedExtractionModel, OpenAIExtractionModel, LocalExtractionModel, is_trained_extraction_model
+from .clinical.language_model import GuidedExtractionModel, OpenAIExtractionModel, LocalExtractionModel, is_trained_extraction_model
 from .agents import api as agents_api
 
 class Settings(BaseSettings):
@@ -36,7 +37,8 @@ class Settings(BaseSettings):
     openai_api_key: str = ''
     openai_model: str = ''
     allow_external_ai: bool = False
-    ai_timeout_seconds: float = 18
+    ai_timeout_seconds: float = 45
+    auto_online_timeout_seconds: float = 7
     retrieval_timeout_seconds: float = 4
     dental_local_model_dir: str = 'models/dental-local'
     dental_public_model_dir: str = 'models/dental-public'
@@ -46,54 +48,64 @@ class Settings(BaseSettings):
     cancer_image_type_model_dir: str = 'models/cancer-image-type'
     cancer_knowledge_model_dir: str = 'models/cancer-knowledge'
     cancer_calibration_path: str = 'calibration/cancer-calibration.json'
-    # Clinical v2 runs fully locally by default. An external model is only used for closed-vocabulary
-    # symptom extraction, and only when every one of these is set.
+    # Clinical v2 uses models only for closed-vocabulary symptom extraction.
     clinical_lm_provider: str = 'disabled'
     clinical_lm_model: str = ''
-    # Free local model through Ollama (AI_PROVIDER=local / CLINICAL_LM_PROVIDER=local). Loopback only, so
-    # nothing leaves this computer and ALLOW_EXTERNAL_AI is not needed.
+    # Loopback Ollama is also the offline provider in auto mode.
     local_llm_url: str = 'http://127.0.0.1:11434'
     local_llm_model: str = ''
-    local_llm_context: int = 16384
+    local_llm_context: int = 8192
+
+
+def model_routes(config: Settings):
+    """Build only the explicitly enabled adapters. Auto can run with either side missing."""
+    general, clinical = config.ai_provider, config.clinical_lm_provider
+    use_local = ('auto', 'local')
+    use_online = ('auto', 'openai')
+    trained = is_trained_extraction_model(config.clinical_lm_model)
+    local = extraction = online = online_extraction = None
+    if config.local_llm_model and (general in use_local or (clinical in use_local and not trained)):
+        llm = LocalModel(config.local_llm_url, config.local_llm_model, config.ai_timeout_seconds, config.local_llm_context)
+        if general in use_local:
+            local = LocalProvider(llm)
+        if clinical in use_local and not trained:
+            extraction = LocalExtractionModel(llm)
+    if clinical in use_local and trained:
+        llm = LocalModel(config.local_llm_url, config.clinical_lm_model, config.ai_timeout_seconds, 4096)
+        extraction = GuidedExtractionModel(llm, load_kb(), trained=True)
+    if config.allow_external_ai and config.openai_api_key.strip():
+        if general in use_online and config.openai_model.strip():
+            online = OpenAIProvider(config.openai_api_key, config.openai_model, config.ai_timeout_seconds)
+        clinical_model = config.clinical_lm_model if not trained else ''
+        if clinical == 'auto' and not clinical_model:
+            clinical_model = config.openai_model
+        if clinical in use_online and clinical_model.strip():
+            online_extraction = OpenAIExtractionModel(config.openai_api_key, clinical_model, config.ai_timeout_seconds)
+    return (ModelRoute(local, online, config.ai_timeout_seconds, config.auto_online_timeout_seconds),
+            ModelRoute(extraction, online_extraction, config.ai_timeout_seconds, config.auto_online_timeout_seconds))
 
 settings = Settings()
-local_wanted = 'local' in (settings.ai_provider, settings.clinical_lm_provider) and bool(settings.local_llm_model)
-local_llm = LocalModel(settings.local_llm_url, settings.local_llm_model, settings.ai_timeout_seconds, settings.local_llm_context) if local_wanted else None
-if settings.ai_provider == 'local' and local_llm:
-    configured, provider = True, LocalProvider(local_llm)
-elif settings.ai_provider == 'openai' and settings.openai_api_key and settings.openai_model and settings.allow_external_ai:
-    configured, provider = True, OpenAIProvider(settings.openai_api_key, settings.openai_model, settings.ai_timeout_seconds)
-else:
-    configured, provider = False, DisabledProvider()
-engine = AssessmentEngine(provider, EvidenceRetriever(settings.retrieval_timeout_seconds), settings.ai_timeout_seconds)
+provider, clinical_language_model = model_routes(settings)
+engine = AssessmentEngine(provider, EvidenceRetriever(settings.retrieval_timeout_seconds))
 learning = LocalDentalLearning(Path(settings.dental_learning_dir))
-extraction_llm = None
-if settings.clinical_lm_provider == 'local' and is_trained_extraction_model(settings.clinical_lm_model):
-    # A model fine-tuned for extraction (research/clinical-lm): its own short prompt and a small context.
-    extraction_llm = LocalModel(settings.local_llm_url, settings.clinical_lm_model, settings.ai_timeout_seconds, 4096)
-    clinical_lm_configured, clinical_language_model = True, GuidedExtractionModel(extraction_llm, load_kb(), trained=True)
-elif settings.clinical_lm_provider == 'local' and local_llm:
-    clinical_lm_configured, clinical_language_model = True, LocalExtractionModel(local_llm)
-elif settings.clinical_lm_provider == 'openai' and settings.openai_api_key and settings.clinical_lm_model and settings.allow_external_ai:
-    clinical_lm_configured = True
-    clinical_language_model = OpenAIExtractionModel(settings.openai_api_key, settings.clinical_lm_model, settings.ai_timeout_seconds)
-else:
-    clinical_lm_configured, clinical_language_model = False, DisabledLanguageModel()
 clinical_api.configure(clinical_language_model)
 
 @asynccontextmanager
 async def lifespan(_app):
-    warming = [asyncio.create_task(llm.warm()) for llm in (local_llm, extraction_llm) if llm]
-    yield
-    for task in warming:
-        task.cancel()
-    for llm in (local_llm, extraction_llm):
-        if llm:
+    routes = (provider, clinical_language_model)
+    local_models = {route.local.llm for route in routes if route.local}
+    warming = [asyncio.create_task(llm.warm()) for llm in local_models]
+    try:
+        yield
+    finally:
+        for task in warming:
+            task.cancel()
+        await asyncio.gather(*warming, return_exceptions=True)
+        for llm in local_models:
             await llm.close()
-    if isinstance(provider, OpenAIProvider):
-        await provider.client.close()
-    if isinstance(clinical_language_model, OpenAIExtractionModel):
-        await clinical_language_model.client.close()
+        for route in routes:
+            if route.online:
+                await route.online.client.close()
 
 app = FastAPI(title='HumanTwin private AI service', docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 # Suppress HTTP/provider debug logs even if a parent process enables DEBUG.
@@ -123,10 +135,10 @@ async def private_response(request, call_next):
 
 @app.get('/health', dependencies=[Depends(authorize)])
 def health():
-    return {'available': True, 'provider_configured': configured, 'clinical_review_required': True,
-            'provider': ('local' if isinstance(provider, LocalProvider) else 'openai') if configured else None,
-            'model': getattr(provider, 'model', None) if configured else None,
-            'clinical_v2': True, 'clinical_language_model_configured': clinical_lm_configured, 'agents': True}
+    return {'available': True, 'provider_configured': provider.configured, 'clinical_review_required': True,
+            'provider': provider.name, 'model': getattr(provider.local or provider.online, 'model', None),
+            'clinical_v2': True, 'clinical_language_model_configured': clinical_language_model.configured,
+            'clinical_provider': clinical_language_model.name, 'agents': True}
 
 app.include_router(clinical_api.router, dependencies=[Depends(authorize)])
 app.include_router(agents_api.router, dependencies=[Depends(authorize)])

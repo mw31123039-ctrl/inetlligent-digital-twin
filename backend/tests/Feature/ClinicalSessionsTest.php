@@ -104,8 +104,18 @@ class ClinicalSessionsTest extends TestCase
         $this->assertSame(['id', 'user_id', 'revision', 'expires_at'], array_keys($row));
         $this->assertStringNotContainsString('itchy', json_encode(DB::table('audit_events')->get()));
         $sent = end($this->sent)['data'];
+        $this->assertFalse($sent['external_ai']);
         $this->assertSame([], $sent['patient_context']);
         $this->assertSame(['id', 'role', 'text', 'question_id', 'answer_codes', 'superseded_by'], array_keys($sent['messages'][0]));
+    }
+
+    public function test_clinical_turn_uses_the_external_processing_choice_from_session_start(): void
+    {
+        $session = $this->begin(User::factory()->create(), ['external_ai' => true]);
+
+        $this->answer($session, 'My eyes feel dry');
+
+        $this->assertTrue(end($this->sent)['data']['external_ai']);
     }
 
     public function test_corrections_supersede_in_place_and_stale_tokens_conflict(): void

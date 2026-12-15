@@ -114,7 +114,7 @@ async def test_the_engine_tells_the_model_which_question_each_reply_answers():
 
     recorder = Recorder()
     request = AssessRequest(locale='en', anatomy={'id': 'body.eyes', 'side': 'left'}, messages=[
-        {'id': 'u0', 'role': 'user', 'text': 'My eye is red'},
+        {'id': 'u0', 'role': 'user', 'text': 'My eye feels dry'},
         {'id': 'a1', 'role': 'assistant', 'text': 'Is your vision affected?', 'question_id': 'q1'},
         {'id': 'u1', 'role': 'user', 'text': 'a bit blurry when I read'}])
     await Engine(language_model=recorder).assess(request)

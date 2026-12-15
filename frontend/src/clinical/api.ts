@@ -38,7 +38,7 @@ export function createNdjsonParser(onEvent: (event: StreamEvent) => void) {
 /** POST a turn and stream progress. Falls back to a single JSON envelope when the server does not stream. */
 export async function streamTurn(sessionId: string, body: Record<string, unknown>, onStage: (stage: string) => void, signal?: AbortSignal): Promise<ClinicalEnvelope> {
   const timeout = new AbortController()
-  const timer = window.setTimeout(() => timeout.abort(), 45_000)
+  const timer = window.setTimeout(() => timeout.abort(), 60_000)
   try {
     const response = await fetch(`/api/clinical/sessions/${sessionId}/turns`, {
       method: 'POST', credentials: 'include', cache: 'no-store', body: JSON.stringify(body),
@@ -89,9 +89,9 @@ async function upload(file: File): Promise<ExtractionResult> {
 export const clinicalApi = {
   status: () => aiApi.get<ClinicalStatus>('/clinical/status'),
   catalog: () => aiApi.get<ClinicalCatalog>('/clinical/catalog'),
-  start: (body: { anatomy_id: string; side: string; locale: string; processing_acknowledged: true; use_memory: boolean }, signal?: AbortSignal) => aiApi.post<ClinicalEnvelope>('/clinical/sessions', body, signal, 45_000),
+  start: (body: { anatomy_id: string; side: string; locale: string; processing_acknowledged: true; external_ai: boolean; use_memory: boolean }, signal?: AbortSignal) => aiApi.post<ClinicalEnvelope>('/clinical/sessions', body, signal, 45_000),
   turn: streamTurn,
-  save: (id: string, token: string, previousId?: string | null) => aiApi.post<{ id: string; saved: true; created_at: string }>(`/clinical/sessions/${id}/save`, { token, consent: true, consent_version: 'clinical-storage-v1', previous_id: previousId ?? null }, undefined, 45_000),
+  save: (id: string, token: string, previousId?: string | null) => aiApi.post<{ id: string; saved: true; created_at: string }>(`/clinical/sessions/${id}/save`, { token, consent: true, consent_version: 'clinical-storage-v1', previous_id: previousId ?? null }, undefined, 60_000),
   discard: (id: string) => aiApi.delete(`/clinical/sessions/${id}`),
   list: () => aiApi.get<{ assessments: SavedAssessmentSummary[] }>('/clinical/assessments'),
   show: (id: string) => aiApi.get<SavedAssessmentDetail>(`/clinical/assessments/${id}`),

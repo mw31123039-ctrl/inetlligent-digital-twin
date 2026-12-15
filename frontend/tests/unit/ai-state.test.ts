@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useAiAssessment } from '../../src/composables/useAiAssessment'
 import { aiApi } from '../../src/services/aiApi'
+import { aiStatus } from '../../src/i18n/aiStatus'
 import type { ChatEnvelope } from '../../src/types/ai'
 
 vi.mock('../../src/services/aiApi', () => ({ aiApi: { get: vi.fn(), post: vi.fn(), delete: vi.fn(), csrf: vi.fn() }, ApiError: class extends Error { status = 0 } }))
@@ -14,6 +15,15 @@ beforeEach(() => { vi.resetAllMocks() })
 afterEach(() => { flows.forEach(f => f.dispose()); flows = [] })
 
 describe('private AI chat state', () => {
+  it('shows the model that answered and distinguishes a failed online attempt from local-only use', () => {
+    expect(aiStatus('auto')).toBe('Auto · OpenAI with Ollama fallback')
+    expect(aiStatus('auto', { provider_used: 'openai', external_requests: true })).toBe('Online · OpenAI')
+    expect(aiStatus('auto', { provider_used: 'local', external_requests: true })).toBe('OpenAI unavailable · Ollama used')
+    expect(aiStatus('local', { provider_used: 'local', external_requests: false })).toBe('Local · Ollama')
+    expect(aiStatus('auto', { provider_used: null, external_requests: true })).toBe('OpenAI unavailable · Built-in rules used')
+    expect(aiStatus('auto', { provider_used: null, external_requests: false })).toBe('Built-in rules used')
+  })
+
   it('drops late replies when the body region changes', async () => {
     const f = flow(); f.state.user = { id: 1, email: 'synthetic@example.test' }; f.state.processingConsent = true
     const pending = deferred<ChatEnvelope>()

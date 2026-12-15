@@ -303,6 +303,27 @@
       "title": "Provider Status",
       "type": "string"
     },
+    "provider_used": {
+      "anyOf": [
+        {
+          "enum": [
+            "local",
+            "openai"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Provider Used"
+    },
+    "external_requests": {
+      "default": false,
+      "title": "External Requests",
+      "type": "boolean"
+    },
     "evidence_status": {
       "enum": [
         "retrieved",

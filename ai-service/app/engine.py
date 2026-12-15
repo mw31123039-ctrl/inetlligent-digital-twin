@@ -4,6 +4,7 @@ from .schemas import Assessment, Fact, ModelDecision, Source, Explanation
 from .questions import CORE, UNKNOWN, relevant_fields, question
 from .triage import screen, action, RULESET, LEVELS
 from .evidence import normalized
+from .model_routing import ModelRoute, ModelUse
 
 class InvalidDecision(Exception):
     pass
@@ -47,13 +48,15 @@ def validate_decision(decision, messages, documents):
 
 class AssessmentEngine:
     def __init__(self, provider, retriever, timeout=18):
-        self.provider, self.retriever, self.timeout = provider, retriever, timeout
+        self.provider = ModelRoute.wrap(provider, timeout)
+        self.retriever = retriever
 
     async def assess(self, request):
         facts = seeded_facts(request.messages)
         urgency = screen(request.messages, request.prior_urgency)
         documents, explanations, sources, limitations = [], [], [], []
         provider_status = 'ready' if self.provider.configured else 'disabled'
+        usage = ModelUse()
         evidence_status = 'not_requested'
         fields = relevant_fields(request.region, facts)
         known = {f.field for f in facts if f.value.lower().strip() not in UNKNOWN}
@@ -74,28 +77,42 @@ class AssessmentEngine:
             evidence_status = 'retrieved' if documents else 'unavailable'
             if not documents:
                 limitations.append('Authoritative source retrieval is unavailable. No medical explanations or citations will be invented.')
+            elif any(document.offline for document in documents):
+                limitations.append('Some NHS pages could not be refreshed. Saved reference copies may be out of date.')
             try:
-                raw = await asyncio.wait_for(self.provider.decide({
+                payload = {
                     'region': request.region, 'side': request.side,
                     'messages': [m.model_dump() for m in request.messages],
                     'eligible_fields': eligible, 'known_facts': [f.model_dump() for f in facts],
                     'evidence': [document.__dict__ for document in documents],
                     'minimum_urgency': urgency.model_dump(),
-                }), timeout=self.timeout)
-                decision = validate_decision(raw, request.messages, documents)
-                # Model extraction augments verbatim intake; it never overwrites the user's words.
-                merged = {(f.field, f.message_id): f for f in facts}
-                for fact in decision.facts:
-                    merged[(fact.field, fact.message_id)] = fact
-                facts = list(merged.values())
+                }
+
+                async def verified_decision(adapter):
+                    raw = await adapter.decide(payload)
+                    candidate = validate_decision(raw, request.messages, documents)
+                    merged = {(f.field, f.message_id): f for f in facts}
+                    for fact in candidate.facts:
+                        # Only the patient's direct answer can complete the warning screen.
+                        if fact.field != 'warning_signs':
+                            merged.setdefault((fact.field, fact.message_id), fact)
+                    proposed = list(merged.values())
+                    if candidate.next_question_field is not None and (
+                        candidate.next_question_field not in relevant_fields(request.region, proposed)
+                        or any(f.field == candidate.next_question_field for f in proposed)
+                    ):
+                        raise InvalidDecision()
+                    return candidate, proposed
+
+                decision, facts = await self.provider.run(verified_decision, usage)
                 fields = relevant_fields(request.region, facts)
                 known = {f.field for f in facts if f.value.lower().strip() not in UNKNOWN}
                 answered = {f.field for f in facts}
                 missing = [field for field in fields if field not in known]
                 eligible = [field for field in fields if field not in answered]
-                if decision.next_question_field is not None and decision.next_question_field not in eligible:
-                    raise InvalidDecision()
                 next_field = decision.next_question_field or (eligible[0] if eligible else None)
+                if 'warning_signs' in eligible:
+                    next_field = 'warning_signs'
                 if LEVELS[decision.suggested_urgency] > LEVELS[urgency.level]:
                     urgency.level = decision.suggested_urgency
                     urgency.reasons.append('The AI identified a concern from your report; a clinician needs to assess it.')
@@ -147,5 +164,6 @@ class AssessmentEngine:
             possible_explanations=explanations, recommended_next_action=action(urgency.level), supporting_sources=sources,
             next_question=question(next_field, request.region) if next_field else None,
             clinician_summary=summary, phase=phase, provider_status=provider_status, evidence_status=evidence_status,
+            provider_used=usage.provider_used, external_requests=usage.external_requests,
             limitations=limitations, triage_rules_version=RULESET['version'],
         )

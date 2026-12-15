@@ -36,7 +36,7 @@ A custom cohort JSON declares `schema_version: "humantwin-localizer-cohort-v1"`,
 
 Verification: Python `tests/test_cancer_localization.py`, Laravel `CancerLocalizationTest`, frontend `cancer-localization.test.ts`, and `node scripts/smoke-cancer-localization.mjs` from `frontend` with all services running and the BUSI model installed. The browser check uses an explicitly downloaded public validation image and a disposable local login; it is a functionality check, not a clinical evaluation.
 
-**Clinical assistant (v2):** open `/#assistant`. Select anatomy (regions, structures, FDI teeth, patient side), answer a streamed adaptive interview that checks warning signs first and explains why each question is asked, and see possible explanations with supporting, conflicting and missing evidence quoted verbatim from 64 approved NHS/NEI/NIDCR pages. Findings appear as illustrative 3D markers; saving, patient memory and report extraction each need separate consent. English, Arabic and Sorani (RTL). Runs locally with no external AI. Draft rules and translations; not clinically validated. Read [setup and architecture](docs/clinical-ai/README.md), the [capability report](docs/clinical-ai/CAPABILITY_REPORT.md) and the [synthetic evaluation](research/clinical-eval/REPORT.md).
+**Clinical assistant (v2)** runs locally by default. Open `/#assistant` to select anatomy, answer an adaptive interview and review possible explanations with evidence from 64 approved NHS/NEI/NIDCR pages. Findings appear as illustrative 3D markers. Saving, patient memory and report extraction each need separate consent. [Optional AI](#online-and-offline-ai) helps identify symptoms in typed answers. English, Arabic and Sorani (RTL). The rules and translations are drafts and have not been clinically validated. Read [setup and architecture](docs/clinical-ai/README.md), the [capability report](docs/clinical-ai/CAPABILITY_REPORT.md) and the [synthetic evaluation](research/clinical-eval/REPORT.md).
 
 **Expanded cancer care workspace:** open `/#cancer`. A prominent upload button, drag and drop, safe resizing for larger JPEG/PNG images, licensed oral examples and a fixed action bar make image review easier. The new logo and larger default text are shared across the workspace; A+ offers a larger type setting. Alongside the four working image models, a real local MiniLM encoder searches a shared library of 16 cancer topics and four source/help records. The care view turns reported context into a source-linked review checklist, not a diagnosis or prescription. Read [the clinical-source and implementation review](research/CANCER_CARE_REVIEW.md).
 
@@ -61,7 +61,7 @@ The detailed eye explorer is documented in [EYE_MODULE_REVIEW.md](EYE_MODULE_REV
 
 Vue/Three.js human explorer with an authenticated Laravel API and private Python symptom-assistant service.
 
-**Development prototype; not clinically validated. Use synthetic symptom inputs. The dental data viewer also supports licensed public and de-identified research references.** No external AI key or model is configured. The interface reports **AI not configured** and offers limited, explicitly labeled rule-based intake, without AI explanations. The original questionnaire remains under **Scripted demo**. Test doubles are used only in tests.
+**Development prototype. Use synthetic symptom inputs.** The general symptom assistant offers limited rule-based intake if no model is configured. The original questionnaire remains under **Scripted demo**. The dental data viewer also supports licensed public and de-identified research references.
 
 ## Local setup
 
@@ -125,22 +125,28 @@ The CPU OpenCV random forest learns background, crown interiors and edges from c
 
 **Optional offline export:** the separate JSON export still includes an explicitly consented photo and reviewed polygons. For standalone research, `scripts/train-dental-local.ps1` and `ai-service/scripts/train-dental-local.py` remain available. Their operator model directory (`DENTAL_LOCAL_MODEL_DIR`, default `models/dental-local`) is separate from app accounts' teaching sets/models; the in-app button manages the account-specific model automatically.
 
-The following optional provider belongs to the separate general symptom assistant; it is not used by local dental tools.
+## Online and offline AI
 
-## Optional general symptom provider
-
-Set these **only in `ai-service/.env`**, then restart Python:
+The general symptom assistant and clinical interview can each use `auto`, `local`, `openai` or `disabled`. These settings do not change dental tools, image models, the simulator or agent planning. To use automatic switching, install Ollama on the Python service computer and download the model once with `ollama pull qwen3:8b`. Check `ollama list` before downloading. Set these values only in **`ai-service/.env`** and restart the Python service.
 
 ```dotenv
-AI_PROVIDER=openai
-OPENAI_API_KEY=your-server-key
-OPENAI_MODEL=your-account-model-supporting-structured-outputs
-ALLOW_EXTERNAL_AI=true
+AI_PROVIDER=auto
+CLINICAL_LM_PROVIDER=auto
+LOCAL_LLM_MODEL=qwen3:8b
+LOCAL_LLM_URL=http://127.0.0.1:11434
+LOCAL_LLM_CONTEXT=8192
+AI_TIMEOUT_SECONDS=45
+AUTO_ONLINE_TIMEOUT_SECONDS=7
+OPENAI_API_KEY=
+OPENAI_MODEL=
+ALLOW_EXTERNAL_AI=false
 ```
 
-Keep Python SERVICE_KEY equal to Laravel AI_SERVICE_KEY; these are internal credentials distinct from the external AI key. No key belongs in Vue or a `VITE_` variable. No paid model call was made during implementation, so the credentialed provider path still requires integration evaluation. Unsupported/incomplete configuration remains disabled. `DecisionProvider` is the adapter boundary for additional providers using their official SDKs. The general symptom assistant has no training pipeline. Dental outline training is separate and local.
+**Enable online AI** by providing an OpenAI API key, setting `OPENAI_MODEL` to a model available to your account that supports structured outputs, and setting `ALLOW_EXTERNAL_AI=true` after reviewing the provider's data processing terms. Restart Python and reload the app. Keep keys out of Vue and `VITE_` variables. Keep Python `SERVICE_KEY` equal to Laravel `AI_SERVICE_KEY`. These internal credentials are separate from the OpenAI key.
 
-The OpenAI adapter uses its official Python SDK: `responses.parse(..., text_format=ModelDecision, store=False)`. [Official structured output documentation](https://developers.openai.com/api/docs/guides/structured-outputs).
+Auto mode tries OpenAI on each eligible request. If the request times out, the connection fails or verification fails, it tries Ollama within the same deadline. The next request tries OpenAI again. Missing online settings leave the downloaded model available. Without either model, built-in intake rules remain available. Offline operation requires the web app, Laravel, Python and Ollama running locally or on a reachable network. The general assistant uses bundled NHS references if live retrieval fails.
+
+The status shows which provider answered. An online attempt may have sent text even if Ollama supplied the result. After acknowledgement, a later online request can include earlier answers from the same interview. Clinical extraction sends active free-text answers and symptom identifiers, excluding saved patient context and document files. In auto mode it uses `OPENAI_MODEL` unless `CLINICAL_LM_MODEL` overrides it. A `humantwin-extract` tag selects a dedicated local extractor. Explicit clinical `openai` mode requires `CLINICAL_LM_MODEL`. The OpenAI adapters use the official SDK with [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs) and `store=False`.
 
 ## Architecture and privacy
 

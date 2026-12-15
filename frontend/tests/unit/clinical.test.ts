@@ -1,13 +1,33 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import fixture from '../fixtures/clinical-collecting.json'
 import { anchorPositions } from '../../src/clinical/anatomy'
-import { createNdjsonParser } from '../../src/clinical/api'
+import { clinicalApi, createNdjsonParser } from '../../src/clinical/api'
+import { useClinicalSession } from '../../src/clinical/useClinicalSession'
 import { diffAssessments } from '../../src/clinical/diff'
 import { strings, translate } from '../../src/clinical/i18n'
 import type { AnatomyNode, ClinicalAssessment, StreamEvent } from '../../src/clinical/types'
 
 const base = fixture as unknown as ClinicalAssessment
 const clone = (): ClinicalAssessment => JSON.parse(JSON.stringify(base))
+
+describe('clinical model disclosure', () => {
+  it.each([['auto', true], ['openai', true], ['local', false], [null, false]] as const)(
+    'only acknowledges external processing for disclosed online modes (%s)', async (provider, external) => {
+      const session = useClinicalSession()
+      session.state.status = { available: true, language_model_configured: !!provider, provider, clinical_review_required: true }
+      const start = vi.spyOn(clinicalApi, 'start').mockRejectedValue(new Error('no test server'))
+      try {
+        await session.start()
+        expect(start).not.toHaveBeenCalled()
+        session.state.processingAck = true
+        await session.start()
+        expect(start.mock.calls[0]?.[0].external_ai).toBe(external)
+      } finally {
+        start.mockRestore()
+        session.dispose()
+      }
+    })
+})
 
 describe('clinical i18n', () => {
   it('has every UI string in English, Arabic and Sorani Kurdish', () => {

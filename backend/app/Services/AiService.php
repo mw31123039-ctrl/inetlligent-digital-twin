@@ -15,7 +15,7 @@ class AiService
             $response = Http::timeout(3)->withHeaders(['X-Service-Key' => config('ai.key')])->get(config('ai.url').'/health');
             if ($response->successful()) {
                 $configured = $response->json('provider_configured') === true;
-                $provider = $configured && in_array($response->json('provider'), ['local', 'openai'], true) ? $response->json('provider') : null;
+                $provider = $configured && in_array($response->json('provider'), ['auto', 'local', 'openai'], true) ? $response->json('provider') : null;
                 $model = $response->json('model');
                 $model = $configured && is_string($model) && preg_match('/^[A-Za-z0-9._:\/-]{1,80}$/', $model) ? $model : null;
 
@@ -30,7 +30,7 @@ class AiService
     public function assess(array $state): array
     {
         try {
-            $response = Http::timeout(config('ai.timeout'))->connectTimeout(3)
+            $response = Http::timeout(config('ai.assessment_timeout'))->connectTimeout(3)
                 ->withHeaders(['X-Service-Key' => config('ai.key')])->acceptJson()
                 ->post(config('ai.url').'/v1/assess', [
                     'region' => $state['region'], 'side' => $state['side'], 'messages' => $state['messages'],

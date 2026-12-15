@@ -52,12 +52,14 @@ class ClinicalSessionController extends Controller
             'side' => ['required', Rule::in(self::SIDES)],
             'locale' => ['required', Rule::in(self::LOCALES)],
             'processing_acknowledged' => 'required|accepted',
+            'external_ai' => 'sometimes|boolean',
             'use_memory' => 'sometimes|boolean',
         ]);
         $userId = $request->user()->id;
         $state = [
             'kind' => 'clinical-v2', 'id' => (string) Str::uuid(), 'user_id' => $userId, 'revision' => 0, 'locale' => $data['locale'],
             'anatomy' => ['id' => $data['anatomy_id'], 'side' => $data['side']],
+            'external_ai' => (bool) ($data['external_ai'] ?? false),
             'use_memory' => ($data['use_memory'] ?? false) && $this->memory->consent($userId) !== null,
             'messages' => [], 'prior_urgency' => null,
         ];
@@ -207,6 +209,7 @@ class ClinicalSessionController extends Controller
         return [
             'locale' => $state['locale'],
             'anatomy' => $state['anatomy'],
+            'external_ai' => $state['external_ai'] ?? false,
             'messages' => array_map(fn (array $message) => [
                 'id' => $message['id'], 'role' => $message['role'], 'text' => $message['text'], 'question_id' => $message['question_id'],
                 'answer_codes' => $message['answer_codes'], 'superseded_by' => $message['superseded_by'],

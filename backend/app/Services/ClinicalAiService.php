@@ -24,14 +24,18 @@ class ClinicalAiService
     }
 
     /**
-     * @return array{available: bool, language_model_configured: bool}
+     * @return array{available: bool, language_model_configured: bool, provider?: string|null}
      */
     public function status(): array
     {
         try {
             $response = $this->client(3)->get(config('ai.url').'/health');
             if ($response->successful() && $response->json('clinical_v2') === true) {
-                return ['available' => true, 'language_model_configured' => $response->json('clinical_language_model_configured') === true];
+                $configured = $response->json('clinical_language_model_configured') === true;
+                $provider = $response->json('clinical_provider');
+
+                return ['available' => true, 'language_model_configured' => $configured,
+                    'provider' => $configured && in_array($provider, ['auto', 'local', 'openai'], true) ? $provider : null];
             }
         } catch (Throwable) {
         }
@@ -78,7 +82,7 @@ class ClinicalAiService
     public function assess(array $payload): array
     {
         try {
-            $response = $this->client()->post(config('ai.url').'/v2/clinical/assess', $payload);
+            $response = $this->client(config('ai.assessment_timeout'))->post(config('ai.url').'/v2/clinical/assess', $payload);
         } catch (Throwable) {
             abort(503, self::UNAVAILABLE);
         }
@@ -99,7 +103,7 @@ class ClinicalAiService
     public function streamAssess(array $payload, callable $onStage): array
     {
         try {
-            $response = $this->client()->withOptions(['stream' => true])->accept('application/x-ndjson')
+            $response = $this->client(config('ai.assessment_timeout'))->withOptions(['stream' => true])->accept('application/x-ndjson')
                 ->post(config('ai.url').'/v2/clinical/assess/stream', $payload);
         } catch (Throwable) {
             abort(503, self::UNAVAILABLE);
